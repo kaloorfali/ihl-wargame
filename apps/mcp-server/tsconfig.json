@@ -1,0 +1,32 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "../..",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"],
+    "isolatedModules": false,
+    "incremental": false,
+    "noImplicitReturns": false
+  },
+  "include": [
+    "src/**/*.ts",
+    "../../types.ts",
+    "../../constants.ts",
+    "../../services/scenario/**/*.ts",
+    "../../services/map/itemRegistry.ts",
+    "../../services/map/contracts.ts",
+    "../../services/timeline/**/*.ts",
+    "../../utils/**/*.ts"
+  ],
+  "exclude": [
+    "../../node_modules",
+    "../../supabase",
+    "**/*.test.ts",
+    "**/*.test.tsx"
+  ]
+}
