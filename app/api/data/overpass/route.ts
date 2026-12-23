@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { OverpassError, queryOverpass } from '../../../../services/data/providers/osm/overpassServers';
 import { getCorsHeaders, isOriginAllowed } from '../../../../utils/cors';
 
 export const runtime = 'nodejs';
 
-const OVERPASS_API_URL = 'https://overpass-api.de/api/interpreter';
 const MAX_QUERY_BYTES = 96 * 1024;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 35_000;
@@ -77,21 +77,7 @@ export async function POST(request: NextRequest) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
-    const response = await fetch(OVERPASS_API_URL, {
-      method: 'POST',
-      body: query,
-      headers: {
-        'Content-Type': 'text/plain; charset=utf-8',
-        'User-Agent': 'IHL-Wargame/1.0 protected-site-training-lookup',
-      },
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      return jsonResponse(request, { error: `Overpass API error: ${response.status}` }, response.status);
-    }
-
-    const body = await response.json();
+    const body = await queryOverpass(query, controller.signal);
     cache.set(query, { expiresAt: now + CACHE_TTL_MS, body });
     if (cache.size > 200) {
       const oldestKey = cache.keys().next().value;
@@ -99,6 +85,9 @@ export async function POST(request: NextRequest) {
     }
     return jsonResponse(request, body);
   } catch (error) {
+    if (error instanceof OverpassError) {
+      return jsonResponse(request, { error: error.message }, error.status);
+    }
     const message = error instanceof Error && error.name === 'AbortError'
       ? 'Overpass request timed out.'
       : 'Overpass request failed.';

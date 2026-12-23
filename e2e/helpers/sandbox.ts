@@ -11,6 +11,8 @@ export const failOnPageErrors = (page: Page): string[] => {
 
 export async function openSandbox(page: Page): Promise<void> {
     await page.route(ONLINE_SERVICES, (route) => route.abort());
+    // With accounts turned on, only a visitor who has chosen to be a guest gets in directly.
+    await page.addInitScript(() => localStorage.setItem('ihl-guest-mode', 'true'));
     await page.goto('/sandbox');
     await expect(page.getByRole('heading', { name: 'Welcome to IHL Sandbox' })).toBeVisible({ timeout: 60_000 });
 }

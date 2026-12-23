@@ -4,7 +4,7 @@ The app works without any of this in guest mode. Follow the guide when you want 
 
 ## 1. Database
 
-Create a project at [supabase.com](https://supabase.com/) or host Supabase yourself. If you host it yourself, generate your own JWT secret and keys first. The ones in Supabase's example configuration are public.
+Create a project at [supabase.com](https://supabase.com/) or host Supabase yourself. If you host it yourself, generate your own JWT secret and keys first, for example with `scripts/new-supabase-keys.sh`. The ones in Supabase's example configuration are public.
 
 Run every file in `supabase/migrations` in name order, for example with the Supabase CLI:
 

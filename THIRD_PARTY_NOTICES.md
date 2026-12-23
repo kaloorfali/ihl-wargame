@@ -25,6 +25,7 @@ The app loads maps and place data from public services. They are run by others, 
 | OpenTopoMap | Topographic map | CC-BY-SA |
 | OpenFreeMap | Dark, light and other vector maps, 3D buildings | [openfreemap.org](https://openfreemap.org/) |
 | Mapterhorn, AWS Terrain Tiles | Elevation | [Mapterhorn](https://mapterhorn.com/attribution), [AWS](https://registry.opendata.aws/terrain-tiles/) |
+| Overpass at private.coffee | Protected sites, when the main Overpass server does not answer | [overpass.private.coffee](https://overpass.private.coffee/), data under ODbL |
 | OSRM | Road routes | [Demo server policy](https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server) |
 
 The credits these services require are shown in the corner of the map. Keep them there.

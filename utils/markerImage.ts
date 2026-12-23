@@ -4,6 +4,7 @@
  * A CSS filter or transform on a marker makes the browser handle it as a layer
  * of its own. It then sorts all of those layers in every frame, which with 500
  * units took longer than drawing the map. A picture costs nothing extra.
+ * `overflow: visible` spares the browser one clipping area for each picture.
  */
 import { escapeHtml } from './colors';
 
@@ -49,5 +50,5 @@ export const buildSvgMarkerImage = (svg: string, size: number, alt: string, shad
         cache.set(key, url);
     }
 
-    return `<img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" draggable="false" style="position:absolute; left:${-MARGIN_PX}px; top:${-MARGIN_PX}px; width:${fullSize}px; height:${fullSize}px; max-width:none; pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-user-drag:none; -webkit-touch-callout:none;" />`;
+    return `<img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" draggable="false" style="position:absolute; left:${-MARGIN_PX}px; top:${-MARGIN_PX}px; width:${fullSize}px; height:${fullSize}px; max-width:none; overflow:visible; pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-user-drag:none; -webkit-touch-callout:none;" />`;
 };

@@ -58,7 +58,11 @@ export async function fetchWithTimeout(
         upstreamSignal?.addEventListener('abort', abort, { once: true });
     }
 
-    const timeoutId = globalThis.setTimeout(() => controller.abort(), timeoutMs);
+    let timedOut = false;
+    const timeoutId = globalThis.setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+    }, timeoutMs);
 
     try {
         const restInit = { ...init };
@@ -67,6 +71,12 @@ export async function fetchWithTimeout(
             ...restInit,
             signal: controller.signal,
         });
+    } catch (error) {
+        // Not an AbortError: those mean that the caller no longer wants the answer.
+        if (timedOut && !upstreamSignal?.aborted) {
+            throw new Error(`Request timeout after ${timeoutMs} ms`, { cause: error });
+        }
+        throw error;
     } finally {
         globalThis.clearTimeout(timeoutId);
         upstreamSignal?.removeEventListener('abort', abort);
