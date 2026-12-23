@@ -1,0 +1,81 @@
+# Host IHL Wargame
+
+The app works without any of this in guest mode. Follow the guide when you want accounts, cloud saves, presenter mode or an MCP server that others can reach.
+
+## 1. Database
+
+Create a project at [supabase.com](https://supabase.com/) or host Supabase yourself. If you host it yourself, generate your own JWT secret and keys first. The ones in Supabase's example configuration are public.
+
+Run every file in `supabase/migrations` in name order, for example with the Supabase CLI:
+
+```bash
+npx supabase link --project-ref your-project
+npx supabase db push
+```
+
+In Supabase, under Authentication → URL Configuration, set the site URL to the app's address and add `https://your-address/auth/callback` as a redirect URL.
+
+## 2. The app
+
+Copy `.env.example` to `.env.local` and fill in at least:
+
+| Variable | Value |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | The address of your Supabase project |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Its public (anon) key |
+| `NEXT_PUBLIC_APP_URL` | The app's public address, such as `https://wargame.example.org` |
+
+Variables that start with `NEXT_PUBLIC_` are built in, so set them **before** you build.
+
+```bash
+npm ci
+npm run build
+npm start
+```
+
+Or with Docker:
+
+```bash
+docker build -t ihl-wargame \
+  --build-arg NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co \
+  --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key \
+  --build-arg NEXT_PUBLIC_APP_URL=https://wargame.example.org \
+  .
+docker run -p 3000:3000 ihl-wargame
+```
+
+Put a reverse proxy with HTTPS in front of it. The proxy must pass on the `Host` header, or set `X-Forwarded-Host`.
+
+## 3. The MCP server (optional)
+
+It lets people connect Claude, ChatGPT or another client to their cloud saves, after signing in with their account.
+
+| Variable | Value |
+|---|---|
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | As above |
+| `SUPABASE_SERVICE_ROLE_KEY` | Secret key. Only this server may have it. |
+| `MCP_PUBLIC_ORIGIN` | The server's public address, such as `https://mcp.example.org` |
+| `IHL_APP_ORIGIN` | The app's public address |
+
+```bash
+npm run mcp:build
+npm run mcp:start
+```
+
+It listens on port 7001 or `PORT`. Set `NEXT_PUBLIC_MCP_URL=https://mcp.example.org/mcp` when you build the app, so that **Connect AI** shows the right address.
+
+## Large audiences
+
+Presenter mode sends live updates over Supabase Realtime. With around a hundred viewers or more you need to raise the project's limits for concurrent users and messages per second. On a self-hosted Supabase, run this in its Postgres and restart the Realtime container:
+
+```sql
+UPDATE _realtime.tenants
+SET max_concurrent_users = 500,
+    max_events_per_second = 1000,
+    max_bytes_per_second  = 5000000,
+    max_joins_per_second  = 200;
+```
+
+## Map services
+
+The default maps are free public services with limits on how much they may be used. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
