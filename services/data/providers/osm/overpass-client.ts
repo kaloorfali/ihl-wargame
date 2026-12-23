@@ -17,12 +17,12 @@ import {
 import { withRetry, isRetryableError } from '@utils/retry';
 import logger from '@utils/logger';
 import { OVERPASS_CONFIG } from '@config/ui.config';
+import { getOverpassRemarkError, OVERPASS_SERVERS } from './overpassServers';
 
-const OVERPASS_API_URL = 'https://overpass-api.de/api/interpreter';
 const OVERPASS_PROXY_URL = '/api/data/overpass';
 
 function getOverpassRequestUrl(): string {
-    return typeof window === 'undefined' ? OVERPASS_API_URL : OVERPASS_PROXY_URL;
+    return typeof window === 'undefined' ? OVERPASS_SERVERS[0] : OVERPASS_PROXY_URL;
 }
 
 /** Zod schema for validating Overpass API response */
@@ -150,6 +150,9 @@ export class OverpassClient {
                     }
 
                     const data = await response.json();
+                    if (getOverpassRemarkError(data)) {
+                        throw new Error('Overpass could not finish the search');
+                    }
 
                     // Validate response with Zod schema
                     const parsed = OverpassResponseSchema.safeParse(data);

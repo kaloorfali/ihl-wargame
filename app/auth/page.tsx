@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { Loader2 } from 'lucide-react';
@@ -31,6 +31,10 @@ function AuthPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { user, loading, isEmailVerified } = useAuth();
+  // Later requests set `loading` too. The form must stay then: it holds what was typed and
+  // the "check your email" message.
+  const [isReady, setIsReady] = useState(!loading);
+  if (!loading && !isReady) setIsReady(true);
   const nextPath = sanitizePostAuthRedirectPath(
     searchParams.get('next') || DEFAULT_POST_AUTH_REDIRECT
   );
@@ -48,7 +52,7 @@ function AuthPageContent() {
     router.replace(`/auth/verify?next=${encodeURIComponent(nextPath)}`);
   }, [isEmailVerified, loading, nextPath, router, user]);
 
-  if (loading || user) {
+  if (!isReady || user) {
     return <AuthRouteStatus message={AUTH_STATUS_MESSAGE} />;
   }
 
