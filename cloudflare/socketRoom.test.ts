@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PresenterConnection } from '../services/presenterConnection';
-import { MAX_POST_BYTES, SOCKET_REFUSED, SOCKET_REPORT_BYTES } from '../services/presenterRelay/protocol';
+import { MAX_POST_BYTES, SERVER_PING_MS, SOCKET_REFUSED, SOCKET_REPORT_BYTES } from '../services/presenterRelay/protocol';
 import { RelayError } from '../services/presenterRelay/rooms';
 import { SocketRoom, SOCKET_LIMITS } from './socketRoom';
 
@@ -213,5 +213,24 @@ describe('SocketRoom', () => {
         vi.advanceTimersByTime(SOCKET_LIMITS.introductionMs);
         expect(silent.socket.close).toHaveBeenCalledWith(SOCKET_REFUSED + 408, expect.any(String));
         expect(() => room.rooms.join('0'.repeat(24), null, 'c')).toThrow(RelayError);
+    });
+
+    it('has no clock running when nobody is connected, which Cloudflare would count as use', () => {
+        vi.useFakeTimers();
+        const { host, viewer, link } = open();
+        const silent = link();
+        expect(vi.getTimerCount()).toBeGreaterThan(0);
+        host.leave();
+        viewer.leave();
+        viewer.leave();
+        expect(vi.getTimerCount()).toBeGreaterThan(0);
+        vi.advanceTimersByTime(SOCKET_LIMITS.introductionMs);
+        expect(silent.socket.close).toHaveBeenCalled();
+        expect(vi.getTimerCount()).toBe(0);
+
+        open();
+        const tidy = vi.spyOn(room.rooms, 'tidy');
+        vi.advanceTimersByTime(SERVER_PING_MS);
+        expect(tidy).toHaveBeenCalled();
     });
 });

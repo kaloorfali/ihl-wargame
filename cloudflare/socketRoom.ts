@@ -1,5 +1,5 @@
 import { RelayError, PresenterRooms, ROOM_LIMITS } from '../services/presenterRelay/rooms';
-import { MAX_POST_BYTES, SOCKET_REFUSED, type ServerMessage } from '../services/presenterRelay/protocol';
+import { MAX_POST_BYTES, SERVER_PING_MS, SOCKET_REFUSED, type ServerMessage } from '../services/presenterRelay/protocol';
 import { readMessages } from '../app/api/presentations/_shared';
 
 /** The part of a WebSocket that is used here. */
@@ -27,6 +27,12 @@ export class SocketRoom {
     readonly rooms = new PresenterRooms();
     /** What has been sent to all participants and they have not said that they got. */
     private waitingBytes = 0;
+    private openSockets = 0;
+    /**
+     * Runs only while somebody is connected. Cloudflare keeps a room with a running timer in memory
+     * for good, and counts all that time as use.
+     */
+    private timer: ReturnType<typeof setInterval> | undefined;
 
     /** Takes over a new connection. The caller passes on what happens to it. */
     accept(code: string, socket: Socket): { hear: (data: unknown) => void; leave: () => void } {
@@ -34,12 +40,19 @@ export class SocketRoom {
         let sent = 0;
         let got = 0;
         let isClosed = false;
+        this.openSockets += 1;
+        this.timer ??= setInterval(() => this.rooms.tidy(), SERVER_PING_MS);
 
         const close = (closeCode = 1000, reason = '') => {
             if (isClosed) return;
             isClosed = true;
             clearTimeout(introduction);
             this.waitingBytes -= sent - got;
+            this.openSockets -= 1;
+            if (this.openSockets === 0) {
+                clearInterval(this.timer);
+                this.timer = undefined;
+            }
             try {
                 socket.close(closeCode, reason);
             } catch {
