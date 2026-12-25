@@ -20,7 +20,7 @@ Set the public address when you build, since it is built in. The first time, you
 NEXT_PUBLIC_APP_URL=https://wargame.example.org npm run cloudflare:deploy
 ```
 
-The Worker gets the name in `cloudflare.config.ts`. Connect your own domain to it in the Cloudflare dashboard.
+The Worker gets the name in `cloudflare.config.ts`. Connect your own domain to it in the Cloudflare dashboard. When you build for a domain of your own, the address on `workers.dev` is turned off, since it goes around the protection of the domain.
 
 ## Presentations
 
@@ -39,6 +39,16 @@ npm run test:presenter:load -- https://wargame.example.org 100
 ## Cost
 
 A small site fits within the free plan, which has a daily limit. A presentation counts as active for as long as someone is connected to it. See the current prices for [Workers](https://developers.cloudflare.com/workers/platform/pricing/) and [Durable Objects](https://developers.cloudflare.com/durable-objects/platform/pricing/).
+
+## Protection
+
+Robots use up the daily limit too. For a domain of your own, these settings in the Cloudflare dashboard are free:
+
+- Bot Fight Mode.
+- A rate limiting rule for each address. A whole class can share one address, so leave room: 500 requests in 10 seconds is enough for about a hundred participants who join at once.
+- A custom rule that blocks `/api/presentations` unless the request comes from the site itself (the `Origin` header is your address, or `Sec-Fetch-Site` is `same-origin`).
+
+Cloudflare's own setting against AI training can also stop search engines that do both. Use a custom rule with the names of the crawlers instead.
 
 ## How it differs in the code
 
