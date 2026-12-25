@@ -177,8 +177,4 @@ describe('Security: No Exposed Secrets', () => {
     it('process.env.GEMINI_API_KEY should not be defined', () => {
         expect(process.env.GEMINI_API_KEY).toBeUndefined();
     });
-
-    it('process.env.SUPABASE_ANON_KEY should not be defined', () => {
-        expect(process.env.SUPABASE_ANON_KEY).toBeUndefined();
-    });
 });

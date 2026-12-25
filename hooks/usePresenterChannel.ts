@@ -1,16 +1,13 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
-import { useAuth } from '../contexts/AuthContext';
 import {
-    getLatestPresenterCheckpoint,
-    prunePresenterCheckpoints,
-    writePresenterCheckpoint,
-} from '../services/presenterCheckpointService';
-import {
-    closePresenterChannelServerSide,
-    createPresenterChannelServerSide,
-} from '../services/presenterChannelService';
-import { isPresenterToken, PresenterConnection } from '../services/presenterConnection';
+    closePresentation,
+    joinPresentation,
+    openPresentation,
+    PresentationError,
+    setPresentationPassword,
+    type OpenedPresentation,
+} from '../services/presenterRelay/client';
+import { PresenterConnection } from '../services/presenterConnection';
 import type {
     ScenarioState,
     CameraState,
@@ -22,7 +19,6 @@ import type {
     Poll,
     PollVote,
     StateDelta,
-    SyncState,
     ExtendedPresenterState,
     ChatMessage,
     ParticipantCursor,
@@ -33,7 +29,7 @@ import type {
     ViewerEdit,
     AIAdvisorMirrorState,
 } from '../types';
-import { DEFAULT_PRESENTER_SETTINGS } from '../constants';
+import { DEFAULT_PRESENTER_SETTINGS, PRESENTER_ID } from '../constants';
 import {
     loadPresenterSettingsFromLocal,
     savePresenterSettingsToLocal,
@@ -43,8 +39,8 @@ import {
     updateChannelExpiry,
 } from '../utils/presenterSettingsUtils';
 import { safeLocalStorage } from '../utils/browserGuards';
+import { generateId } from '../utils/id';
 import {
-    getAdaptiveCheckpointIntervalMs,
     getAdaptiveCursorBroadcastIntervalMs,
     getAdaptivePresenceSyncCoalesceMs,
     getAdaptiveSyncRequestCoalesceMs,
@@ -54,7 +50,6 @@ import {
 } from '../utils/presenterScale';
 import { createPollClock } from '../utils/pollClock';
 import type { PollResultsForAudience } from '../utils/pollResults';
-import { stableSerialize } from '../utils/stableSerialize';
 import { normalizePresenterChannelCode } from '../utils/presenterChannelCode';
 import {
     normalizeAnnotationAnswer,
@@ -78,52 +73,21 @@ import {
     toAudiencePoll,
     toAudienceSettings,
     toAudienceState,
+    withoutOpenPolls,
 } from '../utils/presenterEventValidation';
 
-// =============================================================================
-// RECONNECTION CONFIGURATION
-// =============================================================================
-
-const RECONNECT_CONFIG = {
-    maxRetries: 3,
-    baseDelayMs: 1000,
-    maxDelayMs: 10000,
-};
-
-const CHECKPOINT_CONFIG = {
-    keepCount: 20,
-    pruneEveryNWrites: 10,
-};
-
-const HOST_HEARTBEAT_INTERVAL_MS = 25 * 1000;
-const HOST_STALE_AFTER_MS = 90 * 1000;
-const HOST_ABSENCE_CHECK_INTERVAL_MS = 15 * 1000;
-/** While the host is away, every this many checks a viewer asks whether the topics have changed. */
-const ACCESS_CHECK_EVERY_N_CHECKS = 4;
-const HOST_SUBSCRIBE_TIMEOUT_MS = 30 * 1000;
+/** Short breaks are not worth a message. */
+const SHOW_LOST_AFTER_MS = 3000;
+const REOPEN_DELAY_MS = 3000;
+/** How long viewers wait for the presenter when the server has restarted. */
+const WAIT_FOR_HOST_MS = 5 * 60 * 1000;
 /** Viewers come back one by one after a change of password, not all in the same moment. */
 const REJOIN_SPREAD_MS = 1500;
 const REJOIN_MAX_DELAY_MS = 30 * 1000;
 
-// Helper to map technical errors to user-friendly messages
-const getUserFriendlyError = (error: string): string => {
-    const lowerError = error.toLowerCase();
-    if (lowerError.includes('timeout')) return 'Connection timed out. Please check your internet connection.';
-    if (lowerError.includes('unauthorized') || lowerError.includes('auth')) return 'Session expired. Please sign in again.';
-    if (lowerError.includes('network') || lowerError.includes('websocket')) return 'Network error. Please check your connection.';
-    if (lowerError.includes('closed')) return 'Channel was closed. Please start a new presentation.';
-    return 'Unable to reconnect. Please try again.';
-};
-
 // =============================================================================
 // INTERFACES
 // =============================================================================
-
-// Discriminated union for channel validation results
-type ValidationResult =
-    | { status: 'valid' }
-    | { status: 'invalid' }
-    | { status: 'network_error'; error: Error };
 
 interface PresenterState {
     state: ScenarioState;
@@ -142,9 +106,8 @@ interface PresenterState {
 /** The answer to a viewer who wants in. */
 type AccessResult =
     | { status: 'allowed'; token: string }
-    | { status: 'password'; message: 'Password required' | 'Invalid password' }
-    | { status: 'refused'; message: string }
-    | { status: 'network_error'; message: string };
+    /** The password is missing or wrong, the server does not know the code, it can work later, or never. */
+    | { status: 'password' | 'unknown' | 'try_later' | 'refused'; message: string };
 
 type BroadcastFailureContext = 'state' | 'sync-response' | 'settings';
 
@@ -187,9 +150,7 @@ interface UsePresenterChannelOptions {
     onLocationRequest?: (request: LocationRequestState) => void;
     onParticipantLocationUpdate?: (location: ParticipantLocation) => void;
     onParticipantLocationRemove?: (odUserId: string) => void;
-    // Presentation state callbacks
-    onPresentationPaused?: () => void;
-    // Channel permanently closed (grace period expired or host ended)
+    // Channel permanently closed (the presenter ended it, or was away for too long)
     onChannelClosed?: () => void;
     // Viewer edit callbacks (when permissions allow collaborative editing)
     onViewerEdit?: (edit: ViewerEdit) => void;
@@ -207,34 +168,6 @@ function generateSecurePassword(length: number = 24): string {
     return Array.from(values).map(v => charset[v % charset.length]).join('');
 }
 
-function getLeftPresenceUserIds(payload: unknown): string[] {
-    if (!payload || typeof payload !== 'object') return [];
-    const leftPresencesRaw = (payload as { leftPresences?: unknown }).leftPresences;
-    if (!leftPresencesRaw) return [];
-
-    const leftPresences = Array.isArray(leftPresencesRaw)
-        ? leftPresencesRaw
-        : typeof leftPresencesRaw === 'object'
-            ? Object.values(leftPresencesRaw as Record<string, unknown>)
-            : [];
-
-    const ids = leftPresences.flatMap((presence): string[] => {
-        if (!presence || typeof presence !== 'object') return [];
-        const record = presence as Record<string, unknown>;
-        const directId = record.odUserId;
-        if (typeof directId === 'string' && directId.length > 0) {
-            return [directId];
-        }
-
-        const metas = Array.isArray(record.metas) ? record.metas : [];
-        return metas
-            .map(meta => (meta && typeof meta === 'object' ? (meta as Record<string, unknown>).odUserId : null))
-            .filter((id): id is string => typeof id === 'string' && id.length > 0);
-    });
-
-    return [...new Set(ids)];
-}
-
 function getViewerCountFromParticipants(users: Participant[]): number {
     return users.filter(user => !user.isHost).length;
 }
@@ -243,8 +176,9 @@ function getViewerCountFromParticipants(users: Participant[]): number {
 // HOOK
 // =============================================================================
 
+const getSavedChannelCode = (): string | null => loadChannelFromLocal()?.channelCode ?? null;
+
 export function usePresenterChannel(options?: UsePresenterChannelOptions) {
-    const { user, profile } = useAuth();
     const [channelCode, setChannelCode] = useState<string | null>(null);
     const [isHost, setIsHost] = useState(false);
     const [connected, setConnected] = useState(false);
@@ -259,13 +193,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
     // Presenter settings state
     const [presenterSettings, setPresenterSettings] = useState<PresenterSettings>(DEFAULT_PRESENTER_SETTINGS);
 
-    // Delta sync state
-    const [syncState, setSyncState] = useState<SyncState>({ version: 0, lastFullSync: 0, deltas: [] });
-    const lastCheckpointVersionRef = useRef<number>(0);
-    const checkpointWriteInFlightRef = useRef(false);
-    const checkpointWriteCountRef = useRef(0);
-    const checkpointIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
     // Participant cursors state
     const [participantCursors, setParticipantCursors] = useState<ParticipantCursor[]>([]);
     const [participantLocations, setParticipantLocations] = useState<ParticipantLocation[]>([]);
@@ -276,17 +203,15 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
     // Track channel closed state
     const [isChannelClosed, setIsChannelClosed] = useState(false);
 
-    const hostHeartbeatIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-    const hostAbsenceCheckIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-    const hostMissingSinceRef = useRef<number | null>(null);
-
     const channelRef = useRef<PresenterConnection | null>(null);
-    // Topics that are being left. The same topic cannot be joined again before that is done.
-    const closingRef = useRef<Promise<void>>(Promise.resolve());
     const joinPasswordRef = useRef<string | null>(null);
     const rejoinTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const rejoinAttemptsRef = useRef(0);
-    const rejoinRef = useRef<(delayMs?: number) => void>(() => {});
+    const lostTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const rejoinRef = useRef<(code: string, connection: PresenterConnection, attempt?: number, startedAt?: number) => void>(() => {});
+    const connectAsHostRef = useRef<(presentation: OpenedPresentation) => void>(() => {});
+    /** Proves to the server that this browser is the presenter's. */
+    const hostKeyRef = useRef<string | null>(null);
+    const viewerTeamRef = useRef<{ teamId?: string; teamColor?: string }>({});
     // Counts joins and leaves, so that a slow answer to an earlier one is ignored.
     const joinGenerationRef = useRef(0);
     const pollClockRef = useRef(createPollClock());
@@ -297,13 +222,9 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
     const presenterSettingsRef = useRef(presenterSettings);
 
     // Track current display name locally to avoid stale presence reads
-    const currentDisplayNameRef = useRef<string>('Viewer');
+    const currentDisplayNameRef = useRef<string>('');
 
-    // Track sent chat message IDs to skip echoed broadcasts from Supabase
-    const sentChatMessageIdsRef = useRef<Set<string>>(new Set());
-
-    // Stable anonymous user ID for unauthenticated users (prevents duplicate presence entries)
-    const anonymousUserIdRef = useRef<string | null>(null);
+    const ownIdRef = useRef<string | null>(null);
 
     // Settings broadcast debounce (prevents race conditions from rapid changes)
     const pendingSettingsRef = useRef<PresenterSettings | null>(null);
@@ -314,13 +235,8 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
     const pendingViewerEditTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const pendingCursorUpdatesRef = useRef<Map<string, ParticipantCursor>>(new Map());
     const pendingCursorFlushTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const pendingCheckpointPersistTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const lastCheckpointPersistAtRef = useRef(0);
-    const lastCheckpointPayloadSignatureRef = useRef<string | null>(null);
-    const moveHostRequestsRef = useRef(0);
-    const moveHostRef = useRef<(code: string) => Promise<void>>(async () => {});
     const presenceSyncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const pendingPresenceSyncRef = useRef<{ channel: PresenterConnection; followUp?: () => void } | null>(null);
+    const pendingPresenceSyncRef = useRef<PresenterConnection | null>(null);
     const lastPresenceSignatureRef = useRef<string | null>(null);
     const lastSyncResponseAtRef = useRef(0);
 
@@ -342,7 +258,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
                 isHost,
                 participantCount: participants.length,
                 viewerCount,
-                checkpointIntervalMs: getAdaptiveCheckpointIntervalMs(viewerCount),
                 cursorIntervalMs: getAdaptiveCursorBroadcastIntervalMs(viewerCount),
                 syncRequestCoalesceMs: getAdaptiveSyncRequestCoalesceMs(viewerCount),
                 viewerEditFlushMs: getAdaptiveViewerEditFlushMs(viewerCount),
@@ -361,43 +276,30 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             if (pendingCursorFlushTimerRef.current) {
                 clearTimeout(pendingCursorFlushTimerRef.current);
             }
-            if (pendingCheckpointPersistTimerRef.current) {
-                clearTimeout(pendingCheckpointPersistTimerRef.current);
-            }
             if (presenceSyncTimerRef.current) {
                 clearTimeout(presenceSyncTimerRef.current);
             }
             if (rejoinTimerRef.current) {
                 clearTimeout(rejoinTimerRef.current);
             }
+            if (lostTimerRef.current) {
+                clearTimeout(lostTimerRef.current);
+            }
         };
     }, []);
 
-    // Helper to get a stable user ID (authenticated or anonymous)
+    /** The same for as long as the page is open, and longer when the caller keeps one. */
     const getStableUserId = useCallback((): string => {
-        const overrideId = optionsRef.current?.viewerId;
-        if (overrideId && overrideId.trim().length > 0) return overrideId;
-        if (user?.id) return user.id;
-        if (!anonymousUserIdRef.current) {
-            anonymousUserIdRef.current = `anon-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
-        }
-        return anonymousUserIdRef.current;
-    }, [user?.id]);
+        const givenId = optionsRef.current?.viewerId?.trim();
+        if (givenId) return givenId;
+        ownIdRef.current ??= `viewer-${generateId()}`;
+        return ownIdRef.current;
+    }, []);
 
     // Keep presenterSettings ref in sync
     useEffect(() => {
         presenterSettingsRef.current = presenterSettings;
     }, [presenterSettings]);
-
-    const buildCheckpointPayload = useCallback((): ExtendedPresenterState | null => {
-        const syncStatePayload = optionsRef.current?.onSyncRequest?.();
-        if (!syncStatePayload) return null;
-
-        return {
-            ...syncStatePayload,
-            presenterSettings: presenterSettingsRef.current,
-        } as ExtendedPresenterState;
-    }, []);
 
     const normalizePresenterSyncPayload = useCallback((
         payload: PresenterState | ExtendedPresenterState,
@@ -439,11 +341,11 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         void channel.send('state_sync', toAudienceState(normalizedPayload)).then((result) => {
             if (result !== 'ok') {
                 console.warn('[Presenter sync-response] Broadcast failed:', result);
-                setError('Unable to sync the current presenter state. Check the realtime connection and try again.');
+                setError('Unable to sync the current presenter state. Check your connection and try again.');
             }
         }).catch((err) => {
             console.warn('[Presenter sync-response] Broadcast failed:', err);
-            setError('Unable to sync the current presenter state. Check the realtime connection and try again.');
+            setError('Unable to sync the current presenter state. Check your connection and try again.');
         });
     }, [normalizePresenterSyncPayload]);
 
@@ -519,96 +421,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             flushQueuedCursorUpdates();
         }, delayMs);
     }, [flushQueuedCursorUpdates, getActiveViewerCount]);
-
-    const hydrateFromLatestCheckpoint = useCallback(async (
-        code: string,
-        password?: string | null
-    ): Promise<boolean> => {
-        try {
-            const latest = await getLatestPresenterCheckpoint(code, password);
-            if (!latest) return false;
-            if (latest.checkpointVersion <= lastCheckpointVersionRef.current) return false;
-
-            const statePayload = normalizePresenterStatePayload(latest.statePayload);
-            if (!statePayload) return false;
-
-            lastCheckpointVersionRef.current = latest.checkpointVersion;
-            optionsRef.current?.onStateUpdate?.(statePayload);
-
-            setSyncState(prev => ({
-                ...prev,
-                version: Math.max(prev.version, latest.checkpointVersion),
-                lastFullSync: Date.now(),
-            }));
-
-            return true;
-        } catch (err) {
-            console.warn('[Checkpoint] Failed to hydrate latest checkpoint:', err);
-            return false;
-        }
-    }, []);
-
-    const persistCheckpoint = useCallback(async (code: string): Promise<boolean> => {
-        if (!isHost) return false;
-        if (checkpointWriteInFlightRef.current) return false;
-
-        const payload = buildCheckpointPayload();
-        if (!payload) return false;
-        const fullPayload = normalizePresenterSyncPayload(payload, 'state');
-        if (!fullPayload) return false;
-        // Viewers read the checkpoints too.
-        const normalizedPayload = toAudienceState(fullPayload, { isCheckpoint: true });
-
-        const payloadSignature = stableSerialize(normalizedPayload);
-        if (payloadSignature === lastCheckpointPayloadSignatureRef.current) {
-            return false;
-        }
-
-        checkpointWriteInFlightRef.current = true;
-        try {
-            const result = await writePresenterCheckpoint(code, normalizedPayload);
-            lastCheckpointPayloadSignatureRef.current = payloadSignature;
-            lastCheckpointVersionRef.current = Math.max(lastCheckpointVersionRef.current, result.checkpointVersion);
-            checkpointWriteCountRef.current += 1;
-            lastCheckpointPersistAtRef.current = Date.now();
-
-            setSyncState(prev => ({
-                ...prev,
-                version: Math.max(prev.version, result.checkpointVersion),
-                lastFullSync: Date.now(),
-            }));
-
-            if (checkpointWriteCountRef.current % CHECKPOINT_CONFIG.pruneEveryNWrites === 0) {
-                void prunePresenterCheckpoints(code, CHECKPOINT_CONFIG.keepCount).catch((pruneError) => {
-                    console.warn('[Checkpoint] Failed to prune checkpoints:', pruneError);
-                });
-            }
-
-            return true;
-        } catch (err) {
-            console.warn('[Checkpoint] Failed to persist checkpoint:', err);
-            return false;
-        } finally {
-            checkpointWriteInFlightRef.current = false;
-        }
-    }, [isHost, buildCheckpointPayload, normalizePresenterSyncPayload]);
-
-    const requestCheckpointPersist = useCallback((code: string): void => {
-        if (!isHost) return;
-
-        const intervalMs = getAdaptiveCheckpointIntervalMs(getActiveViewerCount());
-        const elapsedMs = Date.now() - lastCheckpointPersistAtRef.current;
-        const delayMs = Math.max(0, intervalMs - elapsedMs);
-
-        if (pendingCheckpointPersistTimerRef.current) {
-            return;
-        }
-
-        pendingCheckpointPersistTimerRef.current = setTimeout(() => {
-            pendingCheckpointPersistTimerRef.current = null;
-            void persistCheckpoint(code);
-        }, delayMs);
-    }, [getActiveViewerCount, isHost, persistCheckpoint]);
 
     const dispatchViewerEdits = useCallback((edits: ViewerEdit[]): void => {
         if (edits.length === 0) return;
@@ -707,10 +519,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
     const handleIncomingChatAdd = useCallback((payload: unknown): void => {
         const message = normalizeChatMessage(payload);
         if (!message) return;
-        if (sentChatMessageIdsRef.current.has(message.id)) {
-            sentChatMessageIdsRef.current.delete(message.id);
-            return;
-        }
         if (message.isPresenter) presenterItemIdsRef.current.add(message.id);
         optionsRef.current?.onChatMessageAdd?.(message);
     }, []);
@@ -756,175 +564,24 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         }
     }, [options?.enabled]);
 
-    const stopHostHeartbeat = useCallback((): void => {
-        if (hostHeartbeatIntervalRef.current) {
-            clearInterval(hostHeartbeatIntervalRef.current);
-            hostHeartbeatIntervalRef.current = null;
-        }
-    }, []);
-
-    const stopHostAbsenceMonitoring = useCallback((): void => {
-        if (hostAbsenceCheckIntervalRef.current) {
-            clearInterval(hostAbsenceCheckIntervalRef.current);
-            hostAbsenceCheckIntervalRef.current = null;
-        }
-        hostMissingSinceRef.current = null;
-    }, []);
-
-    const expireHostTimeoutIfNeeded = useCallback(async (code: string): Promise<boolean> => {
-        const normalizedCode = normalizePresenterChannelCode(code);
-        if (!normalizedCode) return false;
-
-        try {
-            // @ts-expect-error - RPC type inference issue
-            const { data, error: rpcError } = await supabase.rpc('expire_presenter_host_timeout', {
-                p_channel_code: normalizedCode,
-            });
-
-            if (rpcError) {
-                console.warn('[Presenter] Host timeout expiry check failed:', rpcError.message || rpcError.code || JSON.stringify(rpcError));
-                return false;
-            }
-
-            if ((data as unknown) === true) {
-                stopHostAbsenceMonitoring();
-                setIsChannelClosed(true);
-                optionsRef.current?.onChannelClosed?.();
-                return true;
-            }
-        } catch (err) {
-            console.warn('[Presenter] Host timeout expiry check failed:', err);
-        }
-
-        return false;
-    }, [stopHostAbsenceMonitoring]);
-
-    /** Asks to be let in as a viewer. The token in the answer opens the topics. */
+    /** Asks to be let in as a viewer. The token in the answer opens the connection. */
     const requestAccess = useCallback(async (code: string, password: string | null): Promise<AccessResult> => {
         try {
-            // @ts-expect-error - RPC type inference issue
-            const { data, error: rpcError } = await supabase.rpc('join_presenter_channel', {
-                p_channel_code: code,
-                p_password: password,
-            }) as { data: unknown; error: { message?: string } | null };
-            if (rpcError) {
-                return { status: 'network_error', message: rpcError.message || 'Failed to join channel. Please try again.' };
-            }
-
-            const row = (Array.isArray(data) ? data[0] : data) as
-                { success?: unknown; error_message?: unknown; realtime_token?: unknown } | null | undefined;
-            if (row?.success === true && isPresenterToken(row.realtime_token)) {
-                return { status: 'allowed', token: row.realtime_token };
-            }
-            const message = typeof row?.error_message === 'string'
-                ? row.error_message
-                : 'Failed to join channel. Please verify the code and password.';
-            return message === 'Password required' || message === 'Invalid password'
-                ? { status: 'password', message }
-                : { status: 'refused', message };
+            const { token } = await joinPresentation(code, password);
+            return { status: 'allowed', token };
         } catch (err) {
-            return { status: 'network_error', message: err instanceof Error ? err.message : 'Failed to join channel.' };
+            const { status, message } = err instanceof PresentationError ? err : new PresentationError(0, String(err));
+            if (status === 401) return { status: 'password', message };
+            if (status === 404) return { status: 'unknown', message };
+            // No connection, too many attempts or a server in trouble: it may work later.
+            if (status === 0 || status === 429 || status >= 500) return { status: 'try_later', message };
+            return { status: 'refused', message };
         }
     }, []);
-
-    const startHostAbsenceMonitoring = useCallback((code: string, channel: PresenterConnection): void => {
-        const normalizedCode = normalizePresenterChannelCode(code);
-        if (!normalizedCode || hostAbsenceCheckIntervalRef.current || channel.hasHost()) {
-            return;
-        }
-
-        hostMissingSinceRef.current = hostMissingSinceRef.current ?? Date.now();
-
-        let checks = 0;
-        const checkHostAbsence = async () => {
-            if (!isMountedRef.current || channelRef.current !== channel) return;
-            if (channel.hasHost()) {
-                stopHostAbsenceMonitoring();
-                return;
-            }
-
-            const missingSince = hostMissingSinceRef.current ?? Date.now();
-            const missingMs = Date.now() - missingSince;
-            if (missingMs >= HOST_STALE_AFTER_MS) {
-                try {
-                    // @ts-expect-error - RPC type inference issue
-                    const { error: rpcError } = await supabase.rpc('mark_presenter_host_absent', {
-                        p_channel_code: normalizedCode,
-                    });
-                    if (rpcError) {
-                        console.warn('[Presenter Viewer] Host absence mark failed:', rpcError.message || rpcError.code || JSON.stringify(rpcError));
-                    }
-                } catch (err) {
-                    console.warn('[Presenter Viewer] Host absence mark failed:', err);
-                }
-            }
-
-            if (await expireHostTimeoutIfNeeded(normalizedCode)) return;
-
-            // The host may have changed the password while this viewer was not listening.
-            checks += 1;
-            if (checks % ACCESS_CHECK_EVERY_N_CHECKS === 2) {
-                const access = await requestAccess(normalizedCode, joinPasswordRef.current);
-                if (channelRef.current !== channel) return;
-                const isCurrent = access.status === 'allowed' && access.token === channel.token;
-                if (!isCurrent && access.status !== 'network_error') rejoinRef.current(0);
-            }
-        };
-
-        void checkHostAbsence();
-        hostAbsenceCheckIntervalRef.current = setInterval(() => {
-            void checkHostAbsence();
-        }, HOST_ABSENCE_CHECK_INTERVAL_MS);
-    }, [expireHostTimeoutIfNeeded, requestAccess, stopHostAbsenceMonitoring]);
-
-    const syncHostPresenceMonitoring = useCallback((code: string, channel: PresenterConnection): void => {
-        if (channel.hasHost()) {
-            stopHostAbsenceMonitoring();
-            return;
-        }
-        startHostAbsenceMonitoring(code, channel);
-    }, [startHostAbsenceMonitoring, stopHostAbsenceMonitoring]);
-
-    const startHostHeartbeat = useCallback((code: string, channel: PresenterConnection): void => {
-        const normalizedCode = normalizePresenterChannelCode(code);
-        if (!normalizedCode) return;
-
-        stopHostHeartbeat();
-        stopHostAbsenceMonitoring();
-
-        const beat = async () => {
-            if (!isMountedRef.current) return;
-            try {
-                // @ts-expect-error - RPC type inference issue
-                const { data, error: rpcError } = await supabase.rpc('record_presenter_host_heartbeat', {
-                    p_channel_code: normalizedCode,
-                });
-
-                if (rpcError) {
-                    console.warn('[Presenter Host] Heartbeat failed:', rpcError.message || rpcError.code || JSON.stringify(rpcError));
-                    return;
-                }
-
-                if ((data as unknown) === true) {
-                    updateChannelExpiry();
-                    void channel.send('host_heartbeat', { sentAt: Date.now() });
-                }
-            } catch (err) {
-                console.warn('[Presenter Host] Heartbeat failed:', err);
-            }
-        };
-
-        void beat();
-        hostHeartbeatIntervalRef.current = setInterval(() => {
-            void beat();
-        }, HOST_HEARTBEAT_INTERVAL_MS);
-    }, [stopHostAbsenceMonitoring, stopHostHeartbeat]);
 
     const cleanupChannel = useCallback((): void => {
         const channel = channelRef.current;
         channelRef.current = null;
-        stopHostHeartbeat();
-        stopHostAbsenceMonitoring();
 
         if (pendingSyncResponseTimerRef.current) {
             clearTimeout(pendingSyncResponseTimerRef.current);
@@ -938,10 +595,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             clearTimeout(pendingCursorFlushTimerRef.current);
             pendingCursorFlushTimerRef.current = null;
         }
-        if (pendingCheckpointPersistTimerRef.current) {
-            clearTimeout(pendingCheckpointPersistTimerRef.current);
-            pendingCheckpointPersistTimerRef.current = null;
-        }
         if (presenceSyncTimerRef.current) {
             clearTimeout(presenceSyncTimerRef.current);
             presenceSyncTimerRef.current = null;
@@ -950,78 +603,27 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         lastPresenceSignatureRef.current = null;
         pendingViewerEditsRef.current = [];
         pendingCursorUpdatesRef.current.clear();
+        setParticipantCursors([]);
         setParticipantLocations([]);
 
         if (rejoinTimerRef.current) {
             clearTimeout(rejoinTimerRef.current);
             rejoinTimerRef.current = null;
         }
-        if (channel) {
-            closingRef.current = channel.close();
-        }
-    }, [stopHostAbsenceMonitoring, stopHostHeartbeat]);
-
-    const activeViewerCount = getViewerCountFromParticipants(participants);
-
-    useEffect(() => {
-        if (checkpointIntervalRef.current) {
-            clearInterval(checkpointIntervalRef.current);
-            checkpointIntervalRef.current = null;
-        }
-
-        if (!isHost || !connected || !channelCode) return;
-
-        const checkpointIntervalMs = getAdaptiveCheckpointIntervalMs(activeViewerCount);
-
-        // Seed an immediate checkpoint on session start/reconnect.
-        void persistCheckpoint(channelCode);
-
-        checkpointIntervalRef.current = setInterval(() => {
-            void persistCheckpoint(channelCode);
-        }, checkpointIntervalMs);
-
-        return () => {
-            if (checkpointIntervalRef.current) {
-                clearInterval(checkpointIntervalRef.current);
-                checkpointIntervalRef.current = null;
-            }
-        };
-    }, [isHost, connected, channelCode, activeViewerCount, persistCheckpoint]);
+        channel?.close();
+    }, []);
 
     const handlePresenceSync = useCallback((channel: PresenterConnection): void => {
         if (!isMountedRef.current) return;
 
-        type NormalizedPresence = NonNullable<ReturnType<typeof normalizeParticipantPresence>>;
-
-        const allPresences = channel.presences()
-            .map((p) => normalizeParticipantPresence(p))
-            .filter((presence): presence is NormalizedPresence => presence !== null);
-
-        // Deduplicate by odUserId (keep entry with highest phx_ref for correct ordering)
-        const usersMap = new Map<string, NormalizedPresence>();
-        for (const user of allPresences) {
-            const existing = usersMap.get(user.odUserId);
-            if (!existing) {
-                usersMap.set(user.odUserId, user);
-            } else if (user.isHost !== existing.isHost) {
-                // Nobody takes the place of the host by using the same id.
-                if (user.isHost) usersMap.set(user.odUserId, user);
-            } else if (user._phxRef && existing._phxRef) {
-                // Compare phx_ref to determine which is more recent
-                // phx_ref format is typically "timestamp.counter" - compare numerically
-                const userRef = parseInt(user._phxRef.split('.').pop() || '0', 10);
-                const existingRef = parseInt(existing._phxRef.split('.').pop() || '0', 10);
-                if (userRef > existingRef) {
-                    usersMap.set(user.odUserId, user);
-                }
-            }
+        // One entry per person, also when they have several tabs open. The latest counts, but
+        // nobody takes the place of the host by using the same id.
+        const usersMap = new Map<string, Participant>();
+        for (const presence of channel.presences()) {
+            const user = normalizeParticipantPresence(presence);
+            if (user && (user.isHost || !usersMap.get(user.odUserId)?.isHost)) usersMap.set(user.odUserId, user);
         }
-        // Remove internal _phxRef before exposing
-        const users = Array.from(usersMap.values()).map((participant) => {
-            const { _phxRef: _ignoredPhxRef, ...rest } = participant;
-            void _ignoredPhxRef;
-            return rest;
-        });
+        const users = [...usersMap.values()];
 
         // Skip state churn when the roster is unchanged - presence sync fires once
         // per join/leave, so a 100-viewer join wave would otherwise re-render
@@ -1038,20 +640,15 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
     }, []);
 
     // Coalesce presence sync processing in large rooms. The flush reads
-    // channel.presenceState() at fire time, so the final roster is always correct.
-    const schedulePresenceSync = useCallback((channel: PresenterConnection, followUp?: () => void): void => {
-        pendingPresenceSyncRef.current = {
-            channel,
-            followUp: followUp ?? pendingPresenceSyncRef.current?.followUp,
-        };
+    // the list at fire time, so the final roster is always correct.
+    const schedulePresenceSync = useCallback((channel: PresenterConnection): void => {
+        pendingPresenceSyncRef.current = channel;
 
         const flush = (): void => {
             presenceSyncTimerRef.current = null;
             const pending = pendingPresenceSyncRef.current;
             pendingPresenceSyncRef.current = null;
-            if (!pending || !isMountedRef.current) return;
-            handlePresenceSync(pending.channel);
-            pending.followUp?.();
+            if (pending && isMountedRef.current) handlePresenceSync(pending);
         };
 
         const delayMs = getAdaptivePresenceSyncCoalesceMs(participantsRef.current.length);
@@ -1068,49 +665,11 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
     }, [handlePresenceSync]);
 
     // =============================================================================
-    // CHANNEL PERSISTENCE FUNCTIONS
-    // =============================================================================
-
-    /**
-     * Validate if a persisted channel code is still valid in the database
-     * Returns discriminated union to distinguish network errors from invalid channels
-     */
-    const validatePersistedChannel = useCallback(async (code: string): Promise<ValidationResult> => {
-        if (!isSupabaseConfigured || !user) return { status: 'invalid' };
-        const normalizedCode = normalizePresenterChannelCode(code);
-        if (!normalizedCode) return { status: 'invalid' };
-
-        try {
-            // @ts-expect-error - RPC type inference issue
-            const { data, error: rpcError } = await supabase.rpc('validate_persisted_channel', {
-                p_channel_code: normalizedCode,
-                p_user_id: user.id,
-            });
-
-            if (rpcError) {
-                // Check if this is a network error vs actual validation failure
-                const errorMessage = rpcError.message?.toLowerCase() || '';
-                if (errorMessage.includes('network') || errorMessage.includes('fetch') || errorMessage.includes('timeout')) {
-                    console.warn('Persisted channel validation failed (network error):', rpcError);
-                    return { status: 'network_error', error: new Error(rpcError.message || 'Network error') };
-                }
-                console.warn('Persisted channel validation failed (channel may have expired):', rpcError);
-                return { status: 'invalid' };
-            }
-
-            return (data as unknown) === true ? { status: 'valid' } : { status: 'invalid' };
-        } catch (err) {
-            console.error('Exception validating persisted channel:', err);
-            return { status: 'network_error', error: err as Error };
-        }
-    }, [user]);
-
-    // =============================================================================
     // LIVE CONNECTION
     // =============================================================================
 
     /** What host and viewers do with what comes in. The connection has checked who may send it. */
-    const listen = useCallback((connection: PresenterConnection, code: string): void => {
+    const listen = useCallback((connection: PresenterConnection): void => {
         const isViewer = connection.role === 'viewer';
         const isCurrent = () => isMountedRef.current && channelRef.current === connection;
         const on = (event: string, handler: (payload: unknown, fromHost: boolean) => void) => {
@@ -1118,6 +677,18 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
                 if (isCurrent()) handler(payload, fromHost);
             });
         };
+
+        const applyDeltas = (payload: unknown) => {
+            const deltas = normalizeStateDeltas(payload);
+            if (deltas.length > 0) optionsRef.current?.onDeltaSync?.(deltas);
+        };
+        const applySettings = (settings: PresenterSettings) => {
+            setPresenterSettings(settings);
+            optionsRef.current?.onSettingsUpdate?.(settings);
+        };
+        let hasLiveState = false;
+        // A present host sends the state itself. A viewer who comes back must not see an older one.
+        const needsKeptState = () => !hasLiveState || !connection.hasHost();
 
         on('viewer_annotation_add', handleIncomingAnnotationAdd);
         on('viewer_annotation_remove', handleIncomingAnnotationRemove);
@@ -1129,7 +700,27 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         on('participant_location_sync', handleIncomingParticipantLocation);
 
         if (isViewer) {
-            on('state_sync', handleIncomingPresenterState);
+            on('state_sync', (payload) => {
+                hasLiveState = true;
+                handleIncomingPresenterState(payload);
+            });
+            // What the server has kept, for when the presenter is away.
+            on('last_state', (payload) => {
+                if (!needsKeptState()) return;
+                const state = normalizePresenterStatePayload(payload);
+                if (!state) return;
+                handleIncomingPresenterState({
+                    ...state,
+                    activePoll: undefined,
+                    presenterSettings: state.presenterSettings && withoutOpenPolls(state.presenterSettings),
+                });
+            });
+            on('last_deltas', (payload) => {
+                if (needsKeptState()) applyDeltas(payload);
+            });
+            on('last_settings', (payload) => {
+                if (needsKeptState()) applySettings(withoutOpenPolls(normalizePresenterSettingsPayload(payload)));
+            });
             on('camera_sync', (payload) => {
                 const camera = normalizeCameraState(payload);
                 if (camera) optionsRef.current?.onCameraUpdate?.(camera);
@@ -1142,14 +733,9 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
                 const pointer = payload === null ? null : normalizePointerState(payload);
                 if (pointer || payload === null) optionsRef.current?.onPointerUpdate?.(pointer);
             });
-            on('delta_sync', (payload) => {
-                const deltas = normalizeStateDeltas(payload);
-                if (deltas.length > 0) optionsRef.current?.onDeltaSync?.(deltas);
-            });
+            on('delta_sync', applyDeltas);
             on('settings_sync', (payload) => {
-                const settings = withLocalPollTimes(payload, normalizePresenterSettingsPayload(payload));
-                setPresenterSettings(settings);
-                optionsRef.current?.onSettingsUpdate?.(settings);
+                applySettings(withLocalPollTimes(payload, normalizePresenterSettingsPayload(payload)));
             });
             on('poll_start', (payload) => {
                 const poll = normalizePollPayload(payload);
@@ -1166,15 +752,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             on('presenter_clear_annotations', () => optionsRef.current?.onAnnotationsClear?.());
             on('team_assign', handleIncomingTeamRequest);
             on('presenter_chat_clear', () => optionsRef.current?.onChatClear?.());
-            // Viewers go back to the waiting screen.
-            on('presentation_paused', () => optionsRef.current?.onPresentationPaused?.());
-            on('host_heartbeat', () => syncHostPresenceMonitoring(code, connection));
             on('location_request_sync', handleIncomingLocationRequest);
-            on('access_changed', () => rejoinRef.current());
-            on('channel_closed', () => {
-                setIsChannelClosed(true);
-                optionsRef.current?.onChannelClosed?.();
-            });
         } else {
             on('request_sync', () => queueSyncResponse(connection));
             on('viewer_edit', handleIncomingViewerEdit);
@@ -1183,25 +761,18 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             on('team_join_request', handleIncomingTeamRequest);
         }
 
-        const watchHost = isViewer ? () => syncHostPresenceMonitoring(code, connection) : undefined;
         connection
-            .onPresence('sync', () => {
-                if (isCurrent()) schedulePresenceSync(connection, watchHost);
+            .onPresence(() => {
+                if (isCurrent()) schedulePresenceSync(connection);
             })
-            .onPresence('join', () => {
-                if (isCurrent()) watchHost?.();
-            })
-            .onPresence('leave', (payload) => {
-                if (!isCurrent()) return;
-                const leftUserIds = getLeftPresenceUserIds(payload);
-                if (leftUserIds.length > 0) {
-                    setParticipantCursors(prev => prev.filter(cursor => !leftUserIds.includes(cursor.odUserId)));
-                    setParticipantLocations(prev => prev.filter(location => !leftUserIds.includes(location.odUserId)));
-                    leftUserIds.forEach(odUserId => optionsRef.current?.onCursorRemove?.(odUserId));
-                    leftUserIds.forEach(odUserId => optionsRef.current?.onParticipantLocationRemove?.(odUserId));
-                }
-                // The list of those present is updated right after this event.
-                if (watchHost) setTimeout(() => { if (isCurrent()) watchHost(); }, 100);
+            .onLeave(({ odUserId }) => {
+                if (!isCurrent() || typeof odUserId !== 'string') return;
+                // Still here in another tab.
+                if (connection.presences().some((presence) => presence.odUserId === odUserId)) return;
+                setParticipantCursors(prev => prev.filter(cursor => cursor.odUserId !== odUserId));
+                setParticipantLocations(prev => prev.filter(location => location.odUserId !== odUserId));
+                optionsRef.current?.onCursorRemove?.(odUserId);
+                optionsRef.current?.onParticipantLocationRemove?.(odUserId);
             });
     }, [
         handleIncomingAnnotationAdd,
@@ -1220,489 +791,254 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         handleIncomingViewerEditBatch,
         queueSyncResponse,
         schedulePresenceSync,
-        syncHostPresenceMonitoring,
         withLocalPollTimes,
     ]);
 
-    /**
-     * Opens the host's connection with the current token of the channel. Resolves when it is
-     * up. It becomes the one in use at once, or only then when it takes over from another.
-     */
-    const openHostConnection = useCallback(async (code: string, takeOver = false): Promise<void> => {
-        if (!user) throw new Error('User not authenticated');
-        const generation = joinGenerationRef.current;
+    /** Shows that the connection is down, unless it is back in a moment. */
+    const reportLostConnection = useCallback((): void => {
+        if (lostTimerRef.current) return;
+        lostTimerRef.current = setTimeout(() => {
+            lostTimerRef.current = null;
+            if (!isMountedRef.current) return;
+            setConnected(false);
+            setError('Connection lost. Trying again…');
+        }, SHOW_LOST_AFTER_MS);
+    }, []);
 
-        // @ts-expect-error - RPC type inference issue
-        const { data: token, error: tokenError } = await supabase.rpc('get_presenter_realtime_token', {
-            p_channel_code: code,
-        }) as { data: unknown; error: { message?: string } | null };
-        if (tokenError) throw new Error(tokenError.message || 'Could not open the channel.');
-        if (!isPresenterToken(token)) throw new Error('Channel was closed.');
-
-        await closingRef.current;
-        if (generation !== joinGenerationRef.current || !isMountedRef.current) throw new Error('Connection was replaced.');
-
-        const previous = channelRef.current;
-        if (previous?.token === token) {
-            // Two connections cannot share a topic.
-            channelRef.current = null;
-            await previous.close();
+    const reportConnected = useCallback((): void => {
+        if (lostTimerRef.current) {
+            clearTimeout(lostTimerRef.current);
+            lostTimerRef.current = null;
         }
-        const connection = new PresenterConnection({ client: supabase, role: 'host', token, presenceKey: user.id });
-        listen(connection, code);
-        if (!takeOver || !channelRef.current) channelRef.current = connection;
+        setConnected(true);
+        setError(null);
+    }, []);
 
-        const ready = new Promise<void>((resolve, reject) => {
-            const timeout = setTimeout(() => reject(new Error('Subscription timeout')), HOST_SUBSCRIBE_TIMEOUT_MS);
-
-            void connection.open(async (status, err) => {
-                console.log('[Presenter Host] Channel status:', status, err?.message || '');
-
-                if (status !== 'SUBSCRIBED') {
-                    clearTimeout(timeout);
-                    reject(err ?? new Error(`Subscription failed: ${status}`));
-                    if (channelRef.current !== connection || !isMountedRef.current) return;
-                    setConnected(false);
-                    setError(status === 'TIMED_OUT' ? 'Connection timed out' : err?.message || 'Connection lost');
-                    if (status === 'DENIED' && connection.hasPresence()) void moveHostRef.current(code);
-                    return;
-                }
-
-                if (!connection.hasPresence()) {
-                    await connection.track({
-                        odUserId: user.id,
-                        displayName: profile?.display_name || user.email?.split('@')[0] || 'Host',
-                        isHost: true,
-                    });
-                }
-                clearTimeout(timeout);
-                if (!isMountedRef.current || generation !== joinGenerationRef.current) {
-                    reject(new Error('Connection was replaced.'));
-                    return;
-                }
-
-                channelRef.current = connection;
-                setConnected(true);
-                setError(null);
-                startHostHeartbeat(code, connection);
-                schedulePresenceSync(connection);
-                // Ends the countdown to closing that started when everybody had left.
-                // @ts-expect-error - RPC type inference issue
-                void supabase.rpc('mark_channel_occupied', { p_channel_code: code }).then(({ error: occupiedError }) => {
-                    if (occupiedError) console.error('[Channel] mark_channel_occupied failed:', occupiedError.message || occupiedError.code);
-                });
-                // For viewers who were here before the host.
-                queueSyncResponse(connection);
-                resolve();
-            }).catch(reject);
-        });
-
-        try {
-            await ready;
-        } catch (err) {
-            if (channelRef.current === connection) channelRef.current = null;
-            closingRef.current = connection.close();
-            throw err;
-        }
-
-        if (takeOver && previous && previous !== connection) {
-            // Leaves the last messages on the old topics time to get out.
-            setTimeout(() => void previous.close(), 500);
-        }
-    }, [listen, profile, queueSyncResponse, schedulePresenceSync, startHostHeartbeat, user]);
-
-    /** Opens the host's connection and tries again when that fails. Tells the user in the end. */
-    const openHostWithRetries = useCallback(async (code: string, takeOver: boolean): Promise<void> => {
-        const generation = joinGenerationRef.current;
-        for (let attempt = 0; attempt < RECONNECT_CONFIG.maxRetries; attempt += 1) {
-            if (attempt > 0) {
-                await new Promise(resolve => setTimeout(resolve, RECONNECT_CONFIG.baseDelayMs * 2 ** (attempt - 1)));
-            }
-            if (!isMountedRef.current || generation !== joinGenerationRef.current) return;
-            try {
-                await openHostConnection(code, takeOver);
-                return;
-            } catch (err) {
-                console.warn(`[Presenter Host] Attempt ${attempt + 1} to connect failed:`, (err as Error).message);
-            }
-        }
-        if (!isMountedRef.current || generation !== joinGenerationRef.current) return;
+    const reportClosed = useCallback((): void => {
         cleanupChannel();
         setConnected(false);
-        setError('The presentation has lost its connection. Reload the page to continue presenting.');
-    }, [cleanupChannel, openHostConnection]);
+        setParticipants([]);
+        setIsChannelClosed(true);
+        optionsRef.current?.onChannelClosed?.();
+    }, [cleanupChannel]);
 
-    /** Moves the host to the topics of a new token, after a change of password. */
-    const moveHostConnection = useCallback(async (code: string): Promise<void> => {
-        moveHostRequestsRef.current += 1;
-        // One move at a time. Another change in the meantime means one more move.
-        if (moveHostRequestsRef.current > 1) return;
-        let handled = 0;
-        while (handled < moveHostRequestsRef.current) {
-            handled = moveHostRequestsRef.current;
-            await openHostWithRetries(code, true);
-        }
-        moveHostRequestsRef.current = 0;
-    }, [openHostWithRetries]);
+    // =============================================================================
+    // HOST
+    // =============================================================================
+
+    const connectAsHost = useCallback(({ code, hostKey, password }: OpenedPresentation): void => {
+        cleanupChannel();
+        const connection = new PresenterConnection({ code, role: 'host', token: hostKey });
+        channelRef.current = connection;
+        hostKeyRef.current = hostKey;
+        listen(connection);
+
+        setChannelCode(code);
+        setIsHost(true);
+        setIsChannelClosed(false);
+        setPasswordRequired(password !== null);
+        setPasswordVerified(true);
+        setChannelPasswordState(password);
+        saveChannelToLocal({ channelCode: code, hostKey, password });
+
+        const reopen = async (): Promise<void> => {
+            try {
+                const opened = await openPresentation({ hostKey, password: loadChannelFromLocal()?.password ?? null });
+                if (isMountedRef.current && channelRef.current === connection) connectAsHostRef.current(opened);
+            } catch (err) {
+                if (!isMountedRef.current || channelRef.current !== connection) return;
+                if (err instanceof PresentationError && err.status === 410) {
+                    clearChannelFromLocal();
+                    reportClosed();
+                    return;
+                }
+                rejoinTimerRef.current = setTimeout(() => void reopen(), REOPEN_DELAY_MS);
+            }
+        };
+
+        void connection.track({ odUserId: PRESENTER_ID, displayName: 'Presenter' });
+        connection.open((status) => {
+            if (!isMountedRef.current || channelRef.current !== connection) return;
+            switch (status) {
+                case 'SUBSCRIBED':
+                    reportConnected();
+                    updateChannelExpiry();
+                    // For viewers who were here before the host.
+                    queueSyncResponse(connection);
+                    return;
+                case 'LOST':
+                    reportLostConnection();
+                    return;
+                case 'UNKNOWN':
+                    // The server has restarted, or this computer was asleep for long.
+                    reportLostConnection();
+                    void reopen();
+                    return;
+                case 'REPLACED':
+                    cleanupChannel();
+                    setConnected(false);
+                    setError('You are presenting in another tab. Reload this page to present from here instead.');
+                    return;
+                default:
+                    clearChannelFromLocal();
+                    reportClosed();
+            }
+        });
+    }, [cleanupChannel, listen, queueSyncResponse, reportClosed, reportConnected, reportLostConnection]);
 
     useEffect(() => {
-        moveHostRef.current = moveHostConnection;
-    }, [moveHostConnection]);
+        connectAsHostRef.current = connectAsHost;
+    }, [connectAsHost]);
+
+    /** Starts a presentation. The screen follows the connection through "connected" and "error". */
+    const createChannel = useCallback(async (password?: string): Promise<string> => {
+        setError(null);
+        joinGenerationRef.current += 1;
+        const opened = await openPresentation({ password: password?.trim() || null });
+        connectAsHost(opened);
+        return opened.code;
+    }, [connectAsHost]);
+
+    /** Continues a presentation that was started in this browser, for example after a reload. */
+    const reconnectToChannel = useCallback(async (code: string): Promise<boolean> => {
+        const saved = loadChannelFromLocal();
+        if (!saved || saved.channelCode !== normalizePresenterChannelCode(code)) return false;
+
+        setIsReconnecting(true);
+        setError(null);
+        joinGenerationRef.current += 1;
+        try {
+            connectAsHost(await openPresentation({ hostKey: saved.hostKey, password: saved.password }));
+            return true;
+        } catch (err) {
+            const isGone = err instanceof PresentationError && (err.status === 410 || err.status === 400);
+            // After any other problem the presenter can try again.
+            if (isGone) clearChannelFromLocal();
+            else setError((err as Error).message);
+            return false;
+        } finally {
+            setIsReconnecting(false);
+        }
+    }, [connectAsHost]);
 
     const setChannelPassword = useCallback(async (password: string | null): Promise<boolean> => {
-        if (options?.enabled === false) {
-            console.warn('Presenter channel disabled; cannot set password');
-            return false;
-        }
-        if (!channelCode || !isHost) {
-            console.warn('Cannot set password: not host or no channel code');
-            return false;
-        }
-
+        const hostKey = hostKeyRef.current;
+        if (!channelCode || !isHost || !hostKey) return false;
+        const nextPassword = password?.trim() || null;
         try {
-            // Use NULL to clear password; non-empty trimmed string to set password.
-            const trimmedPassword = typeof password === 'string' ? password.trim() : null;
-            const passwordValue = trimmedPassword && trimmedPassword.length > 0 ? trimmedPassword : null;
-
-            // @ts-expect-error - RPC type inference issue
-            const { data, error: rpcError } = await supabase.rpc('set_channel_password', {
-                p_channel_code: channelCode,
-                p_password: passwordValue,
-            });
-
-            if (rpcError) {
-                console.error('Error setting password:', rpcError.message || rpcError.code || JSON.stringify(rpcError));
-                return false;
-            }
-
-            const success = (data as unknown) === true;
-            if (success) {
-                const hasPassword = passwordValue !== null;
-                setPasswordRequired(hasPassword);
-                setChannelPasswordState(passwordValue);
-                setPasswordVerified(true);
-                // The topics have new names. Tell those who listen, and move there.
-                void channelRef.current?.send('access_changed', {});
-                void moveHostConnection(channelCode);
-            }
-            return success;
+            await setPresentationPassword(channelCode, hostKey, nextPassword);
         } catch (err) {
-            console.error('Exception setting password:', err);
+            console.error('Error setting password:', (err as Error).message);
             return false;
         }
-    }, [channelCode, isHost, moveHostConnection, options?.enabled]);
+        setPasswordRequired(nextPassword !== null);
+        setChannelPasswordState(nextPassword);
+        saveChannelToLocal({ channelCode, hostKey, password: nextPassword });
+        return true;
+    }, [channelCode, isHost]);
 
-    /**
-     * Reconnect to a previously created channel with retry logic
-     */
-    const reconnectToChannel = useCallback(async (code: string): Promise<boolean> => {
-        if (!isSupabaseConfigured || !user) {
-            console.warn('Cannot reconnect: Supabase not configured or user not logged in');
-            return false;
-        }
+    // =============================================================================
+    // VIEWER
+    // =============================================================================
 
+    const connectAsViewer = useCallback((code: string, token: string, password: string | null): void => {
+        cleanupChannel();
+        joinPasswordRef.current = password;
+        setChannelCode(code);
+        setIsHost(false);
+        setIsChannelClosed(false);
+        setPasswordRequired(password !== null);
+        setPasswordVerified(true);
+        setChannelPasswordState(password);
+
+        const connection = new PresenterConnection({ code, role: 'viewer', token });
+        channelRef.current = connection;
+        listen(connection);
+
+        currentDisplayNameRef.current ||= safeLocalStorage.getItem('ihl-viewer-name') || 'Viewer';
+        void connection.track({
+            odUserId: getStableUserId(),
+            displayName: currentDisplayNameRef.current,
+            ...viewerTeamRef.current,
+        });
+        connection.open((status) => {
+            if (!isMountedRef.current || channelRef.current !== connection) return;
+            switch (status) {
+                case 'SUBSCRIBED':
+                    reportConnected();
+                    void connection.send('request_sync', {});
+                    return;
+                case 'LOST':
+                    reportLostConnection();
+                    return;
+                case 'DENIED':
+                case 'UNKNOWN':
+                    // A new password, or a server that waits for the presenter to come back.
+                    reportLostConnection();
+                    rejoinRef.current(code, connection);
+                    return;
+                default:
+                    reportClosed();
+            }
+        });
+    }, [cleanupChannel, getStableUserId, listen, reportClosed, reportConnected, reportLostConnection]);
+
+    const joinChannel = useCallback(async (code: string, password?: string): Promise<boolean> => {
         const normalizedCode = normalizePresenterChannelCode(code);
         if (!normalizedCode) {
-            clearChannelFromLocal();
             setError('Channel code is invalid.');
             return false;
         }
 
-        setIsReconnecting(true);
         setError(null);
-
-        try {
-            // Validate the channel still exists and is valid
-            const validationResult = await validatePersistedChannel(normalizedCode);
-            if (validationResult.status === 'invalid') {
-                console.log('Persisted channel is no longer valid, clearing from localStorage');
-                clearChannelFromLocal();
-                setIsReconnecting(false);
-                return false;
-            }
-            if (validationResult.status === 'network_error') {
-                console.warn('Network error during validation, allowing retry');
-                setError('Network error. Please check your connection and try again.');
-                setIsReconnecting(false);
-                // Don't clear persisted channel on network error - user can retry
-                return false;
-            }
-
-            // Clean up any existing channel before retry loop
-            joinGenerationRef.current += 1;
-            cleanupChannel();
-
-            let lastError: Error | null = null;
-
-            // Retry loop with exponential backoff
-            for (let attempt = 0; attempt < RECONNECT_CONFIG.maxRetries; attempt++) {
-                // Wait before retry (skip delay on first attempt)
-                if (attempt > 0) {
-                    const delay = Math.min(
-                        RECONNECT_CONFIG.baseDelayMs * Math.pow(2, attempt - 1),
-                        RECONNECT_CONFIG.maxDelayMs
-                    );
-                    console.log(`[Presenter Host Reconnect] Retry attempt ${attempt + 1}/${RECONNECT_CONFIG.maxRetries} after ${delay}ms`);
-                    await new Promise(resolve => setTimeout(resolve, delay));
-
-                    // Check if still mounted and should continue
-                    if (!isMountedRef.current) {
-                        console.log('[Presenter Host Reconnect] Component unmounted, aborting reconnection');
-                        return false;
-                    }
-                }
-
-                try {
-                    console.log(`[Presenter Host Reconnect] Attempt ${attempt + 1}/${RECONNECT_CONFIG.maxRetries}`);
-                    await openHostConnection(normalizedCode);
-                    // Recover the latest durable checkpoint before resuming live broadcasts.
-                    await hydrateFromLatestCheckpoint(normalizedCode);
-                    // The channel stays open for another seven days.
-                    // @ts-expect-error - RPC type inference issue
-                    const { error: activityError } = await supabase.rpc('update_channel_activity', { p_channel_code: normalizedCode });
-                    if (activityError) console.error('Failed to update channel activity:', activityError);
-                    updateChannelExpiry();
-
-                    setChannelCode(normalizedCode);
-                    setIsHost(true);
-                    setIsChannelClosed(false);
-                    setPasswordVerified(true);
-                    setIsReconnecting(false);
-                    console.log('[Presenter Host Reconnect] Successfully reconnected');
-                    return true;
-                } catch (err) {
-                    lastError = err as Error;
-                    console.warn(`[Presenter Host Reconnect] Attempt ${attempt + 1} failed:`, (err as Error).message);
-                }
-            }
-
-            // All retries exhausted
-            const technicalError = lastError?.message || 'Reconnection failed after all retries';
-            const friendlyError = getUserFriendlyError(technicalError);
-            console.error('[Presenter Host Reconnect] All retries exhausted:', {
-                technicalError,
-                friendlyError,
-                attempts: RECONNECT_CONFIG.maxRetries,
-            });
-
-            setError(friendlyError);
-            setConnected(false);
-            setIsReconnecting(false);
-            return false;
-
-        } catch (err) {
-            const technicalError = (err as Error).message || 'Unknown error';
-            console.error('Exception reconnecting to channel:', err);
-            setError(getUserFriendlyError(technicalError));
-            setIsReconnecting(false);
-            return false;
-        }
-    }, [user, validatePersistedChannel, cleanupChannel, hydrateFromLatestCheckpoint, openHostConnection]);
-
-    /**
-     * Clear the persisted channel from localStorage
-     */
-    const clearPersistedChannel = useCallback((): void => {
-        clearChannelFromLocal();
-    }, []);
-
-    // =============================================================================
-    // CREATE CHANNEL (HOST)
-    // =============================================================================
-
-    const createChannel = useCallback(async (password?: string): Promise<string> => {
-        // Note: We don't check options?.enabled here because createChannel is called
-        // explicitly when starting presenter mode, and React state updates are async.
-        // The caller has already called setPresenterEnabled(true) to indicate intent.
-        if (!isSupabaseConfigured) {
-            throw new Error('Cloud features not configured');
-        }
-        if (!user) throw new Error('Must be logged in to host');
-
-        setError(null);
-        joinGenerationRef.current += 1;
-        cleanupChannel();
-        // Don't auto-generate password - only use if explicitly provided
-        const desiredPassword = password && password.trim().length > 0 ? password.trim() : null;
-
-        const code = normalizePresenterChannelCode(await createPresenterChannelServerSide(desiredPassword));
-        if (!code) {
-            throw new Error('Presenter channel creation returned an invalid code.');
-        }
-        setChannelCode(code);
-        setIsHost(true);
-        setIsChannelClosed(false);
-        setPasswordRequired(!!desiredPassword);
-        setPasswordVerified(true);
-
-        // Persist channel code to localStorage for reconnection after page refresh
-        saveChannelToLocal(code, user.id);
-
-        if (desiredPassword) {
-            setChannelPasswordState(desiredPassword);
-        }
-
-        // The screen follows the connection through "connected" and "error".
-        void openHostWithRetries(code, false);
-        return code;
-    }, [cleanupChannel, openHostWithRetries, user]);
-
-    // =============================================================================
-    // JOIN CHANNEL (VIEWER)
-    // =============================================================================
-
-    const joinChannel = useCallback(
-        async (code: string, password?: string): Promise<boolean> => {
-            if (options?.enabled === false) {
-                setError('Presenter channel disabled');
-                return false;
-            }
-            if (!isSupabaseConfigured) {
-                setError('Cloud features not configured. Set SUPABASE_URL and SUPABASE_ANON_KEY.');
-                return false;
-            }
-
-            const normalizedCode = normalizePresenterChannelCode(code);
-            if (!normalizedCode) {
-                setError('Channel code is invalid.');
-                return false;
-            }
-
-            setError(null);
-            const generation = ++joinGenerationRef.current;
-            const access = await requestAccess(normalizedCode, password || null);
-            if (generation !== joinGenerationRef.current || !isMountedRef.current) return false;
-
-            if (access.status !== 'allowed') {
-                setPasswordRequired(access.status === 'password');
-                setError(access.message);
-                return false;
-            }
-
-            cleanupChannel();
-            await closingRef.current;
-            if (generation !== joinGenerationRef.current || !isMountedRef.current) return false;
-
-            joinPasswordRef.current = password || null;
-            setChannelCode(normalizedCode);
-            setIsHost(false);
-            setIsChannelClosed(false);
-            setPasswordRequired(Boolean(password));
-            setPasswordVerified(true);
-            setChannelPasswordState(password || null);
-
-            const odUserId = getStableUserId();
-            const connection = new PresenterConnection({
-                client: supabase,
-                role: 'viewer',
-                token: access.token,
-                presenceKey: odUserId,
-            });
-            channelRef.current = connection;
-            listen(connection, normalizedCode);
-
-            void connection.open(async (status, err) => {
-                if (!isMountedRef.current || channelRef.current !== connection) return;
-                console.log('[Presenter Receiver] Channel status:', status, err?.message || '');
-
-                if (status === 'DENIED') {
-                    setConnected(false);
-                    rejoinRef.current();
-                    return;
-                }
-                if (status !== 'SUBSCRIBED') {
-                    setError(status === 'TIMED_OUT' ? 'Connection timed out' : err?.message || 'Connection lost');
-                    setConnected(false);
-                    return;
-                }
-
-                if (!connection.hasPresence()) {
-                    // The name that the viewer gave in AudienceView comes first.
-                    const storedViewerName = safeLocalStorage.getItem('ihl-viewer-name');
-                    const displayName = storedViewerName || profile?.display_name || user?.email?.split('@')[0] || 'Viewer';
-                    currentDisplayNameRef.current = displayName;
-                    await connection.track({ odUserId, displayName, isHost: false });
-                }
-                rejoinAttemptsRef.current = 0;
-                if (rejoinTimerRef.current) {
-                    clearTimeout(rejoinTimerRef.current);
-                    rejoinTimerRef.current = null;
-                }
-                setConnected(true);
-                setError(null);
-                syncHostPresenceMonitoring(normalizedCode, connection);
-
-                // Hydrate durable state first so viewers can recover even if host misses request_sync.
-                await hydrateFromLatestCheckpoint(normalizedCode, joinPasswordRef.current);
-                void connection.send('request_sync', {});
-            }).catch((err: unknown) => {
-                console.error('[Presenter Receiver] Could not open the channel:', err);
-                if (!isMountedRef.current || channelRef.current !== connection) return;
-                setConnected(false);
-                setError('Connection lost');
-            });
-
+        const generation = ++joinGenerationRef.current;
+        const access = await requestAccess(normalizedCode, password || null);
+        if (generation !== joinGenerationRef.current || !isMountedRef.current) return false;
+        if (access.status === 'allowed') {
+            connectAsViewer(normalizedCode, access.token, password || null);
             return true;
-        },
-        [
-            user,
-            profile,
-            cleanupChannel,
-            options?.enabled,
-            getStableUserId,
-            hydrateFromLatestCheckpoint,
-            listen,
-            requestAccess,
-            syncHostPresenceMonitoring,
-        ]
-    );
+        }
+        if (access.status === 'refused') {
+            reportClosed();
+            return false;
+        }
+        setPasswordRequired(access.status === 'password');
+        setError(access.message);
+        return false;
+    }, [connectAsViewer, reportClosed, requestAccess]);
 
-    // The topics got new names, or stopped opening. A viewer asks to be let in again with the
-    // password it has, and is asked for the new one when that no longer works.
+    // A viewer who lost its place asks to be let in again with the password it has, and is asked
+    // for the new one when that no longer works.
     useEffect(() => {
-        rejoinRef.current = (delayMs = rejoinAttemptsRef.current === 0
-            ? 200 + Math.random() * REJOIN_SPREAD_MS
-            : Math.min(REJOIN_MAX_DELAY_MS, 2000 * 2 ** rejoinAttemptsRef.current) * (0.5 + Math.random() / 2)
-        ) => {
-            const connection = channelRef.current;
-            const code = channelCode;
-            if (!connection || !code || rejoinTimerRef.current) return;
-
+        rejoinRef.current = (code, connection, attempt = 0, startedAt = Date.now()) => {
+            const delayMs = attempt === 0
+                ? 200 + Math.random() * REJOIN_SPREAD_MS
+                : Math.min(REJOIN_MAX_DELAY_MS, 1000 * 2 ** attempt) * (0.5 + Math.random() / 2);
             rejoinTimerRef.current = setTimeout(async () => {
+                rejoinTimerRef.current = null;
                 const password = joinPasswordRef.current;
                 const access = await requestAccess(code, password);
                 if (!isMountedRef.current || channelRef.current !== connection) return;
-                rejoinTimerRef.current = null;
 
-                if (access.status === 'network_error') {
-                    rejoinAttemptsRef.current += 1;
-                    rejoinRef.current();
-                    return;
-                }
-                if (access.status === 'allowed') {
-                    if (access.token === connection.token) {
-                        if (connection.isOpen()) return;
-                        // Refused for another reason than the token.
-                        rejoinAttemptsRef.current += 1;
-                    }
-                    await joinChannel(code, password ?? undefined);
-                    return;
-                }
-
-                cleanupChannel();
-                setConnected(false);
-                setParticipants([]);
-                if (access.status === 'password') {
+                const mayComeBack = access.status === 'try_later'
+                    || (access.status === 'unknown' && Date.now() - startedAt < WAIT_FOR_HOST_MS);
+                if (mayComeBack) {
+                    rejoinRef.current(code, connection, attempt + 1, startedAt);
+                } else if (access.status === 'allowed') {
+                    connectAsViewer(code, access.token, password);
+                } else if (access.status === 'password') {
+                    cleanupChannel();
+                    setConnected(false);
+                    setParticipants([]);
                     joinPasswordRef.current = null;
                     setPasswordRequired(true);
                     setError('Password required');
                 } else {
-                    setIsChannelClosed(true);
-                    optionsRef.current?.onChannelClosed?.();
+                    reportClosed();
                 }
             }, delayMs);
         };
-    }, [channelCode, cleanupChannel, joinChannel, requestAccess]);
+    }, [cleanupChannel, connectAsViewer, reportClosed, requestAccess]);
 
     const requestStateSync = useCallback((): boolean => {
         if (!channelRef.current || isHost) return false;
@@ -1731,26 +1067,15 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             void channelRef.current.send('state_sync', toAudienceState(normalizedPayload)).then((result) => {
                 if (result !== 'ok') {
                     console.warn('[Presenter state] Broadcast failed:', result);
-                    setError('Unable to broadcast the current presenter state. Viewers may receive it from the latest checkpoint.');
+                    setError('Unable to send the latest changes to the audience. Check your connection.');
                 }
             }).catch((err) => {
                 console.warn('[Presenter state] Broadcast failed:', err);
-                setError('Unable to broadcast the current presenter state. Viewers may receive it from the latest checkpoint.');
+                setError('Unable to send the latest changes to the audience. Check your connection.');
             });
-
-            if (channelCode) {
-                requestCheckpointPersist(channelCode);
-            }
         },
-        [isHost, channelCode, normalizePresenterSyncPayload, requestCheckpointPersist]
+        [isHost, normalizePresenterSyncPayload]
     );
-
-    // Broadcast that presentation is paused/ended - viewers go back to waiting screen
-    const broadcastPresentationPaused = useCallback((): void => {
-        if (!channelRef.current || !isHost) return;
-
-        channelRef.current.send('presentation_paused', {});
-    }, [isHost]);
 
     const broadcastCamera = useCallback(
         (camera: CameraState): void => {
@@ -1823,16 +1148,13 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
                         // Only save locally after successful broadcast
                         setPresenterSettings(toSend);
                         savePresenterSettingsToLocal(toSend);
-                        if (channelCode) {
-                            requestCheckpointPersist(channelCode);
-                        }
                     }
                 } catch (err) {
                     console.error('[Settings] Broadcast failed:', err);
                 }
             }, 100);
         },
-        [isHost, channelCode, requestCheckpointPersist]
+        [isHost]
     );
 
     // Broadcast cursor position (any participant can broadcast)
@@ -1853,16 +1175,9 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             const safeDeltas = normalizeStateDeltas(deltas);
             if (safeDeltas.length === 0) return;
 
-            const newVersion = syncState.version + 1;
-            setSyncState(prev => ({
-                ...prev,
-                version: newVersion,
-                deltas: [...prev.deltas, ...safeDeltas].slice(-100), // Keep last 100 deltas
-            }));
-
             channelRef.current.send('delta_sync', safeDeltas);
         },
-        [isHost, syncState.version]
+        [isHost]
     );
 
     // =============================================================================
@@ -2119,7 +1434,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             await channelRef.current.track({
                 odUserId,
                 displayName: safePresence.displayName,
-                isHost,
+                ...viewerTeamRef.current,
             });
         },
         [isHost, getStableUserId]
@@ -2140,13 +1455,12 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             });
             if (!safePresence) return;
 
+            viewerTeamRef.current = { teamId: safePresence.teamId, teamColor: safePresence.teamColor };
             // Use locally tracked display name to avoid stale presence reads
             await channelRef.current.track({
                 odUserId,
                 displayName: safePresence.displayName,
-                isHost,
-                teamId: safePresence.teamId,
-                teamColor: safePresence.teamColor,
+                ...viewerTeamRef.current,
             });
         },
         [isHost, getStableUserId]
@@ -2182,8 +1496,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             const safeMessage = normalizeChatMessage(message);
             if (!safeMessage) return false;
 
-            // Track this message ID to skip when the broadcast echoes back from Supabase
-            sentChatMessageIdsRef.current.add(safeMessage.id);
             if (safeMessage.isPresenter) presenterItemIdsRef.current.add(safeMessage.id);
 
             // Add to local state immediately for instant feedback (optimistic update)
@@ -2196,7 +1508,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
                 if (result !== 'ok') {
                     // Rollback on failure
                     optionsRef.current?.onChatMessageRemove?.(safeMessage.id);
-                    sentChatMessageIdsRef.current.delete(safeMessage.id);
                     return false;
                 }
                 return true;
@@ -2204,7 +1515,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
                 // Rollback on error
                 console.error('[Chat] Broadcast failed:', err);
                 optionsRef.current?.onChatMessageRemove?.(safeMessage.id);
-                sentChatMessageIdsRef.current.delete(safeMessage.id);
                 return false;
             }
         },
@@ -2236,14 +1546,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
     // =============================================================================
 
     const leaveChannel = useCallback(async (): Promise<void> => {
-        const currentCode = channelCode;
-        const wasHost = isHost;
-
-        // Check if we're the last participant before leaving
-        const participantCount = channelRef.current?.presences().length ?? 0;
-        const isLastParticipant = participantCount <= 1;
-
-        if (!wasHost && pendingViewerEditsRef.current.length > 0) {
+        if (!isHost && pendingViewerEditsRef.current.length > 0) {
             await flushPendingViewerEdits();
         }
 
@@ -2252,27 +1555,8 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         presenterItemIdsRef.current.clear();
         cleanupChannel();
 
-        if (checkpointIntervalRef.current) {
-            clearInterval(checkpointIntervalRef.current);
-            checkpointIntervalRef.current = null;
-        }
-        checkpointWriteInFlightRef.current = false;
-        checkpointWriteCountRef.current = 0;
-        lastCheckpointVersionRef.current = 0;
-        lastCheckpointPayloadSignatureRef.current = null;
-
-        // If the host leaves without ending, start the DB-backed presenter grace period.
-        if (currentCode && wasHost && !isChannelClosed) {
-            // @ts-expect-error - RPC type inference issue
-            void supabase.rpc('mark_presenter_host_disconnected', { p_channel_code: currentCode }).then(({ error }) => { if (error) console.error('[Channel] mark_presenter_host_disconnected failed:', error.message || error.code || JSON.stringify(error)); });
-        }
-
-        // If we were the last participant, also mark channel as empty to start zero-participant grace.
-        if (currentCode && isLastParticipant && wasHost && !isChannelClosed) {
-            // @ts-expect-error - RPC type inference issue
-            void supabase.rpc('mark_channel_empty', { p_channel_code: currentCode }).then(({ error }) => { if (error) console.error('[Channel] mark_channel_empty failed:', error.message || error.code || JSON.stringify(error)); });
-        }
-
+        hostKeyRef.current = null;
+        viewerTeamRef.current = {};
         setChannelCode(null);
         setIsHost(false);
         setConnected(false);
@@ -2284,33 +1568,16 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         setPasswordVerified(false);
         setChannelPasswordState(null);
         // Note: presenterSettings are NOT reset here - they persist across sessions
-        setSyncState({ version: 0, lastFullSync: 0, deltas: [] });
-    }, [isHost, channelCode, cleanupChannel, flushPendingViewerEdits, isChannelClosed]);
+    }, [isHost, cleanupChannel, flushPendingViewerEdits]);
 
     // =============================================================================
     // CLOSE CHANNEL PERMANENTLY (HOST ONLY)
     // =============================================================================
 
     const closeChannelPermanently = useCallback(async (): Promise<void> => {
-        if (!channelCode || !isHost) {
-            console.warn('Cannot close channel: not host or no channel code');
-            return;
-        }
-
-        // Close in DB (sets is_closed = true, is_active = false)
-        await closePresenterChannelServerSide(channelCode);
-
-        // Clear persisted channel so modal won't offer reconnect to a closed session
+        if (!channelCode || !isHost || !hostKeyRef.current) return;
+        await closePresentation(channelCode, hostKeyRef.current);
         clearChannelFromLocal();
-
-        setIsChannelClosed(true);
-
-        // Broadcast the closed event
-        if (channelRef.current) {
-            channelRef.current.send('channel_closed', { reason: 'host_ended' });
-        }
-
-        // Then leave the channel
         await leaveChannel();
     }, [channelCode, isHost, leaveChannel]);
 
@@ -2331,22 +1598,8 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         isMountedRef.current = true;
         return () => {
             isMountedRef.current = false;
-            if (channelRef.current) {
-                closingRef.current = channelRef.current.close();
-                channelRef.current = null;
-            }
-            if (checkpointIntervalRef.current) {
-                clearInterval(checkpointIntervalRef.current);
-                checkpointIntervalRef.current = null;
-            }
-            if (hostHeartbeatIntervalRef.current) {
-                clearInterval(hostHeartbeatIntervalRef.current);
-                hostHeartbeatIntervalRef.current = null;
-            }
-            if (hostAbsenceCheckIntervalRef.current) {
-                clearInterval(hostAbsenceCheckIntervalRef.current);
-                hostAbsenceCheckIntervalRef.current = null;
-            }
+            channelRef.current?.close();
+            channelRef.current = null;
             // Clear settings debounce timer on unmount
             if (settingsDebounceTimerRef.current) {
                 clearTimeout(settingsDebounceTimerRef.current);
@@ -2374,20 +1627,15 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         presenterSettings,
         setPresenterSettingsExternal,
 
-        // Sync state
-        syncState,
-
         // Channel management
         createChannel,
         joinChannel,
         leaveChannel,
         closeChannelPermanently,
 
-        // Channel persistence (for reconnection after page refresh)
-        validatePersistedChannel,
+        // Continuing after a reload
         reconnectToChannel,
-        clearPersistedChannel,
-        loadPersistedChannelCode: loadChannelFromLocal,
+        loadPersistedChannelCode: getSavedChannelCode,
 
         // Password management
         setChannelPassword,
@@ -2395,7 +1643,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
 
         // Broadcast functions (host)
         broadcastState,
-        broadcastPresentationPaused,
         broadcastCamera,
         broadcastTempShapes,
         broadcastPointer,

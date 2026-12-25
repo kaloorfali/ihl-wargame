@@ -1,6 +1,5 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import { chooseNewScenario, hasE2EAuth, signIn } from './helpers/auth';
 import { createLargeScenario } from './helpers/largeScenario.mjs';
 import { failOnPageErrors, importScenario, openSandbox, placeUnit, startNewScenario, unitsOnMap } from './helpers/sandbox';
 
@@ -98,22 +97,24 @@ test.describe('nothing a user has made is lost', () => {
         expect(errors).toEqual([]);
     });
 
-    test('offers the guest scenario once after sign-in', async ({ page }) => {
-        test.skip(!hasE2EAuth, 'Requires E2E_AUTH_EMAIL and E2E_AUTH_PASSWORD.');
+    test('offers to continue where the last visit ended', async ({ page }) => {
         await startNewScenario(page);
         await placeUnit(page, 640, 320);
         await page.keyboard.press('Escape');
-        await expect.poll(() => page.evaluate((key) => (
-            JSON.parse(localStorage.getItem(key) ?? '{}').slides?.[0]?.state.units.length
-        ), GUEST_COPY)).toBe(1);
-
-        await signIn(page, { resetState: false });
-        await expect(page.getByRole('heading', { name: 'Continue your guest scenario?' })).toBeVisible();
-        await page.getByRole('button', { name: 'Open It' }).click();
+        await expect(unitsOnMap(page)).toHaveCount(1);
+        // Saved when the page is left, without waiting for the usual moment.
+        await page.reload();
+        await page.getByRole('button', { name: /^Continue/ }).click();
         await expect(unitsOnMap(page)).toHaveCount(1);
 
         await page.reload();
-        await chooseNewScenario(page);
-        await expect(page.getByRole('heading', { name: 'Continue your guest scenario?' })).toBeHidden();
+        await page.getByRole('button', { name: /new scenario/i }).click();
+        await page.getByRole('button', { name: 'Cancel' }).click();
+        await page.getByRole('button', { name: /new scenario/i }).click();
+        await page.getByRole('button', { name: 'Discard & New' }).click();
+        await expect(unitsOnMap(page)).toHaveCount(0);
+        await page.reload();
+        await expect(page.getByRole('button', { name: /new scenario/i })).toBeVisible();
+        await expect(page.getByRole('button', { name: /^Continue/ })).toBeHidden();
     });
 });

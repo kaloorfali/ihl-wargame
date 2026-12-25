@@ -28,7 +28,6 @@ const SECRET_PATTERNS = [
     { name: 'Private Key Header', regex: /-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----/ },
     { name: 'AWS Access Key', regex: /['"]AKIA[0-9A-Z]{16}['"]/ },
     { name: 'Generic Secret Assignment', regex: /(?:password|secret|token|apikey|api_key)\s*[:=]\s*['"][^'"]{16,}['"]/ },
-    { name: 'Supabase Anon Key in Code', regex: /supabaseAnonKey\s*[:=]\s*['"]eyJ[^'"]+['"]/ },
     { name: 'Hardcoded Bearer Token', regex: /['"]Bearer\s+[A-Za-z0-9._-]+['"]/ },
 ];
 
@@ -36,6 +35,7 @@ const SECRET_PATTERNS = [
 const SCAN_DIRS = [
     '.github',
     'app',
+    'apps',
     'components',
     'config',
     'contexts',
@@ -43,13 +43,11 @@ const SCAN_DIRS = [
     'lib',
     'scripts',
     'services',
-    'supabase/functions',
-    'supabase/migrations',
     'utils',
 ];
 
 // File extensions to scan
-const EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.sql', '.yml', '.yaml'];
+const EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.yml', '.yaml'];
 
 // Files to explicitly check in root
 const ROOT_FILES = ['.env.example', 'next.config.js', 'Dockerfile', 'nixpacks.toml'];
@@ -60,7 +58,7 @@ const IGNORE_PATTERNS = [
     /\.test\./,
     /\.spec\./,
     /check-secrets\.js$/,
-    /supabase[\\/]functions[\\/]_shared[\\/]fixtures/,
+    /[\\/]dist[\\/]/,
     /validation\.ts$/,  // Allow schemas with regex patterns
 ];
 

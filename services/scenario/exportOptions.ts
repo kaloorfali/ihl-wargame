@@ -20,6 +20,10 @@ export const DEFAULT_SCENARIO_EXPORT_OPTIONS: ScenarioExportOptions = {
     includeTimeline: true,
 };
 
+/** Whether the file holds all of the scenario itself. Settings are no part of it. */
+export const isCompleteExport = (options: ScenarioExportOptions): boolean =>
+    options.includeMapState && options.includeTrainingContext && options.includeLibraries && options.includeTimeline;
+
 const deepClone = <T,>(value: T): T => {
     if (value === undefined) {
         return value;
@@ -97,8 +101,8 @@ export function buildScenarioExportPayload(
 
     return {
         ...deepClone(scenarioPayload),
-        // A shared file must not carry what was replaced or removed, nor ids that point to the
-        // account and the saved scenario. The file format requires the two that are left empty.
+        // A shared file must not carry what was replaced or removed, nor ids of the one who made it.
+        // The file format requires the two that are left empty.
         mcpEditLog: scenarioPayload.mcpEditLog?.map(({ undoState, clientId, ...entry }) => {
             void undoState;
             void clientId;

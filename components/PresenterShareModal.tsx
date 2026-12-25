@@ -117,7 +117,7 @@ const VIEW_TOGGLES: ToggleDefinition<ViewToggleKey>[] = [
     { key: 'showToolbar', label: 'Toolbar', description: 'Left sidebar tools' },
     { key: 'showTimeline', label: 'Timeline', description: 'Bottom phase controls' },
     { key: 'showInfoPanel', label: 'Info panel', description: 'Right sidebar details' },
-    { key: 'showTopBar', label: 'Top navigation', description: 'File and account navigation' },
+    { key: 'showTopBar', label: 'Top navigation', description: 'File, map and display menus' },
     { key: 'showMapControls', label: 'Map controls', description: 'Zoom, scale, and reset-north controls' },
     { key: 'showMapLayerControls', label: 'Map layer buttons', description: 'Terrain, buildings, globe, and sky buttons' },
     { key: 'showLegend', label: 'Map legend', description: 'Faction and grid legend' },

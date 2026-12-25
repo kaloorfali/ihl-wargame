@@ -1,100 +1,56 @@
 # Host IHL Wargame
 
-The app works without any of this in guest mode. Follow the guide when you want accounts, cloud saves, presenter mode or an MCP server that others can reach.
+You only need this when others will use the app, for example to follow a presentation. The app is one program: no database, no accounts and no keys.
 
-## 1. Database
+## Start it
 
-Create a project at [supabase.com](https://supabase.com/) or host Supabase yourself. If you host it yourself, generate your own JWT secret and keys first, for example with `scripts/new-supabase-keys.sh`. The ones in Supabase's example configuration are public.
-
-Run every file in `supabase/migrations` in name order, for example with the Supabase CLI:
+Set the public address **before** you build, since it is built in:
 
 ```bash
-npx supabase link --project-ref your-project
-npx supabase db push
-```
-
-In Supabase, under Authentication → URL Configuration, set the site URL to the app's address and add `https://your-address/auth/callback` as a redirect URL.
-
-## 2. The app
-
-Copy `.env.example` to `.env.local` and fill in at least:
-
-| Variable | Value |
-|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | The address of your Supabase project |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Its public (anon) key |
-| `NEXT_PUBLIC_APP_URL` | The app's public address, such as `https://wargame.example.org` |
-
-Variables that start with `NEXT_PUBLIC_` are built in, so set them **before** you build.
-
-```bash
-npm ci
-npm run build
-npm start
-```
-
-Or with Docker:
-
-```bash
-docker build -t ihl-wargame \
-  --build-arg NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co \
-  --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key \
-  --build-arg NEXT_PUBLIC_APP_URL=https://wargame.example.org \
-  .
+docker build -t ihl-wargame --build-arg NEXT_PUBLIC_APP_URL=https://wargame.example.org .
 docker run -p 3000:3000 ihl-wargame
 ```
 
-Put a reverse proxy with HTTPS in front of it. The proxy must pass on the `Host` header, or set `X-Forwarded-Host`.
-
-## 3. The MCP server (optional)
-
-It lets people connect Claude, ChatGPT or another client to their cloud saves, after signing in with their account.
-
-| Variable | Value |
-|---|---|
-| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | As above |
-| `SUPABASE_SERVICE_ROLE_KEY` | Secret key. Only this server may have it. |
-| `MCP_PUBLIC_ORIGIN` | The server's public address, such as `https://mcp.example.org` |
-| `IHL_APP_ORIGIN` | The app's public address |
-| `MCP_TRUSTED_PROXY_HOPS` | How many proxies stand in front of the server, usually `1`. The limits on sign-in attempts need it to tell visitors apart. |
+Or without Docker:
 
 ```bash
-npm run mcp:build
-npm run mcp:start
+npm ci
+NEXT_PUBLIC_APP_URL=https://wargame.example.org npm run build
+npm start
 ```
 
-It listens on port 7001 or `PORT`. Set `NEXT_PUBLIC_MCP_URL=https://mcp.example.org/mcp` when you build the app, so that **Connect AI** shows the right address.
+Both use port 3000, or the one in `PORT`. `.env.example` lists the other settings. All of them are optional.
 
-People can see and disconnect their AI clients at `/connections` on the MCP server. Run one copy of the server only: its limits are kept in memory.
+## Put HTTPS in front
 
-## Large audiences
+Use a reverse proxy such as Caddy, nginx or Traefik. It must:
 
-Presenter mode sends live updates over Supabase Realtime. With around a hundred viewers or more you need to raise the project's limits for concurrent users and messages per second. On a self-hosted Supabase, run this in its Postgres:
+- pass on the `Host` header, or set `X-Forwarded-Host`
+- set `X-Forwarded-For`, so that limits count each visitor and not the proxy
+- let requests stay open, and pass on answers as they come. Presenter mode depends on it.
 
-```sql
-UPDATE _realtime.tenants
-SET max_concurrent_users = 500,
-    max_events_per_second = 1000,
-    max_bytes_per_second  = 5000000,
-    max_joins_per_second  = 200;
+With Caddy this is all it takes:
+
+```
+wargame.example.org {
+    reverse_proxy localhost:3000
+}
 ```
 
-A viewer joins two topics and the presenter three, so `max_joins_per_second` must be at least twice the number of viewers who join in the same second, plus three.
+With nginx, add `proxy_buffering off;` and `proxy_read_timeout 1h;`.
 
-With `SEED_SELF_HOST: true`, Realtime goes back to its default limits every time it starts. Set it to `"false"` in the compose file of Supabase after the first start to keep yours. Set it to `true` for one start when you change `JWT_SECRET`.
+## Presentations
 
-## Keep Supabase small
+Presentations are kept in the memory of the server. That means:
 
-The Supabase compose file starts a log service (`analytics` and `vector`) that never deletes anything. It can fill many gigabytes in a few months and uses about 2 GB of memory. The app does not need it: remove both services and every `depends_on` that names them. `storage`, `imgproxy`, `functions` and `supavisor` are not used by the app either and can be removed in the same way.
+- Run **one** copy of the app. Services that start many short-lived copies, such as serverless hosting, cannot run presenter mode. Everything else works there.
+- After a restart, the browser of the presenter opens the presentation again under the same code, and the viewers come back by themselves.
+- A presentation ends when the presenter ends it, or has been away for 30 minutes.
 
-Docker also keeps container logs without a limit. Set one for each service:
+One presentation takes up to 500 participants. To see how your server copes, run this from another computer:
 
-```yaml
-logging:
-  driver: json-file
-  options:
-    max-size: 10m
-    max-file: "3"
+```bash
+npm run test:presenter:load -- https://wargame.example.org 100
 ```
 
 ## Map services

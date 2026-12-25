@@ -1,32 +1,20 @@
 /**
- * Local MCP server: no account, no database, no network port.
+ * MCP server: no account, no database, no network port.
  *
  * An MCP client starts this program and talks to it over stdin/stdout.
  * Scenarios are stored as JSON files in IHL_SCENARIO_DIR.
  */
-import { randomUUID } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
-import { LocalSaveRepository } from './localStore';
 import { handleMcpJsonRpc } from './mcp';
-import { MCP_SCOPES } from './oauth';
+import { ScenarioStore } from './scenarioStore';
 
 const directory = path.resolve(
     process.env.IHL_SCENARIO_DIR?.trim() || path.join(os.homedir(), 'ihl-wargame-scenarios'),
 );
 
-const context = {
-    config: { appOrigin: process.env.IHL_APP_ORIGIN?.trim() || 'http://localhost:6001' },
-    supabase: null,
-    repository: new LocalSaveRepository(directory),
-    session: {
-        clientId: 'local',
-        clientName: 'Local MCP client',
-        userId: 'local',
-        scopes: [...MCP_SCOPES],
-    },
-};
+const context = { store: new ScenarioStore(directory), clientName: 'MCP client' };
 
 // stdout carries the protocol, so everything else must go to stderr.
 console.log = console.error;
@@ -44,8 +32,8 @@ const handleLine = async (line: string): Promise<void> => {
         return;
     }
     try {
-        const { body } = await handleMcpJsonRpc({ ...context, requestId: randomUUID() }, message);
-        if (body !== undefined) send(body);
+        const answer = await handleMcpJsonRpc(context, message);
+        if (answer) send(answer);
     } catch (error) {
         console.error(error);
         const id = (message as { id?: string | number } | null)?.id ?? null;

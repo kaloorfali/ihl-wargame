@@ -4,8 +4,7 @@ import { expect, it, vi } from 'vitest';
 
 const { registerServiceWorker } = vi.hoisted(() => ({ registerServiceWorker: vi.fn() }));
 
-vi.mock('../utils/serviceWorker', () => ({ registerServiceWorker, notifyAuthStateChange: vi.fn() }));
-vi.mock('../contexts/AuthContext', () => ({ useAuth: () => ({ user: null }) }));
+vi.mock('../utils/serviceWorker', () => ({ registerServiceWorker }));
 
 import ServiceWorkerProvider from './ServiceWorkerProvider';
 

@@ -3,15 +3,12 @@ import {
     AlertTriangle,
     Check,
     ChevronDown,
-    Cloud,
-    CloudOff,
     Download,
     FilePlus,
     FolderOpen,
     ImagePlus,
+    HardDrive,
     Loader,
-    LogIn,
-    LogOut,
     Map as MapIcon,
     MonitorPlay,
     Moon,
@@ -27,13 +24,11 @@ import {
     Trash2,
     Undo2,
     Upload,
-    User,
     X,
     type LucideIcon,
 } from 'lucide-react';
 import { AddMapImageOptions, ColorMode, MapTheme, Slide, UiTheme, ViewMode } from '../types';
 import type { MapEngineId } from '../services/map/contracts';
-import { useAuth } from '../contexts/AuthContext';
 import { IMAGE_FILE_ACCEPT, readImageFileAsDataUrl } from '../utils/fileUtils';
 import { safeAlert, safeWindow } from '../utils/browserGuards';
 import { getThemeColors } from '../utils/themeColors';
@@ -46,7 +41,7 @@ type TopBarDisplaySettingsProps = Omit<
     'isExpanded' | 'onToggleExpanded' | 'showSectionToggle' | 'className' | 'contentClassName' | 'uiTheme' | 'colorMode'
 >;
 
-type MenuKey = 'FILE' | 'MAP' | 'DISPLAY' | 'USER';
+type MenuKey = 'FILE' | 'MAP' | 'DISPLAY';
 type FocusTarget = 'first' | 'last';
 
 interface TopBarProps {
@@ -74,9 +69,6 @@ interface TopBarProps {
     onSetMapGlobeEnabled?: (enabled: boolean) => void;
     mapSkyEnabled?: boolean;
     onSetMapSkyEnabled?: (enabled: boolean) => void;
-    onOpenLogin?: () => void;
-    onOpenCloudSaves?: () => void;
-    onOpenProfile?: () => void;
     onStartPresentation?: () => void;
     isPresenting?: boolean;
     isWaiting?: boolean;
@@ -88,10 +80,9 @@ interface TopBarProps {
     onRedo?: () => void;
     canUndo?: boolean;
     canRedo?: boolean;
-    saveStatus?: 'idle' | 'saving' | 'saved' | 'error';
+    /** Whether the scenario is kept on this device. */
+    saveStatus?: 'idle' | 'saved' | 'error';
     lastSavedAt?: Date | null;
-    activeProjectName?: string | null;
-    hasUnsavedCloudChanges?: boolean;
     canOpenSettings?: boolean;
     displaySettingsProps: TopBarDisplaySettingsProps;
 }
@@ -138,7 +129,6 @@ function createEmptyMenuItemRefs(): Record<MenuKey, HTMLButtonElement[]> {
         FILE: [],
         MAP: [],
         DISPLAY: [],
-        USER: [],
     };
 }
 
@@ -162,9 +152,6 @@ const TopBar: React.FC<TopBarProps> = ({
     onSetMapTheme,
     showMapLabels = true,
     onSetShowMapLabels,
-    onOpenLogin,
-    onOpenCloudSaves,
-    onOpenProfile,
     onStartPresentation,
     isPresenting = false,
     isWaiting = false,
@@ -178,12 +165,9 @@ const TopBar: React.FC<TopBarProps> = ({
     canRedo = false,
     saveStatus = 'idle',
     lastSavedAt = null,
-    activeProjectName = null,
-    hasUnsavedCloudChanges = false,
     canOpenSettings = true,
     displaySettingsProps,
 }) => {
-    const { user, profile, signOut, loading: authLoading, isConfigured: hasAccounts } = useAuth();
     const themeColors = getThemeColors(uiTheme, colorMode);
     const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
     const [isEditingName, setIsEditingName] = useState(false);
@@ -204,7 +188,6 @@ const TopBar: React.FC<TopBarProps> = ({
         FILE: null,
         MAP: null,
         DISPLAY: null,
-        USER: null,
     });
     const menuItemRefs = useRef<Record<MenuKey, HTMLButtonElement[]>>(createEmptyMenuItemRefs());
     const lastDialogTriggerRef = useRef<HTMLElement | null>(null);
@@ -631,44 +614,18 @@ const TopBar: React.FC<TopBarProps> = ({
     const savedTime = lastSavedAt
         ? lastSavedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         : null;
-    let statusLabel = 'Local only';
-    let statusAccentClass = `${themeColors.infoSoft} ${themeColors.border}`;
-    let statusToneClass = themeColors.infoText;
-    let StatusIcon: LucideIcon = Cloud;
-    let statusDetail = 'Not synced';
-
-    if (saveStatus === 'error') {
-        StatusIcon = CloudOff;
-        statusLabel = 'Save failed';
-        statusDetail = 'Save failed';
-        statusAccentClass = themeColors.dangerSoft;
-        statusToneClass = themeColors.dangerText;
-    } else if (saveStatus === 'saving') {
-        StatusIcon = Loader;
-        statusLabel = 'Saving...';
-        statusDetail = 'Saving';
-        statusAccentClass = themeColors.primarySoft;
-        statusToneClass = themeColors.primaryText;
-    } else if (hasUnsavedCloudChanges && activeProjectName) {
-        statusLabel = 'Unsaved';
-        statusDetail = 'Unsaved changes';
-        statusAccentClass = themeColors.warningSoft;
-        statusToneClass = themeColors.warningText;
-    } else if (saveStatus === 'saved' || activeProjectName) {
-        statusLabel = savedTime ? `Saved ${savedTime}` : 'Cloud saved';
-        statusDetail = savedTime
-            ? statusLabel
-            : `Saved in the cloud${activeProjectName ? ` as ${activeProjectName}` : ''}`;
-        statusAccentClass = themeColors.successSoft;
-        statusToneClass = themeColors.successText;
-    }
+    const isNotSaved = saveStatus === 'error';
+    const statusLabel = isNotSaved ? 'Not saved' : savedTime ? `Saved ${savedTime}` : 'On this device';
+    const statusDetail = isNotSaved
+        ? 'The scenario could not be saved on this device. Export it to a file to keep it.'
+        : 'The scenario is kept in this browser. Export it to a file to keep more, or to share it.';
+    const statusAccentClass = isNotSaved ? themeColors.dangerSoft : `${themeColors.infoSoft} ${themeColors.border}`;
+    const statusToneClass = isNotSaved ? themeColors.dangerText : themeColors.infoText;
+    const StatusIcon = isNotSaved ? AlertTriangle : HardDrive;
 
     const baseFileActions: MenuAction[] = [
         { key: 'new', icon: FilePlus, label: 'New Scenario', onSelect: () => onNew() },
-        ...(onSave ? [{ key: 'save', icon: Save, label: user ? 'Save' : 'Save on This Device', onSelect: () => onSave() }] : []),
-        ...(user && onOpenCloudSaves
-            ? [{ key: 'cloud', icon: Cloud, label: 'Cloud Saves...', onSelect: () => onOpenCloudSaves() }]
-            : []),
+        ...(onSave ? [{ key: 'save', icon: Save, label: 'Save on This Device', onSelect: () => onSave() }] : []),
         { key: 'import', icon: FolderOpen, label: 'Import Scenario (.json / .wargame)', onSelect: handleImportClick },
         { key: 'export', icon: Download, label: 'Export Scenario', onSelect: () => onExport() },
     ];
@@ -680,21 +637,6 @@ const TopBar: React.FC<TopBarProps> = ({
             label: 'Reset Map',
             onSelect: openResetConfirm,
             disabled: !hasElements,
-        },
-    ];
-
-    const userActions: MenuAction[] = [
-        {
-            key: 'profile',
-            icon: User,
-            label: 'Profile',
-            onSelect: () => onOpenProfile?.(),
-        },
-        {
-            key: 'signout',
-            icon: LogOut,
-            label: 'Sign Out',
-            onSelect: () => { void signOut().catch(console.error); },
         },
     ];
 
@@ -1145,7 +1087,7 @@ const TopBar: React.FC<TopBarProps> = ({
 
                             <div className={`px-4 py-1.5 text-[9px] flex items-center gap-1.5 border-b ${uiTheme === 'LIGHT' ? 'border-gray-200' : 'border-white/5'}`}>
                                 <div className={`flex items-center gap-1.5 ${statusToneClass}`}>
-                                    <StatusIcon className={`w-3 h-3 ${saveStatus === 'saving' ? 'animate-spin' : ''}`} aria-hidden="true" />
+                                    <StatusIcon className="w-3 h-3" aria-hidden="true" />
                                     <span>{statusLabel}</span>
                                 </div>
                             </div>
@@ -1359,9 +1301,8 @@ const TopBar: React.FC<TopBarProps> = ({
         </div>
     );
 
-    const renderIdentityMenu = () => (
+    const renderViewerIdentity = () => (
         <div className="relative h-full top-bar-menu flex items-center">
-            {showViewerIdentity ? (
                 <button
                     type="button"
                     onClick={onOpenSettings}
@@ -1377,79 +1318,23 @@ const TopBar: React.FC<TopBarProps> = ({
                         {viewerName}
                     </span>
                 </button>
-            ) : user ? (
-                <>
-                    <button
-                        ref={setTriggerRef('USER')}
-                        type="button"
-                        onClick={() => toggleMenu('USER')}
-                        onKeyDown={(event) => handleTriggerKeyDown(event, 'USER')}
-                        aria-haspopup="menu"
-                        aria-expanded={activeMenu === 'USER'}
-                        aria-label={`Account menu for ${profile?.display_name || user.email?.split('@')[0] || 'user'}`}
-                        className={`flex items-center gap-2 px-2 py-1 rounded-md transition-all ${activeMenu === 'USER' ? themeColors.primarySoft : hoverBg}`}
-                        title="Account"
-                    >
-                        <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${themeColors.primarySolid}`} aria-hidden="true">
-                            {(profile?.display_name || user.email || 'U').charAt(0).toUpperCase()}
-                        </div>
-                        <span className={`text-xs ${textMuted} hidden md:inline max-w-[80px] truncate`}>
-                            {profile?.display_name || user.email?.split('@')[0]}
-                        </span>
-                    </button>
-                    {activeMenu === 'USER' && (
-                        <div
-                            role="menu"
-                            aria-label="User account menu"
-                            className={`absolute top-full right-0 mt-1 w-56 backdrop-blur-xl border shadow-2xl rounded-lg overflow-hidden py-1 flex flex-col animate-in fade-in zoom-in-95 duration-100 origin-top-right ${menuBg}`}
-                        >
-                            <div className={`px-4 py-3 border-b ${uiTheme === 'LIGHT' ? 'border-gray-200' : 'border-white/5'}`}>
-                                <p className={`text-xs font-medium ${uiTheme === 'LIGHT' ? 'text-gray-900' : 'text-white'}`}>
-                                    {profile?.display_name || 'User'}
-                                </p>
-                                <p className={`text-[10px] ${textMuted} truncate`} title={user.email}>
-                                    {user.email}
-                                </p>
-                            </div>
-                            {userActions.map((action, index) => renderMenuAction(action, 'USER', index))}
-                        </div>
-                    )}
-                </>
-            ) : hasAccounts && (
-                <button
-                    type="button"
-                    onClick={() => onOpenLogin?.()}
-                    disabled={authLoading}
-                    aria-label="Sign in to your account"
-                    aria-busy={authLoading}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all ${textMuted} ${hoverBg} hover:text-current`}
-                    title="Sign In"
-                >
-                    <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span className="text-[10px] font-bold uppercase tracking-wider hidden md:inline">
-                        Sign In
-                    </span>
-                </button>
-            )}
         </div>
     );
 
     const renderRightControls = () => (
         <div className="flex-none flex items-center gap-2 md:gap-3">
             {!isAudienceView && (
-                <button
-                    type="button"
-                    onClick={() => onOpenCloudSaves?.()}
-                    disabled={!onOpenCloudSaves}
-                    aria-label={`Scenario storage status: ${statusDetail}`}
-                    className={`flex items-center gap-2 px-2.5 py-1.5 rounded-md border transition-all ${statusAccentClass} ${onOpenCloudSaves ? hoverBg : 'cursor-default'} ${!onOpenCloudSaves ? 'pointer-events-none' : ''}`}
+                <div
+                    role="status"
+                    aria-label={`Scenario storage status: ${statusLabel}`}
+                    className={`flex items-center gap-2 px-2.5 py-1.5 rounded-md border ${statusAccentClass}`}
                     title={statusDetail}
                 >
-                    <StatusIcon className={`w-3.5 h-3.5 ${saveStatus === 'saving' ? 'animate-spin' : ''}`} aria-hidden="true" />
+                    <StatusIcon className="w-3.5 h-3.5" aria-hidden="true" />
                     <span className="text-[10px] hidden lg:inline">
                         {statusLabel}
                     </span>
-                </button>
+                </div>
             )}
 
             {!isAudienceView && (
@@ -1477,9 +1362,9 @@ const TopBar: React.FC<TopBarProps> = ({
                 </>
             )}
 
-            {(showViewerIdentity || user || hasAccounts) && (
+            {showViewerIdentity && (
                 <>
-                    {renderIdentityMenu()}
+                    {renderViewerIdentity()}
                     <div className={`h-4 w-px mx-1 ${uiTheme === 'LIGHT' ? 'bg-gray-300' : 'bg-white/10'}`}></div>
                 </>
             )}

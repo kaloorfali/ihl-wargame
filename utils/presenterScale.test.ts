@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
     countScenarioElements,
-    getAdaptiveCheckpointIntervalMs,
     getAdaptiveCursorBroadcastIntervalMs,
     getAdaptivePresenceSyncCoalesceMs,
     getAdaptivePresenterSyncDelayMs,
@@ -63,8 +62,6 @@ describe('presenterScale', () => {
         expect(getAdaptiveViewerEditFlushMs(100)).toBe(220);
         expect(getAdaptiveSyncRequestCoalesceMs(5)).toBe(40);
         expect(getAdaptiveSyncRequestCoalesceMs(100)).toBe(320);
-        expect(getAdaptiveCheckpointIntervalMs(5)).toBe(30000);
-        expect(getAdaptiveCheckpointIntervalMs(100)).toBe(60000);
     });
 
     it('caps tracked participant cursors as the room grows', () => {

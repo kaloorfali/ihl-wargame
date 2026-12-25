@@ -1,6 +1,5 @@
 import { expect, type Browser, type BrowserContextOptions, type Locator, type Page } from '@playwright/test';
-import { chooseNewScenario, signIn } from './auth';
-import { failOnPageErrors, ONLINE_SERVICES } from './sandbox';
+import { failOnPageErrors, ONLINE_SERVICES, startNewScenario } from './sandbox';
 
 export interface Presentation {
     page: Page;
@@ -11,12 +10,10 @@ export interface Presentation {
     closeSettings: () => Promise<void>;
 }
 
-/** Signs in and starts a presentation. The settings stay open. */
+/** Starts a presentation of an empty scenario. The settings stay open. */
 export async function startPresentation(page: Page, password?: string): Promise<Presentation> {
     const errors = failOnPageErrors(page);
-    await page.route(ONLINE_SERVICES, (route) => route.abort());
-    await signIn(page);
-    await chooseNewScenario(page);
+    await startNewScenario(page);
     await page.getByRole('button', { name: /start presentation mode/i }).click();
     const dialog = page.getByRole('dialog');
     await dialog.getByRole('button', { name: /generate (new )?code/i }).click();

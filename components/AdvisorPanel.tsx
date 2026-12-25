@@ -1,12 +1,8 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, ChevronLeft, ChevronRight, GripHorizontal, ListChecks, Maximize2, Minimize2, Plug, RotateCcw, X } from 'lucide-react';
-import { DEFAULT_AI_CONTROL_SETTINGS } from '../constants';
 import { useDraggable } from '../hooks/useDraggable';
 import type {
-    AIActivityLogEntry,
     AIAdvisorMirrorState,
-    AIControlPermissionMode,
-    AIControlSettings,
     LearnCard,
     LearnCardOption,
     LearnSessionState,
@@ -25,7 +21,6 @@ const MIN_PANEL_HEIGHT = 420;
 const MAP_PADDING = 16;
 const COLLAPSED_LAUNCHER_SIZE = 36;
 const SESSION_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
-const ACTIVITY_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
 const sessionStorageKey = (slideId: string) => `ihl-learn-session-${slideId}`;
 
@@ -45,49 +40,6 @@ const isSameExercise = (a: LearnSessionState, b: LearnSessionState): boolean =>
     a.title === b.title
     && a.cards.length === b.cards.length
     && a.cards.every((card, index) => card.id === b.cards[index].id);
-
-const AI_PERMISSION_OPTIONS: Array<{ value: AIControlPermissionMode; label: string }> = [
-    { value: 'PREVIEW_FIRST', label: 'Preview First' },
-    { value: 'ASK_FOR_RISKY_ACTIONS', label: 'Ask Risky' },
-    { value: 'AUTO_APPLY_TRUSTED', label: 'Auto Apply' },
-    { value: 'OBSERVE_ONLY', label: 'Observe Only' },
-];
-
-const formatOptionLabel = <T extends string>(options: Array<{ value: T; label: string }>, value: T): string => (
-    options.find(option => option.value === value)?.label ?? value
-);
-
-const getActivityStatusClass = (status: AIActivityLogEntry['status'], uiTheme: UiTheme): string => {
-    if (status === 'APPLIED' || status === 'COMPLETED') return uiTheme === 'LIGHT' ? 'bg-emerald-100 text-emerald-800' : 'bg-emerald-500/15 text-emerald-300';
-    if (status === 'PREVIEWED' || status === 'REQUESTED') return uiTheme === 'LIGHT' ? 'bg-blue-100 text-blue-800' : 'bg-blue-500/15 text-blue-300';
-    if (status === 'BLOCKED') return uiTheme === 'LIGHT' ? 'bg-amber-100 text-amber-800' : 'bg-amber-500/15 text-amber-300';
-    return uiTheme === 'LIGHT' ? 'bg-red-100 text-red-800' : 'bg-red-500/15 text-red-300';
-};
-
-interface SelectSettingProps<T extends string> {
-    label: string;
-    value: T;
-    options: Array<{ value: T; label: string }>;
-    onChange: (value: T) => void;
-    disabled: boolean;
-    uiTheme: UiTheme;
-}
-
-const SelectSetting = <T extends string,>({ label, value, options, onChange, disabled, uiTheme }: SelectSettingProps<T>) => (
-    <label className={`block rounded-lg border p-3 ${uiTheme === 'LIGHT' ? 'border-gray-200 bg-gray-50' : 'border-white/10 bg-white/5'}`}>
-        <span className={`mb-2 block text-[10px] font-bold uppercase tracking-wide ${uiTheme === 'LIGHT' ? 'text-gray-600' : 'text-gray-400'}`}>{label}</span>
-        <select
-            value={value}
-            disabled={disabled}
-            onChange={(event) => onChange(event.target.value as T)}
-            className={`w-full rounded-lg border px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-blue-500/40 ${uiTheme === 'LIGHT' ? 'border-gray-300 bg-white text-gray-900' : 'border-white/10 bg-[#111113] text-gray-100'}`}
-        >
-            {options.map((option) => (
-                <option key={option.value} value={option.value}>{option.label}</option>
-            ))}
-        </select>
-    </label>
-);
 
 interface AdvisorPanelProps {
     currentState: ScenarioState;
@@ -110,10 +62,8 @@ interface AdvisorPanelProps {
     onMirrorStateChange?: (state: AIAdvisorMirrorState) => void;
     defaultOpen?: boolean;
     openRequestId?: number;
-    aiControlSettings?: AIControlSettings;
-    activityLog?: AIActivityLogEntry[];
+    /** What AI assistants have changed in this scenario. */
     mcpEditLog?: McpEditLogEntry[];
-    onAIControlSettingsChange?: (settings: AIControlSettings) => void;
     onClearActivityLog?: () => void;
     /** When presenting, pushes a decision card to the class as a live poll. */
     onPushPoll?: (poll: Poll) => void;
@@ -142,10 +92,7 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
     onMirrorStateChange,
     defaultOpen = false,
     openRequestId = 0,
-    aiControlSettings,
-    activityLog = [],
     mcpEditLog = [],
-    onAIControlSettingsChange,
     onClearActivityLog,
     onPushPoll,
 }) => {
@@ -489,46 +436,10 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
     }, [scenarioSession, slideId]);
 
     // --- Agent activity --------------------------------------------------
-    const controlSettings = aiControlSettings ?? DEFAULT_AI_CONTROL_SETTINGS;
-    const updateAIControlSettings = useCallback((patch: Partial<AIControlSettings>) => {
-        onAIControlSettingsChange?.({ ...controlSettings, ...patch });
-    }, [controlSettings, onAIControlSettingsChange]);
-
-    const activityItems = useMemo<AIActivityLogEntry[]>(() => {
-        const mcpItems: AIActivityLogEntry[] = mcpEditLog.map((entry) => ({
-            id: `mcp-${entry.id}`,
-            timestamp: entry.timestamp,
-            kind: 'SCENARIO_EDIT',
-            source: 'MCP',
-            status: 'APPLIED',
-            visibility: 'BOTH',
-            summary: entry.summary,
-            detail: [
-                entry.toolName,
-                entry.clientName ? `Client: ${entry.clientName}` : '',
-                typeof entry.phaseIndex === 'number' ? `Phase ${entry.phaseIndex + 1}` : '',
-            ].filter(Boolean).join(' | ') || undefined,
-            toolName: entry.toolName,
-            clientId: entry.clientId,
-            clientName: entry.clientName,
-            slotId: entry.slotId,
-            slotName: entry.slotName,
-            phaseId: entry.phaseId,
-            phaseIndex: entry.phaseIndex,
-            affectedItemIds: entry.commandIds,
-            requestId: entry.id,
-        }));
-
-        // Retention: never show activity entries older than 24 hours.
-        const expiryCutoff = Date.now() - ACTIVITY_MAX_AGE_MS;
-        return [...activityLog, ...mcpItems]
-            .filter((entry) => {
-                const time = Date.parse(entry.timestamp);
-                return Number.isFinite(time) && time >= expiryCutoff;
-            })
-            .sort((left, right) => new Date(right.timestamp).getTime() - new Date(left.timestamp).getTime())
-            .slice(0, 200);
-    }, [activityLog, mcpEditLog]);
+    const activityItems = useMemo(() => mcpEditLog
+        .filter((entry) => Number.isFinite(Date.parse(entry.timestamp)))
+        .sort((left, right) => Date.parse(right.timestamp) - Date.parse(left.timestamp))
+        .slice(0, 200), [mcpEditLog]);
 
     const baseClass = isMaximized || isMobile || persistedPos || hasMapBounds || !isOpen
         ? 'fixed z-[1000]'
@@ -683,17 +594,6 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
 
                     {view === 'ACTIVITY' ? (
                         <div className="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-6">
-                            <div className="grid gap-3 md:grid-cols-2">
-                                <SelectSetting
-                                    uiTheme={uiTheme}
-                                    disabled={isReadOnlyMirror || !onAIControlSettingsChange}
-                                    label="Permission"
-                                    value={controlSettings.permissionMode}
-                                    options={AI_PERMISSION_OPTIONS}
-                                    onChange={(value) => updateAIControlSettings({ permissionMode: value })}
-                                />
-                            </div>
-
                             <div>
                                 <div className="mb-3 flex items-center justify-between gap-3">
                                     <h3 className={`text-[10px] font-bold ${textMuted} uppercase flex items-center gap-2`}>
@@ -721,22 +621,18 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
                                                     <div className="min-w-0">
                                                         <p className={`truncate text-xs font-semibold ${textColor}`}>{entry.summary}</p>
                                                         <p className={`mt-1 text-[11px] ${textMuted}`}>
-                                                            {new Date(entry.timestamp).toLocaleString()} | {entry.source} | {entry.kind}
+                                                            {new Date(entry.timestamp).toLocaleString()}
                                                         </p>
                                                     </div>
-                                                    <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${getActivityStatusClass(entry.status, uiTheme)}`}>
-                                                        {entry.status}
-                                                    </span>
+                                                    {entry.undone && (
+                                                        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${uiTheme === 'LIGHT' ? 'bg-amber-100 text-amber-800' : 'bg-amber-500/15 text-amber-300'}`}>
+                                                            Undone
+                                                        </span>
+                                                    )}
                                                 </div>
-                                                {entry.detail && (
-                                                    <p className={`mt-2 text-[11px] leading-relaxed ${textMuted}`}>{entry.detail}</p>
-                                                )}
                                                 <div className={`mt-2 flex flex-wrap gap-1.5 text-[10px] ${textMuted}`}>
                                                     {entry.toolName && <span>Tool: {entry.toolName}</span>}
-                                                    {entry.mode && <span>Mode: {entry.mode}</span>}
-                                                    {entry.permissionMode && <span>Permission: {formatOptionLabel(AI_PERMISSION_OPTIONS, entry.permissionMode)}</span>}
                                                     {entry.clientName && <span>Client: {entry.clientName}</span>}
-                                                    {entry.slotName && <span>Project: {entry.slotName}</span>}
                                                     {typeof entry.phaseIndex === 'number' && <span>Phase: {entry.phaseIndex + 1}</span>}
                                                 </div>
                                             </div>

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeCloudSlotPayload, parseCloudScenarioPayload } from './scenarioPayload';
+import { normalizeScenarioPayload, parseScenarioPayload } from './scenarioPayload';
 
-describe('MCP cloud scenario payload normalization', () => {
-    it('unwraps nested cloud payload containers before schema migration', () => {
-        const normalized = normalizeCloudSlotPayload({
+describe('MCP scenario payload normalization', () => {
+    it('unwraps nested payload containers before schema migration', () => {
+        const normalized = normalizeScenarioPayload({
             payload: {
                 snapshotData: JSON.stringify({
                     scenarioName: 'Nested Scenario',
@@ -39,7 +39,7 @@ describe('MCP cloud scenario payload normalization', () => {
     });
 
     it('parses loadable payloads into the current scenario schema', () => {
-        const parsed = parseCloudScenarioPayload({
+        const parsed = parseScenarioPayload({
             scenarioName: 'MCP Scenario',
             version: '2.0',
             slides: [{
@@ -72,7 +72,7 @@ describe('MCP cloud scenario payload normalization', () => {
     });
 
     it('keeps weather and visibility that the app itself has written', () => {
-        const { slides } = parseCloudScenarioPayload({
+        const { slides } = parseScenarioPayload({
             version: '2.0',
             slides: [{ id: 'phase-1', state: { units: [], arrows: [], rulers: [], environment: { time: '1200', weather: 'CLOUDY', visibility: 150 } } }],
             factions: [],

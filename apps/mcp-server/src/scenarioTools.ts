@@ -2,7 +2,6 @@ import { randomUUID } from 'node:crypto';
 import { createUndoState, restoreUndoState, trimUndoStates, withoutUndoData, withoutUndoState } from './editUndo';
 import { describeUnknownFields, findUnknownFields, resolveUnitIds } from './inputChecks';
 import { describeStrikeZoneImpact, getStrikeZoneImpacts } from './strikeZones';
-import { SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import {
     DEFAULT_PRESENTER_SETTINGS,
@@ -19,14 +18,9 @@ import {
     BuildingLegalStatus,
     BuildingMilitaryUse,
     Attachment,
-    AILiveSessionAction,
-    AILiveSessionActionType,
-    AIControlPermissionMode,
-    AITeacherPersona,
     DecisionPoint,
     FactionDefinition,
     FactionUnitLibrary,
-    LearnerAIAccessMode,
     LegalAssessment,
     MapAnnotation,
     MapArrow,
@@ -81,10 +75,8 @@ import {
     MapZoneSchema,
 } from '../../../utils/validation';
 import { MAP_ENGINE_IDS } from '../../../services/map/contracts';
-import { CloudConflictError, type SaveRepository } from './cloud';
-import { McpServerConfig } from './config';
-import { OAuthHttpError, McpAuthSession, McpScope, requireScopes } from './oauth';
-import { parseCloudScenarioPayload } from './scenarioPayload';
+import { parseScenarioPayload } from './scenarioPayload';
+import { ScenarioConflictError, type SavedScenario, type ScenarioStore, type ScenarioSummary } from './scenarioStore';
 
 type JsonSchema = Record<string, unknown>;
 
@@ -106,22 +98,15 @@ export const MCP_PROMPTS: McpPromptDefinition[] = [
         description: 'Plan and create an IHL training scenario using the Scenario library and authoring tools.',
         arguments: [
             { name: 'topic', description: 'Training topic or legal focus.', required: false },
-            { name: 'slotName', description: 'Target cloud save slot name.', required: false },
+            { name: 'slotName', description: 'Name of the scenario to write to.', required: false },
         ],
     },
     {
         name: 'review_scenario_ihl',
-        description: 'Review one cloud scenario for IHL teaching risks and useful debrief points.',
+        description: 'Review one scenario for IHL teaching risks and useful debrief points.',
         arguments: [
-            { name: 'slotName', description: 'Cloud save slot name to review.', required: false },
+            { name: 'slotName', description: 'Name of the scenario to review.', required: false },
             { name: 'phaseIndex', description: 'Optional phase index.', required: false },
-        ],
-    },
-    {
-        name: 'drive_live_session',
-        description: 'Control an open sandbox session through live MCP actions such as camera, map style, phase, panels, tools, and polls.',
-        arguments: [
-            { name: 'slotName', description: 'Cloud save slot name opened in the browser.', required: false },
         ],
     },
 ];
@@ -138,8 +123,6 @@ export function getMcpPrompt(name: string, args: Record<string, unknown> = {}): 
             'Create or seed an IHL training scenario. First create a compact teaching model: 3-5 phases, one IHL friction point per phase, limited units, clear decision points, and explicit map/AO constraints. Use generate_complex_scenario with qualityModel and keep the payload simple. Use manage_unit_template or manage_unit_library_import for advanced unit-generator additions, query_map_features_in_area plus batch_classify_buildings for faction-linked buildings, import_geojson_layer/export_geojson_layer for external overlays, manage_battlefield_settings for terrain/weather/civilian context/objectives, update_display_settings for map style/mapboard defaults, create_route_plan/route_recalculate for routed movement, manage_mission_binder for ROE/orders/intel, set_camera for phase camera framing, and scenario_quality_check after large edits.',
         review_scenario_ihl:
             'Review the selected IHL scenario for distinction, proportionality, precautions, protected status, civilian harm, unclear assumptions, and debrief questions. Use read_phase/read_phase_items, scenario_consistency_check, get_building_status_summary, get_attack_risk_summary, suggest_building_classifications, create_after_action_review, and read_display_settings before making recommendations.',
-        drive_live_session:
-            'Control the currently open sandbox session. Use get_live_session_capabilities first, then manage_presenter_session or send_live_session_action for camera movement, display/mapboard settings, panel visibility, tool mode, phase selection, presenter mode, or polls. Keep all actions educational and reversible when possible.',
     };
 
     return {
@@ -161,12 +144,9 @@ export interface McpToolResult {
 }
 
 export interface McpToolContext {
-    config: Pick<McpServerConfig, 'appOrigin'>;
-    /** Null when running locally: there is then no rate limit and no open app to notify. */
-    supabase: SupabaseClient | null;
-    repository: SaveRepository;
-    session: Pick<McpAuthSession, 'clientId' | 'clientName' | 'userId' | 'scopes'>;
-    requestId: string;
+    store: ScenarioStore;
+    /** The program the agent runs in, for the log of edits. */
+    clientName: string;
 }
 
 type MutableScenarioFile = Omit<CurrentScenarioFile, 'slides' | 'factions' | 'unitDefinitions' | 'presenterSettings' | 'scenarioTimeline'> & {
@@ -200,7 +180,7 @@ interface ScenarioSummarySource {
 }
 
 interface WritableScenario {
-    slot: Awaited<ReturnType<SaveRepository['resolveSlot']>>;
+    slot: SavedScenario;
     file: MutableScenarioFile;
     phaseIndex: number;
     phase: Slide;
@@ -249,126 +229,17 @@ const SCENARIO_TERRAIN_VALUES = ['URBAN', 'SUBURBAN', 'RURAL', 'DESERT', 'MOUNTA
 const SCENARIO_DIFFICULTY_VALUES = ['BASIC', 'INTERMEDIATE', 'ADVANCED'] as const;
 const SCENARIO_OBJECTIVE_ACTION_VALUES = ['UPSERT', 'REPLACE', 'DELETE'] as const;
 const READ_PHASE_ITEM_TYPES = ['units', 'arrows', 'zones', 'annotations', 'rulers', 'drawings', 'mapImages', 'buildings', 'learningObjectives', 'decisionPoints', 'injects', 'missionBinder'] as const;
-const LIVE_SESSION_ACTION_VALUES = ['SET_CAMERA', 'SET_DISPLAY_SETTINGS', 'SELECT_ITEM', 'SET_TOOL_MODE', 'SET_PANEL_VISIBILITY', 'SET_ADVISOR', 'SET_PHASE', 'SET_PRESENTATION_MODE', 'START_POLL', 'CLOSE_POLL'] as const satisfies readonly AILiveSessionActionType[];
-const TOOL_MODE_VALUES = ['SELECT', 'PLACE_UNIT', 'DRAW_ARROW', 'MEASURE', 'PLACE_ZONE', 'CLASSIFY_BUILDING', 'ERASE', 'PEN'] as const;
-const AI_PERMISSION_MODE_VALUES = ['PREVIEW_FIRST', 'ASK_FOR_RISKY_ACTIONS', 'AUTO_APPLY_TRUSTED', 'OBSERVE_ONLY'] as const satisfies readonly AIControlPermissionMode[];
-const AI_TEACHER_PERSONA_VALUES = ['FRIENDLY_INSTRUCTOR', 'STRICT_LEGAL_INSTRUCTOR', 'OPPOSING_FORCE_REVIEWER', 'CIVILIAN_PROTECTION_OBSERVER', 'ADVERSARIAL_EXAMINER'] as const satisfies readonly AITeacherPersona[];
-const LEARNER_AI_ACCESS_VALUES = ['HIDDEN', 'FRIENDLY_HELP', 'SOCRATIC_HINTS', 'ADVERSARIAL_CHALLENGE', 'FULL_ACCESS'] as const satisfies readonly LearnerAIAccessMode[];
 const POLL_TYPE_VALUES = ['poll', 'quiz'] as const;
 const POLL_STATUS_VALUES = ['draft', 'active', 'closed'] as const;
 const SHOW_RESULTS_MODE_VALUES = ['immediate', 'after_close', 'never'] as const;
 const RESULTS_MODE_VALUES = ['teams', 'individuals'] as const;
 const INDIVIDUAL_DISPLAY_MODE_VALUES = ['anonymous', 'named'] as const;
 const TEAM_ACTION_VALUES = ['UPSERT', 'DELETE', 'ASSIGN_VIEWER', 'REMOVE_VIEWER'] as const;
-const PRESENTER_SESSION_ACTION_VALUES = ['START', 'STOP', 'CONFIGURE', 'SET_PERMISSIONS', 'SET_VIEW', 'START_POLL', 'CLOSE_POLL'] as const;
+const PRESENTER_SESSION_ACTION_VALUES = ['CONFIGURE', 'SET_PERMISSIONS', 'SET_VIEW', 'START_POLL', 'CLOSE_POLL'] as const;
 const MISSION_BINDER_ACTION_VALUES = ['UPSERT', 'REPLACE', 'DELETE', 'TAG', 'SUMMARIZE'] as const;
 const MISSION_BINDER_KIND_VALUES = ['ROE', 'ORDER', 'INTEL', 'DOCTRINE', 'MAP', 'OTHER'] as const;
 const BULK_TRANSFORM_ACTION_VALUES = ['MOVE', 'DUPLICATE', 'DELETE', 'RESNAP'] as const;
 const GEOJSON_IMPORT_MODE_VALUES = ['ANNOTATIONS', 'DRAWINGS', 'BUILDINGS', 'MIXED'] as const;
-
-const READ_SCOPES: readonly McpScope[] = ['scenario:read'];
-const WRITE_SCOPES: readonly McpScope[] = ['scenario:write'];
-const CREATE_SCOPES: readonly McpScope[] = ['cloud:create'];
-const RENAME_SCOPES: readonly McpScope[] = ['cloud:rename'];
-const DELETE_SCOPES: readonly McpScope[] = ['cloud:delete'];
-
-const TOOL_SCOPE_REQUIREMENTS: Record<string, readonly McpScope[]> = {
-    search: READ_SCOPES,
-    fetch: READ_SCOPES,
-    list_cloud_saves: READ_SCOPES,
-    read_cloud_save: READ_SCOPES,
-    get_scenario_summary: READ_SCOPES,
-    read_display_settings: READ_SCOPES,
-    read_phase: READ_SCOPES,
-    read_phase_items: READ_SCOPES,
-    search_scenario: READ_SCOPES,
-    get_decision_points: READ_SCOPES,
-    get_building_status_summary: READ_SCOPES,
-    suggest_building_classifications: READ_SCOPES,
-    get_attack_risk_summary: READ_SCOPES,
-    query_map_features_in_area: READ_SCOPES,
-    export_geojson_layer: READ_SCOPES,
-    create_after_action_review: READ_SCOPES,
-    scenario_consistency_check: READ_SCOPES,
-    scenario_quality_check: READ_SCOPES,
-    start_learn_session: READ_SCOPES,
-    get_next_question: READ_SCOPES,
-    record_open_answer: READ_SCOPES,
-    score_or_debrief_answer: READ_SCOPES,
-    advance_inject: READ_SCOPES,
-    summarize_learner_performance: READ_SCOPES,
-    scenario_diff: READ_SCOPES,
-    open_in_app_deeplink: READ_SCOPES,
-    read_presenter_settings: READ_SCOPES,
-    read_scenario_timeline: READ_SCOPES,
-    export_cloud_save: READ_SCOPES,
-    list_mcp_edits: READ_SCOPES,
-    create_cloud_save: CREATE_SCOPES,
-    rename_cloud_save: RENAME_SCOPES,
-    delete_cloud_save: DELETE_SCOPES,
-};
-
-const SCENARIO_WRITE_TOOL_NAMES = new Set([
-    'apply_scenario_commands',
-    'deploy_unit',
-    'update_unit',
-    'draw_tactical_arrow',
-    'define_zone',
-    'classify_building',
-    'create_building',
-    'update_building_classification',
-    'classify_existing_map_building',
-    'batch_classify_buildings',
-    'import_geojson_layer',
-    'manage_presenter_session',
-    'create_poll_or_quiz_from_objectives',
-    'bulk_transform_map_items',
-    'route_recalculate',
-    'manage_mission_binder',
-    'move_map_camera',
-    'create_new_phase',
-    'generate_complex_scenario',
-    'manage_faction',
-    'manage_unit_definition',
-    'manage_unit_template',
-    'manage_unit_category',
-    'manage_unit_library_import',
-    'update_display_settings',
-    'update_intelligence',
-    'update_environment',
-    'manage_battlefield_settings',
-    'send_live_session_action',
-    'duplicate_phase_items',
-    'undo_last_mcp_edit',
-    'update_phase',
-    'add_units',
-    'add_arrows',
-    'add_zones',
-    'add_building_classifications',
-    'add_decision_points',
-    'add_injects',
-    'add_mission_binder_documents',
-    'set_phase_environment',
-    'set_phase_notes_roe',
-    'set_camera',
-    'create_route_plan',
-    'manage_scenario_objectives',
-    'record_multiple_choice_answer',
-    'add_annotations',
-    'add_rulers',
-    'add_drawings',
-    'add_map_images',
-    'update_map_item',
-    'delete_phase_items',
-    'reorder_phase_item',
-    'manage_layer',
-    'upsert_poll',
-    'delete_poll',
-    'manage_team',
-    'update_viewer_permissions',
-    'update_ai_control_settings',
-    'update_scenario_timeline',
-]);
 
 const stringEnumSchema = <T extends readonly string[]>(values: T): JsonSchema => ({
     type: 'string',
@@ -487,25 +358,25 @@ const scenarioEditCommandSchema: z.ZodType<ScenarioEditCommand> = z.lazy(() => z
     }).strict(),
 ])) as z.ZodType<ScenarioEditCommand>;
 
-const readCloudSaveSchema = slotTargetBaseSchema.extend({
+const readScenarioSchema = slotTargetBaseSchema.extend({
     includeSummary: z.boolean().optional(),
 }).refine((value) => Boolean(value.slotId || value.slotName), {
     message: 'slotId or slotName is required.',
 });
 
-const createCloudSaveSchema = z.object({
+const createScenarioSchema = z.object({
     slotName: z.string().min(1).max(48),
     scenarioName: z.string().min(1).max(160).optional(),
     payload: z.record(z.string(), z.unknown()).optional(),
 });
 
-const renameCloudSaveSchema = z.object({
+const renameScenarioSchema = z.object({
     slotId: z.uuid(),
     slotName: z.string().min(1).max(48),
     expectedUpdatedAt: z.string().min(1).optional(),
 });
 
-const deleteCloudSaveSchema = z.object({
+const deleteScenarioSchema = z.object({
     slotId: z.uuid(),
     expectedUpdatedAt: z.string().min(1).optional(),
 });
@@ -978,96 +849,6 @@ const searchScenarioSchema = readPhaseBaseSchema.omit({
     message: 'slotId or slotName is required.',
 });
 
-const liveSessionActionBaseSchema = z.object({
-    id: z.string().min(1).max(120).optional(),
-    summary: z.string().max(500).optional(),
-    phaseId: z.string().min(1).max(120).optional(),
-});
-
-const liveSessionActionSchema = z.discriminatedUnion('type', [
-    liveSessionActionBaseSchema.extend({
-        type: z.literal('SET_CAMERA'),
-        payload: positionSchema.extend({
-            zoom: z.number().finite().min(1).max(22).optional(),
-            bearing: z.number().finite().min(-360).max(360).optional(),
-            pitch: z.number().finite().min(0).max(85).optional(),
-        }).strict(),
-    }).strict(),
-    liveSessionActionBaseSchema.extend({
-        type: z.literal('SET_DISPLAY_SETTINGS'),
-        payload: z.object({
-            settings: displaySettingsPatchSchema.optional(),
-            viewSettings: viewSettingsPatchSchema.optional(),
-        }).strict().refine((value) => Boolean(value.settings || value.viewSettings), {
-            message: 'SET_DISPLAY_SETTINGS payload requires settings or viewSettings.',
-        }),
-    }).strict(),
-    liveSessionActionBaseSchema.extend({
-        type: z.literal('SELECT_ITEM'),
-        payload: z.object({
-            itemType: scenarioMapItemTypeSchema,
-            id: z.string().min(1).max(200).optional(),
-            ids: z.array(z.string().min(1).max(200)).min(1).max(200).optional(),
-        }).strict().refine((value) => Boolean(value.id || value.ids?.length), {
-            message: 'SELECT_ITEM payload requires id or ids.',
-        }),
-    }).strict(),
-    liveSessionActionBaseSchema.extend({
-        type: z.literal('SET_TOOL_MODE'),
-        payload: z.object({
-            toolMode: z.enum(TOOL_MODE_VALUES).optional(),
-            mode: z.enum(TOOL_MODE_VALUES).optional(),
-        }).strict().refine((value) => Boolean(value.toolMode || value.mode), {
-            message: 'SET_TOOL_MODE payload requires toolMode or mode.',
-        }),
-    }).strict(),
-    liveSessionActionBaseSchema.extend({
-        type: z.literal('SET_PANEL_VISIBILITY'),
-        payload: z.object({
-            leftOpen: z.boolean().optional(),
-            rightOpen: z.boolean().optional(),
-            bottomOpen: z.boolean().optional(),
-        }).strict().default({}),
-    }).strict(),
-    liveSessionActionBaseSchema.extend({
-        type: z.literal('SET_ADVISOR'),
-        payload: z.object({
-            open: z.boolean().optional(),
-        }).strict().default({}),
-    }).strict(),
-    liveSessionActionBaseSchema.extend({
-        type: z.literal('SET_PHASE'),
-        payload: z.object({
-            phaseId: z.string().min(1).max(120).optional(),
-            phaseIndex: z.number().int().min(0).optional(),
-        }).strict().refine((value) => Boolean(value.phaseId || value.phaseIndex !== undefined), {
-            message: 'SET_PHASE payload requires phaseId or phaseIndex.',
-        }),
-    }).strict(),
-    liveSessionActionBaseSchema.extend({
-        type: z.literal('SET_PRESENTATION_MODE'),
-        payload: z.object({
-            mode: z.union([z.literal('configuring'), z.literal('live'), z.literal('off'), z.null()]),
-        }).strict(),
-    }).strict(),
-    liveSessionActionBaseSchema.extend({
-        type: z.literal('START_POLL'),
-        payload: z.object({
-            pollId: z.string().min(1).max(160),
-        }).strict(),
-    }).strict(),
-    liveSessionActionBaseSchema.extend({
-        type: z.literal('CLOSE_POLL'),
-        payload: z.object({}).strict().default({}),
-    }).strict(),
-]);
-
-const sendLiveSessionActionSchema = slotTargetBaseSchema.extend({
-    action: liveSessionActionSchema,
-}).refine((value) => Boolean(value.slotId || value.slotName), {
-    message: 'slotId or slotName is required.',
-});
-
 const phaseUnitSchema = deployUnitSchema.omit({
     slotId: true,
     slotName: true,
@@ -1506,23 +1287,6 @@ const updateViewerPermissionsSchema = guardedSlotTargetBaseSchema.extend({
     message: 'slotId or slotName is required.',
 });
 
-const updateAiControlSettingsSchema = guardedSlotTargetBaseSchema.extend({
-    permissionMode: z.enum(AI_PERMISSION_MODE_VALUES).optional(),
-    teacherPersona: z.enum(AI_TEACHER_PERSONA_VALUES).optional(),
-    learnerAccessMode: z.enum(LEARNER_AI_ACCESS_VALUES).optional(),
-    showLearnerActivityLog: z.boolean().optional(),
-    dryRun: z.boolean().optional(),
-}).refine((value) => Boolean(value.slotId || value.slotName), {
-    message: 'slotId or slotName is required.',
-}).refine((value) => (
-    value.permissionMode !== undefined
-    || value.teacherPersona !== undefined
-    || value.learnerAccessMode !== undefined
-    || value.showLearnerActivityLog !== undefined
-), {
-    message: 'At least one AI control setting is required.',
-});
-
 const presenterViewSettingsPatchSchema = z.object({
     showToolbar: z.boolean().optional(),
     showTimeline: z.boolean().optional(),
@@ -1549,11 +1313,9 @@ const viewerPermissionsPatchSchema = z.object({
 
 const managePresenterSessionSchema = guardedSlotTargetBaseSchema.extend({
     action: z.enum(PRESENTER_SESSION_ACTION_VALUES),
-    mode: z.union([z.literal('configuring'), z.literal('live'), z.literal('off'), z.null()]).optional(),
     viewSettings: presenterViewSettingsPatchSchema.optional(),
     viewerPermissions: viewerPermissionsPatchSchema.optional(),
     pollId: z.string().min(1).max(160).optional(),
-    broadcast: z.boolean().default(true),
     dryRun: z.boolean().optional(),
 }).refine((value) => Boolean(value.slotId || value.slotName), {
     message: 'slotId or slotName is required.',
@@ -1589,7 +1351,7 @@ const updateScenarioTimelineSchema = guardedSlotTargetBaseSchema.extend({
     message: 'timeline or resetToDefault is required.',
 });
 
-const exportCloudSaveSchema = slotTargetBaseSchema.extend({
+const exportScenarioSchema = slotTargetBaseSchema.extend({
     options: z.object({
         includeMapState: z.boolean().optional(),
         includeTrainingContext: z.boolean().optional(),
@@ -1677,10 +1439,6 @@ const fetchSchema = z.object({
     id: z.string().min(1).max(300),
 });
 
-const openInAppDeeplinkSchema = readPhaseBaseSchema.refine((value) => Boolean(value.slotId || value.slotName), {
-    message: 'slotId or slotName is required.',
-});
-
 const scenarioDiffSchema = slotTargetBaseSchema.extend({
     fromPhaseId: z.string().min(1).max(120).optional(),
     fromPhaseIndex: z.number().int().min(0).optional(),
@@ -1708,8 +1466,8 @@ const undoLastMcpEditSchema = guardedSlotTargetBaseSchema.extend({
 });
 
 const baseSlotProperties = {
-    slotId: { type: 'string', description: 'Cloud save slot UUID. Use either slotId or slotName.' },
-    slotName: { type: 'string', description: 'Cloud save slot name. Use either slotId or slotName.' },
+    slotId: { type: 'string', description: 'Scenario id. Use either slotId or slotName.' },
+    slotName: { type: 'string', description: 'Scenario name. Use either slotId or slotName.' },
 };
 
 const guardedProperties = {
@@ -1897,7 +1655,7 @@ function listOf(item: z.ZodType): JsonSchema {
 export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
     {
         name: 'search',
-        description: 'Search the user-owned cloud saves, phase names, notes, ROE, and map item labels. OpenAI-compatible search.',
+        description: 'Search the saved scenarios, phase names, notes, ROE, and map item labels. OpenAI-compatible search.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -1909,7 +1667,7 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
     },
     {
         name: 'fetch',
-        description: 'Fetch a result returned by search, or a direct ihl://cloud-saves resource URI. OpenAI-compatible fetch.',
+        description: 'Fetch a result returned by search, or a direct ihl://scenarios resource URI. OpenAI-compatible fetch.',
         inputSchema: {
             type: 'object',
             properties: { id: { type: 'string' } },
@@ -1917,13 +1675,13 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
         },
     },
     {
-        name: 'list_cloud_saves',
-        description: 'List cloud save slots owned by the authenticated user.',
+        name: 'list_scenarios',
+        description: 'List the saved scenarios.',
         inputSchema: { type: 'object', properties: {} },
     },
     {
-        name: 'read_cloud_save',
-        description: 'Read a full cloud save scenario JSON payload, including phases, map items, ROE, notes, mission binder metadata, and MCP edit log.',
+        name: 'read_scenario',
+        description: 'Read a full scenario as JSON, including phases, map items, ROE, notes, mission binder metadata, and MCP edit log.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -1933,8 +1691,8 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
         },
     },
     {
-        name: 'create_cloud_save',
-        description: 'Create a new user-owned cloud save. Requires cloud:create scope.',
+        name: 'create_scenario',
+        description: 'Create a new scenario.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -1946,8 +1704,8 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
         },
     },
     {
-        name: 'rename_cloud_save',
-        description: 'Rename a user-owned cloud save. Requires cloud:rename scope.',
+        name: 'rename_scenario',
+        description: 'Rename a scenario.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -1959,8 +1717,8 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
         },
     },
     {
-        name: 'delete_cloud_save',
-        description: 'Delete a user-owned cloud save with optional updatedAt conflict protection. Requires cloud:delete scope.',
+        name: 'delete_scenario',
+        description: 'Delete a scenario and its file, with optional updatedAt conflict protection.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -1972,12 +1730,12 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
     },
     {
         name: 'get_scenario_summary',
-        description: 'Return a compact summary of a cloud scenario for planning larger edits.',
+        description: 'Return a compact summary of a scenario for planning larger edits.',
         inputSchema: { type: 'object', properties: baseSlotProperties },
     },
     {
         name: 'apply_scenario_commands',
-        description: 'Apply a validated batch of raw ScenarioEditCommand objects to one phase. Requires scenario:write scope.',
+        description: 'Apply a validated batch of raw ScenarioEditCommand objects to one phase.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -1990,7 +1748,7 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
     },
     {
         name: 'deploy_unit',
-        description: 'Place a unit on one cloud-save phase.',
+        description: 'Place a unit on one phase.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -2196,7 +1954,7 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
     },
     {
         name: 'export_geojson_layer',
-        description: 'Export a phase, layer, item types, or selected item ids as a GeoJSON FeatureCollection without mutating the cloud save.',
+        description: 'Export a phase, layer, item types, or selected item ids as a GeoJSON FeatureCollection without changing the scenario.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -2238,7 +1996,7 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
     },
     {
         name: 'generate_complex_scenario',
-        description: 'Replace the cloud scenario with a full multi-phase scenario. Prefer a compact teaching model with 3-5 phases, one IHL friction point per phase, and optional qualityModel map constraints for AO/land/water plausibility.',
+        description: 'Replace the scenario with a full multi-phase scenario. Prefer a compact teaching model with 3-5 phases, one IHL friction point per phase, and optional qualityModel map constraints for AO/land/water plausibility.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -2375,7 +2133,7 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
     },
     {
         name: 'read_display_settings',
-        description: 'Read persisted display, map style, mapboard, terrain/building, grid, and panel visibility settings for a cloud save.',
+        description: 'Read persisted display, map style, mapboard, terrain/building, grid, and panel visibility settings for a scenario.',
         inputSchema: { type: 'object', properties: baseSlotProperties },
     },
     {
@@ -2463,39 +2221,7 @@ MCP_TOOL_DEFINITIONS.push(
     },
     {
         name: 'read_phase',
-        description: 'Read one phase from a cloud save, including full phase state.',
-        inputSchema: { type: 'object', properties: phaseTargetProperties },
-    },
-    {
-        name: 'get_live_session_capabilities',
-        description: 'Describe live browser/session control actions that can be broadcast to an open app for the same cloud save.',
-        inputSchema: { type: 'object', properties: {} },
-    },
-    {
-        name: 'send_live_session_action',
-        description: 'Broadcast a live browser/session action to an open app, such as camera, selection, active panel, advisor, presenter mode, phase, or poll control.',
-        inputSchema: {
-            type: 'object',
-            properties: {
-                ...baseSlotProperties,
-                action: {
-                    type: 'object',
-                    properties: {
-                        id: { type: 'string' },
-                        type: stringEnumSchema(LIVE_SESSION_ACTION_VALUES),
-                        summary: { type: 'string' },
-                        phaseId: { type: 'string' },
-                        payload: { type: 'object' },
-                    },
-                    required: ['type'],
-                },
-            },
-            required: ['action'],
-        },
-    },
-    {
-        name: 'open_in_app_deeplink',
-        description: 'Return an app URL and identifiers for opening the same cloud save and phase in the browser UI.',
+        description: 'Read one phase from a scenario, including full phase state.',
         inputSchema: { type: 'object', properties: phaseTargetProperties },
     },
     {
@@ -2950,7 +2676,7 @@ MCP_TOOL_DEFINITIONS.push(
     },
     {
         name: 'read_presenter_settings',
-        description: 'Read persisted presenter settings, AI control settings, teams, polls, viewer permissions, chat, cursor, and location settings for a cloud save.',
+        description: 'Read persisted presenter settings, teams, polls, viewer permissions, chat, cursor, and location settings for a scenario.',
         inputSchema: { type: 'object', properties: baseSlotProperties },
     },
     {
@@ -2999,17 +2725,15 @@ MCP_TOOL_DEFINITIONS.push(
     },
     {
         name: 'manage_presenter_session',
-        description: 'Start, stop, or configure presenter mode, audience view settings, viewer permissions, and active polls, with optional live broadcast to an open browser session.',
+        description: 'Set what the scenario brings to presenter mode: what the audience sees, what viewers may do, and which poll is open.',
         inputSchema: {
             type: 'object',
             properties: {
                 ...guardedProperties,
                 action: stringEnumSchema(PRESENTER_SESSION_ACTION_VALUES),
-                mode: { type: 'string' },
                 viewSettings: { type: 'object' },
                 viewerPermissions: { type: 'object' },
                 pollId: { type: 'string' },
-                broadcast: { type: 'boolean' },
                 dryRun: { type: 'boolean' },
             },
             required: ['action'],
@@ -3026,21 +2750,6 @@ MCP_TOOL_DEFINITIONS.push(
                 dryRun: { type: 'boolean' },
             },
             required: ['permissions'],
-        },
-    },
-    {
-        name: 'update_ai_control_settings',
-        description: 'Patch persisted MCP/AI control settings for permission mode, teacher persona, learner access, and learner activity log visibility. Supports dryRun for preview.',
-        inputSchema: {
-            type: 'object',
-            properties: {
-                ...guardedProperties,
-                permissionMode: stringEnumSchema(AI_PERMISSION_MODE_VALUES),
-                teacherPersona: stringEnumSchema(AI_TEACHER_PERSONA_VALUES),
-                learnerAccessMode: stringEnumSchema(LEARNER_AI_ACCESS_VALUES),
-                showLearnerActivityLog: { type: 'boolean' },
-                dryRun: { type: 'boolean' },
-            },
         },
     },
     {
@@ -3061,7 +2770,7 @@ MCP_TOOL_DEFINITIONS.push(
     },
     {
         name: 'read_scenario_timeline',
-        description: 'Read the persisted scenario timeline and clock/event settings for a cloud save.',
+        description: 'Read the saved timeline and clock/event settings of a scenario.',
         inputSchema: { type: 'object', properties: baseSlotProperties },
     },
     {
@@ -3078,8 +2787,8 @@ MCP_TOOL_DEFINITIONS.push(
         },
     },
     {
-        name: 'export_cloud_save',
-        description: 'Return a scenario export payload using the same selective export options as the app UI. Does not mutate the cloud save.',
+        name: 'export_scenario',
+        description: 'Return a scenario export payload using the same selective export options as the app UI. Does not change the scenario.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -3127,7 +2836,7 @@ MCP_TOOL_DEFINITIONS.push(
     },
     {
         name: 'list_mcp_edits',
-        description: 'Read recent persisted MCP edit log entries from a cloud save.',
+        description: 'Read recent persisted MCP edit log entries from a scenario.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -3212,21 +2921,6 @@ MCP_TOOL_DEFINITIONS.push(
     },
 );
 
-function getToolScopeRequirements(toolName: string): readonly McpScope[] {
-    return TOOL_SCOPE_REQUIREMENTS[toolName] ?? (SCENARIO_WRITE_TOOL_NAMES.has(toolName) ? WRITE_SCOPES : []);
-}
-
-export function filterMcpToolsForScopes(
-    tools: readonly McpToolDefinition[],
-    scopes: readonly McpScope[],
-): McpToolDefinition[] {
-    const allowedScopes = new Set(scopes);
-    return tools.filter((tool) => getToolScopeRequirements(tool.name).every((scope) => allowedScopes.has(scope)));
-}
-
-/** Tools that act on an app window that is open right now, which needs the hosted service. */
-const LIVE_APP_TOOLS = new Set(['get_live_session_capabilities', 'send_live_session_action', 'open_in_app_deeplink']);
-
 /**
  * Earlier tools that another tool fully covers. Agents choose better from a
  * shorter list, so these are no longer listed, but calls to them still work.
@@ -3249,10 +2943,8 @@ export const SUPERSEDED_TOOLS: Record<string, string> = {
     record_open_answer: 'score_or_debrief_answer',
 };
 
-export function listMcpTools(context: McpToolContext): McpToolDefinition[] {
-    const tools = filterMcpToolsForScopes(MCP_TOOL_DEFINITIONS, context.session.scopes)
-        .filter((tool) => !(tool.name in SUPERSEDED_TOOLS));
-    return context.supabase ? tools : tools.filter((tool) => !LIVE_APP_TOOLS.has(tool.name));
+export function listMcpTools(): McpToolDefinition[] {
+    return MCP_TOOL_DEFINITIONS.filter((tool) => !(tool.name in SUPERSEDED_TOOLS));
 }
 
 /** Tells the agent which argument is wrong instead of handing it a schema dump. */
@@ -3267,9 +2959,6 @@ function describeToolError(name: string, error: unknown): string {
 
 export async function callMcpTool(context: McpToolContext, name: string, rawArgs: unknown): Promise<McpToolResult> {
     try {
-        if (!context.supabase && LIVE_APP_TOOLS.has(name)) {
-            throw new Error(`${name} needs the hosted service. Locally, open the scenario file in the app with File > Import.`);
-        }
         const definition = MCP_TOOL_DEFINITIONS.find((tool) => tool.name === name);
         const unknownFields = findUnknownFields(definition?.inputSchema, rawArgs);
         if (unknownFields.length) {
@@ -3291,17 +2980,15 @@ async function dispatchTool(
 ): Promise<McpToolResult> {
     switch (name) {
         case 'search':
-            return searchCloudSaves(context, searchSchema.parse(rawArgs ?? {}));
+            return searchScenarios(context, searchSchema.parse(rawArgs ?? {}));
         case 'fetch':
             return fetchResource(context, fetchSchema.parse(rawArgs ?? {}));
-        case 'list_cloud_saves':
-            requireScopes(context.session, ['scenario:read']);
-            return jsonResult({ cloudSaves: await context.repository.listSlots(context.session.userId) });
-        case 'read_cloud_save': {
-            requireScopes(context.session, ['scenario:read']);
-            const args = readCloudSaveSchema.parse(rawArgs ?? {});
-            const slot = await context.repository.resolveSlot(context.session.userId, args);
-            const file = withoutUndoData(parseCloudScenarioPayload(slot.payload));
+        case 'list_scenarios':
+            return jsonResult({ scenarios: await context.store.list() });
+        case 'read_scenario': {
+            const args = readScenarioSchema.parse(rawArgs ?? {});
+            const slot = await context.store.find(args);
+            const file = withoutUndoData(parseScenarioPayload(slot.payload));
             return jsonResult({
                 slot: summarizeSlot(slot),
                 scenario: args.includeSummary === false ? file : {
@@ -3310,34 +2997,27 @@ async function dispatchTool(
                 },
             });
         }
-        case 'create_cloud_save':
-            return createCloudSave(context, createCloudSaveSchema.parse(rawArgs ?? {}));
-        case 'rename_cloud_save':
-            return renameCloudSave(context, renameCloudSaveSchema.parse(rawArgs ?? {}));
-        case 'delete_cloud_save':
-            return deleteCloudSave(context, deleteCloudSaveSchema.parse(rawArgs ?? {}));
+        case 'create_scenario':
+            return createScenario(context, createScenarioSchema.parse(rawArgs ?? {}));
+        case 'rename_scenario':
+            return renameScenario(context, renameScenarioSchema.parse(rawArgs ?? {}));
+        case 'delete_scenario':
+            return deleteScenario(context, deleteScenarioSchema.parse(rawArgs ?? {}));
         case 'get_scenario_summary': {
-            requireScopes(context.session, ['scenario:read']);
             const args = slotTargetSchema.parse(rawArgs ?? {});
-            const slot = await context.repository.resolveSlot(context.session.userId, args);
-            return jsonResult({ slot: summarizeSlot(slot), summary: summarizeScenario(parseCloudScenarioPayload(slot.payload)) });
+            const slot = await context.store.find(args);
+            return jsonResult({ slot: summarizeSlot(slot), summary: summarizeScenario(parseScenarioPayload(slot.payload)) });
         }
         case 'read_display_settings':
             return readDisplaySettings(context, readDisplaySettingsSchema.parse(rawArgs ?? {}));
         case 'update_display_settings':
             return updateDisplaySettings(context, updateDisplaySettingsSchema.parse(rawArgs ?? {}));
         case 'get_schema_capabilities':
-            return getSchemaCapabilities(context);
+            return getSchemaCapabilities();
         case 'validate_scenario_payload':
             return validateScenarioPayload(validateScenarioPayloadSchema.parse(rawArgs ?? {}));
         case 'read_phase':
             return readPhase(context, readPhaseSchema.parse(rawArgs ?? {}));
-        case 'get_live_session_capabilities':
-            return getLiveSessionCapabilities();
-        case 'send_live_session_action':
-            return sendLiveSessionAction(context, sendLiveSessionActionSchema.parse(rawArgs ?? {}));
-        case 'open_in_app_deeplink':
-            return openInAppDeeplink(context, openInAppDeeplinkSchema.parse(rawArgs ?? {}));
         case 'scenario_diff':
             return scenarioDiff(context, scenarioDiffSchema.parse(rawArgs ?? {}));
         case 'duplicate_phase_items':
@@ -3449,16 +3129,14 @@ async function dispatchTool(
             return managePresenterSession(context, managePresenterSessionSchema.parse(rawArgs ?? {}));
         case 'update_viewer_permissions':
             return updateViewerPermissions(context, updateViewerPermissionsSchema.parse(rawArgs ?? {}));
-        case 'update_ai_control_settings':
-            return updateAiControlSettings(context, updateAiControlSettingsSchema.parse(rawArgs ?? {}));
         case 'create_poll_or_quiz_from_objectives':
             return createPollOrQuizFromObjectives(context, createPollOrQuizFromObjectivesSchema.parse(rawArgs ?? {}));
         case 'read_scenario_timeline':
             return readScenarioTimeline(context, readScenarioTimelineSchema.parse(rawArgs ?? {}));
         case 'update_scenario_timeline':
             return updateScenarioTimeline(context, updateScenarioTimelineSchema.parse(rawArgs ?? {}));
-        case 'export_cloud_save':
-            return exportCloudSave(context, exportCloudSaveSchema.parse(rawArgs ?? {}));
+        case 'export_scenario':
+            return exportScenario(context, exportScenarioSchema.parse(rawArgs ?? {}));
         case 'create_after_action_review':
             return createAfterActionReview(context, createAfterActionReviewSchema.parse(rawArgs ?? {}));
         case 'scenario_consistency_check':
@@ -3502,13 +3180,12 @@ async function dispatchTool(
     }
 }
 
-async function createCloudSave(
+async function createScenario(
     context: McpToolContext,
-    args: z.infer<typeof createCloudSaveSchema>,
+    args: z.infer<typeof createScenarioSchema>,
 ): Promise<McpToolResult> {
-    requireScopes(context.session, ['cloud:create']);
     const payload = args.payload
-        ? parseCloudScenarioPayload(args.payload)
+        ? parseScenarioPayload(args.payload)
         : createCurrentScenarioFile({
             scenarioName: args.scenarioName ?? args.slotName,
             timestamp: new Date().toISOString(),
@@ -3517,40 +3194,23 @@ async function createCloudSave(
             unitDefinitions: DEFAULT_UNIT_DEFINITIONS,
             scenarioTimeline: createDefaultScenarioTimeline(),
         });
-    const slot = await context.repository.createSlot(context.session.userId, args.slotName, payload as unknown as Record<string, unknown>);
-    await publishCloudSlotUpdated(context, {
-        slotId: slot.id,
-        updatedAt: slot.updatedAt,
-        toolName: 'create_cloud_save',
-    });
+    const slot = await context.store.create(args.slotName, payload as unknown as Record<string, unknown>);
     return jsonResult({ slot, phases: summarizeScenario(payload).phases });
 }
 
-async function renameCloudSave(
+async function renameScenario(
     context: McpToolContext,
-    args: z.infer<typeof renameCloudSaveSchema>,
+    args: z.infer<typeof renameScenarioSchema>,
 ): Promise<McpToolResult> {
-    requireScopes(context.session, ['cloud:rename']);
-    const slot = await context.repository.renameSlot(context.session.userId, args.slotId, args.slotName, args.expectedUpdatedAt);
-    await publishCloudSlotUpdated(context, {
-        slotId: slot.id,
-        updatedAt: slot.updatedAt,
-        toolName: 'rename_cloud_save',
-    });
+    const slot = await context.store.rename(args.slotId, args.slotName, args.expectedUpdatedAt);
     return jsonResult({ slot });
 }
 
-async function deleteCloudSave(
+async function deleteScenario(
     context: McpToolContext,
-    args: z.infer<typeof deleteCloudSaveSchema>,
+    args: z.infer<typeof deleteScenarioSchema>,
 ): Promise<McpToolResult> {
-    requireScopes(context.session, ['cloud:delete']);
-    const slot = await context.repository.deleteSlot(context.session.userId, args.slotId, args.expectedUpdatedAt);
-    await publishCloudSlotUpdated(context, {
-        slotId: slot.id,
-        updatedAt: slot.updatedAt,
-        toolName: 'delete_cloud_save',
-    });
+    const slot = await context.store.delete(args.slotId, args.expectedUpdatedAt);
     return jsonResult({ deleted: true, slot });
 }
 
@@ -3558,9 +3218,8 @@ async function loadReadableScenario(
     context: McpToolContext,
     args: z.infer<typeof readPhaseSchema>,
 ): Promise<WritableScenario> {
-    requireScopes(context.session, ['scenario:read']);
-    const slot = await context.repository.resolveSlot(context.session.userId, args);
-    const file = parseCloudScenarioPayload(slot.payload) as MutableScenarioFile;
+    const slot = await context.store.find(args);
+    const file = parseScenarioPayload(slot.payload) as MutableScenarioFile;
     const phaseIndex = resolvePhaseIndex(file, args as PhaseTarget);
     const phase = file.slides[phaseIndex];
     if (!phase) throw new Error('Target phase not found.');
@@ -3571,12 +3230,11 @@ async function loadWritableScenario(
     context: McpToolContext,
     args: PhaseTarget | GuardedSlotTarget,
 ): Promise<WritableScenario> {
-    requireScopes(context.session, ['scenario:write']);
-    const slot = await context.repository.resolveSlot(context.session.userId, args);
+    const slot = await context.store.find(args);
     if (args.expectedUpdatedAt && args.expectedUpdatedAt !== slot.updatedAt) {
-        throw new CloudConflictError('Cloud save was changed by another client. Refresh the slot and retry with the latest updatedAt value.');
+        throw new ScenarioConflictError('The scenario was changed by something else. Read it again and retry with the latest updatedAt value.');
     }
-    const file = parseCloudScenarioPayload(slot.payload) as MutableScenarioFile;
+    const file = parseScenarioPayload(slot.payload) as MutableScenarioFile;
     const hasPhaseArgs = 'phaseId' in args || 'phaseIndex' in args;
     const phaseIndex = hasPhaseArgs
         ? resolvePhaseIndex(file, args as PhaseTarget)
@@ -3593,14 +3251,15 @@ async function saveWritableScenario(input: {
     summary: string;
     commandIds?: string[];
     undoCommands?: ScenarioEditCommand[];
-}): Promise<Awaited<ReturnType<SaveRepository['updateSlotGuarded']>>> {
+}): Promise<ScenarioSummary> {
     const now = new Date().toISOString();
     const entry: McpEditLogEntry = {
         id: randomUUID(),
         timestamp: now,
-        clientId: input.context.session.clientId,
-        clientName: input.context.session.clientName,
-        userId: input.context.session.userId,
+        clientId: 'local',
+        clientName: input.context.clientName,
+        // Files made before 1.0 name an account here, and the format still requires it.
+        userId: 'local',
         toolName: input.toolName,
         slotId: input.writable.slot.id,
         slotName: input.writable.slot.slotName,
@@ -3613,9 +3272,9 @@ async function saveWritableScenario(input: {
         summary: input.summary,
     };
     if (input.toolName !== UNDO_TOOL_NAME) {
-        const before = parseCloudScenarioPayload(input.writable.slot.payload) as MutableScenarioFile;
+        const before = parseScenarioPayload(input.writable.slot.payload) as MutableScenarioFile;
         // Reading the file back gives it the form it will have when it is time to undo.
-        const after = parseCloudScenarioPayload(JSON.parse(JSON.stringify(input.writable.file))) as MutableScenarioFile;
+        const after = parseScenarioPayload(JSON.parse(JSON.stringify(input.writable.file))) as MutableScenarioFile;
         entry.undoState = createUndoState(before, after);
     }
     input.writable.file.mcpEditLog = trimUndoStates([
@@ -3624,23 +3283,17 @@ async function saveWritableScenario(input: {
     ].slice(0, MAX_MCP_EDIT_LOG_ENTRIES));
     input.writable.file.timestamp = now;
 
-    const result = await input.context.repository.updateSlotGuarded({
-        ownerId: input.context.session.userId,
+    const result = await input.context.store.update({
         slotId: input.writable.slot.id,
         payload: input.writable.file as unknown as Record<string, unknown>,
         expectedUpdatedAt: input.writable.slot.updatedAt,
         updatedAt: now,
     });
 
-    await publishCloudSlotUpdated(input.context, {
-        slotId: result.id,
-        updatedAt: result.updatedAt,
-        toolName: input.toolName,
-    });
     return result;
 }
 
-function getSchemaCapabilities(context: McpToolContext): McpToolResult {
+function getSchemaCapabilities(): McpToolResult {
     return jsonResult({
         modes: {
             CHAT: {
@@ -3667,10 +3320,10 @@ function getSchemaCapabilities(context: McpToolContext): McpToolResult {
                 guidance: 'Use validate_scenario_payload before writing large payloads. Use scenario_quality_check after large edits. Use dryRun true when previewing replacement scenarios.',
             },
             writes: 'Conflict-safe writes accept expectedUpdatedAt. Batch writes support dryRun where the tool description says so.',
-            slotNaming: 'Slot name and scenario title are separate. Use rename_cloud_save only when the slot label should change.',
+            slotNaming: 'Slot name and scenario title are separate. Use rename_scenario only when the slot label should change.',
         },
         readTools: [
-            'read_cloud_save',
+            'read_scenario',
             'read_phase',
             'read_phase_items',
             'search_scenario',
@@ -3687,15 +3340,9 @@ function getSchemaCapabilities(context: McpToolContext): McpToolResult {
             'scenario_quality_check',
             'read_presenter_settings',
             'read_scenario_timeline',
-            'export_cloud_save',
+            'export_scenario',
             'list_mcp_edits',
         ],
-        liveSessionTools: context.supabase ? ['get_live_session_capabilities', 'send_live_session_action'] : [],
-        aiControl: {
-            permissionModes: AI_PERMISSION_MODE_VALUES,
-            teacherPersonas: AI_TEACHER_PERSONA_VALUES,
-            learnerAccessModes: LEARNER_AI_ACCESS_VALUES,
-        },
         routing: {
             pathModes: ARROW_PATH_MODE_VALUES,
             snapModes: ROUTE_SNAP_MODE_VALUES,
@@ -3704,7 +3351,7 @@ function getSchemaCapabilities(context: McpToolContext): McpToolResult {
             guidance: 'Use type MOVEMENT with pathMode ROUTED for editable route trails. routeSnapMode ROAD uses OSM road snapping where available; FREE uses direct/off-road waypoints.',
         },
         createTools: [
-            'create_cloud_save',
+            'create_scenario',
             'generate_complex_scenario',
             'update_phase',
             'add_units',
@@ -3742,7 +3389,6 @@ function getSchemaCapabilities(context: McpToolContext): McpToolResult {
             'update_display_settings',
             'manage_battlefield_settings',
             'update_viewer_permissions',
-            'update_ai_control_settings',
             'update_scenario_timeline',
         ],
         learnTools: [
@@ -3760,9 +3406,8 @@ async function readDisplaySettings(
     context: McpToolContext,
     args: z.infer<typeof readDisplaySettingsSchema>,
 ): Promise<McpToolResult> {
-    requireScopes(context.session, ['scenario:read']);
-    const slot = await context.repository.resolveSlot(context.session.userId, args);
-    const file = parseCloudScenarioPayload(slot.payload);
+    const slot = await context.store.find(args);
+    const file = parseScenarioPayload(slot.payload);
     return jsonResult({
         slot: summarizeSlot(slot),
         settings: deserializeSettings(file.settings ?? DEFAULT_DISPLAY_SETTINGS),
@@ -3814,65 +3459,6 @@ async function updateDisplaySettings(
         summary: 'Updated display, map style, and mapboard settings.',
     });
     return jsonResult({ slot, ...after });
-}
-
-function getLiveSessionCapabilities(): McpToolResult {
-    return jsonResult({
-        actions: {
-            SET_CAMERA: { payload: { lat: 'number', lng: 'number', zoom: 'number optional', bearing: 'number optional', pitch: 'number optional' } },
-            SET_DISPLAY_SETTINGS: {
-                payload: {
-                    settings: 'object optional: mapTheme, mapEngine, mapTerrainEnabled, mapBuildingsEnabled, mapGlobeEnabled, mapSkyEnabled, mapMaritimeZones, grid, symbol, color, and UI fields',
-                    viewSettings: 'object optional: leftPanelOpen, rightPanelOpen, bottomPanelOpen',
-                },
-            },
-            SELECT_ITEM: { payload: { itemType: 'UNIT | ARROW | RULER | IMAGE | ZONE | BUILDING | DRAWING | ANNOTATION', id: 'string optional', ids: 'string[] optional' } },
-            SET_TOOL_MODE: { payload: { toolMode: TOOL_MODE_VALUES.join(' | ') } },
-            SET_PANEL_VISIBILITY: { payload: { leftOpen: 'boolean optional', rightOpen: 'boolean optional', bottomOpen: 'boolean optional' } },
-            SET_ADVISOR: { payload: { open: 'boolean optional' } },
-            SET_PHASE: { payload: { phaseId: 'string optional', phaseIndex: 'number optional' } },
-            SET_PRESENTATION_MODE: { payload: { mode: 'configuring | live | off' } },
-            START_POLL: { payload: { pollId: 'string' } },
-            CLOSE_POLL: { payload: {} },
-        } satisfies Record<AILiveSessionActionType, unknown>,
-        permissionModes: AI_PERMISSION_MODE_VALUES,
-        teacherPersonas: AI_TEACHER_PERSONA_VALUES,
-        learnerAccessModes: LEARNER_AI_ACCESS_VALUES,
-        delivery: {
-            channel: 'mcp-cloud:{userId}:{slotId}',
-            event: 'live_session_action',
-            requiresOpenBrowserOnSameCloudSlot: true,
-        },
-    });
-}
-
-async function sendLiveSessionAction(
-    context: McpToolContext,
-    args: z.infer<typeof sendLiveSessionActionSchema>,
-): Promise<McpToolResult> {
-    requireScopes(context.session, ['scenario:write']);
-    const slot = await context.repository.resolveSlot(context.session.userId, args);
-    const action: AILiveSessionAction = {
-        id: args.action.id ?? randomUUID(),
-        type: args.action.type,
-        summary: args.action.summary,
-        requestedAt: new Date().toISOString(),
-        slotId: slot.id,
-        slotName: slot.slotName,
-        phaseId: args.action.phaseId,
-        clientId: context.session.clientId,
-        clientName: context.session.clientName,
-        requestId: context.requestId,
-        payload: args.action.payload ?? {},
-    };
-    if (!await publishLiveSessionAction(context, { slotId: slot.id, action })) {
-        throw new Error('The action could not be sent to the app. Try again shortly.');
-    }
-    return jsonResult({
-        delivered: true,
-        slot: summarizeSlot(slot),
-        action,
-    });
 }
 
 function assertNoNestedPhaseState(rawArgs: unknown): void {
@@ -4008,7 +3594,7 @@ function validateScenarioPayload(args: z.infer<typeof validateScenarioPayloadSch
             }
             return jsonResult({ valid: true, payloadType: args.payloadType, quality });
         } else {
-            parseCloudScenarioPayload(args.payload as Record<string, unknown>);
+            parseScenarioPayload(args.payload as Record<string, unknown>);
         }
         return jsonResult({ valid: true, payloadType: args.payloadType });
     } catch (error) {
@@ -4127,7 +3713,7 @@ function createArrowFromInput(arrow: z.infer<typeof phaseArrowSchema>): MapArrow
                 snapMode: arrow.routeSnapMode ?? 'ROAD',
                 status: arrow.routeSnapMode === 'FREE' ? 'READY' : 'FALLBACK',
                 provider: arrow.routeSnapMode === 'FREE' ? 'free-direct' : 'mcp-direct-fallback',
-                error: arrow.routeSnapMode === 'FREE' ? undefined : 'Road snapping is available through draw_tactical_arrow or the browser route editor.',
+                error: arrow.routeSnapMode === 'FREE' ? undefined : 'Road snapping is available through draw_tactical_arrow or the route editor in the app.',
             })
             : {}),
     };
@@ -4211,31 +3797,12 @@ async function readPhase(
     });
 }
 
-async function openInAppDeeplink(
-    context: McpToolContext,
-    args: z.infer<typeof openInAppDeeplinkSchema>,
-): Promise<McpToolResult> {
-    const writable = await loadReadableScenario(context, args);
-    const params = new URLSearchParams({
-        slotId: writable.slot.id,
-        phaseId: writable.phase.id,
-        phaseIndex: String(writable.phaseIndex),
-    });
-    return jsonResult({
-        url: `${context.config.appOrigin.replace(/\/+$/, '')}/sandbox?${params.toString()}`,
-        slot: summarizeSlot(writable.slot),
-        phase: describePhase(writable),
-        queryParams: Object.fromEntries(params.entries()),
-    });
-}
-
 async function scenarioDiff(
     context: McpToolContext,
     args: z.infer<typeof scenarioDiffSchema>,
 ): Promise<McpToolResult> {
-    requireScopes(context.session, ['scenario:read']);
-    const slot = await context.repository.resolveSlot(context.session.userId, args);
-    const file = parseCloudScenarioPayload(slot.payload) as MutableScenarioFile;
+    const slot = await context.store.find(args);
+    const file = parseScenarioPayload(slot.payload) as MutableScenarioFile;
     const fromIndex = resolvePhaseSelector(file, args.fromPhaseId, args.fromPhaseIndex, 0);
     const toIndex = resolvePhaseSelector(file, args.toPhaseId, args.toPhaseIndex, Math.max(0, file.slides.length - 1));
     const fromPhase = file.slides[fromIndex];
@@ -4494,9 +4061,8 @@ async function searchScenario(
     context: McpToolContext,
     args: z.infer<typeof searchScenarioSchema>,
 ): Promise<McpToolResult> {
-    requireScopes(context.session, ['scenario:read']);
-    const slot = await context.repository.resolveSlot(context.session.userId, args);
-    const file = parseCloudScenarioPayload(slot.payload);
+    const slot = await context.store.find(args);
+    const file = parseScenarioPayload(slot.payload);
     const query = createSearchQueryMatcher(args.query);
     const matches: Array<Record<string, unknown>> = [];
 
@@ -6210,9 +5776,8 @@ async function readPresenterSettings(
     context: McpToolContext,
     args: z.infer<typeof readPresenterSettingsSchema>,
 ): Promise<McpToolResult> {
-    requireScopes(context.session, ['scenario:read']);
-    const slot = await context.repository.resolveSlot(context.session.userId, args);
-    const file = parseCloudScenarioPayload(slot.payload) as MutableScenarioFile;
+    const slot = await context.store.find(args);
+    const file = parseScenarioPayload(slot.payload) as MutableScenarioFile;
     const presenterSettings = normalizePresenterSettingsForFile(file);
     return jsonResult({
         slot: summarizeSlot(slot),
@@ -6220,7 +5785,6 @@ async function readPresenterSettings(
         counts: {
             polls: presenterSettings.polls.length,
             teams: presenterSettings.teamSettings.teams.length,
-            aiActivityLog: presenterSettings.aiActivityLog.length,
         },
     });
 }
@@ -6422,48 +5986,6 @@ async function manageTeam(
     });
 }
 
-function buildPresenterSessionAction(args: z.infer<typeof managePresenterSessionSchema>, slot: { id: string; slotName: string }): AILiveSessionAction | null {
-    const base = {
-        id: randomUUID(),
-        requestedAt: new Date().toISOString(),
-        slotId: slot.id,
-        slotName: slot.slotName,
-    };
-    if (args.action === 'START' || args.action === 'STOP' || args.action === 'CONFIGURE') {
-        return {
-            ...base,
-            type: 'SET_PRESENTATION_MODE',
-            summary: `${args.action.toLowerCase()} presenter session.`,
-            payload: { mode: args.action === 'START' ? 'live' : args.action === 'STOP' ? 'off' : args.mode ?? 'configuring' },
-        } as AILiveSessionAction;
-    }
-    if (args.action === 'SET_VIEW' && args.viewSettings) {
-        return {
-            ...base,
-            type: 'SET_DISPLAY_SETTINGS',
-            summary: 'Updated presenter/audience view settings.',
-            payload: { presenterViewSettings: args.viewSettings },
-        } as AILiveSessionAction;
-    }
-    if (args.action === 'START_POLL' && args.pollId) {
-        return {
-            ...base,
-            type: 'START_POLL',
-            summary: `Started poll ${args.pollId}.`,
-            payload: { pollId: args.pollId },
-        } as AILiveSessionAction;
-    }
-    if (args.action === 'CLOSE_POLL') {
-        return {
-            ...base,
-            type: 'CLOSE_POLL',
-            summary: 'Closed active poll.',
-            payload: {},
-        } as AILiveSessionAction;
-    }
-    return null;
-}
-
 async function managePresenterSession(
     context: McpToolContext,
     args: z.infer<typeof managePresenterSessionSchema>,
@@ -6494,25 +6016,12 @@ async function managePresenterSession(
     }
     writable.file.presenterSettings = settings;
 
-    const liveAction = args.broadcast && !args.dryRun ? buildPresenterSessionAction(args, writable.slot) : null;
-    const result = await saveOrPreviewTopLevelMutation(context, writable, args, 'manage_presenter_session', `${args.action.toLowerCase()} presenter session.`, {
+    return saveOrPreviewTopLevelMutation(context, writable, args, 'manage_presenter_session', 'Changed the presenter settings.', {
         action: args.action,
         viewSettings: settings.viewSettings,
         viewerPermissions: settings.viewerPermissions,
         activePollId,
-        broadcastRequested: args.broadcast,
     });
-
-    if (liveAction && !result.isError) {
-        const broadcastDelivered = await publishLiveSessionAction(context, { slotId: writable.slot.id, action: liveAction });
-        return jsonResult({
-            ...(result.structuredContent as Record<string, unknown>),
-            liveAction,
-            broadcastDelivered,
-        });
-    }
-
-    return result;
 }
 
 async function updateViewerPermissions(
@@ -6531,32 +6040,12 @@ async function updateViewerPermissions(
     });
 }
 
-async function updateAiControlSettings(
-    context: McpToolContext,
-    args: z.infer<typeof updateAiControlSettingsSchema>,
-): Promise<McpToolResult> {
-    const writable = await loadWritableScenario(context, args);
-    const settings = normalizePresenterSettingsForFile(writable.file);
-    settings.aiControlSettings = {
-        ...settings.aiControlSettings,
-        ...(args.permissionMode !== undefined ? { permissionMode: args.permissionMode } : {}),
-        ...(args.teacherPersona !== undefined ? { teacherPersona: args.teacherPersona } : {}),
-        ...(args.learnerAccessMode !== undefined ? { learnerAccessMode: args.learnerAccessMode } : {}),
-        ...(args.showLearnerActivityLog !== undefined ? { showLearnerActivityLog: args.showLearnerActivityLog } : {}),
-    };
-    writable.file.presenterSettings = settings;
-    return saveOrPreviewTopLevelMutation(context, writable, args, 'update_ai_control_settings', 'Updated AI control settings.', {
-        aiControlSettings: settings.aiControlSettings,
-    });
-}
-
 async function readScenarioTimeline(
     context: McpToolContext,
     args: z.infer<typeof readScenarioTimelineSchema>,
 ): Promise<McpToolResult> {
-    requireScopes(context.session, ['scenario:read']);
-    const slot = await context.repository.resolveSlot(context.session.userId, args);
-    const file = parseCloudScenarioPayload(slot.payload) as MutableScenarioFile;
+    const slot = await context.store.find(args);
+    const file = parseScenarioPayload(slot.payload) as MutableScenarioFile;
     const scenarioTimeline = normalizeScenarioTimeline(file.scenarioTimeline);
     return jsonResult({
         slot: summarizeSlot(slot),
@@ -6583,13 +6072,12 @@ async function updateScenarioTimeline(
     });
 }
 
-async function exportCloudSave(
+async function exportScenario(
     context: McpToolContext,
-    args: z.infer<typeof exportCloudSaveSchema>,
+    args: z.infer<typeof exportScenarioSchema>,
 ): Promise<McpToolResult> {
-    requireScopes(context.session, ['scenario:read']);
-    const slot = await context.repository.resolveSlot(context.session.userId, args);
-    const file = parseCloudScenarioPayload(slot.payload);
+    const slot = await context.store.find(args);
+    const file = parseScenarioPayload(slot.payload);
     const options = {
         ...DEFAULT_SCENARIO_EXPORT_OPTIONS,
         ...(args.options ?? {}),
@@ -6939,9 +6427,8 @@ async function scenarioQualityCheck(
     context: McpToolContext,
     args: z.infer<typeof scenarioQualityCheckSchema>,
 ): Promise<McpToolResult> {
-    requireScopes(context.session, ['scenario:read']);
-    const slot = await context.repository.resolveSlot(context.session.userId, args);
-    const file = parseCloudScenarioPayload(slot.payload) as MutableScenarioFile;
+    const slot = await context.store.find(args);
+    const file = parseScenarioPayload(slot.payload) as MutableScenarioFile;
     const phaseIndex = args.scope === 'CURRENT_PHASE'
         ? resolvePhaseIndex(file, args as PhaseTarget)
         : undefined;
@@ -7041,9 +6528,8 @@ async function listMcpEdits(
     context: McpToolContext,
     args: z.infer<typeof listMcpEditsSchema>,
 ): Promise<McpToolResult> {
-    requireScopes(context.session, ['scenario:read']);
-    const slot = await context.repository.resolveSlot(context.session.userId, args);
-    const file = parseCloudScenarioPayload(slot.payload);
+    const slot = await context.store.find(args);
+    const file = parseScenarioPayload(slot.payload);
     const edits = (file.mcpEditLog ?? []).slice(0, args.limit).map(withoutUndoState);
     return jsonResult({
         slot: summarizeSlot(slot),
@@ -8259,23 +7745,22 @@ async function applySingleItemCommand(
     return jsonResult({ slot, phaseId: writable.phase.id, ...input.response });
 }
 
-async function searchCloudSaves(
+async function searchScenarios(
     context: McpToolContext,
     args: z.infer<typeof searchSchema>,
 ): Promise<McpToolResult> {
-    requireScopes(context.session, ['scenario:read']);
     const query = createSearchQueryMatcher(args.query);
     const limit = args.limit ?? 10;
-    const slots = await context.repository.listSlots(context.session.userId);
+    const slots = await context.store.list();
     const results: Array<Record<string, unknown>> = [];
 
     for (const slotSummary of slots) {
         if (results.length >= limit) break;
-        const slot = await context.repository.getSlot(context.session.userId, slotSummary.id);
+        const slot = await context.store.get(slotSummary.id);
         if (!slot) continue;
         let file: CurrentScenarioFile;
         try {
-            file = parseCloudScenarioPayload(slot.payload);
+            file = parseScenarioPayload(slot.payload);
         } catch {
             continue;
         }
@@ -8296,7 +7781,7 @@ async function searchCloudSaves(
         const score = scoreSearchText(query, haystacks.join(' | '));
         if (score == null) continue;
         results.push({
-            id: `ihl://cloud-saves/${slot.id}`,
+            id: `ihl://scenarios/${slot.id}`,
             title: slot.slotName,
             text: summarizeScenarioText(file),
             score,
@@ -8316,15 +7801,14 @@ async function fetchResource(
     context: McpToolContext,
     args: z.infer<typeof fetchSchema>,
 ): Promise<McpToolResult> {
-    requireScopes(context.session, ['scenario:read']);
-    const slotId = args.id.startsWith('ihl://cloud-saves/')
-        ? args.id.replace('ihl://cloud-saves/', '').split('/')[0]
+    const slotId = args.id.startsWith('ihl://scenarios/')
+        ? args.id.replace('ihl://scenarios/', '').split('/')[0]
         : args.id;
-    const slot = await context.repository.getSlot(context.session.userId, slotId);
+    const slot = await context.store.get(slotId);
     if (!slot) throw new Error('Fetch target not found.');
-    const file = parseCloudScenarioPayload(slot.payload);
+    const file = parseScenarioPayload(slot.payload);
     return jsonResult({
-        id: `ihl://cloud-saves/${slot.id}`,
+        id: `ihl://scenarios/${slot.id}`,
         title: slot.slotName,
         text: summarizeScenarioText(file),
         metadata: summarizeSlot(slot),
@@ -8333,17 +7817,16 @@ async function fetchResource(
 }
 
 export async function listMcpResources(context: McpToolContext): Promise<Array<Record<string, unknown>>> {
-    requireScopes(context.session, ['scenario:read']);
-    const slots = await context.repository.listSlots(context.session.userId);
+    const slots = await context.store.list();
     return [
         {
-            uri: 'ihl://cloud-saves',
-            name: 'IHL cloud saves',
+            uri: 'ihl://scenarios',
+            name: 'IHL scenarios',
             mimeType: 'application/json',
-            description: 'List of cloud save slots owned by the authenticated user.',
+            description: 'List of the saved scenarios.',
         },
         ...slots.map((slot) => ({
-            uri: `ihl://cloud-saves/${slot.id}`,
+            uri: `ihl://scenarios/${slot.id}`,
             name: slot.slotName,
             mimeType: 'application/json',
             description: `Full scenario JSON for ${slot.slotName}`,
@@ -8352,16 +7835,15 @@ export async function listMcpResources(context: McpToolContext): Promise<Array<R
 }
 
 export async function readMcpResource(context: McpToolContext, uri: string): Promise<Array<Record<string, unknown>>> {
-    requireScopes(context.session, ['scenario:read']);
-    if (uri === 'ihl://cloud-saves') {
-        const slots = await context.repository.listSlots(context.session.userId);
-        return [{ uri, mimeType: 'application/json', text: JSON.stringify({ cloudSaves: slots }, null, 2) }];
+    if (uri === 'ihl://scenarios') {
+        const slots = await context.store.list();
+        return [{ uri, mimeType: 'application/json', text: JSON.stringify({ scenarios: slots }, null, 2) }];
     }
-    const match = /^ihl:\/\/cloud-saves\/([0-9a-f-]+)(?:\/(summary))?$/i.exec(uri);
+    const match = /^ihl:\/\/scenarios\/([0-9a-f-]+)(?:\/(summary))?$/i.exec(uri);
     if (!match) throw new Error('Unknown MCP resource URI.');
-    const slot = await context.repository.getSlot(context.session.userId, match[1]);
-    if (!slot) throw new Error('Cloud save slot not found.');
-    const file = parseCloudScenarioPayload(slot.payload);
+    const slot = await context.store.get(match[1]);
+    if (!slot) throw new Error('Scenario not found.');
+    const file = parseScenarioPayload(slot.payload);
     const payload = match[2] === 'summary'
         ? { slot: summarizeSlot(slot), summary: summarizeScenario(file) }
         : { slot: summarizeSlot(slot), scenario: withoutUndoData(file) };
@@ -8442,13 +7924,12 @@ function undoForCreatedCommand(command: ScenarioEditCommand): ScenarioEditComman
     return [createDeleteUndoCommand(command.itemType, [command.item.id])];
 }
 
-function summarizeSlot(slot: { id: string; slotName: string; createdAt: string; updatedAt: string; lastLoadedAt: string | null }): Record<string, unknown> {
+function summarizeSlot(slot: ScenarioSummary): Record<string, unknown> {
     return {
         id: slot.id,
         slotName: slot.slotName,
         createdAt: slot.createdAt,
         updatedAt: slot.updatedAt,
-        lastLoadedAt: slot.lastLoadedAt,
     };
 }
 
@@ -8494,73 +7975,4 @@ function jsonResult(value: unknown): McpToolResult {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null;
-}
-
-/** Tells the app, if it has the scenario open. Returns false if the message could not be sent. */
-async function broadcastToOpenApp(
-    context: McpToolContext,
-    slotId: string,
-    event: 'cloud_slot_updated' | 'live_session_action',
-    payload: Record<string, unknown>,
-): Promise<boolean> {
-    if (!context.supabase) return false;
-    let failure = 'timed out';
-    try {
-        const channel = context.supabase.channel(`mcp-cloud:${context.session.userId}:${slotId}`, {
-            // Private: a database policy only lets the owner of the scenario listen.
-            config: { private: true, broadcast: { self: false, ack: true } },
-        });
-        const isSent = await new Promise<boolean>((resolve) => {
-            const timeout = setTimeout(() => resolve(false), 1500);
-            const finish = (result: boolean) => {
-                clearTimeout(timeout);
-                resolve(result);
-            };
-            channel.subscribe((status, error) => {
-                if (status === 'SUBSCRIBED') {
-                    channel.send({
-                        type: 'broadcast',
-                        event,
-                        payload: { source: 'mcp', slotId, requestId: context.requestId, ...payload },
-                    }).then((result) => finish(result === 'ok'), () => finish(false));
-                } else {
-                    failure = error?.message ?? status;
-                    finish(false);
-                }
-            });
-        });
-        await context.supabase.removeChannel(channel);
-        if (isSent) return true;
-    } catch (error) {
-        failure = error instanceof Error ? error.message : String(error);
-    }
-    console.warn(JSON.stringify({ level: 'warn', requestId: context.requestId, message: `${event} was not sent to the app`, error: failure }));
-    return false;
-}
-
-async function publishCloudSlotUpdated(
-    context: McpToolContext,
-    input: { slotId: string; updatedAt: string; toolName: string },
-): Promise<void> {
-    const { slotId, updatedAt, toolName } = input;
-    await broadcastToOpenApp(context, slotId, 'cloud_slot_updated', { updatedAt, toolName });
-}
-
-function publishLiveSessionAction(
-    context: McpToolContext,
-    input: { slotId: string; action: AILiveSessionAction },
-): Promise<boolean> {
-    return broadcastToOpenApp(context, input.slotId, 'live_session_action', { action: input.action });
-}
-
-const REQUESTS_PER_MINUTE = 120;
-
-export async function checkMcpRateLimit(context: McpToolContext): Promise<void> {
-    if (!context.supabase) return;
-    // Counted per user, since anyone can register as many clients as they like.
-    const { data, error } = await context.supabase.rpc('mcp_count_request', { p_key: context.session.userId });
-    if (error) throw new OAuthHttpError(500, 'server_error', error.message || 'Failed to check MCP rate limit.');
-    if (Number(data) > REQUESTS_PER_MINUTE) {
-        throw new OAuthHttpError(429, 'rate_limited', 'MCP rate limit exceeded. Retry in a minute.');
-    }
 }

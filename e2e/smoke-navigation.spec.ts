@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { hasE2EAuth } from './helpers/auth';
 import { openSandbox } from './helpers/sandbox';
 
 test.describe('public pages', () => {
@@ -20,8 +19,7 @@ test.describe('public pages', () => {
         await expect(page.getByText(/notes from the project/i)).toBeVisible();
     });
 
-    test('opens the sandbox directly when there are no accounts', async ({ page }) => {
-        test.skip(hasE2EAuth, 'This installation has accounts.');
+    test('opens the sandbox directly', async ({ page }) => {
         await openSandbox(page);
         await expect(page).toHaveURL(/\/sandbox$/);
     });

@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:6001/sandbox> and choose to continue as a guest. No account or database is needed.
+Open <http://localhost:6001/sandbox>. No account or database is needed.
 
 ## Before you open a pull request
 
@@ -46,5 +46,5 @@ Give a source for every statement of law, preferably the treaty article or the I
 | `services/` | Map engine, military symbols, routes, place data |
 | `services/scenario/` | Scenario file format, validation and commands |
 | `apps/mcp-server/` | The MCP server that lets AI agents work with scenarios |
-| `supabase/migrations/` | Database for accounts, cloud saves and presenter mode |
+| `services/presenterRelay/`, `app/api/presentations/` | The live connection in presenter mode |
 | `e2e/` | Browser tests |

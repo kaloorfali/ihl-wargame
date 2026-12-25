@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useCallback, useEffect, useMemo, ReactNode } from 'react';
-import { TempShape, BoundingBox, CameraState, ViewMode, DataProviderId } from '../types';
+import { TempShape, BoundingBox, ViewMode, DataProviderId } from '../types';
 import { safeWindow } from '../utils/browserGuards';
 import {
     MOBILE_BREAKPOINT,
@@ -33,16 +33,12 @@ interface UIContextType {
     // Modals
     isSettingsOpen: boolean;
     setIsSettingsOpen: React.Dispatch<React.SetStateAction<boolean>>;
-    isProfileOpen: boolean;
-    setIsProfileOpen: React.Dispatch<React.SetStateAction<boolean>>;
 
     // Temp Shapes & AI Context
     tempShapes: TempShape[];
     setTempShapes: React.Dispatch<React.SetStateAction<TempShape[]>>;
     viewportBounds: BoundingBox | undefined;
     setViewportBounds: React.Dispatch<React.SetStateAction<BoundingBox | undefined>>;
-    aiCameraView: CameraState | undefined;
-    setAiCameraView: React.Dispatch<React.SetStateAction<CameraState | undefined>>;
 
     // View Mode & Data Provider
     viewMode: ViewMode;
@@ -58,8 +54,6 @@ interface UIContextType {
     // Modal actions
     openSettings: () => void;
     closeSettings: () => void;
-    openProfile: () => void;
-    closeProfile: () => void;
 }
 
 const UIContext = createContext<UIContextType | null>(null);
@@ -81,12 +75,10 @@ export const UIProvider: React.FC<UIProviderProps> = ({ children }) => {
 
     // Modals
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-    const [isProfileOpen, setIsProfileOpen] = useState(false);
 
     // Temp Shapes & AI Context
     const [tempShapes, setTempShapes] = useState<TempShape[]>([]);
     const [viewportBounds, setViewportBounds] = useState<BoundingBox | undefined>(undefined);
-    const [aiCameraView, setAiCameraView] = useState<CameraState | undefined>(undefined);
 
     // View Mode & Data Provider
     const [viewMode, setViewMode] = useState<ViewMode>('STANDARD');
@@ -190,8 +182,6 @@ export const UIProvider: React.FC<UIProviderProps> = ({ children }) => {
     // Modal handlers
     const openSettings = useCallback(() => setIsSettingsOpen(true), []);
     const closeSettings = useCallback(() => setIsSettingsOpen(false), []);
-    const openProfile = useCallback(() => setIsProfileOpen(true), []);
-    const closeProfile = useCallback(() => setIsProfileOpen(false), []);
 
     const value: UIContextType = useMemo(() => ({
         leftOpen,
@@ -205,14 +195,10 @@ export const UIProvider: React.FC<UIProviderProps> = ({ children }) => {
         closePanels,
         isSettingsOpen,
         setIsSettingsOpen,
-        isProfileOpen,
-        setIsProfileOpen,
         tempShapes,
         setTempShapes,
         viewportBounds,
         setViewportBounds,
-        aiCameraView,
-        setAiCameraView,
         viewMode,
         setViewMode,
         dataProvider,
@@ -222,8 +208,6 @@ export const UIProvider: React.FC<UIProviderProps> = ({ children }) => {
         toggleBottom,
         openSettings,
         closeSettings,
-        openProfile,
-        closeProfile,
     }), [
         leftOpen,
         setLeftOpen,
@@ -235,10 +219,8 @@ export const UIProvider: React.FC<UIProviderProps> = ({ children }) => {
         applyPanelVisibility,
         closePanels,
         isSettingsOpen,
-        isProfileOpen,
         tempShapes,
         viewportBounds,
-        aiCameraView,
         viewMode,
         dataProvider,
         toggleLeft,
@@ -246,8 +228,6 @@ export const UIProvider: React.FC<UIProviderProps> = ({ children }) => {
         toggleBottom,
         openSettings,
         closeSettings,
-        openProfile,
-        closeProfile,
     ]);
 
     return (

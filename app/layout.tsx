@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Instrument_Serif, Inter } from 'next/font/google';
 import Script from 'next/script';
-import { PublicRuntimeConfigScript } from './PublicRuntimeConfigScript';
 import { GA_MEASUREMENT_ID, SITE_ORIGIN } from '@/config/site';
 import './globals.css';
 
@@ -100,10 +99,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
-        <PublicRuntimeConfigScript />
-        {/* MapLibre CSS bundled via globals.css */}
-      </head>
       <body className={`${inter.variable} ${instrumentSerif.variable} min-h-screen antialiased`} suppressHydrationWarning>
         {/* Analytics is opt-in and externalized to avoid inline script allowances */}
         {GA_MEASUREMENT_ID && (

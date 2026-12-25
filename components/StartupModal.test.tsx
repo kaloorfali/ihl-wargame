@@ -1,91 +1,29 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import StartupModal from './StartupModal';
-import { CloudSaveSlotSummary } from '../types';
 
-function buildSlot(overrides: Partial<CloudSaveSlotSummary> = {}): CloudSaveSlotSummary {
-    return {
-        id: 'slot-1',
-        slotName: 'Alpha',
-        createdAt: '2026-02-12T12:00:00.000Z',
-        updatedAt: '2026-02-12T12:00:00.000Z',
-        lastLoadedAt: null,
-        ...overrides,
-    };
-}
-
-function renderStartupModal(overrides: Partial<ComponentProps<typeof StartupModal>> = {}) {
-    return render(
-        <StartupModal
-            isOpen={true}
-            uiTheme="DARK"
-            isLoggedIn={true}
-            slots={[buildSlot()]}
-            isLoading={false}
-            error={null}
-            activeSlotId={null}
-            actionType={null}
-            actionSlotId={null}
-            onRefresh={() => {}}
-            onNewScenario={() => {}}
-            onImportScenario={() => {}}
-            onLoadSlot={() => {}}
-            onRenameSlot={() => {}}
-            onDeleteSlot={() => {}}
-            {...overrides}
-        />
-    );
-}
+const renderModal = (savedScenarioName: string | null = null) => {
+    const handlers = { onContinue: vi.fn(), onNewScenario: vi.fn(), onImportScenario: vi.fn() };
+    const view = render(<StartupModal isOpen uiTheme="DARK" savedScenarioName={savedScenarioName} {...handlers} />);
+    return { ...handlers, ...view };
+};
 
 describe('StartupModal', () => {
-    it('loads a project from the welcome screen', () => {
-        const onLoadSlot = vi.fn();
+    it('offers to continue only when there is something to continue', () => {
+        renderModal().unmount();
+        expect(screen.queryByRole('button', { name: /Continue/ })).not.toBeInTheDocument();
 
-        renderStartupModal({
-            slots: [
-                buildSlot({ id: 'slot-1', slotName: 'Alpha' }),
-                buildSlot({ id: 'slot-2', slotName: 'Bravo', updatedAt: '2026-02-12T12:05:00.000Z' }),
-            ],
-            onLoadSlot,
-        });
-
-        fireEvent.click(screen.getByText('Bravo'));
-
-        expect(onLoadSlot).toHaveBeenCalledTimes(1);
-        expect(onLoadSlot).toHaveBeenCalledWith('slot-2');
+        const { onContinue } = renderModal('Atlas');
+        fireEvent.click(screen.getByRole('button', { name: /Continue.*Atlas/ }));
+        expect(onContinue).toHaveBeenCalledOnce();
     });
 
-    it('renames and deletes projects without loading them', () => {
-        const onRenameSlot = vi.fn();
-        const onDeleteSlot = vi.fn();
-        const onLoadSlot = vi.fn();
+    it('starts a new scenario, or opens a file', () => {
+        const { container, onNewScenario, onImportScenario } = renderModal();
+        fireEvent.click(screen.getByRole('button', { name: /New Scenario/ }));
+        expect(onNewScenario).toHaveBeenCalledOnce();
 
-        renderStartupModal({
-            slots: [
-                buildSlot({ id: 'slot-1', slotName: 'Alpha' }),
-                buildSlot({ id: 'slot-2', slotName: 'Bravo', updatedAt: '2026-02-12T12:05:00.000Z' }),
-            ],
-            onRenameSlot,
-            onDeleteSlot,
-            onLoadSlot,
-        });
-
-        fireEvent.click(screen.getByTestId('startup-cloud-slot-menu-slot-2'));
-        fireEvent.click(screen.getByTestId('startup-cloud-slot-rename-slot-2'));
-
-        const renameInput = screen.getByDisplayValue('Bravo');
-        fireEvent.change(renameInput, { target: { value: 'Bravo Updated' } });
-        fireEvent.click(screen.getByText('Save'));
-
-        expect(onRenameSlot).toHaveBeenCalledTimes(1);
-        expect(onRenameSlot).toHaveBeenCalledWith('slot-2', 'Bravo Updated');
-
-        fireEvent.click(screen.getByTestId('startup-cloud-slot-menu-slot-2'));
-        fireEvent.click(screen.getByTestId('startup-cloud-slot-delete-slot-2'));
-
-        expect(onDeleteSlot).toHaveBeenCalledTimes(1);
-        expect(onDeleteSlot).toHaveBeenCalledWith('slot-2');
-        expect(onLoadSlot).not.toHaveBeenCalled();
+        fireEvent.change(container.querySelector('input[type="file"]')!, { target: { files: [new File(['{}'], 'a.json')] } });
+        expect(onImportScenario).toHaveBeenCalledOnce();
     });
 });
