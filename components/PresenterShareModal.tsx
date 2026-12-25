@@ -800,7 +800,7 @@ const PresenterShareModal: React.FC<PresenterShareModalProps> = ({
                                                 </div>
                                             </SettingSection>
 
-                                            <SettingSection title="Access control" description="The password workflow is unchanged. This just makes its state easier to scan.">
+                                            <SettingSection title="Access control" description="With a password, only those who know it can join.">
                                                 <ToggleRow
                                                     checked={passwordEnabled}
                                                     disabled={savingPassword}
