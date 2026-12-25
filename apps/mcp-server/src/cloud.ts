@@ -1,5 +1,6 @@
 import { SupabaseClient } from '@supabase/supabase-js';
 import { CloudSaveSlot, CloudSaveSlotSummary } from '../../../types';
+import { compactScenarioFile } from '../../../services/scenario/compact';
 
 export const MAX_CLOUD_SAVE_PAYLOAD_BYTES = 5 * 1024 * 1024;
 export const MAX_CLOUD_SAVE_SLOT_NAME_LENGTH = 48;
@@ -70,7 +71,8 @@ export function normalizeCloudSaveSlotName(slotName: string): string {
         : normalized;
 }
 
-export function prepareCloudSavePayload(payload: Record<string, unknown>): Record<string, unknown> {
+export function prepareCloudSavePayload(fullPayload: Record<string, unknown>): Record<string, unknown> {
+    const payload = compactScenarioFile(fullPayload);
     const serialized = JSON.stringify(payload);
     const size = utf8ByteLength(serialized);
     if (size > MAX_CLOUD_SAVE_PAYLOAD_BYTES) {

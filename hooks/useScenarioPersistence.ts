@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AILiveSessionAction, CloudSaveSlotSummary, FactionDefinition, McpEditLogEntry, PresenterSettings, ScenarioTimeline, Slide, UnitDefinition } from '../types';
-import { useCloudAutosave } from './useCloudAutosave';
+import { compactScenarioFile } from '../services/scenario/compact';
+import { useCloudSave } from './useCloudSave';
 import {
     buildUniqueCloudSaveSlotName,
     createCloudSaveSlot as createCloudSaveSlotRpc,
@@ -46,9 +47,8 @@ interface RefreshCloudSaveSlotsOptions {
     showErrorToast?: boolean;
 }
 
-const AUTOSAVE_PREF_KEY = 'ihl_cloud_autosave_enabled';
 const GUEST_SCENARIO_STORAGE_KEY = 'ihl_guest_scenario_v1';
-const GUEST_AUTOSAVE_DEBOUNCE_MS = 2500;
+const GUEST_SAVE_DEBOUNCE_MS = 2500;
 // localStorage quota is ~5MB in most browsers; leave headroom for other keys.
 const MAX_GUEST_SCENARIO_BYTES = 4 * 1024 * 1024;
 const PROJECT_NAME_SYNC_DEBOUNCE_MS = 800;
@@ -415,11 +415,6 @@ export function useScenarioPersistence({
     const lastAutoRenameKeyRef = useRef<string | null>(null);
     const activeSlotStorageHydratedKeyRef = useRef<string | null>(null);
     const [hasRequestedCloudSaveSlots, setHasRequestedCloudSaveSlots] = useState(false);
-    const [autosaveEnabled, setAutosaveEnabled] = useState<boolean>(() => {
-        if (typeof window === 'undefined') return false;
-        const stored = safeLocalStorage.getItem(AUTOSAVE_PREF_KEY);
-        return stored === '1';
-    });
     const [hasLoadedCloudSlots, setHasLoadedCloudSlots] = useState(false);
 
     const throttledScenarioTimeline = useThrottledValue(scenarioTimeline, TIMELINE_SERIALIZE_THROTTLE_MS);
@@ -471,12 +466,6 @@ export function useScenarioPersistence({
     }, []);
 
     useEffect(() => {
-        if (typeof window !== 'undefined') {
-            safeLocalStorage.setItem(AUTOSAVE_PREF_KEY, autosaveEnabled ? '1' : '0');
-        }
-    }, [autosaveEnabled]);
-
-    useEffect(() => {
         if (!activeSlotStorageKey || typeof window === 'undefined') return;
         const stored = safeLocalStorage.getItem(activeSlotStorageKey);
         activeSlotStorageHydratedKeyRef.current = activeSlotStorageKey;
@@ -500,7 +489,7 @@ export function useScenarioPersistence({
     }, [userId]);
 
     // --- Guest-local persistence ---------------------------------------------
-    // Guests have no cloud access; their work is autosaved on this device only.
+    // Guests have no cloud access; one copy of their work is kept on this device, so that a reload loses nothing.
     const isGuestLocal = isGuest && !userId;
     const guestRestoreAttemptedRef = useRef(false);
     const guestSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -508,23 +497,27 @@ export function useScenarioPersistence({
     const scenarioPayloadRef = useRef(scenarioPayload);
     scenarioPayloadRef.current = scenarioPayload;
 
-    const persistGuestScenario = useCallback(() => {
-        if (!isGuestLocal) return;
+    /** Returns whether the scenario really is on this device now. */
+    const persistGuestScenario = useCallback((): boolean => {
+        if (!isGuestLocal) return false;
         try {
-            const serialized = JSON.stringify(scenarioPayloadRef.current);
+            const serialized = JSON.stringify(compactScenarioFile(scenarioPayloadRef.current));
             if (new TextEncoder().encode(serialized).length > MAX_GUEST_SCENARIO_BYTES) {
                 if (!guestSizeWarnedRef.current) {
                     guestSizeWarnedRef.current = true;
                     addToast({
-                        message: 'Scenario is too large for local autosave. Export it to a file to keep it.',
+                        message: 'Scenario is too large to keep on this device. Export it to a file to keep it.',
                         type: 'warning',
                     });
                 }
-                return;
+                return false;
             }
             safeLocalStorage.setItem(GUEST_SCENARIO_STORAGE_KEY, serialized);
+            // The browser can refuse silently, for example when its storage is full.
+            return safeLocalStorage.getItem(GUEST_SCENARIO_STORAGE_KEY) === serialized;
         } catch (err) {
-            console.warn('Guest local autosave failed:', err);
+            console.warn('Keeping the guest scenario failed:', err);
+            return false;
         }
     }, [isGuestLocal, addToast]);
 
@@ -551,7 +544,7 @@ export function useScenarioPersistence({
         guestSaveTimerRef.current = setTimeout(() => {
             guestSaveTimerRef.current = null;
             persistGuestScenario();
-        }, GUEST_AUTOSAVE_DEBOUNCE_MS);
+        }, GUEST_SAVE_DEBOUNCE_MS);
         return () => {
             if (guestSaveTimerRef.current) {
                 clearTimeout(guestSaveTimerRef.current);
@@ -562,7 +555,7 @@ export function useScenarioPersistence({
 
     useEffect(() => {
         if (!isGuestLocal || typeof window === 'undefined') return undefined;
-        const flush = () => persistGuestScenario();
+        const flush = () => { persistGuestScenario(); };
         window.addEventListener('beforeunload', flush);
         return () => window.removeEventListener('beforeunload', flush);
     }, [isGuestLocal, persistGuestScenario]);
@@ -585,53 +578,6 @@ export function useScenarioPersistence({
         return activeCloudSaveSlot?.slotName || null;
     }, [activeCloudSaveSlot]);
 
-    const cloudSaveSlotNames = useMemo(
-        () => cloudSaveSlots.map(slot => slot.slotName),
-        [cloudSaveSlots],
-    );
-
-    const loadCloudSaveSlotNamesForAutosave = useCallback(async (): Promise<readonly string[]> => {
-        if (!userId) {
-            return [];
-        }
-
-        if (hasLoadedCloudSlots || isCloudSaveSlotsLoading) {
-            return cloudSaveSlots.map(slot => slot.slotName);
-        }
-
-        if (isSupabasePoolBackoffActive()) {
-            return cloudSaveSlots.map(slot => slot.slotName);
-        }
-
-        setHasRequestedCloudSaveSlots(true);
-        setIsCloudSaveSlotsLoading(true);
-        setCloudSaveSlotsError(null);
-
-        try {
-            const slots = await listCloudSaveSlots(userId);
-            const sorted = sortCloudSaveSlots(slots);
-            setCloudSaveSlots(sorted);
-            setHasLoadedCloudSlots(true);
-            if (activeCloudSaveSlotId && !sorted.some(slot => slot.id === activeCloudSaveSlotId)) {
-                setActiveCloudSaveSlotId(null);
-            }
-            return sorted.map(slot => slot.slotName);
-        } catch (err) {
-            const message = err instanceof Error ? err.message : 'Failed to load cloud saves.';
-            setCloudSaveSlotsError(message);
-            setHasLoadedCloudSlots(false);
-            return cloudSaveSlots.map(slot => slot.slotName);
-        } finally {
-            setIsCloudSaveSlotsLoading(false);
-        }
-    }, [
-        userId,
-        hasLoadedCloudSlots,
-        isCloudSaveSlotsLoading,
-        cloudSaveSlots,
-        activeCloudSaveSlotId,
-    ]);
-
     const hasUnsavedCloudChanges = scenarioSignature !== cloudBaselineSignature;
     const hasUnsavedCloudChangesRef = useRef(hasUnsavedCloudChanges);
     hasUnsavedCloudChangesRef.current = hasUnsavedCloudChanges;
@@ -641,18 +587,12 @@ export function useScenarioPersistence({
         lastSavedAt,
         saveError,
         triggerSave: triggerCloudSave,
-    } = useCloudAutosave({
+    } = useCloudSave({
         enabled: Boolean(userId) && !isStartupSelectionPending,
-        autosaveEnabled: autosaveEnabled && hasUnsavedCloudChanges,
         ownerId: userId,
         activeSlotId: activeCloudSaveSlotId,
         activeSlotUpdatedAt: activeCloudSaveSlot?.updatedAt ?? null,
-        createMissingSlot: autosaveEnabled,
-        slotName: scenarioName,
-        existingSlotNames: cloudSaveSlotNames,
-        loadExistingSlotNames: loadCloudSaveSlotNamesForAutosave,
         payload: scenarioPayload,
-        debounceMs: 15000,
         onSaveSuccess: (slot) => {
             upsertCloudSaveSlot(slot);
             setHasRequestedCloudSaveSlots(true);
@@ -1150,8 +1090,6 @@ export function useScenarioPersistence({
         activeCloudSaveSlotId,
         activeProjectName,
         clearActiveProject,
-        autosaveEnabled,
-        setAutosaveEnabled,
         createCloudSaveFromCurrent,
         saveCurrentToCloudSlot,
         loadFromCloudSlot,
@@ -1161,6 +1099,7 @@ export function useScenarioPersistence({
         cloudActionSlotId,
         hasUnsavedCloudChanges,
         triggerCloudSave,
+        saveOnThisDevice: persistGuestScenario,
     };
 }
 

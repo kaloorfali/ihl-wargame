@@ -221,10 +221,10 @@ function AboutPage() {
                     </p>
 
                     <h3 className="text-gray-200 text-lg font-medium mb-4 mt-8" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
-                        Scenario Library and Structured Exercises
+                        Structured Exercises
                     </h3>
                     <p className="text-gray-300 leading-relaxed" style={{ lineHeight: '1.8' }}>
-                        The platform includes a library of pre-built scenarios designed to illustrate specific IHL principles and challenge learners with varying levels of complexity. Scenarios are categorized by difficulty (basic, intermediate, advanced) and by legal focus area (distinction, proportionality, precautions, loss of protection). Each scenario includes learning objectives, background information, and suggested discussion points for classroom use. Instructors can modify existing scenarios or create entirely new ones, building an institutional library of training materials tailored to their specific curricular needs.
+                        Instructors build their own scenarios to illustrate specific IHL principles, such as distinction, proportionality, precautions and loss of protection. A scenario can include learning objectives, decision points and background information for classroom use. Saved scenarios can be exported, shared and modified, so an institution can build a library of training materials for its own curriculum.
                     </p>
                 </section>
 
@@ -301,7 +301,7 @@ function AboutPage() {
                         Planned Enhancements
                     </h3>
                     <p className="text-gray-300 leading-relaxed" style={{ lineHeight: '1.8' }}>
-                        Future development priorities include expansion of the scenario library with historical case studies drawn from documented conflicts and tribunal judgments; integration with the ICRC IHL database for authoritative legal citations; collaborative scenario editing enabling multiple users to contribute to scenario development simultaneously; and assessment features that would allow instructors to evaluate student performance on standardized scenarios. User feedback from early adopters will inform prioritization of these and other enhancements.
+                        Future development priorities include historical case studies drawn from documented conflicts and tribunal judgments; integration with the ICRC IHL database for authoritative legal citations; collaborative scenario editing enabling multiple users to contribute to scenario development simultaneously; and assessment features that would allow instructors to evaluate student performance on standardized scenarios. User feedback from early adopters will inform prioritization of these and other enhancements.
                     </p>
                 </section>
 

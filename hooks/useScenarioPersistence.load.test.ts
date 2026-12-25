@@ -48,8 +48,8 @@ vi.mock('../services/cloudSaveService', () => ({
     updateCloudSaveSlot: vi.fn(),
 }));
 
-vi.mock('./useCloudAutosave', () => ({
-    useCloudAutosave: () => ({
+vi.mock('./useCloudSave', () => ({
+    useCloudSave: () => ({
         saveStatus: 'idle',
         lastSavedAt: null,
         saveError: null,
@@ -126,22 +126,6 @@ describe('useScenarioPersistence cloud load', () => {
         presenterSettings: {} as never,
         addToast: vi.fn(),
         applyScenarioData: vi.fn(),
-    });
-
-    it('defaults cloud autosave to off when no preference has been stored', () => {
-        const { result } = renderHook(() => useScenarioPersistence(createHookOptions()));
-
-        expect(result.current.autosaveEnabled).toBe(false);
-    });
-
-    it('keeps cloud autosave enabled when the user has opted in before', () => {
-        vi.mocked(localStorage.getItem).mockImplementation((key: string) => (
-            key === 'ihl_cloud_autosave_enabled' ? '1' : null
-        ));
-
-        const { result } = renderHook(() => useScenarioPersistence(createHookOptions()));
-
-        expect(result.current.autosaveEnabled).toBe(true);
     });
 
     it('gives the scenario the name chosen for a new project', async () => {
@@ -319,7 +303,7 @@ describe('useScenarioPersistence cloud load', () => {
         ]);
     });
 
-    it('refreshes a persisted active project on mount so cloud autosave can resume', async () => {
+    it('refreshes a persisted active project on mount', async () => {
         vi.mocked(localStorage.getItem).mockImplementation((key: string) => (
             key === 'ihl_active_cloud_slot_user-1' ? 'slot-3' : null
         ));

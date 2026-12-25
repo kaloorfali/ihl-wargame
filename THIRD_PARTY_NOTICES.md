@@ -3,7 +3,7 @@
 | What | Licence |
 |---|---|
 | The source code in this repository | [Apache License 2.0](LICENSE) |
-| Learning content: `content/`, the built-in exercises (battle drills) and the texts on the Learn and About pages | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Learning content: `content/` and the texts on the Learn and About pages | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ## Included in the repository
 

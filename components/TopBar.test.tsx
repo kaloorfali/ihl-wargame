@@ -238,14 +238,6 @@ describe('TopBar', () => {
         expect(onSetViewMode).toHaveBeenLastCalledWith('STANDARD');
     });
 
-    it('opens the ready-made scenarios', () => {
-        const onOpenDrills = vi.fn();
-        renderTopBar({ onOpenDrills });
-
-        fireEvent.click(screen.getByRole('button', { name: 'Scenarios' }));
-        expect(onOpenDrills).toHaveBeenCalledOnce();
-    });
-
     it('uses high-contrast styling for active compact menu options', () => {
         setViewportWidth(MOBILE_BREAKPOINT - 1);
         renderTopBar({ colorMode: 'HIGH_CONTRAST', mapEngine: 'maplibre' });
@@ -324,7 +316,7 @@ describe('TopBar', () => {
         expect(screen.queryByText('Atlas')).not.toBeInTheDocument();
     });
 
-    it('shows an active cloud project as cloud saved before the next autosave', () => {
+    it('shows an active cloud project as saved in the cloud', () => {
         renderTopBar({
             activeProjectName: 'Atlas',
             saveStatus: 'idle',
@@ -332,25 +324,9 @@ describe('TopBar', () => {
         });
 
         expect(
-            screen.getByRole('button', { name: 'Scenario storage status: Autosave active for Atlas' })
+            screen.getByRole('button', { name: 'Scenario storage status: Saved in the cloud as Atlas' })
         ).toBeInTheDocument();
         expect(screen.getByText('Cloud saved')).toBeInTheDocument();
-    });
-
-    it('shows autosave readiness instead of local-only when no project exists yet', () => {
-        renderTopBar({
-            activeProjectName: null,
-            autosaveEnabled: true,
-            saveStatus: 'idle',
-            hasUnsavedCloudChanges: false,
-        });
-
-        expect(
-            screen.getByRole('button', {
-                name: 'Scenario storage status: Autosave active; the next edit will create a cloud project',
-            })
-        ).toBeInTheDocument();
-        expect(screen.getByText('Autosave ready')).toBeInTheDocument();
     });
 
     it('uses viewer identity in audience view even when authenticated', () => {

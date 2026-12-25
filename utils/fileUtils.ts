@@ -1,4 +1,5 @@
 import { FactionDefinition, UnitDefinition } from '../types';
+import { compactScenarioFile } from '../services/scenario/compact';
 import { compressScenarioJson, decompressScenarioJson, isCompressionSupported } from './compression';
 import {
     createCurrentScenarioFile,
@@ -259,7 +260,7 @@ export const exportScenarioAsCurrent = (
  * @param filename The filename (without extension)
  */
 export const downloadScenarioAsJson = (scenarioData: unknown, filename: string): void => {
-    const json = JSON.stringify(scenarioData, null, 2);
+    const json = JSON.stringify(compactScenarioFile(scenarioData), null, 2);
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -288,7 +289,7 @@ export const downloadScenarioCompressed = async (
         return;
     }
 
-    const compressed = await compressScenarioJson(scenarioData);
+    const compressed = await compressScenarioJson(compactScenarioFile(scenarioData));
     const isActuallyCompressed = compressed.startsWith('COMPRESSED:');
 
     if (!isActuallyCompressed) {

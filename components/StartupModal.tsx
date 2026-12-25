@@ -10,11 +10,9 @@ interface StartupModalProps {
     isLoading: boolean;
     error?: string | null;
     activeSlotId?: string | null;
-    autosaveEnabled: boolean;
     actionType?: 'create' | 'save' | 'load' | 'rename' | 'delete' | null;
     actionSlotId?: string | null;
     onRefresh?: () => void;
-    onToggleAutosave: (enabled: boolean) => void;
     onNewScenario: () => void;
     onImportScenario: (e: React.ChangeEvent<HTMLInputElement>) => void;
     onLoadSlot: (slotId: string) => void;
@@ -30,11 +28,9 @@ const StartupModal: React.FC<StartupModalProps> = ({
     isLoading,
     error = null,
     activeSlotId = null,
-    autosaveEnabled,
     actionType = null,
     actionSlotId = null,
     onRefresh,
-    onToggleAutosave,
     onNewScenario,
     onImportScenario,
     onLoadSlot,
@@ -303,27 +299,11 @@ const StartupModal: React.FC<StartupModalProps> = ({
                         <div className={`text-center py-6 ${textMuted}`}>
                             <Cloud className="w-8 h-8 mx-auto mb-2 opacity-50" />
                             <p className="text-sm">Sign in to access your cloud projects</p>
-                            <p className="text-xs mt-2">Guest work is autosaved on this device only.</p>
+                            <p className="text-xs mt-2">Guest work is kept on this device only.</p>
                         </div>
                     </div>
                 )}
 
-                {isLoggedIn && (
-                    <div className="flex shrink-0 items-center justify-between gap-3 border-t border-white/10 px-4 py-3 sm:px-6">
-                        <span className={`text-xs ${textMuted}`}>Cloud autosave</span>
-                        <label className="inline-flex items-center gap-2 text-xs cursor-pointer">
-                            <span className={textMuted}>{autosaveEnabled ? 'On' : 'Off'}</span>
-                            <input
-                                type="checkbox"
-                                aria-label="Cloud autosave"
-                                checked={autosaveEnabled}
-                                onChange={(event) => onToggleAutosave(event.target.checked)}
-                                disabled={isActionInProgress}
-                                className="w-4 h-4 rounded"
-                            />
-                        </label>
-                    </div>
-                )}
             </div>
         </div>
     );

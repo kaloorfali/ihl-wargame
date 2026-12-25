@@ -12,7 +12,6 @@ import PresenterOverlay from './components/app/PresenterOverlay';
 
 // Lazy load heavy optional components
 const SettingsModal = lazy(() => import('./components/SettingsModal'));
-const BattleDrillsModal = lazy(() => import('./components/BattleDrillsModal'));
 const ProfileModal = lazy(() => import('./components/ProfileModal'));
 const PresenterShareModal = lazy(() => import('./components/PresenterShareModal'));
 const ConfirmModal = lazy(() => import('./components/ConfirmModal'));
@@ -22,7 +21,7 @@ const CloudSaveSlotsModal = lazy(() => import('./components/CloudSaveSlotsModal'
 const StartupModal = lazy(() => import('./components/StartupModal'));
 const ExportScenarioModal = lazy(() => import('./components/ExportScenarioModal'));
 
-import { ToolMode, ScenarioTemplate, Slide, PresenterSettings, Poll, PollVote, PointerState, ChatMessage, UnitDefinition, FactionDefinition, ViewerAnnotation, AnnotationAnswer, Position, BoundingBox, MapUnit, ViewerEdit, AIAdvisorMirrorState, MapTheme, ScenarioTimeline, AddMapImageOptions, McpEditLogEntry, AIActivityLogEntry, AIControlSettings, AILiveSessionAction, ScenarioMapItemType, CameraState } from './types';
+import { ToolMode, Slide, PresenterSettings, Poll, PollVote, PointerState, ChatMessage, UnitDefinition, FactionDefinition, ViewerAnnotation, AnnotationAnswer, Position, BoundingBox, MapUnit, ViewerEdit, AIAdvisorMirrorState, MapTheme, ScenarioTimeline, AddMapImageOptions, McpEditLogEntry, AIActivityLogEntry, AIControlSettings, AILiveSessionAction, ScenarioMapItemType, CameraState } from './types';
 import { TouchDragData } from './hooks/useTouchDrag';
 import { AlertTriangle } from 'lucide-react';
 import { useIHLSearcher } from './hooks/useIHLSearcher';
@@ -325,7 +324,6 @@ const App: React.FC = () => {
         applyPanelVisibility,
         closePanels,
         isSettingsOpen,
-        isDrillsOpen,
         tempShapes, setTempShapes,
         viewportBounds, setViewportBounds,
         aiCameraView, setAiCameraView,
@@ -336,8 +334,6 @@ const App: React.FC = () => {
         toggleBottom,
         openSettings,
         closeSettings,
-        openDrills,
-        closeDrills,
         isProfileOpen,
         openProfile,
         closeProfile,
@@ -920,7 +916,6 @@ const App: React.FC = () => {
     // Global keyboard shortcuts for help modal (?) and tool selection
     useEffect(() => {
         const hasBlockingOverlayOpen = isSettingsOpen
-            || isDrillsOpen
             || isProfileOpen
             || isPresenterModalOpen
             || Boolean(confirmModal)
@@ -946,7 +941,6 @@ const App: React.FC = () => {
         bottomOpen,
         closePanels,
         confirmModal,
-        isDrillsOpen,
         isPresenterModalOpen,
         isProfileOpen,
         isSettingsOpen,
@@ -2053,8 +2047,6 @@ const App: React.FC = () => {
         activeCloudSaveSlotId,
         activeProjectName,
         clearActiveProject,
-        autosaveEnabled,
-        setAutosaveEnabled,
         createCloudSaveFromCurrent,
         saveCurrentToCloudSlot,
         loadFromCloudSlot,
@@ -2064,6 +2056,7 @@ const App: React.FC = () => {
         cloudActionSlotId,
         hasUnsavedCloudChanges,
         triggerCloudSave,
+        saveOnThisDevice,
     } = useScenarioPersistence({
         userId: user?.id,
         isGuest,
@@ -2099,12 +2092,13 @@ const App: React.FC = () => {
     // Manual save: Ctrl+S / Cmd+S and explicit Save button/menu.
     const handleManualSaveNow = useCallback(() => {
         if (!user) {
-            addToast({
-                message: isGuest
-                    ? `Your work is autosaved on this device.${isSupabaseConfigured ? ' Sign in to save to the cloud.' : ''}`
-                    : 'Sign in to save to cloud.',
-                type: 'info',
-            });
+            if (!isGuest) {
+                addToast({ message: 'Sign in to save to cloud.', type: 'info' });
+            } else if (saveOnThisDevice()) {
+                addToast({ message: 'Saved on this device.', type: 'success' });
+            } else {
+                addToast({ message: 'Could not save on this device. Export the scenario to a file to keep it.', type: 'error' });
+            }
             return;
         }
         if (activeCloudSaveSlotId) {
@@ -2116,7 +2110,7 @@ const App: React.FC = () => {
             void handleOpenCloudSaves();
             addToast({ message: 'Save your scenario to create a project.', type: 'info' });
         }
-    }, [user, isGuest, activeCloudSaveSlotId, triggerCloudSave, handleOpenCloudSaves, addToast]);
+    }, [user, isGuest, activeCloudSaveSlotId, triggerCloudSave, saveOnThisDevice, handleOpenCloudSaves, addToast]);
 
     useEffect(() => {
         const handleCtrlS = (e: KeyboardEvent) => {
@@ -2132,7 +2126,7 @@ const App: React.FC = () => {
     // Beforeunload warning for unsaved changes
     useEffect(() => {
         const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-            if (hasUnsavedCloudChanges && activeCloudSaveSlotId) {
+            if (hasUnsavedCloudChanges && (user || activeCloudSaveSlotId)) {
                 e.preventDefault();
                 e.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
                 return e.returnValue;
@@ -2140,7 +2134,7 @@ const App: React.FC = () => {
         };
         window.addEventListener('beforeunload', handleBeforeUnload);
         return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-    }, [hasUnsavedCloudChanges, activeCloudSaveSlotId]);
+    }, [hasUnsavedCloudChanges, user, activeCloudSaveSlotId]);
 
     const handleLoadCloudSlotCore = useCallback(async (slotId: string) => {
         const loaded = await loadFromCloudSlot(slotId);
@@ -2316,36 +2310,6 @@ const App: React.FC = () => {
         });
         setSelection(null);
     }, [currentState, handleStateUpdate, setSelection]);
-
-    const handleLoadDrill = useCallback((drill: ScenarioTemplate) => {
-        const loadDrill = () => {
-            const slideId = generateId();
-            const state = structuredClone(drill.initialState);
-            state.decisionPoints = state.decisionPoints?.map(point => ({ ...point, phaseId: slideId }));
-            state.injects = state.injects?.map(inject => ({ ...inject, phaseId: slideId }));
-            clearActiveProject(); // A drill starts as a new scenario, not as a change to the open project
-            setScenarioName(drill.title);
-            handleReplaceSlides([{ id: slideId, state, name: 'Phase 1' }]);
-            setSelection(null);
-            closeDrills();
-            setAiCameraView(getCameraForState(state));
-        };
-
-        if (!hasUnsavedCloudChanges) {
-            loadDrill();
-            return;
-        }
-        setConfirmModal({
-            title: 'Unsaved Changes',
-            message: `You have unsaved changes. Discard them and open "${drill.title}"?`,
-            variant: 'danger',
-            confirmLabel: 'Discard & Open',
-            onConfirm: () => {
-                setConfirmModal(null);
-                loadDrill();
-            },
-        });
-    }, [hasUnsavedCloudChanges, clearActiveProject, setScenarioName, handleReplaceSlides, setSelection, closeDrills, setAiCameraView]);
 
     const handleAddMapImageWrapper = useCallback((imageUrl: string, options: AddMapImageOptions = {}) => {
         const currentViewportBounds = mapBoardRef.current?.getEngineAdapter()?.getViewportBounds() ?? viewportBounds;
@@ -2675,7 +2639,6 @@ const App: React.FC = () => {
                 onSetMapGlobeEnabled={setMapGlobeEnabled}
                 mapSkyEnabled={mapSkyEnabled}
                 onSetMapSkyEnabled={setMapSkyEnabled}
-                onOpenDrills={openDrills}
                 onOpenLogin={() => safeLocation.navigate('/auth?next=%2Fsandbox')}
                 onOpenCloudSaves={handleOpenCloudSaves}
                 onOpenProfile={openProfile}
@@ -2691,8 +2654,8 @@ const App: React.FC = () => {
                 saveStatus={saveStatus}
                 lastSavedAt={lastSavedAt}
                 activeProjectName={activeProjectName}
-                autosaveEnabled={autosaveEnabled}
                 hasUnsavedCloudChanges={hasUnsavedCloudChanges}
+                onSave={handleManualSaveNow}
                 displaySettingsProps={displaySettingsProps}
             />
 
@@ -2716,17 +2679,6 @@ const App: React.FC = () => {
                         uiScale={uiScale} setUiScale={setUiScale}
                         mapTerrainDemProvider={mapTerrainDemProvider}
                         setMapTerrainDemProvider={setMapTerrainDemProvider}
-                    />
-                )}
-            </Suspense>
-
-            <Suspense fallback={null}>
-                {isDrillsOpen && (
-                    <BattleDrillsModal
-                        isOpen={isDrillsOpen}
-                        onClose={closeDrills}
-                        onLoadDrill={handleLoadDrill}
-                        uiTheme={uiTheme}
                     />
                 )}
             </Suspense>
@@ -2812,11 +2764,9 @@ const App: React.FC = () => {
                         isLoading={isCloudSaveSlotsLoading}
                         error={cloudSaveSlotsError}
                         activeSlotId={activeCloudSaveSlotId}
-                        autosaveEnabled={autosaveEnabled}
                         actionType={cloudActionType}
                         actionSlotId={cloudActionSlotId}
                         onRefresh={() => { void refreshCloudSaveSlots({ showErrorToast: true }); }}
-                        onToggleAutosave={setAutosaveEnabled}
                         onNewScenario={handleNewScenario}
                         onImportScenario={handleImportScenario}
                         onLoadSlot={handleLoadCloudSlotWithConfirm}
@@ -2837,12 +2787,10 @@ const App: React.FC = () => {
                         isLoading={isCloudSaveSlotsLoading}
                         error={cloudSaveSlotsError}
                         activeSlotId={activeCloudSaveSlotId}
-                        autosaveEnabled={autosaveEnabled}
                         actionType={cloudActionType}
                         actionSlotId={cloudActionSlotId}
                         onRefresh={() => { void refreshCloudSaveSlots({ showErrorToast: true }); }}
                         onClose={() => setIsCloudSavesModalOpen(false)}
-                        onToggleAutosave={setAutosaveEnabled}
                         onCreateSlot={(slotName) => { void createCloudSaveFromCurrent(slotName); }}
                         onSaveToSlot={handleSaveToCloudSlotWithConfirm}
                         onLoadSlot={handleLoadCloudSlotWithConfirm}

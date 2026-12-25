@@ -19,6 +19,9 @@ fi
 if [ -z "$env_file" ] && [ -n "$auth_container" ]; then
     folder="$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.project.working_dir" }}' "$auth_container")"
     env_file="$folder/.env"
+    # Supabase can have been started with another file: docker compose --env-file ...
+    used="$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.project.environment_file" }}' "$auth_container")"
+    if [ -n "$used" ] && [ -f "$used" ]; then env_file="$used"; fi
 fi
 [ -n "$env_file" ] && [ -f "$env_file" ] || fail "no .env file found. Give its path: bash $0 /path/to/.env"
 for name in JWT_SECRET ANON_KEY SERVICE_ROLE_KEY; do
@@ -34,8 +37,12 @@ if [ -n "$auth_container" ]; then
     database="$(docker ps --filter "label=com.docker.compose.project=$project" --format '{{.ID}} {{.Image}}' | awk '!found && $2 ~ /supabase\/postgres(:|$)/ { print $1; found = 1 }')"
     [ -n "$database" ] || fail "the database container was not found, so no backup could be made."
     echo "Backing up the database ..."
-    docker exec "$database" pg_dumpall -U supabase_admin | gzip > "$target/database.sql.gz"
-    echo "  $(du -h "$target/database.sql.gz" | cut -f1)  $target/database.sql.gz"
+    # The internal database can hold many gigabytes of old log lines, which are left out.
+    docker exec "$database" pg_dumpall -U supabase_admin --exclude-database=_supabase | gzip > "$target/database.sql.gz"
+    if docker exec "$database" psql -U supabase_admin -d postgres -Atc "select 1 from pg_database where datname = '_supabase'" | grep -q 1; then
+        docker exec "$database" pg_dump -U supabase_admin -d _supabase --exclude-table-data='_analytics.log_events*' | gzip > "$target/database-internal.sql.gz"
+    fi
+    du -h "$target"/database*.sql.gz | sed 's/^/  /'
 else
     echo "Supabase does not run on this machine: NO backup of the database was made."
 fi

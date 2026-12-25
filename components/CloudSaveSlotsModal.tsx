@@ -11,12 +11,10 @@ interface CloudSaveSlotsModalProps {
     isLoading: boolean;
     error?: string | null;
     activeSlotId: string | null;
-    autosaveEnabled: boolean;
     actionType?: 'create' | 'save' | 'load' | 'rename' | 'delete' | null;
     actionSlotId?: string | null;
     onRefresh: () => void;
     onClose: () => void;
-    onToggleAutosave: (enabled: boolean) => void;
     onCreateSlot: (slotName: string) => void;
     onSaveToSlot: (slotId: string) => void;
     onLoadSlot: (slotId: string) => void;
@@ -35,12 +33,10 @@ const CloudSaveSlotsModal: React.FC<CloudSaveSlotsModalProps> = ({
     isLoading,
     error = null,
     activeSlotId,
-    autosaveEnabled,
     actionType = null,
     actionSlotId = null,
     onRefresh,
     onClose,
-    onToggleAutosave,
     onCreateSlot,
     onSaveToSlot,
     onLoadSlot,
@@ -387,21 +383,10 @@ const CloudSaveSlotsModal: React.FC<CloudSaveSlotsModalProps> = ({
                     )}
                 </div>
 
-                {/* Footer with autosave toggle */}
-                <div className="flex shrink-0 flex-col gap-3 border-t border-white/10 px-4 py-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between sm:px-5">
+                <div className="shrink-0 border-t border-white/10 px-4 py-3 sm:px-5">
                     <p className={`text-xs ${textMuted}`}>
                         Click row to load • Cloud icon saves here
                     </p>
-                    <label className={`inline-flex items-center gap-2 text-xs cursor-pointer`}>
-                        <span className={textMuted}>Autosave</span>
-                        <input
-                            type="checkbox"
-                            checked={autosaveEnabled}
-                            onChange={(event) => onToggleAutosave(event.target.checked)}
-                            disabled={isActionInProgress}
-                            className="w-4 h-4 rounded"
-                        />
-                    </label>
                 </div>
             </div>
         </div>

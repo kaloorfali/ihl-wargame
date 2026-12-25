@@ -28,12 +28,10 @@ describe('CloudSaveSlotsModal', () => {
                 ]}
                 isLoading={false}
                 activeSlotId="slot-1"
-                autosaveEnabled={true}
                 actionType={null}
                 actionSlotId={null}
                 onRefresh={() => {}}
                 onClose={() => {}}
-                onToggleAutosave={() => {}}
                 onCreateSlot={() => {}}
                 onSaveToSlot={() => {}}
                 onLoadSlot={onLoadSlot}
@@ -60,12 +58,10 @@ describe('CloudSaveSlotsModal', () => {
                 ]}
                 isLoading={false}
                 activeSlotId="slot-1"
-                autosaveEnabled={true}
                 actionType={null}
                 actionSlotId={null}
                 onRefresh={() => {}}
                 onClose={() => {}}
-                onToggleAutosave={() => {}}
                 onCreateSlot={() => {}}
                 onSaveToSlot={() => {}}
                 onLoadSlot={() => {}}
@@ -89,12 +85,10 @@ describe('CloudSaveSlotsModal', () => {
                 hasLoadedSlots={false}
                 isLoading={false}
                 activeSlotId={null}
-                autosaveEnabled={true}
                 actionType={null}
                 actionSlotId={null}
                 onRefresh={onRefresh}
                 onClose={() => {}}
-                onToggleAutosave={() => {}}
                 onCreateSlot={() => {}}
                 onSaveToSlot={() => {}}
                 onLoadSlot={() => {}}
@@ -123,12 +117,10 @@ describe('CloudSaveSlotsModal', () => {
                 ]}
                 isLoading={false}
                 activeSlotId="slot-1"
-                autosaveEnabled={true}
                 actionType={null}
                 actionSlotId={null}
                 onRefresh={() => {}}
                 onClose={() => {}}
-                onToggleAutosave={() => {}}
                 onCreateSlot={() => {}}
                 onSaveToSlot={onSaveToSlot}
                 onLoadSlot={onLoadSlot}
@@ -159,12 +151,10 @@ describe('CloudSaveSlotsModal', () => {
                 ]}
                 isLoading={false}
                 activeSlotId="slot-1"
-                autosaveEnabled={true}
                 actionType={null}
                 actionSlotId={null}
                 onRefresh={() => {}}
                 onClose={() => {}}
-                onToggleAutosave={() => {}}
                 onCreateSlot={() => {}}
                 onSaveToSlot={() => {}}
                 onLoadSlot={onLoadSlot}
@@ -200,12 +190,10 @@ describe('CloudSaveSlotsModal', () => {
                 ]}
                 isLoading={false}
                 activeSlotId="slot-1"
-                autosaveEnabled={true}
                 actionType={null}
                 actionSlotId={null}
                 onRefresh={() => {}}
                 onClose={() => {}}
-                onToggleAutosave={() => {}}
                 onCreateSlot={() => {}}
                 onSaveToSlot={() => {}}
                 onLoadSlot={onLoadSlot}

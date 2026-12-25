@@ -9,6 +9,7 @@ import {
     UnitDefinition,
 } from '../../types';
 import {
+    DEFAULT_UNIT_DEFINITIONS,
     migrateLegacyFactionDefinitions,
     migrateLegacyUnitDefinitions,
 } from '../../constants';
@@ -19,6 +20,7 @@ import {
     ValidatedScenarioFile,
     ValidatedScenarioFileV3,
 } from '../../utils/validation';
+import { expandScenarioFile } from './compact';
 import { withNormalizedLayerStack } from './layers';
 import { normalizeScenarioTimeline } from '../timeline';
 
@@ -151,7 +153,9 @@ function mergeLegacyUnitDefinitionsIntoFactions(
     return factions.map((faction, index) => {
         if (index !== blueIndex) return faction;
 
-        const existingIds = new Set(faction.unitLibrary.units.map((unit) => unit.id));
+        // The app's own units are left out: they belong to a side by its library, and one that
+        // is missing there was removed by somebody, or is civilian.
+        const existingIds = new Set([...faction.unitLibrary.units, ...DEFAULT_UNIT_DEFINITIONS].map((unit) => unit.id));
         const newUnits = migratedUnits.filter((unit) => !existingIds.has(unit.id));
         if (newUnits.length === 0) return faction;
 
@@ -226,7 +230,7 @@ export function createCurrentScenarioFile(input: CreateScenarioFileInput): Curre
 }
 
 export function migrateScenarioFileToCurrent(data: unknown): CurrentScenarioFile {
-    const normalizedInput = normalizeScenarioZoneDimensionsForValidation(data);
+    const normalizedInput = normalizeScenarioZoneDimensionsForValidation(expandScenarioFile(data));
     const originalVersion = detectScenarioVersion(normalizedInput);
     const validated = validateScenarioFile(normalizedInput);
 

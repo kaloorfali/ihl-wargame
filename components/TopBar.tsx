@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
     AlertTriangle,
-    BookOpen,
     Check,
     ChevronDown,
     Cloud,
@@ -19,6 +18,7 @@ import {
     Mountain,
     Redo2,
     Satellite,
+    Save,
     Search,
     Settings,
     Shield,
@@ -54,6 +54,7 @@ interface TopBarProps {
     onRename: (name: string) => void;
     onNew: () => void;
     onExport: () => void;
+    onSave?: () => void;
     onImport: (e: React.ChangeEvent<HTMLInputElement>) => void;
     onOpenSettings: () => void;
     onAddImage?: (imageUrl: string, options?: AddMapImageOptions) => void;
@@ -73,7 +74,6 @@ interface TopBarProps {
     onSetMapGlobeEnabled?: (enabled: boolean) => void;
     mapSkyEnabled?: boolean;
     onSetMapSkyEnabled?: (enabled: boolean) => void;
-    onOpenDrills?: () => void;
     onOpenLogin?: () => void;
     onOpenCloudSaves?: () => void;
     onOpenProfile?: () => void;
@@ -91,7 +91,6 @@ interface TopBarProps {
     saveStatus?: 'idle' | 'saving' | 'saved' | 'error';
     lastSavedAt?: Date | null;
     activeProjectName?: string | null;
-    autosaveEnabled?: boolean;
     hasUnsavedCloudChanges?: boolean;
     canOpenSettings?: boolean;
     displaySettingsProps: TopBarDisplaySettingsProps;
@@ -148,6 +147,7 @@ const TopBar: React.FC<TopBarProps> = ({
     onRename,
     onNew,
     onExport,
+    onSave,
     onImport,
     onOpenSettings,
     onAddImage,
@@ -172,7 +172,6 @@ const TopBar: React.FC<TopBarProps> = ({
     viewerName,
     currentSlide,
     onResetMap,
-    onOpenDrills,
     onUndo,
     onRedo,
     canUndo = false,
@@ -180,7 +179,6 @@ const TopBar: React.FC<TopBarProps> = ({
     saveStatus = 'idle',
     lastSavedAt = null,
     activeProjectName = null,
-    autosaveEnabled = false,
     hasUnsavedCloudChanges = false,
     canOpenSettings = true,
     displaySettingsProps,
@@ -656,24 +654,18 @@ const TopBar: React.FC<TopBarProps> = ({
         statusDetail = 'Unsaved changes';
         statusAccentClass = themeColors.warningSoft;
         statusToneClass = themeColors.warningText;
-    } else if (user && autosaveEnabled && !activeProjectName) {
-        statusLabel = hasUnsavedCloudChanges ? 'Autosave pending' : 'Autosave ready';
-        statusDetail = hasUnsavedCloudChanges
-            ? 'Autosave will create a cloud project shortly'
-            : 'Autosave active; the next edit will create a cloud project';
-        statusAccentClass = themeColors.primarySoft;
-        statusToneClass = themeColors.primaryText;
     } else if (saveStatus === 'saved' || activeProjectName) {
         statusLabel = savedTime ? `Saved ${savedTime}` : 'Cloud saved';
         statusDetail = savedTime
             ? statusLabel
-            : `Autosave active${activeProjectName ? ` for ${activeProjectName}` : ''}`;
+            : `Saved in the cloud${activeProjectName ? ` as ${activeProjectName}` : ''}`;
         statusAccentClass = themeColors.successSoft;
         statusToneClass = themeColors.successText;
     }
 
     const baseFileActions: MenuAction[] = [
         { key: 'new', icon: FilePlus, label: 'New Scenario', onSelect: () => onNew() },
+        ...(onSave ? [{ key: 'save', icon: Save, label: user ? 'Save' : 'Save on This Device', onSelect: () => onSave() }] : []),
         ...(user && onOpenCloudSaves
             ? [{ key: 'cloud', icon: Cloud, label: 'Cloud Saves...', onSelect: () => onOpenCloudSaves() }]
             : []),
@@ -848,20 +840,6 @@ const TopBar: React.FC<TopBarProps> = ({
                 </div>
             )}
         </div>
-    );
-
-    const renderScenariosButton = () => (
-        <button
-            type="button"
-            onClick={() => {
-                closeTransientUi();
-                onOpenDrills?.();
-            }}
-            className={`px-2 md:px-3 py-1 rounded-md text-xs font-medium transition-all flex items-center ${textMuted} ${hoverBg} hover:text-current`}
-            title="Ready-made training scenarios"
-        >
-            <span>Scenarios</span>
-        </button>
     );
 
     const isSearcherOn = viewMode === 'IHL_SEARCHER';
@@ -1197,12 +1175,6 @@ const TopBar: React.FC<TopBarProps> = ({
                             {baseFileActions.map(renderCompactAction)}
 
                             <div className={`h-px my-1 mx-2 ${uiTheme === 'LIGHT' ? 'bg-gray-200' : 'bg-white/10'}`}></div>
-                            {onOpenDrills && renderCompactAction({
-                                key: 'scenarios',
-                                icon: BookOpen,
-                                label: 'Scenarios',
-                                onSelect: () => onOpenDrills(),
-                            })}
                             {renderCompactAction({
                                 key: 'ihl-searcher',
                                 icon: Search,
@@ -1612,7 +1584,6 @@ const TopBar: React.FC<TopBarProps> = ({
                         ) : (
                             <div className="flex items-center h-full gap-1">
                                 {renderFileMenu()}
-                                {onOpenDrills && renderScenariosButton()}
                                 {renderMapMenu()}
                                 {renderDisplayMenu()}
                                 {renderSearcherButton()}

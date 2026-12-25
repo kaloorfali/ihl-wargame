@@ -106,6 +106,22 @@ test.describe('sandbox without an account', () => {
         await expect(unitsOnMap(page)).toHaveCount(1, { timeout: 60_000 });
     });
 
+    test('saves on this device from the File menu, without copies of the default units', async ({ page }) => {
+        await startNewScenario(page);
+        await placeUnit(page, 640, 320);
+        await page.keyboard.press('Escape');
+        await page.getByRole('button', { name: 'File menu' }).or(page.getByRole('button', { name: 'File', exact: true })).first().click();
+        await page.getByRole('menuitem', { name: 'Save on This Device' }).click();
+        await expect(page.getByText('Saved on this device.')).toBeVisible();
+
+        const saved = await page.evaluate(() => localStorage.getItem('ihl_guest_scenario_v1') ?? '');
+        expect(JSON.parse(saved).slides[0].state.units).toHaveLength(1);
+        expect(saved.length).toBeLessThan(8_000);
+        await page.reload();
+        await expect(unitsOnMap(page)).toHaveCount(1, { timeout: 60_000 });
+        await expect(page.getByRole('navigation', { name: 'Sandbox toolbar' }).getByRole('option').filter({ hasText: /infantry/i }).first()).toBeVisible();
+    });
+
     test('exports a scenario that can be imported again', async ({ page, browser }) => {
         await startNewScenario(page);
         await placeUnit(page, 640, 320);
@@ -163,7 +179,7 @@ test.describe('sandbox without an account', () => {
         }).toBeGreaterThan(200);
     });
 
-    test('runs a ready-made exercise in the learn panel', async ({ page }) => {
+    test('opens the learn panel and the AI connection guide', async ({ page }) => {
         await startNewScenario(page);
         await page.getByRole('button', { name: 'Open IHL Advisor' }).click();
         await expect(page.getByRole('button', { name: 'Close IHL Advisor panel' })).toBeVisible();

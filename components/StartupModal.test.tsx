@@ -25,11 +25,9 @@ function renderStartupModal(overrides: Partial<ComponentProps<typeof StartupModa
             isLoading={false}
             error={null}
             activeSlotId={null}
-            autosaveEnabled={false}
             actionType={null}
             actionSlotId={null}
             onRefresh={() => {}}
-            onToggleAutosave={() => {}}
             onNewScenario={() => {}}
             onImportScenario={() => {}}
             onLoadSlot={() => {}}
@@ -41,20 +39,6 @@ function renderStartupModal(overrides: Partial<ComponentProps<typeof StartupModa
 }
 
 describe('StartupModal', () => {
-    it('shows cloud autosave off by default and lets the user enable it', () => {
-        const onToggleAutosave = vi.fn();
-
-        renderStartupModal({ onToggleAutosave });
-
-        const autosave = screen.getByLabelText('Cloud autosave');
-        expect(autosave).not.toBeChecked();
-
-        fireEvent.click(autosave);
-
-        expect(onToggleAutosave).toHaveBeenCalledTimes(1);
-        expect(onToggleAutosave).toHaveBeenCalledWith(true);
-    });
-
     it('loads a project from the welcome screen', () => {
         const onLoadSlot = vi.fn();
 
