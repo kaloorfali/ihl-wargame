@@ -8,6 +8,7 @@ import { act, answer, handle, readJson } from '../app/api/presentations/_shared'
 import { getCodeOf, newSecret, RelayError } from '../services/presenterRelay/rooms';
 import { normalizePresenterChannelCode } from '../utils/presenterChannelCode';
 import { getClientAddress } from '../utils/requestRateLimit';
+import { sendPart } from './byteRange';
 import { SocketRoom } from './socketRoom';
 
 const ROOT = '/api/presentations';
@@ -45,6 +46,9 @@ export class PresentationRoom extends DurableObject {
 export default {
     async fetch(request, env, ctx): Promise<Response> {
         const url = new URL(request.url);
+        if (url.pathname.endsWith('.mp4')) {
+            return sendPart(request.headers.get('range'), await env.ASSETS.fetch(new Request(url, { method: request.method })));
+        }
         if (url.pathname !== ROOT && !url.pathname.startsWith(`${ROOT}/`)) return app.fetch(request, env, ctx);
 
         return handle(request, async () => {
