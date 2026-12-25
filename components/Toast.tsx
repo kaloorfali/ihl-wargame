@@ -77,6 +77,7 @@ const ToastContainer: React.FC = () => {
                         </span>
                         <button
                             onClick={() => removeToast(toast.id)}
+                            aria-label="Close message"
                             className={`ml-2 p-0.5 rounded hover:bg-white/10 transition-colors ${config.textColor}`}
                         >
                             <X className="w-3.5 h-3.5" />
