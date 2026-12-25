@@ -18,6 +18,8 @@ const config: McpServerConfig = {
     supabaseServiceRoleKey: 'service',
     accessTokenTtlSeconds: 3600,
     refreshTokenTtlSeconds: 86400,
+    sessionTtlSeconds: 7 * 86400,
+    trustedProxyHops: 0,
     maxRequestBodyBytes: 1024 * 1024,
 };
 

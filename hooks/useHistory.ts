@@ -46,8 +46,6 @@ interface UseHistoryReturn<T> {
     futureLength: number;
     /** Replace current state without creating history entry */
     replaceState: (newState: T | ((prev: T) => T)) => void;
-    /** Batch multiple state changes into a single history entry */
-    batch: (fn: (setState: (newState: T | ((prev: T) => T)) => void) => void) => void;
 }
 
 export function useHistory<T>(
@@ -62,60 +60,34 @@ export function useHistory<T>(
         future: [],
     });
 
-    // Refs for debouncing and batching
     const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const isBatchingRef = useRef(false);
-    const batchStartStateRef = useRef<T | null>(null);
 
     /**
      * Set new state with history tracking
      */
     const setState = useCallback(
         (newState: T | ((prev: T) => T)) => {
-            setHistory((prev) => {
-                const resolvedState =
-                    typeof newState === 'function'
-                        ? (newState as (prev: T) => T)(prev.present)
-                        : newState;
+            // A burst of rapid changes becomes one history entry: the state before the burst.
+            // This is decided here and not in the updater, which React may call twice.
+            const isWithinBurst = debounceTimerRef.current !== null;
+            if (debounceTimerRef.current) {
+                clearTimeout(debounceTimerRef.current);
+            }
+            if (debounceMs > 0) {
+                debounceTimerRef.current = setTimeout(() => {
+                    debounceTimerRef.current = null;
+                }, debounceMs);
+            }
 
-                // If we're batching, don't create new history entries
-                if (isBatchingRef.current) {
-                    return {
-                        ...prev,
-                        present: resolvedState,
-                    };
-                }
-
-                // Handle debouncing: a burst of rapid changes becomes one
-                // history entry. Push the pre-burst state when a burst starts;
-                // while the burst is active only the present is replaced.
-                if (debounceMs > 0) {
-                    const isWithinBurst = debounceTimerRef.current !== null;
-                    if (debounceTimerRef.current) {
-                        clearTimeout(debounceTimerRef.current);
-                    }
-                    debounceTimerRef.current = setTimeout(() => {
-                        debounceTimerRef.current = null;
-                    }, debounceMs);
-
-                    return {
-                        past: isWithinBurst
-                            ? prev.past
-                            : [...prev.past, prev.present].slice(-maxHistoryLength),
-                        present: resolvedState,
-                        future: [],
-                    };
-                }
-
-                // Normal history push
-                const newPast = [...prev.past, prev.present].slice(-maxHistoryLength);
-
-                return {
-                    past: newPast,
-                    present: resolvedState,
-                    future: [],
-                };
-            });
+            setHistory((prev) => ({
+                past: isWithinBurst
+                    ? prev.past
+                    : [...prev.past, prev.present].slice(-maxHistoryLength),
+                present: typeof newState === 'function'
+                    ? (newState as (prev: T) => T)(prev.present)
+                    : newState,
+                future: [],
+            }));
         },
         [maxHistoryLength, debounceMs]
     );
@@ -200,47 +172,6 @@ export function useHistory<T>(
         }));
     }, []);
 
-    /**
-     * Batch multiple state changes into a single history entry
-     */
-    const batch = useCallback(
-        (fn: (setState: (newState: T | ((prev: T) => T)) => void) => void) => {
-            // Save state before batching
-            setHistory((prev) => {
-                batchStartStateRef.current = prev.present;
-                return prev;
-            });
-
-            isBatchingRef.current = true;
-
-            try {
-                fn(setState);
-            } finally {
-                isBatchingRef.current = false;
-
-                // Create single history entry for the batch
-                setHistory((prev) => {
-                    if (batchStartStateRef.current === null) return prev;
-
-                    const startState = batchStartStateRef.current;
-                    batchStartStateRef.current = null;
-
-                    // Only create history if state actually changed
-                    if (startState === prev.present) return prev;
-
-                    const newPast = [...prev.past, startState].slice(-maxHistoryLength);
-
-                    return {
-                        past: newPast,
-                        present: prev.present,
-                        future: [],
-                    };
-                });
-            }
-        },
-        [setState, maxHistoryLength]
-    );
-
     return {
         state: history.present,
         setState,
@@ -252,7 +183,6 @@ export function useHistory<T>(
         historyLength: history.past.length,
         futureLength: history.future.length,
         replaceState,
-        batch,
     };
 }
 

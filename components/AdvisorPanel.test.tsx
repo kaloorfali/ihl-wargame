@@ -48,7 +48,7 @@ describe('AdvisorPanel', () => {
         expect(onUpdateState).toHaveBeenCalledWith(expect.objectContaining({
             decisionPoints: [expect.objectContaining({ id: 'decision-1', selectedOptionId: 'opt-hold' })],
         }));
-        expect(await screen.findByText(/Strong performance/)).toBeInTheDocument();
+        expect(await screen.findByText(/mostly ones that the scenario author assessed as lawful/)).toBeInTheDocument();
         expect(window.localStorage.setItem).toHaveBeenCalledWith('ihl-learn-session-slide-1', expect.stringContaining('opt-hold'));
     });
 
@@ -95,6 +95,10 @@ describe('AdvisorPanel', () => {
         expect(screen.getByText('Deployed one unit')).toBeInTheDocument();
         fireEvent.change(screen.getByLabelText('Permission'), { target: { value: 'OBSERVE_ONLY' } });
         expect(onAIControlSettingsChange).toHaveBeenCalledWith(expect.objectContaining({ permissionMode: 'OBSERVE_ONLY' }));
+        // These had no effect on anything.
+        expect(screen.queryByLabelText('Persona')).not.toBeInTheDocument();
+        expect(screen.queryByLabelText('Learner AI')).not.toBeInTheDocument();
+        expect(screen.queryByRole('switch')).not.toBeInTheDocument();
     });
 
     it('mirrors the presenter session to viewers without letting them answer', async () => {

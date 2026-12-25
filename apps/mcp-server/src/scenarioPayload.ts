@@ -1,12 +1,5 @@
+import { normalizeLegacyEnvironment } from '../../../services/scenario/legacyEnvironment';
 import { parseAndMigrateScenario, CurrentScenarioFile } from '../../../services/scenario/schema';
-
-const LEGACY_ENVIRONMENT_DEFAULTS = {
-    time: '1200',
-    weather: 'CLEAR',
-    visibility: 'GOOD',
-    civilianPattern: 'NORMAL',
-};
-const LEGACY_VISIBILITY_ORDER = ['EXCELLENT', 'GOOD', 'MODERATE', 'POOR', 'VERY_POOR'] as const;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null;
@@ -23,60 +16,6 @@ function isScenarioContainerLike(value: unknown): value is Record<string, unknow
     if (!isRecord(value)) return false;
     return Array.isArray(value.slides)
         || Array.isArray((value as { phases?: unknown }).phases);
-}
-
-function normalizeLegacyVisibility(rawVisibility: unknown): string | number {
-    if (typeof rawVisibility === 'string') {
-        const trimmed = rawVisibility.trim().toUpperCase();
-        if ((LEGACY_VISIBILITY_ORDER as readonly string[]).includes(trimmed)) {
-            return trimmed;
-        }
-
-        const numeric = Number(trimmed);
-        if (Number.isFinite(numeric)) {
-            return numeric;
-        } else if (trimmed.length > 0) {
-            return trimmed;
-        }
-    }
-
-    if (typeof rawVisibility === 'number' && Number.isFinite(rawVisibility)) {
-        return rawVisibility;
-    }
-
-    return LEGACY_ENVIRONMENT_DEFAULTS.visibility;
-}
-
-function normalizeLegacyEnvironment(environment: unknown): Record<string, unknown> {
-    const source = isRecord(environment) ? environment : {};
-
-    const rawTime = source.time;
-    let normalizedTime = LEGACY_ENVIRONMENT_DEFAULTS.time;
-    if (typeof rawTime === 'string' && rawTime.trim()) {
-        normalizedTime = rawTime;
-    } else if (typeof rawTime === 'number' && Number.isFinite(rawTime)) {
-        normalizedTime = Math.max(0, Math.floor(rawTime)).toString().padStart(4, '0').slice(-4);
-    }
-
-    const rawWeather = typeof source.weather === 'string' ? source.weather.toUpperCase() : source.weather;
-    const normalizedWeather = rawWeather === 'CLOUDY'
-        ? 'OVERCAST'
-        : rawWeather === 'SANDSTORM'
-            ? 'STORM'
-            : (typeof source.weather === 'string' && source.weather.trim()
-                ? source.weather
-                : LEGACY_ENVIRONMENT_DEFAULTS.weather);
-
-    const rawPattern = typeof source.civilianPattern === 'string' ? source.civilianPattern.trim() : '';
-    const normalizedPattern = rawPattern.length > 0 ? rawPattern : LEGACY_ENVIRONMENT_DEFAULTS.civilianPattern;
-
-    return {
-        ...source,
-        time: normalizedTime,
-        weather: normalizedWeather,
-        visibility: normalizeLegacyVisibility(source.visibility),
-        civilianPattern: normalizedPattern,
-    };
 }
 
 function getNestedStateCandidate(input: Record<string, unknown>): unknown {

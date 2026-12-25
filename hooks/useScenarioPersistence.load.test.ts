@@ -11,6 +11,9 @@ const {
     markCloudSaveSlotLoadedMock,
     removeChannelMock,
     channelMock,
+    setAuthMock,
+    updateCloudSaveSlotMock,
+    openScenarioMock,
 } = vi.hoisted(() => ({
     createCloudSaveSlotMock: vi.fn(),
     getCloudSaveSlotMock: vi.fn(),
@@ -18,6 +21,9 @@ const {
     markCloudSaveSlotLoadedMock: vi.fn(),
     removeChannelMock: vi.fn(),
     channelMock: vi.fn(),
+    setAuthMock: vi.fn(async () => undefined),
+    updateCloudSaveSlotMock: vi.fn(),
+    openScenarioMock: vi.fn(),
 }));
 
 let broadcastHandler: ((event: { payload: unknown }) => void) | null = null;
@@ -45,7 +51,7 @@ vi.mock('../services/cloudSaveService', () => ({
     listCloudSaveSlots: listCloudSaveSlotsMock,
     markCloudSaveSlotLoaded: markCloudSaveSlotLoadedMock,
     renameCloudSaveSlot: vi.fn(),
-    updateCloudSaveSlot: vi.fn(),
+    updateCloudSaveSlot: updateCloudSaveSlotMock,
 }));
 
 vi.mock('./useCloudSave', () => ({
@@ -61,6 +67,7 @@ vi.mock('../lib/supabase', () => ({
     supabase: {
         channel: channelMock,
         removeChannel: removeChannelMock,
+        realtime: { setAuth: setAuthMock },
     },
 }));
 
@@ -72,11 +79,13 @@ vi.mock('../services/scenario/schema', () => ({
         version: '3.0',
         timestamp: '2026-02-12T12:00:00.000Z',
     }),
-    parseAndMigrateScenario: (jsonString: string) => JSON.parse(jsonString),
+    openScenario: openScenarioMock,
 }));
 
 describe('useScenarioPersistence cloud load', () => {
     beforeEach(() => {
+        openScenarioMock.mockReset();
+        openScenarioMock.mockImplementation((jsonString: string) => ({ data: JSON.parse(jsonString), repair: null }));
         getCloudSaveSlotMock.mockReset();
         listCloudSaveSlotsMock.mockReset();
         markCloudSaveSlotLoadedMock.mockReset();
@@ -454,5 +463,101 @@ describe('useScenarioPersistence cloud load', () => {
         expect(addToast).not.toHaveBeenCalledWith(expect.objectContaining({
             message: expect.stringContaining('MCP update'),
         }));
+    });
+
+    const store = (values: Record<string, string>) => {
+        vi.mocked(localStorage.getItem).mockImplementation((key) => values[key] ?? null);
+        vi.mocked(localStorage.setItem).mockImplementation((key, value) => { values[key] = value; });
+        vi.mocked(localStorage.removeItem).mockImplementation((key) => { delete values[key]; });
+        return values;
+    };
+    const guestFile = JSON.stringify({ scenarioName: 'Guest work', slides: [{ id: 'a', state: { units: [{ id: 'u' }] } }] });
+
+    it('keeps a copy on this device that cannot be opened, until it is downloaded', () => {
+        const values = store({ ihl_guest_scenario_v1: 'damaged' });
+        openScenarioMock.mockImplementation(() => { throw new Error('damaged'); });
+        const onUnreadableGuestCopy = vi.fn();
+        const options = { ...createHookOptions(), isGuest: true, onUnreadableGuestCopy };
+        renderHook(() => useScenarioPersistence(options)).unmount();
+
+        expect(onUnreadableGuestCopy).toHaveBeenCalledExactlyOnceWith('damaged', expect.any(Function));
+        expect(values.ihl_guest_scenario_v1).toBeUndefined();
+        expect(values.ihl_guest_scenario_unreadable_v1).toBe('damaged');
+
+        renderHook(() => useScenarioPersistence(options)).unmount();
+        expect(onUnreadableGuestCopy).toHaveBeenCalledTimes(2);
+        onUnreadableGuestCopy.mock.calls[1][1]();
+        renderHook(() => useScenarioPersistence(options)).unmount();
+        expect(onUnreadableGuestCopy).toHaveBeenCalledTimes(2);
+    });
+
+    it('says what was left out of a damaged scenario', () => {
+        store({ ihl_guest_scenario_v1: guestFile });
+        openScenarioMock.mockImplementation((text: string) => ({
+            data: JSON.parse(text), repair: { removedItems: 1, correctedValues: 0 },
+        }));
+        const options = { ...createHookOptions(), isGuest: true };
+        renderHook(() => useScenarioPersistence(options));
+
+        expect(options.applyScenarioData).toHaveBeenCalledOnce();
+        expect(options.addToast).toHaveBeenCalledWith(expect.objectContaining({
+            type: 'warning', message: expect.stringContaining('1 damaged item'),
+        }));
+    });
+
+    it('asks once whether to bring a guest scenario along after signing in', () => {
+        store({ ihl_guest_scenario_v1: guestFile });
+        const onGuestScenarioFound = vi.fn();
+        const options = { ...createHookOptions(), userId: 'user-1', onGuestScenarioFound };
+        renderHook(() => useScenarioPersistence(options)).unmount();
+        renderHook(() => useScenarioPersistence(options)).unmount();
+
+        expect(onGuestScenarioFound).toHaveBeenCalledExactlyOnceWith('Guest work', expect.any(Function));
+        expect(options.applyScenarioData).not.toHaveBeenCalled();
+        act(() => onGuestScenarioFound.mock.calls[0][1]());
+        expect(options.applyScenarioData).toHaveBeenCalledOnce();
+    });
+
+    it('does not ask about a guest scenario that is empty', () => {
+        store({ ihl_guest_scenario_v1: JSON.stringify({ scenarioName: 'New', slides: [{ id: 'a', state: { units: [] } }] }) });
+        const onGuestScenarioFound = vi.fn();
+        const options = { ...createHookOptions(), userId: 'user-1', onGuestScenarioFound };
+        renderHook(() => useScenarioPersistence(options));
+        expect(onGuestScenarioFound).not.toHaveBeenCalled();
+    });
+
+    it('counts what was changed during a save as unsaved', async () => {
+        const now = '2026-02-12T12:00:00.000Z';
+        let finishSave: (slot: unknown) => void = () => undefined;
+        updateCloudSaveSlotMock.mockImplementation(() => new Promise((resolve) => { finishSave = resolve; }));
+        const { result, rerender } = renderHook((options) => useScenarioPersistence(options), {
+            initialProps: { ...createHookOptions(), userId: 'user-1' },
+        });
+
+        let saving: Promise<void> = Promise.resolve();
+        act(() => { saving = result.current.saveCurrentToCloudSlot('slot-1'); });
+        rerender({ ...createHookOptions(), userId: 'user-1', scenarioName: 'Changed meanwhile' });
+        await act(async () => {
+            finishSave({ id: 'slot-1', slotName: 'Alpha', createdAt: now, updatedAt: now, lastLoadedAt: null });
+            await saving;
+        });
+        expect(result.current.hasUnsavedCloudChanges).toBe(true);
+
+        rerender({ ...createHookOptions(), userId: 'user-1' });
+        expect(result.current.hasUnsavedCloudChanges).toBe(false);
+    });
+
+    it('listens for updates on a private channel, signed in', async () => {
+        const channel = createMockChannel();
+        channelMock.mockImplementation(() => channel);
+        store({ 'ihl_active_cloud_slot_user-1': 'slot-1' });
+        const options = { ...createHookOptions(), userId: 'user-1' };
+        renderHook(() => useScenarioPersistence(options));
+
+        await waitFor(() => expect(channel.subscribe).toHaveBeenCalled());
+        expect(channelMock).toHaveBeenCalledWith('mcp-cloud:user-1:slot-1', {
+            config: expect.objectContaining({ private: true }),
+        });
+        expect(setAuthMock.mock.invocationCallOrder[0]).toBeLessThan(channel.subscribe.mock.invocationCallOrder[0]);
     });
 });

@@ -149,11 +149,6 @@ export interface FactionDefinition {
 
 export type TemplateLibraryId = 'MILITARY' | 'CIVILIAN';
 
-export interface TemplateLibraries {
-    military: FactionUnitLibrary;
-    civilian: FactionUnitLibrary;
-}
-
 export type ColorMode = 'STANDARD' | 'PROTANOPIA' | 'DEUTERANOPIA' | 'TRITANOPIA' | 'HIGH_CONTRAST';
 export type MapTheme =
     | 'DARK'

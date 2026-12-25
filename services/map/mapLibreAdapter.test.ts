@@ -242,6 +242,7 @@ describe('mapLibreAdapter', () => {
             queryRenderedFeatures,
             unproject: vi.fn(),
             project: vi.fn(),
+            getCenter: () => ({ lat: 51.5, lng: -0.09 }),
         };
 
         const adapter = createMapLibreMapEngineAdapter({
@@ -290,6 +291,7 @@ describe('mapLibreAdapter', () => {
             queryRenderedFeatures,
             unproject: vi.fn(),
             project: vi.fn(),
+            getCenter: () => ({ lat: 51.5, lng: -0.09 }),
         };
 
         const adapter = createMapLibreMapEngineAdapter({
@@ -367,6 +369,7 @@ describe('mapLibreAdapter', () => {
             queryRenderedFeatures,
             unproject: vi.fn(),
             project: vi.fn(),
+            getCenter: () => ({ lat: 51.5, lng: -0.09 }),
         };
 
         const adapter = createMapLibreMapEngineAdapter({
@@ -434,6 +437,7 @@ describe('mapLibreAdapter', () => {
             queryRenderedFeatures,
             unproject: vi.fn(),
             project: vi.fn(([lng, lat]) => ({ x: lng, y: lat })),
+            getCenter: () => ({ lat: 0, lng: 0 }),
         };
 
         const adapter = createMapLibreMapEngineAdapter({
@@ -495,6 +499,7 @@ describe('mapLibreAdapter', () => {
             // Simulates a pitched/extruded rendered hit where the roof/wall pixel is offset
             // from the ground footprint projection.
             project: vi.fn(([lng, lat]) => ({ x: lng + 100, y: lat + 100 })),
+            getCenter: () => ({ lat: 0, lng: 0 }),
         };
 
         const adapter = createMapLibreMapEngineAdapter({
@@ -561,6 +566,7 @@ describe('mapLibreAdapter', () => {
             queryRenderedFeatures,
             unproject: vi.fn(),
             project: vi.fn(([lng, lat]) => ({ x: lng, y: lat })),
+            getCenter: () => ({ lat: 0, lng: 0 }),
         };
 
         const adapter = createMapLibreMapEngineAdapter({
@@ -616,6 +622,7 @@ describe('mapLibreAdapter', () => {
             queryRenderedFeatures,
             unproject: vi.fn(),
             project: vi.fn(),
+            getCenter: () => ({ lat: 51.5, lng: -0.09 }),
         };
 
         const adapter = createMapLibreMapEngineAdapter({
@@ -647,5 +654,40 @@ describe('mapLibreAdapter', () => {
             [[20, 30], [80, 50]],
             { layers: ['building-fill'] },
         );
+    });
+
+    it('keeps positions on the map when it is panned past the 180th meridian', () => {
+        // The view runs from 178 east to 178 west, which MapLibre counts as 182.
+        const map = {
+            getBounds: () => ({ getNorth: () => 1, getSouth: () => -1, getEast: () => 182, getWest: () => 178 }),
+            unproject: ([x, y]: [number, number]) => ({ lat: 1 - y / 50, lng: 178 + x / 50 }),
+            project: ([lng, lat]: [number, number]) => ({ x: (lng - 178) * 50, y: (1 - lat) * 50 }),
+            getCenter: () => ({ lat: 0, lng: 180 }),
+        };
+        const adapter = createMapLibreMapEngineAdapter({
+            engineId: 'maplibre',
+            getMap: () => map as never,
+            getContainerRect: () => ({ left: 0, top: 0, width: 200, height: 100 } as DOMRect),
+            getCamera: () => ({ center: { lat: 0, lng: 180 }, zoom: 7 }),
+            setCamera: vi.fn(),
+        });
+
+        const clicked = adapter.screenToWorld(150, 50);
+        expect(clicked).toEqual({ lat: 0, lng: -179 });
+        expect(adapter.worldToScreen(clicked!)).toEqual({ x: 150, y: 50 });
+        expect(adapter.worldToScreen({ lat: 0, lng: 179 })).toEqual({ x: 50, y: 50 });
+    });
+
+    it('reports the same bounds whichever copy of the world is in view', () => {
+        const map = { getBounds: () => ({ getNorth: () => 1, getSouth: () => -1, getEast: () => 372, getWest: () => 370 }) };
+        const adapter = createMapLibreMapEngineAdapter({
+            engineId: 'maplibre',
+            getMap: () => map as never,
+            getContainerRect: () => null,
+            getCamera: () => ({ center: { lat: 0, lng: 371 }, zoom: 7 }),
+            setCamera: vi.fn(),
+        });
+
+        expect(adapter.getViewportBounds()).toEqual({ north: 1, south: -1, east: 12, west: 10 });
     });
 });

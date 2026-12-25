@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Cloud, Edit2, FilePlus, FolderOpen, Loader2, MoreVertical, Trash2 } from 'lucide-react';
 import { CloudSaveSlotSummary, UiTheme } from '../types';
+import { isSupabaseConfigured } from '../lib/supabase';
 
 interface StartupModalProps {
     isOpen: boolean;
@@ -89,8 +90,8 @@ const StartupModal: React.FC<StartupModalProps> = ({
     };
 
     return (
-        <div className="fixed inset-0 z-[10000] flex items-stretch justify-center bg-black/60 px-2 pb-[calc(var(--safe-bottom)+0.5rem)] pt-[calc(var(--safe-top)+0.5rem)] backdrop-blur-sm sm:items-center sm:px-4 sm:py-6" onClick={() => setMenuOpenSlotId(null)}>
-            <div className={`flex h-[calc(100dvh-var(--safe-top)-var(--safe-bottom)-1rem)] w-full max-w-lg flex-col overflow-hidden rounded-xl border shadow-2xl sm:h-auto sm:max-h-[90vh] ${panelBg}`} onClick={event => event.stopPropagation()}>
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/60 px-2 pb-[calc(var(--safe-bottom)+0.5rem)] pt-[calc(var(--safe-top)+0.5rem)] backdrop-blur-sm sm:px-4 sm:py-6" onClick={() => setMenuOpenSlotId(null)}>
+            <div className={`flex max-h-[calc(100dvh-var(--safe-top)-var(--safe-bottom)-1rem)] w-full max-w-lg flex-col overflow-hidden rounded-xl border shadow-2xl sm:max-h-[90vh] ${panelBg}`} onClick={event => event.stopPropagation()}>
                 {/* Header */}
                 <div className="shrink-0 border-b border-white/10 px-4 py-5 sm:px-6">
                     <h2 className={`text-lg font-semibold ${textMain}`}>Welcome to IHL Sandbox</h2>
@@ -297,9 +298,9 @@ const StartupModal: React.FC<StartupModalProps> = ({
                 {!isLoggedIn && (
                     <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6">
                         <div className={`text-center py-6 ${textMuted}`}>
-                            <Cloud className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                            <p className="text-sm">Sign in to access your cloud projects</p>
-                            <p className="text-xs mt-2">Guest work is kept on this device only.</p>
+                            {isSupabaseConfigured && <Cloud className="w-8 h-8 mx-auto mb-2 opacity-50" />}
+                            {isSupabaseConfigured && <p className="mb-2 text-sm">Sign in to access your cloud projects</p>}
+                            <p className="text-xs">{isSupabaseConfigured ? 'Guest work is kept on this device only.' : 'Your work is kept on this device only.'}</p>
                         </div>
                     </div>
                 )}

@@ -138,7 +138,6 @@ const VIEWER_PERMISSION_TOGGLES: ToggleDefinition<keyof ViewerPermissions>[] = [
     { key: 'canDrawArrows', label: 'Draw arrows' },
     { key: 'canAddZones', label: 'Add zones' },
     { key: 'canMeasure', label: 'Measure distance' },
-    { key: 'canAddAnnotations', label: 'Add annotations' },
     { key: 'canChangeView', label: 'Change map layers' },
 ];
 
@@ -567,6 +566,18 @@ const PresenterShareModal: React.FC<PresenterShareModalProps> = ({
             requestId: `location-${Date.now()}`,
         });
     }, [updateLocationSettings]);
+
+    // One switch for viewers' marks. Two settings decide about them, and AI
+    // assistants can change either.
+    const viewersCanMark = presenterSettings.annotationSettings.enabled
+        && presenterSettings.viewerPermissions.canAddAnnotations;
+    const toggleViewerMarks = useCallback(() => {
+        onUpdateSettings({
+            ...presenterSettings,
+            annotationSettings: { ...presenterSettings.annotationSettings, enabled: true },
+            viewerPermissions: { ...presenterSettings.viewerPermissions, canAddAnnotations: !viewersCanMark },
+        });
+    }, [onUpdateSettings, presenterSettings, viewersCanMark]);
 
     const updateViewerPermissions = useCallback((updates: Partial<ViewerPermissions>) => {
         onUpdateSettings({
@@ -1163,15 +1174,15 @@ const PresenterShareModal: React.FC<PresenterShareModalProps> = ({
                                 aria-labelledby="presenter-tab-annotations"
                                 className="space-y-4"
                             >
-                                <SettingSection title="Viewer marks and questions" description="The same annotation settings, grouped into one card.">
+                                <SettingSection title="Viewer marks and questions" description="Let viewers mark places on the map and ask about them.">
                                     <ToggleRow
-                                        checked={presenterSettings.annotationSettings.enabled}
+                                        checked={viewersCanMark}
                                         icon={MessageSquare}
                                         label="Enable Viewer Annotations"
-                                        onToggle={() => updateAnnotationSettings({ enabled: !presenterSettings.annotationSettings.enabled })}
+                                        onToggle={toggleViewerMarks}
                                     />
 
-                                    {presenterSettings.annotationSettings.enabled ? (
+                                    {viewersCanMark ? (
                                         <>
                                             <ToggleRow
                                                 checked={presenterSettings.annotationSettings.requireName}

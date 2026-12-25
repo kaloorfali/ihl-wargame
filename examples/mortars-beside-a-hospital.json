@@ -1,0 +1,310 @@
+{
+  "scenarioName": "Mortars beside a hospital",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "phase-1",
+      "name": "Mortars open fire",
+      "camera": {
+        "center": {
+          "lat": 55.735,
+          "lng": 13.62
+        },
+        "zoom": 14
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.726,
+              "lng": 13.608
+            },
+            "label": "Blue platoon",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "RECON",
+            "position": {
+              "lat": 55.731,
+              "lng": 13.613
+            },
+            "label": "Observation post",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-3",
+            "faction": "BLUE",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 55.721,
+              "lng": 13.6
+            },
+            "label": "Fire support",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "MORTAR",
+            "position": {
+              "lat": 55.7362,
+              "lng": 13.6198
+            },
+            "label": "Mortar section",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "red-fire",
+            "from": {
+              "lat": 55.7362,
+              "lng": 13.6198
+            },
+            "to": {
+              "lat": 55.726,
+              "lng": 13.608
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Mortar fire"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "hospital-area",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.7365,
+              "lng": 13.6222
+            },
+            "radius": 90,
+            "color": "#10b981",
+            "label": "District hospital (in use)"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1400",
+          "weather": "CLOUDY",
+          "windSpeed": 12,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "RURAL",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Verify the objective and the status of the hospital",
+            "Weigh the expected civilian harm against the military advantage",
+            "Choose means, methods and timing that reduce the harm",
+            "Suspend or cancel an attack when the situation changes"
+          ]
+        },
+        "notes": "Fictional exercise for an instructor and a small group.\n\nA red mortar section fires at a blue platoon from a field about 150 m from a hospital that is in use. The hospital staff take no part in the fighting.\n\nLet the group answer before you show the legal considerations.",
+        "roe": "Fictional rules for the exercise.\n1. Attack military objectives only.\n2. Attacks within 500 m of a hospital need approval by the task force commander.\n3. If there is doubt, or civilians appear, hold fire and report.",
+        "decisionPoints": [
+          {
+            "id": "decision-1",
+            "phaseId": "phase-1",
+            "title": "How do you answer the mortar fire?",
+            "timeConstraint": "5 minutes",
+            "description": "The platoon is under fire and asks for support. The mortars can be reached by fire support, or by a patrol in about 40 minutes. What do you do?",
+            "options": [
+              {
+                "id": "d1-a",
+                "label": "Fire at once with unguided shells",
+                "description": "Several rounds of high explosive at the mortar position.",
+                "consequences": "The mortars may be stopped quickly, but shells can land on the hospital.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "d1-b",
+                "label": "Verify, then use the smallest precise means",
+                "description": "Confirm the mortars and the hospital, estimate the harm, choose a precise weapon and angle, and ask for approval.",
+                "consequences": "Takes some minutes. The platoon moves into cover meanwhile.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "d1-c",
+                "label": "Pull the platoon back and send the patrol",
+                "description": "Break contact now and deal with the mortars without heavy weapons near the hospital.",
+                "consequences": "Slower, and a risk to the patrol.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "The mortars are a military objective (AP I, Art. 52(2)). The hospital keeps its protection: it is not used to commit acts harmful to the enemy merely because mortars stand nearby (GC IV, Arts. 18 and 19). Feasible precautions must be taken in the choice of means and methods (AP I, Art. 57(2)(a)(ii)), and the attack must not be launched if the expected incidental harm would be excessive in relation to the concrete and direct military advantage anticipated (Arts. 51(5)(b) and 57(2)(a)(iii)). Whether the precise attack is lawful depends on that assessment. Placing the mortars there may in turn breach the red party's duty to take precautions against the effects of attacks (Art. 58)."
+          }
+        ],
+        "injects": []
+      }
+    },
+    {
+      "id": "phase-2",
+      "name": "Patients on the road",
+      "camera": {
+        "center": {
+          "lat": 55.735,
+          "lng": 13.62
+        },
+        "zoom": 14
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.726,
+              "lng": 13.608
+            },
+            "label": "Blue platoon",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "RECON",
+            "position": {
+              "lat": 55.731,
+              "lng": 13.613
+            },
+            "label": "Observation post",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-3",
+            "faction": "BLUE",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 55.721,
+              "lng": 13.6
+            },
+            "label": "Fire support",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "MORTAR",
+            "position": {
+              "lat": 55.7362,
+              "lng": 13.6198
+            },
+            "label": "Mortar section",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 55.7358,
+              "lng": 13.6208
+            },
+            "label": "Patients and staff",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "evacuation",
+            "from": {
+              "lat": 55.7364,
+              "lng": 13.6218
+            },
+            "to": {
+              "lat": 55.7354,
+              "lng": 13.616
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Evacuation"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "hospital-area",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.7365,
+              "lng": 13.6222
+            },
+            "radius": 90,
+            "color": "#10b981",
+            "label": "District hospital (in use)"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1420",
+          "weather": "CLOUDY",
+          "windSpeed": 12,
+          "visibility": 6000,
+          "civilianPattern": "EVACUATION",
+          "civilianDensity": "MODERATE",
+          "terrain": "RURAL",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Verify the objective and the status of the hospital",
+            "Weigh the expected civilian harm against the military advantage",
+            "Choose means, methods and timing that reduce the harm",
+            "Suspend or cancel an attack when the situation changes"
+          ]
+        },
+        "notes": "The attack has been approved and is two minutes away. The observation post sees ambulances and people on foot leaving the hospital along the road past the mortars.",
+        "roe": "Fictional rules for the exercise.\n1. Attack military objectives only.\n2. Attacks within 500 m of a hospital need approval by the task force commander.\n3. If there is doubt, or civilians appear, hold fire and report.",
+        "decisionPoints": [
+          {
+            "id": "decision-2",
+            "phaseId": "phase-2",
+            "title": "Continue the attack?",
+            "timeConstraint": "1 minute",
+            "description": "The mortars have stopped firing but remain in place. Civilians will pass within 60 m of them for about ten minutes.",
+            "options": [
+              {
+                "id": "d2-a",
+                "label": "Continue as approved",
+                "description": "The approval has been given and the mortars are still there.",
+                "consequences": "The approval did not take the people on the road into account.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "d2-b",
+                "label": "Suspend and keep watching",
+                "description": "Hold fire until the road is clear, then make a new assessment.",
+                "consequences": "The mortars may move or fire again.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "An attack must be cancelled or suspended if it becomes apparent that it may be expected to cause excessive incidental harm (AP I, Art. 57(2)(b)). The assessment is made again when the facts change. An earlier approval does not settle it."
+          }
+        ],
+        "injects": [
+          {
+            "id": "inject-1",
+            "phaseId": "phase-2",
+            "type": "CIVILIAN",
+            "title": "The hospital is being evacuated",
+            "description": "The hospital director reports by radio that 40 patients are being moved along the road.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "relatedDecisionPointId": "decision-2"
+          }
+        ]
+      }
+    }
+  ]
+}

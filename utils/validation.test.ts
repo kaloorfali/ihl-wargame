@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
+    DisplaySettingsSchema,
+    MilSymbolStyleOptionsSchema,
     PositionSchema,
     MapUnitSchema,
     MapArrowSchema,
@@ -9,12 +11,7 @@ import {
     SlideSchema,
     ScenarioFileSchemaV3,
     validateScenarioFile,
-    validateScenarioState,
-    isValidScenarioFile,
-    parseAndValidateScenario,
     detectScenarioVersion,
-    EnvironmentWeatherSchema,
-    EnvironmentVisibilitySchema,
 } from './validation';
 
 describe('validation schemas', () => {
@@ -229,24 +226,6 @@ describe('validation schemas', () => {
             expect(result.success).toBe(true);
             if (result.success) {
                 expect(result.data.url).toBe('https://example.com/overlay.png');
-            }
-        });
-    });
-
-    describe('EnvironmentSchemas', () => {
-        it('should validate weather options', () => {
-            const weathers = ['CLEAR', 'OVERCAST', 'RAIN', 'STORM', 'FOG', 'SNOW'];
-            for (const weather of weathers) {
-                const result = EnvironmentWeatherSchema.safeParse(weather);
-                expect(result.success).toBe(true);
-            }
-        });
-
-        it('should validate visibility options', () => {
-            const visibilities = ['EXCELLENT', 'GOOD', 'MODERATE', 'POOR', 'VERY_POOR'];
-            for (const visibility of visibilities) {
-                const result = EnvironmentVisibilitySchema.safeParse(visibility);
-                expect(result.success).toBe(true);
             }
         });
     });
@@ -502,45 +481,33 @@ describe('validation functions', () => {
         });
     });
 
-    describe('validateScenarioState', () => {
-        it('should validate valid state', () => {
-            const state = { units: [], arrows: [], rulers: [] };
-            const result = validateScenarioState(state);
-            expect(result.units).toEqual([]);
+    describe('what validateScenarioFile accepts and corrects', () => {
+        it('accepts a weapon without a blast, but not a negative radius', () => {
+            const arrow = { id: 'a1', from: { lat: 1, lng: 1 }, to: { lat: 2, lng: 2 }, color: '#f00', arrowType: 'ATTACK' };
+
+            expect(MapArrowSchema.safeParse({ ...arrow, burstRadius: 0 }).success).toBe(true);
+            expect(MapArrowSchema.safeParse({ ...arrow, burstRadius: -1 }).success).toBe(false);
         });
 
-        it('should throw on invalid state', () => {
-            expect(() => validateScenarioState(null)).toThrow('Invalid scenario state');
-        });
-    });
+        it('keeps every map setting and symbol option that the app can set', () => {
+            const settings = { mapGlobeEnabled: true, mapSkyEnabled: false, markPersistence: 'PERMANENT' as const };
+            const milsymbolOptions = {
+                country_flag: 'SE', full_frame_flag: true, range: '10', color: '#fff', generalStars: 2, reinforced: '+',
+            };
 
-    describe('isValidScenarioFile', () => {
-        it('should return true for valid scenario', () => {
-            expect(isValidScenarioFile(validScenario)).toBe(true);
+            expect(DisplaySettingsSchema.parse(settings)).toEqual(settings);
+            expect(MilSymbolStyleOptionsSchema.parse(milsymbolOptions)).toEqual(milsymbolOptions);
         });
 
-        it('should return false for invalid scenario', () => {
-            expect(isValidScenarioFile({})).toBe(false);
-            expect(isValidScenarioFile(null)).toBe(false);
-            expect(isValidScenarioFile('string')).toBe(false);
-        });
-    });
-
-    describe('parseAndValidateScenario', () => {
-        it('should parse and validate valid JSON', () => {
-            const json = JSON.stringify(validScenario);
-            const result = parseAndValidateScenario(json);
-            expect(result.slides).toHaveLength(1);
-        });
 
         it('should normalize legacy grid sizes from kilometers to meters', () => {
-            const result = parseAndValidateScenario(JSON.stringify({
+            const result = validateScenarioFile({
                 ...validScenario,
                 settings: {
                     gridType: 'RECT',
                     gridSize: 1,
                 },
-            }));
+            });
 
             expect(result.settings?.gridSize).toBe(1000);
             expect(result.settings?.gridSizeUnit).toBe('meters');
@@ -555,9 +522,7 @@ describe('validation functions', () => {
                     },
                 },
             };
-            const json = JSON.stringify(scenarioWithCursorPointer);
-
-            expect(() => parseAndValidateScenario(json)).not.toThrow();
+            expect(() => validateScenarioFile(scenarioWithCursorPointer)).not.toThrow();
         });
 
         it('should accept presenter settings with showLegend, showAudienceTools, and polls', () => {
@@ -589,8 +554,7 @@ describe('validation functions', () => {
                 },
             };
 
-            const json = JSON.stringify(scenarioWithPolls);
-            expect(() => parseAndValidateScenario(json)).not.toThrow();
+            expect(() => validateScenarioFile(scenarioWithPolls)).not.toThrow();
         });
 
         it('should accept legacy custom symbols without lastModified', () => {
@@ -608,9 +572,7 @@ describe('validation functions', () => {
                     },
                 ],
             };
-            const json = JSON.stringify(scenarioWithLegacySymbol);
-
-            expect(() => parseAndValidateScenario(json)).not.toThrow();
+            expect(() => validateScenarioFile(scenarioWithLegacySymbol)).not.toThrow();
         });
 
         it('should accept canonical SIDC metadata on unit definitions', () => {
@@ -630,21 +592,13 @@ describe('validation functions', () => {
                 ],
             };
 
-            expect(() => parseAndValidateScenario(JSON.stringify(scenarioWithCanonicalSidc))).not.toThrow();
-        });
-
-        it('should throw on invalid JSON', () => {
-            expect(() => parseAndValidateScenario('not json')).toThrow('Invalid JSON format');
-        });
-
-        it('should throw on valid JSON but invalid scenario', () => {
-            expect(() => parseAndValidateScenario('{}')).toThrow();
+            expect(() => validateScenarioFile(scenarioWithCanonicalSidc)).not.toThrow();
         });
 
         it('should surface field-level validation details instead of root invalid input', () => {
             try {
-                parseAndValidateScenario('{}');
-                throw new Error('Expected parseAndValidateScenario to throw');
+                validateScenarioFile({});
+                throw new Error('Expected validateScenarioFile to throw');
             } catch (error) {
                 const message = (error as Error).message;
                 expect(message).toContain('Could not load scenario file');
@@ -654,7 +608,7 @@ describe('validation functions', () => {
         });
 
         it('should normalize overlay bounds when importing', () => {
-            const result = parseAndValidateScenario(JSON.stringify({
+            const result = validateScenarioFile({
                 ...validScenario,
                 slides: [
                     {
@@ -678,7 +632,7 @@ describe('validation functions', () => {
                         },
                     },
                 ],
-            }));
+            });
 
             if (!result) {
                 throw new Error('Expected scenario validation to succeed');

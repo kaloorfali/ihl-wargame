@@ -55,6 +55,7 @@ export const MilSymbolStyleOptionsSchema = z.object({
     commonIdentifier: z.string().optional(),
     quantity: z.string().optional(),
     reinforcedReduced: z.string().optional(),
+    reinforced: z.string().optional(),
     combatEffectiveness: z.string().optional(),
     signatureEquipment: z.string().optional(),
     iffSif: z.string().optional(),
@@ -64,6 +65,9 @@ export const MilSymbolStyleOptionsSchema = z.object({
     speed: z.string().optional(),
     speedLeader: z.number().finite().optional(),
     country: z.string().optional(),
+    country_flag: z.string().optional(),
+    full_frame_flag: z.boolean().optional(),
+    range: z.string().optional(),
     platformType: z.string().optional(),
     equipmentTeardownTime: z.string().optional(),
     evaluationRating: z.string().optional(),
@@ -96,6 +100,8 @@ export const MilSymbolStyleOptionsSchema = z.object({
     frameColor: z.string().optional(),
     iconColor: z.string().optional(),
     infoColor: z.string().optional(),
+    color: z.string().optional(),
+    generalStars: z.union([z.number().finite(), z.string()]).optional(),
     stack: z.number().int().min(0).max(6).optional(),
 });
 
@@ -152,6 +158,20 @@ export const MapUnitSchema = z.object({
     ...MapItemOwnershipSchema,
 });
 
+export const MapArrowRouteSchema = {
+    pathMode: MapArrowPathModeSchema.optional(),
+    routeSnapMode: RouteSnapModeSchema.optional(),
+    routeStatus: RouteResolutionStatusSchema.optional(),
+    routeProvider: z.string().max(120).optional(),
+    routeError: z.string().max(1000).optional(),
+    routePoints: z.array(PositionSchema).min(2).max(4096).optional(),
+    routeWaypoints: z.array(PositionSchema).max(128).optional(),
+    routeDistanceMeters: z.number().finite().nonnegative().optional(),
+    routeDurationSeconds: z.number().finite().nonnegative().optional(),
+    routeTargetRef: RouteTargetRefSchema,
+    routeUpdatedAt: z.number().finite().optional(),
+};
+
 // Map Arrow schema
 export const MapArrowSchema = z.object({
     id: z.string(),
@@ -170,17 +190,7 @@ export const MapArrowSchema = z.object({
     collateralEstimate: z.string().optional(),
     strokeWidth: z.number().optional(),
     timelinePreview: z.boolean().optional(),
-    pathMode: MapArrowPathModeSchema.optional(),
-    routeSnapMode: RouteSnapModeSchema.optional(),
-    routeStatus: RouteResolutionStatusSchema.optional(),
-    routeProvider: z.string().max(120).optional(),
-    routeError: z.string().max(1000).optional(),
-    routePoints: z.array(PositionSchema).min(2).max(4096).optional(),
-    routeWaypoints: z.array(PositionSchema).max(128).optional(),
-    routeDistanceMeters: z.number().finite().nonnegative().optional(),
-    routeDurationSeconds: z.number().finite().nonnegative().optional(),
-    routeTargetRef: RouteTargetRefSchema,
-    routeUpdatedAt: z.number().finite().optional(),
+    ...MapArrowRouteSchema,
     ...MapItemOwnershipSchema,
 }).superRefine((arrow, ctx) => {
     if (arrow.from.lat === arrow.to.lat && arrow.from.lng === arrow.to.lng) {
@@ -190,11 +200,12 @@ export const MapArrowSchema = z.object({
             message: 'Arrow end point must differ from its start point',
         });
     }
-    if (arrow.burstRadius !== undefined && arrow.burstRadius <= 0) {
+    // 0 is a real value: small arms have no blast radius.
+    if (arrow.burstRadius !== undefined && arrow.burstRadius < 0) {
         ctx.addIssue({
             code: 'custom',
             path: ['burstRadius'],
-            message: 'Blast radius must be greater than 0',
+            message: 'Blast radius cannot be negative',
         });
     }
     if (arrow.strokeWidth !== undefined && arrow.strokeWidth <= 0) {
@@ -336,32 +347,14 @@ export const MapBuildingClassificationSchema = z.object({
     ...MapItemOwnershipSchema,
 });
 
-// Environment enum schemas for validation
-export const EnvironmentWeatherSchema = z.enum([
-    'CLEAR', 'OVERCAST', 'RAIN', 'STORM', 'FOG', 'SNOW'
-]);
-
-export const EnvironmentVisibilitySchema = z.enum([
-    'EXCELLENT', 'GOOD', 'MODERATE', 'POOR', 'VERY_POOR'
-]);
-
-export const EnvironmentCivilianPatternSchema = z.enum([
-    'NONE', 'SPARSE', 'NORMAL', 'DENSE', 'MASS_GATHERING'
-]);
-
-export const EnvironmentCivilianDensitySchema = z.enum([
-    'SPARSE', 'MODERATE', 'DENSE', 'EXTREME'
-]);
-
-// Environment schema - uses string for time (HHMM format) and enums for other fields
-// For backward compatibility, also accepts any string value
+// The values of the app are in ScenarioEnvironment (types.ts). Any text is accepted, because older files have other words.
 export const EnvironmentSchema = z.object({
     time: z.string().optional(), // HHMM format (e.g., "0600", "1430", "2200")
-    weather: z.union([EnvironmentWeatherSchema, z.string()]).optional(),
-    visibility: z.union([EnvironmentVisibilitySchema, z.string(), z.number().finite().nonnegative()]).optional(),
-    civilianPattern: z.union([EnvironmentCivilianPatternSchema, z.string()]).optional(),
+    weather: z.string().optional(),
+    visibility: z.union([z.string(), z.number().finite().nonnegative()]).optional(),
+    civilianPattern: z.string().optional(),
     windSpeed: z.number().optional(),
-    civilianDensity: z.union([EnvironmentCivilianDensitySchema, z.string()]).optional(),
+    civilianDensity: z.string().optional(),
     terrain: z.string().optional(),
     difficulty: z.string().optional(),
     trainingObjectives: z.array(z.string()).optional(),
@@ -637,6 +630,9 @@ export const DisplaySettingsSchema = z.object({
     mapTerrainEnabled: z.boolean().optional(),
     mapTerrainDemProvider: z.enum(['AUTO', 'MAPTERHORN', 'AWS_MAPZEN']).optional(),
     mapBuildingsEnabled: z.boolean().optional(),
+    mapGlobeEnabled: z.boolean().optional(),
+    mapSkyEnabled: z.boolean().optional(),
+    markPersistence: z.enum(['TEMPORARY', 'PERMANENT']).optional(),
     mapMaritimeZones: z.array(z.string()).optional(),
     uiScale: z.number().finite().optional(),
     selectedZoneShape: z.enum(['CIRCLE', 'RECTANGLE', 'TRIANGLE']).optional(),
@@ -648,7 +644,7 @@ export const DisplaySettingsSchema = z.object({
 }).optional();
 
 // View Settings schema (for panel visibility persistence)
-const ViewSettingsSchema = z.object({
+export const ViewSettingsSchema = z.object({
     leftPanelOpen: z.boolean().optional(),
     rightPanelOpen: z.boolean().optional(),
     bottomPanelOpen: z.boolean().optional(),
@@ -917,50 +913,6 @@ export function validateScenarioFile(data: unknown): ValidatedScenarioFile {
         throw new Error(`Could not load scenario file:\n${issues.join('\n')}`);
     }
     return normalizeScenarioFileSpatialData(result.data);
-}
-
-/**
- * Validates scenario state data
- */
-export function validateScenarioState(data: unknown): ValidatedScenarioState {
-    const result = ScenarioStateSchema.safeParse(data);
-    if (!result.success) {
-        const flatIssues = flattenZodIssues(result.error.issues);
-
-        const maxErrors = 3;
-        const issues = flatIssues.slice(0, maxErrors).map(issue => {
-            const path = formatZodPath(issue.path);
-            return `- ${path}: ${issue.message}`;
-        });
-
-        const additionalCount = flatIssues.length - maxErrors;
-        if (additionalCount > 0) {
-            issues.push(`...and ${additionalCount} more issue${additionalCount > 1 ? 's' : ''}`);
-        }
-
-        throw new Error(`Invalid scenario state:\n${issues.join('\n')}`);
-    }
-    return normalizeScenarioStateSpatialData(result.data);
-}
-
-/**
- * Checks if data is a valid scenario file (returns boolean instead of throwing)
- */
-export function isValidScenarioFile(data: unknown): data is ValidatedScenarioFile {
-    return ScenarioFileSchema.safeParse(data).success;
-}
-
-/**
- * Safely parses JSON and validates as scenario file
- */
-export function parseAndValidateScenario(jsonString: string): ValidatedScenarioFile {
-    let data: unknown;
-    try {
-        data = JSON.parse(jsonString);
-    } catch {
-        throw new Error('Invalid JSON format');
-    }
-    return validateScenarioFile(data);
 }
 
 /**

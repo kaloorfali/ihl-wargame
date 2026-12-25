@@ -1,5 +1,5 @@
 import { Position, MapUnit, GridSnapAnchor } from '../types';
-import { projectWebMercator, unprojectWebMercator } from './spatial';
+import { normalizeLongitude, projectWebMercator, unprojectWebMercator } from './spatial';
 import type { ProjectedPoint } from './spatial';
 
 const GRID_SNAP_RATIO_EPSILON = 1e-9;
@@ -32,6 +32,64 @@ export const hexRound = (q: number, r: number, s: number) => {
     return { q: rq, r: rr };
 };
 
+const WEB_MERCATOR_MAX_LATITUDE = 85.05;
+const METERS_PER_LATITUDE_DEGREE = 111_320;
+/** Each divides 90, so that the equator is always the edge of a band. */
+const BAND_HEIGHTS_DEGREES = [1, 5, 15, 45];
+const MIN_ROWS_PER_BAND = 8;
+const BAND_EDGE_TOLERANCE_DEGREES = 1e-9;
+
+/** Part of the grid between two parallels. Lengths are in Web Mercator units. */
+export interface GridBand {
+    bottomY: number;
+    topY: number;
+    /** What the size in metres is on the projected map at this latitude. */
+    cellSize: number;
+}
+
+/**
+ * The map stretches everything more the further it is from the equator: twice at 60 degrees.
+ * The grid is therefore laid out anew in bands of latitude, each with cells of the right size in
+ * metres. Within a band cells differ by a few per cent at most, unless they are very large.
+ */
+export const getGridBand = (lat: number, sizeMeters: number): GridBand => {
+    const height = BAND_HEIGHTS_DEGREES.find((degrees) => (
+        degrees * METERS_PER_LATITUDE_DEGREE >= MIN_ROWS_PER_BAND * sizeMeters
+    )) ?? BAND_HEIGHTS_DEGREES[BAND_HEIGHTS_DEGREES.length - 1];
+    const latitude = Math.max(-WEB_MERCATOR_MAX_LATITUDE, Math.min(WEB_MERCATOR_MAX_LATITUDE, lat));
+    const bottom = Math.floor((latitude + BAND_EDGE_TOLERANCE_DEGREES) / height) * height;
+    const middle = bottom + height / 2;
+    return {
+        bottomY: projectWebMercator({ lat: bottom, lng: 0 }).y,
+        topY: projectWebMercator({ lat: bottom + height, lng: 0 }).y,
+        cellSize: sizeMeters / Math.cos(middle * Math.PI / 180),
+    };
+};
+
+/**
+ * Finds the nearest grid point, and keeps to the band of the position: a point beyond its edge
+ * is not on the grid that is drawn there.
+ */
+const snapWithinBand = (
+    position: Position,
+    sizeMeters: number,
+    findNearest: (x: number, y: number, cellSize: number) => ProjectedPoint,
+): Position => {
+    const { bottomY, topY, cellSize } = getGridBand(position.lat, sizeMeters);
+    const point = projectWebMercator(position);
+    const tolerance = cellSize * GRID_SNAP_RATIO_EPSILON;
+    let y = point.y - bottomY;
+    let nearest = findNearest(point.x, y, cellSize);
+    for (let step = 0; step < 4; step += 1) {
+        if (nearest.y < -tolerance) y += cellSize / 2;
+        else if (nearest.y > topY - bottomY + tolerance) y -= cellSize / 2;
+        else break;
+        nearest = findNearest(point.x, y, cellSize);
+    }
+    const snapped = unprojectWebMercator({ x: nearest.x, y: nearest.y + bottomY });
+    return { lat: snapped.lat, lng: normalizeLongitude(snapped.lng) };
+};
+
 /**
  * Snap a position to the nearest hex grid cell
  */
@@ -40,60 +98,38 @@ export const snapToHex = (
     lng: number,
     sizeMeters: number,
     snapAnchor: GridSnapAnchor = 'CENTER',
-): Position => {
-    const point = projectWebMercator({ lat, lng });
-    const q = (Math.sqrt(3) / 3 * point.x - 1 / 3 * point.y) / sizeMeters;
-    const r = (2 / 3 * point.y) / sizeMeters;
-    const s = -q - r;
-    const rounded = hexRound(q, r, s);
+): Position => snapWithinBand({ lat, lng }, sizeMeters, (x, y, cellSize) => {
+    const q = (Math.sqrt(3) / 3 * x - 1 / 3 * y) / cellSize;
+    const r = (2 / 3 * y) / cellSize;
+    const rounded = hexRound(q, r, -q - r);
     const getCenterPoint = (hexQ: number, hexR: number): ProjectedPoint => ({
-        x: sizeMeters * Math.sqrt(3) * (hexQ + hexR / 2),
-        y: sizeMeters * 3 / 2 * hexR,
+        x: cellSize * Math.sqrt(3) * (hexQ + hexR / 2),
+        y: cellSize * 3 / 2 * hexR,
     });
-
-    if (snapAnchor === 'JUNCTION') {
-        let nearestVertex = getCenterPoint(rounded.q, rounded.r);
-        let nearestDistance = Number.POSITIVE_INFINITY;
-
-        for (let dq = -2; dq <= 2; dq += 1) {
-            for (let dr = -2; dr <= 2; dr += 1) {
-                const center = getCenterPoint(rounded.q + dq, rounded.r + dr);
-
-                for (let vertexIndex = 0; vertexIndex < 6; vertexIndex += 1) {
-                    const angle = (30 + 60 * vertexIndex) * Math.PI / 180;
-                    const vertex = {
-                        x: center.x + sizeMeters * Math.cos(angle),
-                        y: center.y + sizeMeters * Math.sin(angle),
-                    };
-                    const distance = Math.hypot(point.x - vertex.x, point.y - vertex.y);
-
-                    if (distance < nearestDistance) {
-                        nearestDistance = distance;
-                        nearestVertex = vertex;
-                    }
-                }
-            }
-        }
-
-        return unprojectWebMercator(nearestVertex);
-    }
-
     const center = getCenterPoint(rounded.q, rounded.r);
-    return unprojectWebMercator(center);
-};
+    if (snapAnchor === 'CENTER') return center;
+
+    // The nearest corner is always one of the corners of the cell that holds the point.
+    return Array.from({ length: 6 }, (_, vertexIndex) => {
+        const angle = (30 + 60 * vertexIndex) * Math.PI / 180;
+        return { x: center.x + cellSize * Math.cos(angle), y: center.y + cellSize * Math.sin(angle) };
+    }).reduce((nearest, vertex) => (
+        Math.hypot(x - vertex.x, y - vertex.y) < Math.hypot(x - nearest.x, y - nearest.y) ? vertex : nearest
+    ));
+});
 
 const getRectSnapCoordinate = (
     coordinate: number,
-    sizeMeters: number,
+    cellSize: number,
     snapAnchor: GridSnapAnchor,
 ) => {
     const roundGridRatio = (ratio: number) => Math.round(ratio + GRID_SNAP_RATIO_EPSILON);
 
     if (snapAnchor === 'CENTER') {
-        return (roundGridRatio(coordinate / sizeMeters - 0.5) + 0.5) * sizeMeters;
+        return (roundGridRatio(coordinate / cellSize - 0.5) + 0.5) * cellSize;
     }
 
-    return roundGridRatio(coordinate / sizeMeters) * sizeMeters;
+    return roundGridRatio(coordinate / cellSize) * cellSize;
 };
 
 /**
@@ -104,12 +140,10 @@ export const snapToRect = (
     lng: number,
     sizeMeters: number,
     snapAnchor: GridSnapAnchor = 'JUNCTION',
-): Position => {
-    const point = projectWebMercator({ lat, lng });
-    const x = getRectSnapCoordinate(point.x, sizeMeters, snapAnchor);
-    const y = getRectSnapCoordinate(point.y, sizeMeters, snapAnchor);
-    return unprojectWebMercator({ x, y });
-};
+): Position => snapWithinBand({ lat, lng }, sizeMeters, (x, y, cellSize) => ({
+    x: getRectSnapCoordinate(x, cellSize, snapAnchor),
+    y: getRectSnapCoordinate(y, cellSize, snapAnchor),
+}));
 
 /**
  * Get smart grid position based on grid type

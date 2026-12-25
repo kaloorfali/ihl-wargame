@@ -40,11 +40,15 @@ import {
     generateOverlayRectGridLines,
 } from '../../utils/mapOverlayGeometry';
 import {
+    getGeoBoundsCenter,
     latitudeDegreesToMeters,
     metersToLatitudeDegrees,
     metersToLongitudeDegrees,
+    moveGeoBounds,
     normalizeGeoBoundsTuple,
+    interpolatePosition,
     longitudeDegreesToMeters,
+    normalizeLongitude,
     scaleGeoBoundsTuple,
 } from '../../utils/spatial';
 import { getSemanticColor, transformColor } from '../../utils/accessibleColors';
@@ -374,14 +378,8 @@ const densifyRoutePositionsForDisplay = (positions: Position[]): Position[] => {
 
     const densified: Position[] = [positions[0]];
     for (let index = 1; index < positions.length; index += 1) {
-        const from = positions[index - 1];
-        const to = positions[index];
         for (let step = 1; step <= perSegment; step += 1) {
-            const ratio = step / perSegment;
-            densified.push({
-                lat: from.lat + (to.lat - from.lat) * ratio,
-                lng: from.lng + (to.lng - from.lng) * ratio,
-            });
+            densified.push(interpolatePosition(positions[index - 1], positions[index], step / perSegment));
         }
     }
     return densified;
@@ -483,6 +481,11 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
     const dragPreviewRef = useRef<DragPreviewState | null>(null);
     const imageDragPreviewRef = useRef<ImageDragPreviewState | null>(null);
     const dragLockRef = useRef<MapItemPointerDragLock | null>(null);
+    // The preview that a drag began with. While it is still the current one nothing has moved,
+    // and a plain click must not become a change to undo.
+    const dragStartPreviewRef = useRef<unknown>(null);
+    /** From the middle of the item to where it was grabbed, so that it does not jump when it is let go. */
+    const grabOffsetRef = useRef({ x: 0, y: 0 });
     const directDragVisualRef = useRef<DirectDragVisual | null>(null);
     const unitLongPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const unitLongPressCleanupRef = useRef<(() => void) | null>(null);
@@ -707,7 +710,10 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
                 return;
             }
 
-            const nextPosition = unproject(event.clientX, event.clientY);
+            const nextPosition = unproject(
+                event.clientX - grabOffsetRef.current.x,
+                event.clientY - grabOffsetRef.current.y,
+            );
             if (!nextPosition) {
                 return;
             }
@@ -739,7 +745,9 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
                 return;
             }
 
-            if (current.kind === 'unit') {
+            if (current === dragStartPreviewRef.current) {
+                // A click.
+            } else if (current.kind === 'unit') {
                 onUpdateUnitPosition(current.id, current.position);
             } else if (current.kind === 'annotation') {
                 onUpdateAnnotation(current.id, { position: current.position });
@@ -803,7 +811,10 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
 
             setZoneDragPreview({
                 ...zoneDragPreview,
-                width: Math.max(1, longitudeDegreesToMeters(Math.abs(nextPosition.lng - zone.position.lng), zone.position.lat) * 2),
+                width: Math.max(1, longitudeDegreesToMeters(
+                    Math.abs(normalizeLongitude(nextPosition.lng - zone.position.lng)),
+                    zone.position.lat,
+                ) * 2),
                 height: Math.max(1, latitudeDegreesToMeters(Math.abs(nextPosition.lat - zone.position.lat)) * 2),
             });
         };
@@ -820,7 +831,9 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
                 return;
             }
 
-            if (zoneDragPreview.kind === 'move') {
+            if (zoneDragPreview === dragStartPreviewRef.current) {
+                // A click.
+            } else if (zoneDragPreview.kind === 'move') {
                 onUpdateZone({ ...zone, position: zoneDragPreview.position });
             } else if (zoneDragPreview.kind === 'radius') {
                 onUpdateZone({ ...zone, radius: zoneDragPreview.radius });
@@ -866,17 +879,14 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
             const sourceBounds = normalizeGeoBoundsTuple(current.bounds);
 
             if (current.kind === 'move') {
-                const centerLat = (sourceBounds[0][0] + sourceBounds[1][0]) / 2;
-                const centerLng = (sourceBounds[0][1] + sourceBounds[1][1]) / 2;
-                const dLat = nextPosition.lat - centerLat;
-                const dLng = nextPosition.lng - centerLng;
-
+                const center = getGeoBoundsCenter(sourceBounds);
                 setImageDragPreview({
                     ...current,
-                    bounds: normalizeGeoBoundsTuple([
-                        [sourceBounds[0][0] + dLat, sourceBounds[0][1] + dLng],
-                        [sourceBounds[1][0] + dLat, sourceBounds[1][1] + dLng],
-                    ]),
+                    bounds: moveGeoBounds(
+                        sourceBounds,
+                        nextPosition.lat - center.lat,
+                        nextPosition.lng - center.lng,
+                    ),
                 });
                 return;
             }
@@ -884,7 +894,10 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
             const southWestLat = sourceBounds[0][0];
             const southWestLng = sourceBounds[0][1];
             const northEastLat = Math.max(nextPosition.lat, southWestLat + 1e-6);
-            const northEastLng = Math.max(nextPosition.lng, southWestLng + 1e-6);
+            const northEastLng = Math.max(
+                Math.min(180, southWestLng + normalizeLongitude(nextPosition.lng - southWestLng)),
+                southWestLng + 1e-6,
+            );
 
             setImageDragPreview({
                 ...current,
@@ -906,7 +919,9 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
                 return;
             }
 
-            onUpdateImage(current.id, { bounds: normalizeGeoBoundsTuple(current.bounds) });
+            if (current !== dragStartPreviewRef.current) {
+                onUpdateImage(current.id, { bounds: normalizeGeoBoundsTuple(current.bounds) });
+            }
             setImageDragPreview(null);
             releaseDragLock();
         };
@@ -953,8 +968,13 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
                 elements: directElements,
             };
         }
+        const middle = adapter?.worldToScreen(nextPreview.position);
+        grabOffsetRef.current = middle
+            ? { x: event.clientX - middle.x, y: event.clientY - middle.y }
+            : { x: 0, y: 0 };
+        dragStartPreviewRef.current = nextPreview;
         setDragPreview(nextPreview);
-    }, [clearDirectDragVisual, forcedView, releaseDragLock, setDragPreview]);
+    }, [adapter, clearDirectDragVisual, forcedView, releaseDragLock, setDragPreview]);
 
     const startItemLongPress = useCallback((
         event: React.PointerEvent,
@@ -1028,6 +1048,7 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
             return;
         }
         dragLockRef.current = lock;
+        dragStartPreviewRef.current = nextPreview;
         setZoneDragPreview(nextPreview);
     }, [forcedView, releaseDragLock]);
 
@@ -1044,6 +1065,7 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
             return;
         }
         dragLockRef.current = lock;
+        dragStartPreviewRef.current = nextPreview;
         setImageDragPreview(nextPreview);
     }, [forcedView, releaseDragLock, setImageDragPreview]);
 
@@ -2911,6 +2933,7 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
                 return (
                     <div
                         key={location.odUserId}
+                        data-participant-location={location.odUserId}
                         className="absolute pointer-events-none"
                         style={{
                             left: point.x,
@@ -2948,6 +2971,7 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
             {cursorSettings?.showCursors && renderedParticipantCursors.map(({ cursor, point }) => (
                 <div
                     key={cursor.odUserId}
+                    data-participant-cursor={cursor.odUserId}
                     className="absolute pointer-events-none"
                     style={{
                         left: point.x,
@@ -2978,6 +3002,8 @@ const MapEngineOverlayScene: React.FC<MapEngineOverlaySceneProps> = ({
                     }}
                     onClick={(event) => {
                         event.stopPropagation();
+                        // An answer that was begun belongs to the question it was begun under.
+                        if (annotation.id !== activeViewerAnnotationId) setAnswerDraft('');
                         setActiveViewerAnnotationId(annotation.id);
                     }}
                 >

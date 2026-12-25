@@ -65,8 +65,8 @@ export class OSMDataProvider implements DataProvider, IHLSearchCapability, Prote
             return {
                 id: arrow.id,
                 riskLevel: 'INFO',
-                warning: 'Search failed - unable to verify target area.',
-                citation: 'Error',
+                warning: 'The map data could not be reached, so nothing was checked. Try again.',
+                citation: 'Not checked',
                 location: arrow.to
             };
         }

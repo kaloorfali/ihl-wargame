@@ -167,12 +167,3 @@ export interface MapEngineCapabilityMatrix {
         terrain: boolean;
     };
 }
-
-export type EditCommandActionV2 =
-    | 'create'
-    | 'update'
-    | 'delete'
-    | 'move'
-    | 'resize'
-    | 'rotate'
-    | 'batch';

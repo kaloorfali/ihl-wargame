@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isPresenterChannelCode, normalizePresenterChannelCode } from './presenterChannelCode';
+import { normalizePresenterChannelCode } from './presenterChannelCode';
 
 describe('presenterChannelCode', () => {
     it('normalizes current 24-character Supabase channel codes to lowercase', () => {
@@ -10,6 +10,5 @@ describe('presenterChannelCode', () => {
         expect(normalizePresenterChannelCode('alpha1')).toBeNull();
         expect(normalizePresenterChannelCode('e4394462ba92548ce537d60z')).toBeNull();
         expect(normalizePresenterChannelCode('')).toBeNull();
-        expect(isPresenterChannelCode('e4394462ba92548ce537d608')).toBe(true);
     });
 });

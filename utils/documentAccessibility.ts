@@ -15,8 +15,6 @@ const colorModeClassName = (colorMode: ColorMode): string => (
     `${COLOR_MODE_CLASS_PREFIX}${colorMode.toLowerCase().replace(/_/g, '-')}`
 );
 
-export const getDocumentColorModeClassName = colorModeClassName;
-
 export function applyDocumentDisplayAccessibility(uiTheme: UiTheme, colorMode: ColorMode): () => void {
     if (typeof document === 'undefined') {
         return () => undefined;

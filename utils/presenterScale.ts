@@ -1,7 +1,5 @@
 import type { ScenarioState } from '../types';
 
-export type PresenterRoomLoadTier = 'small' | 'medium' | 'large' | 'massive';
-
 export interface DeltaSyncDecisionInput {
     hasPreviousState: boolean;
     deltaCount: number;
@@ -28,13 +26,6 @@ export function countScenarioElements(state: ScenarioState): number {
         + state.mapImages.length
         + (state.buildingClassifications?.length ?? 0)
     );
-}
-
-export function getPresenterRoomLoadTier(viewerCount: number): PresenterRoomLoadTier {
-    if (viewerCount >= 100) return 'massive';
-    if (viewerCount >= 50) return 'large';
-    if (viewerCount >= 20) return 'medium';
-    return 'small';
 }
 
 export function getAdaptivePresenterSyncDelayMs(

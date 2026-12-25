@@ -3,8 +3,11 @@ import {
     getBoundingBoxSearchRadiusMeters,
     getSafeLongitudeScale,
     gridSizeMetersToKilometers,
+    interpolatePosition,
+    moveGeoBounds,
     normalizeGeoBoundsTuple,
     normalizeGridSizeMeters,
+    normalizeLongitude,
     scaleGeoBoundsTuple,
 } from './spatial';
 
@@ -43,5 +46,24 @@ describe('spatial utilities', () => {
 
         expect(radius).toBeGreaterThan(2000);
         expect(radius).toBeLessThan(3000);
+    });
+
+    it('gives a longitude between -180 and 180 for every copy of the world', () => {
+        expect([18, -180, 180, 181.5, -190, 378, 540].map(normalizeLongitude)).toEqual([18, -180, 180, -178.5, 170, 18, -180]);
+    });
+
+    it('moves an image without taking it off the map', () => {
+        expect(moveGeoBounds([[10, 20], [12, 24]], 1, -2)).toEqual([[11, 18], [13, 22]]);
+        expect(moveGeoBounds([[10, 176], [12, 178]], 0, 2.5)).toEqual([[10, 178], [12, 180]]);
+        expect(moveGeoBounds([[10, 176], [12, 178]], 0, 6)).toEqual([[10, -178], [12, -176]]);
+        expect(moveGeoBounds([[80, 0], [88, 4]], 30, 0)).toEqual([[82, 0], [90, 4]]);
+    });
+
+    it('goes the short way over the date line between two points', () => {
+        const middle = interpolatePosition({ lat: 10, lng: 179 }, { lat: 20, lng: -179 }, 0.75);
+        expect(middle.lat).toBeCloseTo(17.5);
+        expect(middle.lng).toBeCloseTo(-179.5);
+        expect(interpolatePosition({ lat: 0, lng: 0, alt: 100 }, { lat: 2, lng: 4, alt: 200 }, 0.5))
+            .toEqual({ lat: 1, lng: 2, alt: 150 });
     });
 });

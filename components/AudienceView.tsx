@@ -40,6 +40,7 @@ import OfflineIndicator from './OfflineIndicator';
 import ChatPanel from './ChatPanel';
 import ViewerListPanel from './ViewerListPanel';
 import ViewerProfileModal from './ViewerProfileModal';
+import PollAudienceResults from './PollAudienceResults';
 import PollVoter from './PollVoter';
 import TeamSelector from './TeamSelector';
 import ToastContainer from './Toast';
@@ -52,6 +53,7 @@ import TimelineCollapsedSummary from './TimelineCollapsedSummary';
 import AudienceInfoPanel from './AudienceInfoPanel';
 import TopBar from './TopBar';
 import { applyDeltas } from '../utils/stateDiff';
+import type { PollResultsForAudience } from '../utils/pollResults';
 import { cachePresenterState, getCachedState, initOfflineCache } from '../utils/offlineCache';
 import { getThemeColors } from '../utils/themeColors';
 import { deserializePresenterSettings } from '../utils/presenterSettingsUtils';
@@ -82,6 +84,21 @@ interface AudienceViewProps {
 
 type ConnectionStatus = 'connecting' | 'connected' | 'disconnected' | 'error' | 'password_required';
 const LOCATION_BROADCAST_INTERVAL_MS = 5000;
+
+/** A poll can be asked more than once. This names one time it was asked. */
+const getPollRunId = (poll: Poll | null | undefined): string => (poll ? `${poll.id}:${poll.startedAt ?? ''}` : '');
+
+/** What a viewer wrote to the presenter alone is not in what the host sends to everybody. */
+export function withOwnPrivateItems<T extends { id: string; viewerId: string; visible: string }>(
+    received: T[],
+    shown: T[],
+    viewerId: string
+): T[] {
+    const receivedIds = new Set(received.map(item => item.id));
+    const own = shown.filter(item =>
+        item.visible === 'presenter' && item.viewerId === viewerId && !receivedIds.has(item.id));
+    return own.length > 0 ? [...received, ...own] : received;
+}
 
 const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
     // Auth context - for logged-in users
@@ -358,7 +375,12 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
     // New: Polls
     const [activePoll, setActivePoll] = useState<Poll | null>(null);
     const [hasVoted, setHasVoted] = useState(false);
+    // Outlives a lost connection, after which the same poll arrives again.
+    const votedPollRef = useRef<string | null>(null);
+    const activePollIdRef = useRef<string | null>(null);
+    activePollIdRef.current = activePoll?.id ?? null;
     const [showPollOverlay, setShowPollOverlay] = useState(false);
+    const [pollResults, setPollResults] = useState<PollResultsForAudience | null>(null);
 
     const getActivePollFromSettings = useCallback((settings: PresenterSettings): Poll | null => {
         if (!settings.activePollId) return null;
@@ -374,6 +396,7 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
     // New: Chat
     const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
     const [showChat, setShowChat] = useState(false);
+    const [lastReadChatId, setLastReadChatId] = useState<string | null>(null);
 
     // New: Connected Users panel
     const [showViewerList, setShowViewerList] = useState(false);
@@ -458,6 +481,14 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
             return newId;
         })()
     );
+
+    const unreadChats = showChat ? 0 : chatMessages
+        .slice(chatMessages.findIndex(message => message.id === lastReadChatId) + 1)
+        .filter(message => message.viewerId !== viewerIdRef.current).length;
+    const closeChat = () => {
+        setLastReadChatId(chatMessages.at(-1)?.id ?? null);
+        setShowChat(false);
+    };
 
     // Check if first-time user (no stored name and no profile)
     const storedName = safeLocalStorage.getItem('ihl-viewer-name');
@@ -583,7 +614,7 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
                 const nextActivePoll = getActivePollFromSettings(nextPresenterSettings);
                 setActivePoll(prev => {
                     if (prev?.id !== nextActivePoll?.id) {
-                        setHasVoted(false);
+                        setHasVoted(votedPollRef.current === getPollRunId(nextActivePoll));
                         setShowPollOverlay(Boolean(nextActivePoll && nextPresenterSettings.viewSettings.showAudienceTools));
                     }
                     return nextActivePoll;
@@ -594,14 +625,16 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
                 setPresenterScenarioName(presenterState.scenarioName);
             }
             if (presenterState.viewerAnnotations) {
-                setViewerAnnotations(presenterState.viewerAnnotations);
+                const received = presenterState.viewerAnnotations;
+                setViewerAnnotations(prev => withOwnPrivateItems(received, prev, viewerIdRef.current));
             }
             if (presenterState.advisorMirrorState !== undefined) {
                 setAdvisorMirrorState(presenterState.advisorMirrorState);
             }
             // Load chat messages from state sync (for late joiners)
             if (presenterState.chatMessages) {
-                setChatMessages(presenterState.chatMessages);
+                const received = presenterState.chatMessages;
+                setChatMessages(prev => withOwnPrivateItems(received, prev, viewerIdRef.current));
             }
             setConnectionStatus('connected');
             setIsOffline(false);
@@ -660,10 +693,14 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
         }, []),
         onPollStart: useCallback((poll: Poll) => {
             setActivePoll(poll);
+            setPollResults(null);
             setHasVoted(false);
             setShowPollOverlay(audienceToolsEnabled); // Auto-show only when audience tools are available
         }, [audienceToolsEnabled]),
-        onPollClose: useCallback(() => {
+        onPollResults: setPollResults,
+        onPollClose: useCallback((pollId: string) => {
+            // The next poll may already be open.
+            if (activePollIdRef.current && activePollIdRef.current !== pollId) return;
             setActivePoll(null);
             setHasVoted(false);
             setShowPollOverlay(false);
@@ -675,14 +712,12 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
             const nextActivePoll = getActivePollFromSettings(normalizedSettings);
             setActivePoll(prev => {
                 if (prev?.id !== nextActivePoll?.id) {
-                    setHasVoted(false);
+                    setHasVoted(votedPollRef.current === getPollRunId(nextActivePoll));
                     setShowPollOverlay(Boolean(nextActivePoll && normalizedSettings.viewSettings.showAudienceTools));
                 }
                 return nextActivePoll;
             });
-
-            addToast({ message: 'Presentation settings updated', type: 'info' });
-        }, [addToast, getActivePollFromSettings]),
+        }, [getActivePollFromSettings]),
         onLocationRequest: useCallback((request: LocationRequestState) => {
             if (request.active) {
                 setLocationPromptRequest(request);
@@ -1060,15 +1095,17 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
     const handleVote = useCallback(async (vote: PollVote) => {
         if (!audienceToolsEnabled || !activePoll || vote.pollId !== activePoll.id) {
             addToast({ message: 'Poll is no longer active.', type: 'error' });
-            return;
+            return false;
         }
 
         const success = await sendVote(vote);
         if (success) {
+            votedPollRef.current = getPollRunId(activePoll);
             setHasVoted(true);
-            return;
+            return true;
         }
         addToast({ message: 'Unable to submit vote. Please try again.', type: 'error' });
+        return false;
     }, [activePoll, addToast, audienceToolsEnabled, sendVote]);
 
     // Handle team selection
@@ -1161,6 +1198,12 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
         errorMessage,
     }), [myTeamId, presenterSettings.teamSettings.teams, viewerName]);
 
+    // A ref, because the browser keeps calling the location callback it was given at the start.
+    const sharesLocationWithHostOnlyRef = useRef(false);
+    useEffect(() => {
+        sharesLocationWithHostOnlyRef.current = presenterSettings.locationSettings.locationVisibility === 'presenter_only';
+    }, [presenterSettings.locationSettings.locationVisibility]);
+
     const flushPendingLocation = useCallback(() => {
         if (locationFlushTimeoutRef.current) {
             clearTimeout(locationFlushTimeoutRef.current);
@@ -1174,7 +1217,7 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
         lastLocationSentAtRef.current = Date.now();
         setLocalParticipantLocation(location);
         setLocalLocationStatus(location.status);
-        broadcastParticipantLocation(location);
+        broadcastParticipantLocation(location, { onlyToHost: sharesLocationWithHostOnlyRef.current });
     }, [broadcastParticipantLocation]);
 
     const queueLocationBroadcast = useCallback((location: ParticipantLocation, immediate = false) => {
@@ -1214,7 +1257,7 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
         pendingLocationRef.current = null;
         setLocalParticipantLocation(location);
         setLocalLocationStatus(status);
-        broadcastParticipantLocation(location);
+        broadcastParticipantLocation(location, { onlyToHost: sharesLocationWithHostOnlyRef.current });
     }, [broadcastParticipantLocation, buildParticipantLocation]);
 
     const startLocationSharing = useCallback(() => {
@@ -1594,7 +1637,6 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
         // If minimized locally, render a restore button with notification badges
         if (toolbarMinimized) {
             const leftOffset = (panelsReserveMapSpace && leftOpen && presenterSettings.viewSettings.showToolbar) ? scaledLeftWidth + 24 : 24;
-            const unreadChats = chatMessages.length;
             const hasActivePoll = activePoll && !hasVoted;
             const totalNotifications = unreadChats + (hasActivePoll ? 1 : 0);
 
@@ -1625,9 +1667,10 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
         const canAddMore = myAnnotationCount < presenterSettings.annotationSettings.maxPerViewer;
 
         // Calculate responsive positioning based on panel states (only used if not dragged)
-        const bottomOffset = presenterSettings.viewSettings.showTimeline
-            ? (bottomOpen ? scaledBottomHeight + 24 : 44)
-            : 24;
+        const showsOpenTimeline = presenterSettings.viewSettings.showTimeline && bottomOpen;
+        const bottomOffset = showsOpenTimeline
+            ? scaledBottomHeight + 24
+            : presenterSettings.viewSettings.showTimeline ? 44 : 24;
 
         // Calculate right offset like legend does - position from right edge, accounting for info panel
         const rightOffset = (panelsReserveMapSpace && rightOpen && presenterSettings.viewSettings.showInfoPanel)
@@ -1648,7 +1691,10 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
                 ? {
                     left: 'var(--safe-left)',
                     right: 'var(--safe-right)',
-                    bottom: `calc(${bottomOffset}px + var(--safe-bottom))`,
+                    width: 'fit-content',
+                    marginInline: 'auto',
+                    // Above the scale and the legend button, which take the lowest row.
+                    bottom: `calc(${bottomOffset + (showsOpenTimeline ? 40 : 56)}px + var(--safe-bottom))`,
                     transform: 'none',
                 }
                 : {
@@ -1709,7 +1755,7 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
                             <div className="w-px h-6 bg-white/10 mx-0.5 self-center" />
                         )}
                         <button
-                            onClick={() => setShowChat(!showChat)}
+                            onClick={() => (showChat ? closeChat() : setShowChat(true))}
                             className={`p-2.5 rounded-lg transition-all relative ${
                                 showChat
                                     ? 'bg-blue-600 text-white'
@@ -1718,9 +1764,9 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
                             title="Chat"
                         >
                             <MessageSquare className="w-5 h-5" />
-                            {chatMessages.length > 0 && !showChat && (
+                            {unreadChats > 0 && (
                                 <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-[9px] font-bold flex items-center justify-center text-white">
-                                    {chatMessages.length > 99 ? '99+' : chatMessages.length}
+                                    {unreadChats > 99 ? '99+' : unreadChats}
                                 </span>
                             )}
                         </button>
@@ -2320,14 +2366,18 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
                     teamColor={myTeamColor}
                     onVote={handleVote}
                     hasVoted={hasVoted}
+                    results={pollResults?.pollId === activePoll.id ? pollResults : null}
                     onClose={() => setShowPollOverlay(false)}
                 />
+            )}
+            {audienceToolsEnabled && !activePoll && pollResults?.isFinal && (
+                <PollAudienceResults results={pollResults} onClose={() => setPollResults(null)} />
             )}
 
             {/* Chat panel */}
             <ChatPanel
                 isOpen={audienceToolsEnabled && presenterSettings.chatSettings.enabled && showChat}
-                onClose={() => setShowChat(false)}
+                onClose={closeChat}
                 messages={chatMessages}
                 onSendMessage={(msg) => {
                     void sendChatMessage(msg).then(success => {

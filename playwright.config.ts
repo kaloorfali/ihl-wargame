@@ -20,7 +20,8 @@ export default defineConfig({
     timeout: 90_000,
     expect: { timeout: 15_000 },
     fullyParallel: true,
-    workers: 2,
+    // There is one test account, and it can only present one thing at a time.
+    workers: usesTestAccount ? 1 : 2,
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 1 : 0,
     reporter: process.env.CI ? 'github' : 'list',

@@ -22,7 +22,7 @@ import {
 import { INITIAL_STATE, DEFAULT_UNIT_DEFINITIONS, DEFAULT_FACTIONS, DEFAULT_MILITARY_TEMPLATE, DEFAULT_CIVILIAN_TEMPLATE, cloneUnitLibrary } from '../constants';
 import { generateId } from '../utils/id';
 import { useHistory, useUndoRedoShortcuts } from '../hooks/useHistory';
-import { haversineDistance, normalizeGeoBoundsTuple } from '../utils/spatial';
+import { haversineDistance, moveGeoBounds, normalizeGeoBoundsTuple } from '../utils/spatial';
 import {
     normalizeScenarioState,
     normalizeSlideCamera,
@@ -33,15 +33,18 @@ import {
     TIMELINE_LIMITS,
 } from '../utils/timelineSafety';
 import {
+    applyDraftToSlides,
     createDefaultScenarioTimeline,
     createScenarioProjectionCache,
     createTimelineBaseState,
     derivePhaseTimelineEntries,
     deriveTimelineFromSlides,
+    hasDraftChanges,
     isTimelineMovementArrow,
     normalizeScenarioTimeline,
     projectScenarioAtTime,
     stripTimelineMovementArrows,
+    type TimelineDraft,
 } from '../services/timeline';
 import { calculateRouteDistanceMeters, getArrowRoutePoints, normalizeRoutePoints, reshapeRouteForEndpoints, resolveRoute } from '../services/routing';
 
@@ -326,9 +329,12 @@ const moveRecordedSnapshotTime = (
 const recordStateSnapshotOnTimeline = (
     timeline: ScenarioTimeline,
     sourceState: ScenarioState,
-    options: { addEvent?: boolean } = {},
+    options: { addEvent?: boolean; previousState?: ScenarioState } = {},
 ): ScenarioTimeline => {
     const time = timeline.clock.currentTime;
+    // Something without a recording is on the map all the time. When it is removed, it has
+    // to be recorded first that it was there until now.
+    const wasThereBefore = timeline.clock.startTime < time;
     const units = sourceState.units ?? [];
     const sourceUnitIds = new Set(units.map(unit => unit.id));
     const unitTracks = { ...timeline.unitTracks };
@@ -346,6 +352,14 @@ const recordStateSnapshotOnTimeline = (
                 ...buildRecordedRouteForUnit(timeline, sourceState, unit),
             },
         ].sort((left, right) => left.time - right.time);
+    });
+
+    (options.previousState?.units ?? []).forEach((unit) => {
+        if (sourceUnitIds.has(unit.id) || unitTracks[unit.id]?.length) return;
+        const startTime = timeline.clock.startTime;
+        unitTracks[unit.id] = wasThereBefore
+            ? [{ id: getRecordUnitEntryId(startTime, unit.id), unitId: unit.id, time: startTime, position: unit.position }]
+            : [];
     });
 
     Object.keys(unitTracks).forEach((unitId) => {
@@ -377,6 +391,15 @@ const recordStateSnapshotOnTimeline = (
                 label: item.label,
             },
         ].sort((left, right) => left.time - right.time);
+    });
+
+    (options.previousState ? collectTimelineItems(options.previousState) : []).forEach(({ id, itemType, label }) => {
+        if (visibleItemIds.has(id) || itemStates[id]?.length) return;
+        const hide = { itemId: id, itemType, label, time, visible: false, id: getRecordItemEntryId(time, id) };
+        const startTime = timeline.clock.startTime;
+        itemStates[id] = wasThereBefore
+            ? [{ ...hide, id: getRecordItemEntryId(startTime, id), time: startTime, visible: true }, hide]
+            : [hide];
     });
 
     Object.entries(itemStates).forEach(([itemId, entries]) => {
@@ -436,6 +459,11 @@ interface ScenarioContextType {
     currentState: ScenarioState;
     scenarioTimeline: ScenarioTimeline;
     setScenarioTimeline: React.Dispatch<React.SetStateAction<ScenarioTimeline>>;
+    /** Map edits in time mode that Record has not been pressed for. Moving in time drops them. */
+    hasTimelineDraft: boolean;
+    /** The phases and the timeline with those edits recorded, so that a save never leaves them out. */
+    slidesToSave: Slide[];
+    timelineToSave: ScenarioTimeline;
 
     // Definitions (custom units and factions)
     unitDefinitions: UnitDefinition[];
@@ -506,6 +534,8 @@ interface ScenarioContextType {
     canUndo: boolean;
     canRedo: boolean;
     clearHistory: (newState?: Slide[]) => void;
+    /** Changes the phases without a step to undo, for what the user has not done themselves. */
+    amendSlides: (change: (slides: Slide[]) => Slide[]) => void;
 }
 
 const ScenarioContext = createContext<ScenarioContextType | null>(null);
@@ -520,6 +550,9 @@ type ScenarioStateSlice = Pick<ScenarioContextType,
     'currentSlideIndex' |
     'currentState' |
     'scenarioTimeline' |
+    'hasTimelineDraft' |
+    'slidesToSave' |
+    'timelineToSave' |
     'unitDefinitions' |
     'factions' |
     'canUndo' |
@@ -549,7 +582,7 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
     );
 
     const [scenarioTimelineState, setScenarioTimelineState] = useState<ScenarioTimeline>(() => createDefaultScenarioTimeline());
-    const [eventTimelineDraftState, setEventTimelineDraftState] = useState<ScenarioState | null>(null);
+    const [eventTimelineDraftState, setEventTimelineDraftState] = useState<TimelineDraft | null>(null);
     const setScenarioTimeline: React.Dispatch<React.SetStateAction<ScenarioTimeline>> = useCallback((action) => {
         setScenarioTimelineState(prev => normalizeScenarioTimeline(
             typeof action === 'function' ? action(prev) : action
@@ -612,8 +645,28 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
         [eventTimelineBaseState, scenarioTimeline],
     );
     const currentState = scenarioTimeline.clock.mode === 'EVENT_TIMELINE'
-        ? eventTimelineDraftState ?? projectedEventTimelineState ?? baseCurrentState
+        ? eventTimelineDraftState?.state ?? projectedEventTimelineState ?? baseCurrentState
         : baseCurrentState;
+    const currentStateRef = useRef(currentState);
+    currentStateRef.current = currentState;
+
+    const hasTimelineDraft = useMemo(
+        () => eventTimelineDraftState !== null && hasDraftChanges(eventTimelineDraftState),
+        [eventTimelineDraftState],
+    );
+    const slidesToSave = useMemo(() => (
+        eventTimelineDraftState && hasTimelineDraft
+            ? normalizeSlides(applyDraftToSlides(slides, eventTimelineDraftState))
+            : slides
+    ), [eventTimelineDraftState, hasTimelineDraft, slides]);
+    const timelineToSave = useMemo(() => (
+        eventTimelineDraftState && hasTimelineDraft
+            ? normalizeScenarioTimeline(recordStateSnapshotOnTimeline(scenarioTimeline, eventTimelineDraftState.state, {
+                addEvent: true,
+                previousState: eventTimelineDraftState.base,
+            }))
+            : scenarioTimeline
+    ), [eventTimelineDraftState, hasTimelineDraft, scenarioTimeline]);
 
     useEffect(() => {
         if (scenarioTimeline.clock.mode !== 'PHASE_DECK') return;
@@ -646,7 +699,10 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
     const handleStateUpdate = useCallback((newState: ScenarioState) => {
         const normalizedState = stripTimelineMovementArrows(normalizeScenarioState(newState));
         if (scenarioTimeline.clock.mode === 'EVENT_TIMELINE') {
-            setEventTimelineDraftState(normalizedState);
+            setEventTimelineDraftState(prev => ({
+                base: prev?.base ?? stripTimelineMovementArrows(normalizeScenarioState(currentStateRef.current)),
+                state: normalizedState,
+            }));
             return;
         }
 
@@ -659,7 +715,16 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
         });
     }, [scenarioTimeline.clock.mode, setSlides]);
 
+    /** Texts are saved at once, also in time mode. Unrecorded map edits must not bring back the old text. */
+    const updateDraftText = useCallback((text: Partial<ScenarioState>) => {
+        setEventTimelineDraftState(prev => prev && {
+            base: { ...prev.base, ...text },
+            state: { ...prev.state, ...text },
+        });
+    }, []);
+
     const handleUpdateNotes = useCallback((notes: string) => {
+        updateDraftText({ notes: sanitizeTimelineText(notes) });
         setSlides(prev => {
             const safeSlides = normalizeSlides(prev);
             const targetIndex = normalizeSlideIndex(currentSlideIndexRef.current, safeSlides.length);
@@ -670,9 +735,10 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
             };
             return newSlides;
         });
-    }, [setSlides]);
+    }, [setSlides, updateDraftText]);
 
     const handleUpdateOperationalNotes = useCallback((operationalNotes: string) => {
+        updateDraftText({ operationalNotes: sanitizeTimelineText(operationalNotes) });
         setSlides(prev => {
             const safeSlides = normalizeSlides(prev);
             const targetIndex = normalizeSlideIndex(currentSlideIndexRef.current, safeSlides.length);
@@ -683,9 +749,10 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
             };
             return newSlides;
         });
-    }, [setSlides]);
+    }, [setSlides, updateDraftText]);
 
     const handleUpdateROE = useCallback((roe: string) => {
+        updateDraftText({ roe: sanitizeTimelineText(roe) });
         setSlides(prev => {
             const safeSlides = normalizeSlides(prev);
             const targetIndex = normalizeSlideIndex(currentSlideIndexRef.current, safeSlides.length);
@@ -696,7 +763,7 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
             };
             return newSlides;
         });
-    }, [setSlides]);
+    }, [setSlides, updateDraftText]);
 
     const handleAddSlide = useCallback(() => {
         setSlides(prev => {
@@ -861,11 +928,15 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
     }, [setCurrentSlideIndex, slides.length]);
 
     const handleReplaceSlides = useCallback((newSlides: Slide[]) => {
-        // Use replaceSlides to avoid creating a history entry for loaded scenarios
-        replaceSlides(normalizeSlides(newSlides));
+        // Undo must not lead back into the scenario that was open before.
+        clearHistory(normalizeSlides(newSlides));
         setCurrentSlideIndex(0);
         setEventTimelineDraftState(null);
-    }, [replaceSlides, setCurrentSlideIndex]);
+    }, [clearHistory, setCurrentSlideIndex]);
+
+    const amendSlides = useCallback((change: (slides: Slide[]) => Slide[]) => {
+        replaceSlides(prev => normalizeSlides(change(prev)));
+    }, [replaceSlides]);
 
     const resetScenario = useCallback(() => {
         // Clear history when resetting to avoid confusion
@@ -1011,45 +1082,18 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
     }, [applyRecordedRouteToEntry]);
 
     const recordCurrentStateAtTime = useCallback((): number => {
-        const isEventTimeline = scenarioTimeline.clock.mode === 'EVENT_TIMELINE';
-        const sourceState = isEventTimeline
-            ? eventTimelineDraftState ?? currentState
-            : currentState;
-        const normalizedSourceState = stripTimelineMovementArrows(normalizeScenarioState(sourceState));
-        const autoRouteLegs = collectAutoRouteLegs(scenarioTimeline, normalizedSourceState);
+        const recordedState = stripTimelineMovementArrows(normalizeScenarioState(currentState));
+        const autoRouteLegs = collectAutoRouteLegs(scenarioTimeline, recordedState);
 
-        // Units placed or edited in time mode only live in the draft state; the
-        // event-timeline projection is seeded from slides, so a unit that never
-        // reached a slide would vanish once the draft clears after recording.
-        // Persist any such units into the base slide so their recorded tracks
-        // have a unit to animate.
-        if (isEventTimeline) {
-            setSlides(prev => {
-                const safeSlides = normalizeSlides(prev);
-                if (safeSlides.length === 0) return safeSlides;
-                const knownUnitIds = new Set(safeSlides.flatMap(slide => slide.state.units.map(unit => unit.id)));
-                const missingUnits = normalizedSourceState.units.filter(unit => !knownUnitIds.has(unit.id));
-                if (missingUnits.length === 0) return safeSlides;
-                const [firstSlide, ...restSlides] = safeSlides;
-                return [
-                    {
-                        ...firstSlide,
-                        state: {
-                            ...firstSlide.state,
-                            units: [...firstSlide.state.units, ...missingUnits.map(unit => deepClone(unit))],
-                        },
-                    },
-                    ...restSlides,
-                ];
-            });
-        }
-
-        setScenarioTimeline(prev => {
-            return recordStateSnapshotOnTimeline(prev, normalizedSourceState, { addEvent: true });
-        });
+        const draft = scenarioTimeline.clock.mode === 'EVENT_TIMELINE' ? eventTimelineDraftState : null;
+        if (draft) setSlides(prev => applyDraftToSlides(normalizeSlides(prev), draft));
+        setScenarioTimeline(prev => recordStateSnapshotOnTimeline(prev, recordedState, {
+            addEvent: true,
+            previousState: draft?.base,
+        }));
         setEventTimelineDraftState(null);
         autoRouteLegs.forEach(resolveRecordedRouteLeg);
-        return normalizedSourceState.units.length;
+        return recordedState.units.length;
     }, [currentState, eventTimelineDraftState, resolveRecordedRouteLeg, scenarioTimeline, setScenarioTimeline, setSlides]);
 
     const generateTimelineFromSlides = useCallback(() => {
@@ -1075,10 +1119,10 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
                 const heightDeg = 0.02;
                 const widthDeg = 0.03;
 
-                return normalizeGeoBoundsTuple([
-                    [cLat - heightDeg / 2, cLng - widthDeg / 2],
-                    [cLat + heightDeg / 2, cLng + widthDeg / 2],
-                ]);
+                return moveGeoBounds([
+                    [-heightDeg / 2, -widthDeg / 2],
+                    [heightDeg / 2, widthDeg / 2],
+                ], cLat, cLng);
             })();
 
         const newImage: MapOverlay = {
@@ -1404,6 +1448,9 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
         currentSlideIndex: safeSlideIndex,
         currentState,
         scenarioTimeline,
+        hasTimelineDraft,
+        slidesToSave,
+        timelineToSave,
         unitDefinitions,
         factions,
         canUndo,
@@ -1414,6 +1461,9 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
         safeSlideIndex,
         currentState,
         scenarioTimeline,
+        hasTimelineDraft,
+        slidesToSave,
+        timelineToSave,
         unitDefinitions,
         factions,
         canUndo,
@@ -1467,6 +1517,7 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
         undo,
         redo,
         clearHistory,
+        amendSlides,
     }), [
         setScenarioName,
         setSlides,
@@ -1514,6 +1565,7 @@ export const ScenarioProvider: React.FC<ScenarioProviderProps> = ({ children }) 
         undo,
         redo,
         clearHistory,
+        amendSlides,
     ]);
 
     const value: ScenarioContextType = useMemo(() => ({

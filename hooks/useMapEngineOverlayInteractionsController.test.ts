@@ -509,4 +509,16 @@ describe('useMapEngineOverlayInteractionsController', () => {
         }));
         expect(props.onUpdateTempShapes).toHaveBeenLastCalledWith([]);
     });
+
+    it('does not draw an arrow without length when both clicks snap to the same grid point', () => {
+        const props = createProps({ toolMode: ToolMode.DRAW_ARROW, snapToGrid: true, factions: [] });
+        const { result } = renderHook(() => useMapEngineOverlayInteractionsController(createAdapter(), props));
+
+        act(() => result.current.handleClick({ lat: 0.0001, lng: 0.0001 }, createDetail()));
+        act(() => result.current.handleClick({ lat: 0.0002, lng: 0.0002 }, createDetail()));
+        expect(props.onAddArrow).not.toHaveBeenCalled();
+
+        act(() => result.current.handleClick({ lat: 0.02, lng: 0.02 }, createDetail()));
+        expect(props.onAddArrow).toHaveBeenCalledTimes(1);
+    });
 });

@@ -5,7 +5,9 @@ import {
     generateOverlayRectGridLines,
     getRoundedScaleDisplay,
 } from './mapOverlayGeometry';
-import { haversineDistance, projectWebMercator, ProjectedPoint } from './spatial';
+import { snapToHex, snapToRect } from './grid';
+import { haversineDistance, projectWebMercator, ProjectedPoint, unprojectWebMercator } from './spatial';
+import type { Position } from '../types';
 
 const project = (position: { lat: number; lng: number }) => (
     projectWebMercator(position)
@@ -46,36 +48,33 @@ describe('mapOverlayGeometry', () => {
         expect(hexPolygons[0]).toHaveLength(6);
     });
 
-    it('aligns overlay grid geometry to the projected snap grid', () => {
-        const bounds = {
-            north: 60.1,
-            south: 59.9,
-            east: 18.2,
-            west: 17.8,
+    it('draws the grid where positions snap to, across the edge between two bands', () => {
+        const bounds = { north: 60.1, south: 59.9, east: 18.2, west: 17.8 };
+        const expectOnGrid = (point: Position, snapped: Position) => {
+            expect(haversineDistance(point, snapped)).toBeLessThan(0.01);
         };
-        const sizeMeters = 1000;
-        const rectLines = generateOverlayRectGridLines(bounds, sizeMeters);
-        const hexPolygons = generateOverlayHexGridPolygons(bounds, sizeMeters);
 
-        expect(rectLines.length).toBeGreaterThan(0);
-        for (const line of rectLines) {
-            const [from, to] = line.map(project);
-            const isVertical = Math.abs(from.x - to.x) < 0.000001;
-            const gridCoordinate = isVertical ? from.x : from.y;
-            expect(Math.abs(gridCoordinate / sizeMeters - Math.round(gridCoordinate / sizeMeters))).toBeLessThan(0.000001);
-        }
+        const lines = generateOverlayRectGridLines(bounds, 1000);
+        const crossings = lines.filter(([from, to]) => from.lng === to.lng).slice(0, 40).flatMap((vertical) => (
+            lines.filter(([from, to]) => (
+                Math.abs(from.lat - to.lat) < 1e-9
+                && from.lat > vertical[0].lat + 1e-6
+                && from.lat < vertical[1].lat - 1e-6
+            )).map(([from]) => ({ lat: from.lat, lng: vertical[0].lng }))
+        ));
+        expect(crossings.length).toBeGreaterThan(100);
+        crossings.forEach((point) => expectOnGrid(point, snapToRect(point.lat, point.lng, 1000, 'JUNCTION')));
 
-        expect(hexPolygons.length).toBeGreaterThan(0);
-        const firstHexCenter = hexPolygons[0]
-            .map(project)
-            .reduce(
+        const hexagons = generateOverlayHexGridPolygons(bounds, 1000);
+        expect(hexagons.length).toBeGreaterThan(100);
+        hexagons.forEach((corners) => {
+            const middle = corners.map(project).reduce(
                 (sum, point) => addProjectedPoint(sum, { x: point.x / 6, y: point.y / 6 }),
                 { x: 0, y: 0 },
             );
-        const q = (Math.sqrt(3) / 3 * firstHexCenter.x - 1 / 3 * firstHexCenter.y) / sizeMeters;
-        const r = (2 / 3 * firstHexCenter.y) / sizeMeters;
-        expect(Math.abs(q - Math.round(q))).toBeLessThan(0.000001);
-        expect(Math.abs(r - Math.round(r))).toBeLessThan(0.000001);
+            const center = unprojectWebMercator(middle);
+            expectOnGrid(center, snapToHex(center.lat, center.lng, 1000, 'CENTER'));
+        });
     });
 
     it('generates a ground circle polygon at the requested radius', () => {

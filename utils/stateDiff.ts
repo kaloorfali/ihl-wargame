@@ -76,6 +76,9 @@ function diffArray<T extends MapElement>(
                 data: currItem,
                 timestamp,
             });
+        } else if (hasLostField(prevItem, currItem)) {
+            // JSON cannot say that a field is gone, so the whole item is sent and takes the place of the old one.
+            deltas.push({ type: 'ADD', target, id, data: currItem, timestamp });
         } else if (!deepEqual(prevItem, currItem)) {
             // Changed item - UPDATE (send only changed fields)
             const changes = getChangedFields(prevItem, currItem);
@@ -104,6 +107,10 @@ function diffArray<T extends MapElement>(
     }
 
     return deltas;
+}
+
+function hasLostField<T extends MapElement>(prev: T, curr: T): boolean {
+    return (Object.keys(prev) as (keyof T)[]).some(key => prev[key] !== undefined && curr[key] === undefined);
 }
 
 /**
@@ -233,7 +240,9 @@ function applyDeltaToArray<T extends MapElement>(
 ): T[] {
     switch (delta.type) {
         case 'ADD':
-            return [...array, delta.data as T];
+            return array.some(item => item.id === delta.id)
+                ? array.map(item => (item.id === delta.id ? delta.data as T : item))
+                : [...array, delta.data as T];
 
         case 'UPDATE':
             return array.map(item =>

@@ -83,6 +83,10 @@ async function openDB(): Promise<IDBDatabase> {
             dbInstance.onversionchange = () => {
                 closeDbInstance();
             };
+            // The browser can close it, for example when site data is removed.
+            dbInstance.onclose = () => {
+                dbInstance = null;
+            };
             resolve(dbInstance);
         };
         timeoutId = globalThis.setTimeout(() => {
@@ -147,7 +151,7 @@ export async function cachePresenterState(
             return;
         }
 
-        return new Promise((resolve, reject) => {
+        return await new Promise((resolve, reject) => {
             const transaction = db.transaction(STORE_NAME, 'readwrite');
             const store = transaction.objectStore(STORE_NAME);
             const request = store.put(cachedState);
@@ -175,7 +179,7 @@ export async function getCachedState(channelCode: string): Promise<CachedState |
 
         const db = await openDB();
 
-        return new Promise((resolve, reject) => {
+        return await new Promise((resolve, reject) => {
             const transaction = db.transaction(STORE_NAME, 'readonly');
             const store = transaction.objectStore(STORE_NAME);
             const request = store.get(normalizedChannelCode);
@@ -214,7 +218,7 @@ export async function deleteCachedState(channelCode: string): Promise<void> {
 
         const db = await openDB();
 
-        return new Promise((resolve, reject) => {
+        return await new Promise((resolve, reject) => {
             const transaction = db.transaction(STORE_NAME, 'readwrite');
             const store = transaction.objectStore(STORE_NAME);
             const request = store.delete(normalizedChannelCode);
@@ -241,7 +245,7 @@ export async function clearExpiredCache(): Promise<number> {
         const now = Date.now();
         let deletedCount = 0;
 
-        return new Promise((resolve, reject) => {
+        return await new Promise((resolve, reject) => {
             const transaction = db.transaction(STORE_NAME, 'readwrite');
             const store = transaction.objectStore(STORE_NAME);
             const index = store.index('expiresAt');

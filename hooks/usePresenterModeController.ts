@@ -1,4 +1,5 @@
 import { MutableRefObject, useCallback, useState } from 'react';
+import { isSupabaseConfigured } from '../lib/supabase';
 
 interface ToastInput {
     message: string;
@@ -39,10 +40,19 @@ export function usePresenterModeController({
     const [isStartingPresentation, setIsStartingPresentation] = useState(false);
 
     const handleStartPresentation = useCallback(() => {
+        if (!userId) {
+            addToast({
+                message: isSupabaseConfigured
+                    ? 'Sign in to present. Your viewers do not need an account.'
+                    : 'Presenter mode is off: this installation has no database. See docs/self-hosting.md.',
+                type: 'info',
+            });
+            return;
+        }
         setPresenterEnabled(true);
         setPresentationMode(isLivePresentation ? 'live' : 'configuring');
         setIsPresenterModalOpen(true);
-    }, [isLivePresentation, setPresenterEnabled, setPresentationMode, setIsPresenterModalOpen]);
+    }, [addToast, isLivePresentation, setPresenterEnabled, setPresentationMode, setIsPresenterModalOpen, userId]);
 
     const getPersistedChannelCode = useCallback((): string | null => {
         if (!userId) return null;

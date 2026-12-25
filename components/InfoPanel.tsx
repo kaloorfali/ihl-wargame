@@ -23,7 +23,7 @@ import {
     UnitRangePurpose,
     MapBuildingClassification,
 } from '../types';
-import { WEAPON_SYSTEMS } from '../constants';
+import { WEAPON_RADIUS_NOTE, WEAPON_SYSTEMS } from '../constants';
 import { getFactionColor } from '../utils/mapUtils';
 import { Crosshair, Layers, CloudRain, FileText, ShieldAlert, Pencil, Check, X, ClipboardList, Plus, StickyNote, ArrowUpRight, CircleDot, Activity, AlertTriangle, Skull, Flag, Book, Trash2, Upload, Sun, Moon, Wind, Eye, Users, Globe, Cloud, CloudFog, Snowflake, Building2, Info, Route } from 'lucide-react';
 import { getThemeColors } from '../utils/themeColors';
@@ -720,7 +720,7 @@ const InfoPanel: React.FC<InfoPanelProps> = ({
             badgeColor,
             borderColor,
             textColor,
-            label: isInfo ? 'CLEARED' : result.riskLevel,
+            label: isInfo ? 'NOTE' : result.riskLevel,
         };
     };
 
@@ -1150,7 +1150,7 @@ const InfoPanel: React.FC<InfoPanelProps> = ({
 
             {arrowLintResults.length > 0 && (
                 <div className="space-y-2">
-                    <h3 className={`text-[10px] font-bold ${textMuted} uppercase tracking-wider`}>Current IHL Assessment</h3>
+                    <h3 className={`text-[10px] font-bold ${textMuted} uppercase tracking-wider`}>Protected Sites Nearby</h3>
                     {arrowLintResults.map((result, index) => renderLintResultCard(result, `selected-${arrow.id}-${index}`, true))}
                 </div>
             )}
@@ -1310,6 +1310,7 @@ const InfoPanel: React.FC<InfoPanelProps> = ({
                                     <option key={w.id} value={w.name}>{w.category} (Rad: {w.typicalRadius}m)</option>
                                 ))}
                              </datalist>
+                             <p className={`mt-1 text-[10px] ${textMuted}`}>Radius: {WEAPON_RADIUS_NOTE}</p>
                         </div>
                         
                         {/* Collateral Estimate */}

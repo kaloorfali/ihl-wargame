@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
-import { X, Send, MessageSquare, GripVertical, ChevronDown, Users, Globe } from 'lucide-react';
+import { X, Send, MessageSquare, GripVertical, ChevronDown, Users, Globe, Lock } from 'lucide-react';
 import type { ChatMessage, ChatSettings, AnnotationVisibility, Team } from '../types';
 import { useDraggable } from '../hooks/useDraggable';
 import { safeWindow } from '../utils/browserGuards';
@@ -111,6 +111,9 @@ const ChatMessageRow = React.memo<ChatMessageRowProps>(({
                     {message.visible === 'team' && !message.targetTeamId ? (
                         <span className="text-[10px] text-blue-400/70">(team)</span>
                     ) : null}
+                    {message.visible === 'presenter' ? (
+                        <span className="text-[10px] text-blue-400/70">(presenter only)</span>
+                    ) : null}
                     <span className="text-[10px] text-gray-600 ml-auto flex-shrink-0">
                         {timestampLabel}
                     </span>
@@ -153,7 +156,9 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
 }) => {
     const [inputValue, setInputValue] = useState('');
     const [visibility, setVisibility] = useState<AnnotationVisibility>(chatSettings.defaultVisibility);
-    const [targetTeamId, setTargetTeamId] = useState<string | null>(null);
+    const [selectedTeamId, setTargetTeamId] = useState<string | null>(null);
+    // A team can be removed while it is selected. A message to it would reach nobody.
+    const targetTeamId = teams.some((team) => team.id === selectedTeamId) ? selectedTeamId : null;
     const [showVisibilityMenu, setShowVisibilityMenu] = useState(false);
     const [isCompactViewport, setIsCompactViewport] = useState(() => safeWindow.innerWidth < MOBILE_BREAKPOINT);
 
@@ -250,7 +255,6 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
         [messages, viewerId]
     );
     const canSendMore = isHost || ownMessageCount < chatSettings.maxMessagesPerViewer;
-    const showVisibilitySelector = isHost || Boolean(teamId);
 
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -484,6 +488,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
             return getTeamName(targetTeamId) || 'Team';
         }
         if (visibility === 'team') return 'Team Only';
+        if (visibility === 'presenter') return 'Presenter Only';
         return 'All';
     };
 
@@ -499,8 +504,8 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
         if (type === 'all') {
             setVisibility('all');
             setTargetTeamId(null);
-        } else if (type === 'team') {
-            setVisibility('team');
+        } else if (type === 'team' || type === 'presenter') {
+            setVisibility(type);
             setTargetTeamId(null);
         } else {
             setVisibility('all');
@@ -618,84 +623,96 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
                     </div>
                 ) : (
                     <div className="space-y-2">
-                        {showVisibilitySelector ? (
-                            <div className="relative" ref={visibilityMenuRef}>
-                                <button
-                                    type="button"
-                                    onClick={() => setShowVisibilityMenu((previous) => !previous)}
-                                    className="flex items-center gap-1.5 px-2 py-1 text-[10px] bg-white/5 hover:bg-white/10 border border-white/10 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70"
-                                    aria-haspopup="menu"
-                                    aria-expanded={showVisibilityMenu}
-                                    aria-label={`Visibility: ${getVisibilityLabel()}`}
-                                >
-                                    <div
-                                        className="w-2 h-2 rounded-full"
-                                        style={{ backgroundColor: getVisibilityColor() }}
-                                    />
-                                    <span className="text-gray-300">{getVisibilityLabel()}</span>
-                                    <ChevronDown className="w-3 h-3 text-gray-500" />
-                                </button>
+                        <div className="relative" ref={visibilityMenuRef}>
+                            <button
+                                type="button"
+                                onClick={() => setShowVisibilityMenu((previous) => !previous)}
+                                className="flex items-center gap-1.5 px-2 py-1 text-[10px] bg-white/5 hover:bg-white/10 border border-white/10 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70"
+                                aria-haspopup="menu"
+                                aria-expanded={showVisibilityMenu}
+                                aria-label={`Visibility: ${getVisibilityLabel()}`}
+                            >
+                                <div
+                                    className="w-2 h-2 rounded-full"
+                                    style={{ backgroundColor: getVisibilityColor() }}
+                                />
+                                <span className="text-gray-300">{getVisibilityLabel()}</span>
+                                <ChevronDown className="w-3 h-3 text-gray-500" />
+                            </button>
 
-                                {showVisibilityMenu ? (
-                                    <div
-                                        className="absolute bottom-full left-0 mb-1 w-40 bg-[#1a1a1c] border border-white/10 rounded-lg shadow-xl overflow-hidden z-10"
-                                        role="menu"
+                            {showVisibilityMenu ? (
+                                <div
+                                    className="absolute bottom-full left-0 mb-1 w-40 bg-[#1a1a1c] border border-white/10 rounded-lg shadow-xl overflow-hidden z-10"
+                                    role="menu"
+                                >
+                                    <button
+                                        type="button"
+                                        onClick={() => handleVisibilitySelect('all')}
+                                        className={`w-full flex items-center gap-2 px-3 py-2 text-xs hover:bg-white/10 transition-colors ${
+                                            visibility === 'all' && !targetTeamId ? 'bg-white/5 text-white' : 'text-gray-300'
+                                        }`}
+                                        role="menuitem"
                                     >
+                                        <Globe className="w-3 h-3 text-blue-400" />
+                                        <span>All</span>
+                                    </button>
+
+                                    {!isHost ? (
                                         <button
                                             type="button"
-                                            onClick={() => handleVisibilitySelect('all')}
+                                            onClick={() => handleVisibilitySelect('presenter')}
                                             className={`w-full flex items-center gap-2 px-3 py-2 text-xs hover:bg-white/10 transition-colors ${
-                                                visibility === 'all' && !targetTeamId ? 'bg-white/5 text-white' : 'text-gray-300'
+                                                visibility === 'presenter' ? 'bg-white/5 text-white' : 'text-gray-300'
                                             }`}
                                             role="menuitem"
                                         >
-                                            <Globe className="w-3 h-3 text-blue-400" />
-                                            <span>All</span>
+                                            <Lock className="w-3 h-3 text-gray-400" />
+                                            <span>Presenter Only</span>
                                         </button>
+                                    ) : null}
 
-                                        {!isHost && teamId ? (
-                                            <button
-                                                type="button"
-                                                onClick={() => handleVisibilitySelect('team')}
-                                                className={`w-full flex items-center gap-2 px-3 py-2 text-xs hover:bg-white/10 transition-colors ${
-                                                    visibility === 'team' ? 'bg-white/5 text-white' : 'text-gray-300'
-                                                }`}
-                                                role="menuitem"
-                                            >
-                                                <Users className="w-3 h-3" style={{ color: teamColor }} />
-                                                <span>Team Only</span>
-                                            </button>
-                                        ) : null}
+                                    {!isHost && teamId ? (
+                                        <button
+                                            type="button"
+                                            onClick={() => handleVisibilitySelect('team')}
+                                            className={`w-full flex items-center gap-2 px-3 py-2 text-xs hover:bg-white/10 transition-colors ${
+                                                visibility === 'team' ? 'bg-white/5 text-white' : 'text-gray-300'
+                                            }`}
+                                            role="menuitem"
+                                        >
+                                            <Users className="w-3 h-3" style={{ color: teamColor }} />
+                                            <span>Team Only</span>
+                                        </button>
+                                    ) : null}
 
-                                        {isHost && teams.length > 0 ? (
-                                            <>
-                                                <div className="h-px bg-white/10 my-1" />
-                                                <div className="px-2 py-1">
-                                                    <span className="text-[10px] text-gray-500 uppercase tracking-wider">Send to Team</span>
-                                                </div>
-                                                {teams.map((team) => (
-                                                    <button
-                                                        key={team.id}
-                                                        type="button"
-                                                        onClick={() => handleVisibilitySelect(team.id)}
-                                                        className={`w-full flex items-center gap-2 px-3 py-2 text-xs hover:bg-white/10 transition-colors ${
-                                                            targetTeamId === team.id ? 'bg-white/5 text-white' : 'text-gray-300'
-                                                        }`}
-                                                        role="menuitem"
-                                                    >
-                                                        <div
-                                                            className="w-3 h-3 rounded-full"
-                                                            style={{ backgroundColor: team.color }}
-                                                        />
-                                                        <span>{team.name}</span>
-                                                    </button>
-                                                ))}
-                                            </>
-                                        ) : null}
-                                    </div>
-                                ) : null}
-                            </div>
-                        ) : null}
+                                    {isHost && teams.length > 0 ? (
+                                        <>
+                                            <div className="h-px bg-white/10 my-1" />
+                                            <div className="px-2 py-1">
+                                                <span className="text-[10px] text-gray-500 uppercase tracking-wider">Send to Team</span>
+                                            </div>
+                                            {teams.map((team) => (
+                                                <button
+                                                    key={team.id}
+                                                    type="button"
+                                                    onClick={() => handleVisibilitySelect(team.id)}
+                                                    className={`w-full flex items-center gap-2 px-3 py-2 text-xs hover:bg-white/10 transition-colors ${
+                                                        targetTeamId === team.id ? 'bg-white/5 text-white' : 'text-gray-300'
+                                                    }`}
+                                                    role="menuitem"
+                                                >
+                                                    <div
+                                                        className="w-3 h-3 rounded-full"
+                                                        style={{ backgroundColor: team.color }}
+                                                    />
+                                                    <span>{team.name}</span>
+                                                </button>
+                                            ))}
+                                        </>
+                                    ) : null}
+                                </div>
+                            ) : null}
+                        </div>
 
                         <div className="flex items-center gap-2">
                             <input

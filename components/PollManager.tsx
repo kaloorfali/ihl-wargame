@@ -171,7 +171,7 @@ const PollManager: React.FC<PollManagerProps> = ({
                                         <button
                                             onClick={() => onActivatePoll(null)}
                                             className="p-1.5 bg-yellow-500/20 text-yellow-400 hover:bg-yellow-500/30 rounded-lg transition-colors"
-                                            title="Deactivate poll"
+                                            title={poll.showResults === 'never' ? 'Close poll' : 'Close poll and show results'}
                                         >
                                             <Pause className="w-4 h-4" />
                                         </button>

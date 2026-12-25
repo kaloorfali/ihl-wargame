@@ -1,10 +1,5 @@
-import { FactionDefinition, UnitDefinition } from '../types';
 import { compactScenarioFile } from '../services/scenario/compact';
 import { compressScenarioJson, decompressScenarioJson, isCompressionSupported } from './compression';
-import {
-    createCurrentScenarioFile,
-    CurrentScenarioFile,
-} from '../services/scenario/schema';
 
 // File size limits (in bytes)
 export const FILE_SIZE_LIMITS = {
@@ -204,54 +199,6 @@ export const sanitizeScenarioFilename = (filename: string): string => {
     return normalized || 'scenario';
 };
 
-/**
- * Reads a JSON file and parses its contents.
- * Validates file size before reading.
- */
-export const readFileAsJSON = <T = unknown>(file: File, sizeCategory: FileSizeCategory = 'SCENARIO'): Promise<T> => {
-    return new Promise((resolve, reject) => {
-        // Validate file size first
-        try {
-            validateFileSize(file, sizeCategory);
-        } catch (error) {
-            reject(error);
-            return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = (event) => {
-            try {
-                const data = JSON.parse(event.target?.result as string);
-                resolve(data);
-            } catch {
-                reject(new Error('Failed to parse JSON file'));
-            }
-        };
-        reader.onerror = () => reject(new Error('Failed to read file'));
-        reader.readAsText(file);
-    });
-};
-
-export const exportScenarioAsCurrent = (
-    scenarioName: string,
-    slides: Parameters<typeof createCurrentScenarioFile>[0]['slides'],
-    factions: FactionDefinition[],
-    settings?: unknown,
-    viewSettings?: unknown,
-    presenterSettings?: Parameters<typeof createCurrentScenarioFile>[0]['presenterSettings'],
-    scenarioTimeline?: Parameters<typeof createCurrentScenarioFile>[0]['scenarioTimeline'],
-    unitDefinitions?: UnitDefinition[]
-): CurrentScenarioFile => createCurrentScenarioFile({
-    scenarioName,
-    slides,
-    factions,
-    unitDefinitions,
-    settings,
-    viewSettings,
-    presenterSettings,
-    scenarioTimeline,
-});
-
 // ===== Scenario Download Functions =====
 
 /**
@@ -260,8 +207,12 @@ export const exportScenarioAsCurrent = (
  * @param filename The filename (without extension)
  */
 export const downloadScenarioAsJson = (scenarioData: unknown, filename: string): void => {
-    const json = JSON.stringify(compactScenarioFile(scenarioData), null, 2);
-    const blob = new Blob([json], { type: 'application/json' });
+    downloadJsonText(JSON.stringify(compactScenarioFile(scenarioData), null, 2), filename);
+};
+
+/** Downloads text as it is, also when it is damaged and nothing can read it. */
+export const downloadJsonText = (text: string, filename: string): void => {
+    const blob = new Blob([text], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;

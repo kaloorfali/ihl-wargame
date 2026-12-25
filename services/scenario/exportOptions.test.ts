@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_PRESENTER_SETTINGS, INITIAL_STATE } from '../../constants';
 import type { FactionDefinition, ScenarioState, UnitDefinition } from '../../types';
 import { createDefaultScenarioTimeline } from '../timeline';
-import { createCurrentScenarioFile } from './schema';
+import { createCurrentScenarioFile, parseAndMigrateScenario } from './schema';
 import { buildScenarioExportPayload, ScenarioExportOptions } from './exportOptions';
 
 const customUnit: UnitDefinition = {
@@ -140,5 +140,21 @@ describe('buildScenarioExportPayload', () => {
         expect(exported.viewSettings).toBeUndefined();
         expect(exported.presenterSettings).toBeUndefined();
         expect(exported.scenarioTimeline).toBeUndefined();
+    });
+
+    it('leaves out ids of the account and the saved scenario, and can be opened again', () => {
+        const source = createCurrentScenarioFile({
+            scenarioName: 'Edited by an agent',
+            slides: [{ id: 'slide-1', state: { ...createState(), drawings: [] } }],
+            factions: [faction],
+            mcpEditLog: [{
+                id: 'edit-1', timestamp: '2026-01-01T00:00:00.000Z', clientId: 'client-secret', clientName: 'Claude',
+                userId: 'user-secret', slotId: 'slot-secret', toolName: 'add_units', summary: 'Added units', undoState: { secret: true },
+            }],
+        });
+
+        const text = JSON.stringify(buildScenarioExportPayload(source, includeAllOptions));
+        expect(text).not.toContain('secret');
+        expect(parseAndMigrateScenario(text).mcpEditLog?.[0]).toMatchObject({ clientName: 'Claude', summary: 'Added units' });
     });
 });

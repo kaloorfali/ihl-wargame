@@ -19,6 +19,7 @@ import type { WorldPointerDetail } from '../components/map/mapViewportTypes';
 import type { MapInteractionPreviewState, MapInteractionsProps } from '../components/map/mapInteractionsTypes';
 import { createBuildingClassification } from '../utils/buildingClassification';
 import { buildDirectRoutePoints, buildRouteArrowFields, canResolveOsmRoadRoute, resolveRoute } from '../services/routing';
+import { isSamePosition } from '../utils/spatial';
 
 const CLICK_DISTANCE_THRESHOLD = 5;
 const TOUCH_BUILDING_HIT_TOLERANCE_PX = 18;
@@ -70,10 +71,6 @@ const containsPosition = (
     && position.lat >= bounds.south
     && position.lng <= bounds.east
     && position.lng >= bounds.west;
-
-const isSamePosition = (left: Position, right: Position): boolean => (
-    left.lat === right.lat && left.lng === right.lng
-);
 
 const shouldTrackPointerPreview = (
     props: MapInteractionsProps,
@@ -637,6 +634,10 @@ export function useMapEngineOverlayInteractionsController(
         if (toolMode === ToolMode.DRAW_ARROW) {
             if (!drawStartRef.current) {
                 setDrawStart(snapped);
+                return;
+            }
+            // A second click in the same place, or grid cell, is not an arrow yet.
+            if (isSamePosition(drawStartRef.current, snapped)) {
                 return;
             }
 

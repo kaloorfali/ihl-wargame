@@ -98,28 +98,6 @@ export function addSelectionIds(selection: Selection, type: ScenarioMapItemType,
     });
 }
 
-export function removeSelectionGroups(
-    selection: Selection,
-    removals: Partial<Record<ScenarioMapItemType, Iterable<string>>>,
-): Selection {
-    if (!selection) {
-        return null;
-    }
-
-    const nextGroups: SelectionGroups = { ...selection.groups };
-    for (const type of SCENARIO_MAP_ITEM_TYPES) {
-        const ids = removals[type];
-        if (!ids) {
-            continue;
-        }
-
-        const blocked = new Set(ids);
-        nextGroups[type] = getSelectionIds(selection, type).filter((id) => !blocked.has(id));
-    }
-
-    return normalizeSelectionGroups(nextGroups);
-}
-
 export function getSelectionKey(selection: Selection): string {
     if (!selection) {
         return 'none';

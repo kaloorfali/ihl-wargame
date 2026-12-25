@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { RealtimeChannel } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import {
@@ -11,6 +10,7 @@ import {
     closePresenterChannelServerSide,
     createPresenterChannelServerSide,
 } from '../services/presenterChannelService';
+import { isPresenterToken, PresenterConnection } from '../services/presenterConnection';
 import type {
     ScenarioState,
     CameraState,
@@ -52,6 +52,8 @@ import {
     getMaxTrackedParticipantCursors,
     getMinSyncResponseIntervalMs,
 } from '../utils/presenterScale';
+import { createPollClock } from '../utils/pollClock';
+import type { PollResultsForAudience } from '../utils/pollResults';
 import { stableSerialize } from '../utils/stableSerialize';
 import { normalizePresenterChannelCode } from '../utils/presenterChannelCode';
 import {
@@ -62,6 +64,7 @@ import {
     normalizeParticipantLocation,
     normalizeParticipantPresence,
     normalizePollPayload,
+    normalizePollResults,
     normalizePollVote,
     normalizePointerState,
     normalizePresenterEventId,
@@ -69,8 +72,12 @@ import {
     normalizePresenterStatePayload,
     normalizeCameraState,
     normalizeStateDeltas,
+    normalizeTempShapes,
     normalizeViewerAnnotation,
     PRESENTER_EVENT_LIMITS,
+    toAudiencePoll,
+    toAudienceSettings,
+    toAudienceState,
 } from '../utils/presenterEventValidation';
 
 // =============================================================================
@@ -88,10 +95,15 @@ const CHECKPOINT_CONFIG = {
     pruneEveryNWrites: 10,
 };
 
-const GRACE_PERIOD_MS = 30 * 60 * 1000;
 const HOST_HEARTBEAT_INTERVAL_MS = 25 * 1000;
 const HOST_STALE_AFTER_MS = 90 * 1000;
 const HOST_ABSENCE_CHECK_INTERVAL_MS = 15 * 1000;
+/** While the host is away, every this many checks a viewer asks whether the topics have changed. */
+const ACCESS_CHECK_EVERY_N_CHECKS = 4;
+const HOST_SUBSCRIBE_TIMEOUT_MS = 30 * 1000;
+/** Viewers come back one by one after a change of password, not all in the same moment. */
+const REJOIN_SPREAD_MS = 1500;
+const REJOIN_MAX_DELAY_MS = 30 * 1000;
 
 // Helper to map technical errors to user-friendly messages
 const getUserFriendlyError = (error: string): string => {
@@ -127,6 +139,13 @@ interface PresenterState {
     chatMessages?: ChatMessage[];
 }
 
+/** The answer to a viewer who wants in. */
+type AccessResult =
+    | { status: 'allowed'; token: string }
+    | { status: 'password'; message: 'Password required' | 'Invalid password' }
+    | { status: 'refused'; message: string }
+    | { status: 'network_error'; message: string };
+
 type BroadcastFailureContext = 'state' | 'sync-response' | 'settings';
 
 interface Participant {
@@ -153,6 +172,7 @@ interface UsePresenterChannelOptions {
     onPollStart?: (poll: Poll) => void;
     onPollVote?: (vote: PollVote) => void;
     onPollClose?: (pollId: string) => void;
+    onPollResults?: (results: PollResultsForAudience) => void;
     onTeamAssign?: (viewerId: string, teamId: string) => void;
     onDeltaSync?: (deltas: StateDelta[]) => void;
     onSettingsUpdate?: (settings: PresenterSettings) => void;
@@ -253,31 +273,25 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
     // Reconnection state
     const [isReconnecting, setIsReconnecting] = useState(false);
 
-    // Grace period timer (runs on last remaining participant)
-    const gracePeriodTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    // Track if this client is the "timer keeper" (last remaining participant)
-    const isTimerKeeperRef = useRef(false);
-    // Whether a grace period is known to be pending. Joins only need to broadcast
-    // a cancellation (and mark the channel occupied) when this is set — otherwise
-    // every join from every client produces O(N²) traffic in large rooms.
-    const gracePeriodPendingRef = useRef(false);
-
-    // Unique client ID for timer keeper election (prevents multiple keepers)
-    const clientIdRef = useRef<string>(`client-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`);
-
-    // Track the elected timer keeper's client ID
-    const electedTimerKeeperRef = useRef<string | null>(null);
-
     // Track channel closed state
     const [isChannelClosed, setIsChannelClosed] = useState(false);
 
-    // Legacy: Disconnect timer for viewers (30 minutes) - kept for backwards compatibility
-    const disconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const hostHeartbeatIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const hostAbsenceCheckIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const hostMissingSinceRef = useRef<number | null>(null);
 
-    const channelRef = useRef<RealtimeChannel | null>(null);
+    const channelRef = useRef<PresenterConnection | null>(null);
+    // Topics that are being left. The same topic cannot be joined again before that is done.
+    const closingRef = useRef<Promise<void>>(Promise.resolve());
+    const joinPasswordRef = useRef<string | null>(null);
+    const rejoinTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const rejoinAttemptsRef = useRef(0);
+    const rejoinRef = useRef<(delayMs?: number) => void>(() => {});
+    // Counts joins and leaves, so that a slow answer to an earlier one is ignored.
+    const joinGenerationRef = useRef(0);
+    const pollClockRef = useRef(createPollClock());
+    // What the presenter wrote. Viewers can take back their own things, but not these.
+    const presenterItemIdsRef = useRef<Set<string>>(new Set());
     const optionsRef = useRef(options);
     const isMountedRef = useRef(true);
     const presenterSettingsRef = useRef(presenterSettings);
@@ -303,8 +317,10 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
     const pendingCheckpointPersistTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const lastCheckpointPersistAtRef = useRef(0);
     const lastCheckpointPayloadSignatureRef = useRef<string | null>(null);
+    const moveHostRequestsRef = useRef(0);
+    const moveHostRef = useRef<(code: string) => Promise<void>>(async () => {});
     const presenceSyncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const pendingPresenceSyncRef = useRef<{ channel: RealtimeChannel; followUp?: () => void } | null>(null);
+    const pendingPresenceSyncRef = useRef<{ channel: PresenterConnection; followUp?: () => void } | null>(null);
     const lastPresenceSignatureRef = useRef<string | null>(null);
     const lastSyncResponseAtRef = useRef(0);
 
@@ -350,6 +366,9 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             }
             if (presenceSyncTimerRef.current) {
                 clearTimeout(presenceSyncTimerRef.current);
+            }
+            if (rejoinTimerRef.current) {
+                clearTimeout(rejoinTimerRef.current);
             }
         };
     }, []);
@@ -403,7 +422,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         return getViewerCountFromParticipants(participantsRef.current);
     }, []);
 
-    const sendCurrentStateSync = useCallback((channel: RealtimeChannel | null): void => {
+    const sendCurrentStateSync = useCallback((channel: PresenterConnection | null): void => {
         if (!channel) return;
 
         const currentState = optionsRef.current?.onSyncRequest?.();
@@ -417,11 +436,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         if (!normalizedPayload) return;
 
         lastSyncResponseAtRef.current = Date.now();
-        void channel.send({
-            type: 'broadcast',
-            event: 'state_sync',
-            payload: normalizedPayload,
-        }).then((result) => {
+        void channel.send('state_sync', toAudienceState(normalizedPayload)).then((result) => {
             if (result !== 'ok') {
                 console.warn('[Presenter sync-response] Broadcast failed:', result);
                 setError('Unable to sync the current presenter state. Check the realtime connection and try again.');
@@ -432,7 +447,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         });
     }, [normalizePresenterSyncPayload]);
 
-    const queueSyncResponse = useCallback((channel: RealtimeChannel | null): void => {
+    const queueSyncResponse = useCallback((channel: PresenterConnection | null): void => {
         if (!channel) return;
         if (pendingSyncResponseTimerRef.current) return;
 
@@ -539,8 +554,10 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
 
         const payload = buildCheckpointPayload();
         if (!payload) return false;
-        const normalizedPayload = normalizePresenterSyncPayload(payload, 'state');
-        if (!normalizedPayload) return false;
+        const fullPayload = normalizePresenterSyncPayload(payload, 'state');
+        if (!fullPayload) return false;
+        // Viewers read the checkpoints too.
+        const normalizedPayload = toAudienceState(fullPayload, { isCheckpoint: true });
 
         const payloadSignature = stableSerialize(normalizedPayload);
         if (payloadSignature === lastCheckpointPayloadSignatureRef.current) {
@@ -606,21 +623,37 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         });
     }, []);
 
+    /** Moves the start of the polls in settings from the host to the clock of this viewer. */
+    const withLocalPollTimes = useCallback((raw: unknown, settings: PresenterSettings): PresenterSettings => {
+        const received = (raw as { polls?: unknown } | null | undefined)?.polls;
+        const byId = new Map<unknown, unknown>(
+            (Array.isArray(received) ? received : []).map(poll => [(poll as { id?: unknown } | null)?.id, poll])
+        );
+        return { ...settings, polls: settings.polls.map(poll => pollClockRef.current(byId.get(poll.id), poll)) };
+    }, []);
+
     const handleIncomingPresenterState = useCallback((payload: unknown): void => {
         const presenterState = normalizePresenterStatePayload(payload);
         if (!presenterState) return;
-        optionsRef.current?.onStateUpdate?.(presenterState);
-    }, []);
+        const rawSettings = (payload as { presenterSettings?: unknown }).presenterSettings;
+        presenterState.chatMessages?.forEach(message => {
+            if (message.isPresenter) presenterItemIdsRef.current.add(message.id);
+        });
+        optionsRef.current?.onStateUpdate?.(presenterState.presenterSettings
+            ? { ...presenterState, presenterSettings: withLocalPollTimes(rawSettings, presenterState.presenterSettings) }
+            : presenterState);
+    }, [withLocalPollTimes]);
 
     const handleIncomingAnnotationAdd = useCallback((payload: unknown): void => {
         const annotation = normalizeViewerAnnotation(payload);
         if (!annotation) return;
+        if (annotation.isPresenter) presenterItemIdsRef.current.add(annotation.id);
         optionsRef.current?.onAnnotationAdd?.(annotation);
     }, []);
 
-    const handleIncomingAnnotationRemove = useCallback((payload: unknown): void => {
+    const handleIncomingAnnotationRemove = useCallback((payload: unknown, fromHost: boolean): void => {
         const annotationId = normalizePresenterEventId(payload);
-        if (!annotationId) return;
+        if (!annotationId || (!fromHost && presenterItemIdsRef.current.has(annotationId))) return;
         optionsRef.current?.onAnnotationRemove?.(annotationId);
     }, []);
 
@@ -630,18 +663,19 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         const answer = normalizeAnnotationAnswer(record.answer);
         const annotationId = normalizePresenterEventId(record.annotationId) || answer?.annotationId;
         if (!annotationId || !answer) return;
+        if (answer.isPresenter) presenterItemIdsRef.current.add(answer.id);
         optionsRef.current?.onAnswerAdd?.(annotationId, {
             ...answer,
             annotationId,
         });
     }, []);
 
-    const handleIncomingAnswerRemove = useCallback((payload: unknown): void => {
+    const handleIncomingAnswerRemove = useCallback((payload: unknown, fromHost: boolean): void => {
         if (!payload || typeof payload !== 'object') return;
         const record = payload as Record<string, unknown>;
         const annotationId = normalizePresenterEventId(record.annotationId);
         const answerId = normalizePresenterEventId(record.answerId);
-        if (!annotationId || !answerId) return;
+        if (!annotationId || !answerId || (!fromHost && presenterItemIdsRef.current.has(answerId))) return;
         optionsRef.current?.onAnswerRemove?.(annotationId, answerId);
     }, []);
 
@@ -677,12 +711,13 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             sentChatMessageIdsRef.current.delete(message.id);
             return;
         }
+        if (message.isPresenter) presenterItemIdsRef.current.add(message.id);
         optionsRef.current?.onChatMessageAdd?.(message);
     }, []);
 
-    const handleIncomingChatRemove = useCallback((payload: unknown): void => {
+    const handleIncomingChatRemove = useCallback((payload: unknown, fromHost: boolean): void => {
         const messageId = normalizePresenterEventId(payload);
-        if (!messageId) return;
+        if (!messageId || (!fromHost && presenterItemIdsRef.current.has(messageId))) return;
         optionsRef.current?.onChatMessageRemove?.(messageId);
     }, []);
 
@@ -736,47 +771,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         hostMissingSinceRef.current = null;
     }, []);
 
-    const channelHasHostPresence = useCallback((channel: RealtimeChannel | null): boolean => {
-        if (!channel) return false;
-        return Object.values(channel.presenceState())
-            .flat()
-            .map((presence: Record<string, unknown>) => normalizeParticipantPresence(presence))
-            .some(presence => presence?.isHost === true);
-    }, []);
-
-    const expireEmptyGracePeriod = useCallback(async (code: string, channel: RealtimeChannel | null): Promise<boolean> => {
-        const normalizedCode = normalizePresenterChannelCode(code);
-        if (!normalizedCode) return false;
-
-        try {
-            // @ts-expect-error - RPC type inference issue
-            const { data, error: rpcError } = await supabase.rpc('expire_presenter_empty_timeout', {
-                p_channel_code: normalizedCode,
-            });
-
-            if (rpcError) {
-                console.warn('[Presenter] Empty grace expiry check failed:', rpcError.message || rpcError.code || JSON.stringify(rpcError));
-                return false;
-            }
-
-            if ((data as unknown) === true) {
-                setIsChannelClosed(true);
-                void channel?.send({
-                    type: 'broadcast',
-                    event: 'channel_closed',
-                    payload: { reason: 'empty_timeout' },
-                });
-                optionsRef.current?.onChannelClosed?.();
-                return true;
-            }
-        } catch (err) {
-            console.warn('[Presenter] Empty grace expiry check failed:', err);
-        }
-
-        return false;
-    }, []);
-
-    const expireHostTimeoutIfNeeded = useCallback(async (code: string, channel: RealtimeChannel | null): Promise<boolean> => {
+    const expireHostTimeoutIfNeeded = useCallback(async (code: string): Promise<boolean> => {
         const normalizedCode = normalizePresenterChannelCode(code);
         if (!normalizedCode) return false;
 
@@ -794,11 +789,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             if ((data as unknown) === true) {
                 stopHostAbsenceMonitoring();
                 setIsChannelClosed(true);
-                void channel?.send({
-                    type: 'broadcast',
-                    event: 'channel_closed',
-                    payload: { reason: 'host_timeout' },
-                });
                 optionsRef.current?.onChannelClosed?.();
                 return true;
             }
@@ -809,17 +799,46 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         return false;
     }, [stopHostAbsenceMonitoring]);
 
-    const startHostAbsenceMonitoring = useCallback((code: string, channel: RealtimeChannel): void => {
+    /** Asks to be let in as a viewer. The token in the answer opens the topics. */
+    const requestAccess = useCallback(async (code: string, password: string | null): Promise<AccessResult> => {
+        try {
+            // @ts-expect-error - RPC type inference issue
+            const { data, error: rpcError } = await supabase.rpc('join_presenter_channel', {
+                p_channel_code: code,
+                p_password: password,
+            }) as { data: unknown; error: { message?: string } | null };
+            if (rpcError) {
+                return { status: 'network_error', message: rpcError.message || 'Failed to join channel. Please try again.' };
+            }
+
+            const row = (Array.isArray(data) ? data[0] : data) as
+                { success?: unknown; error_message?: unknown; realtime_token?: unknown } | null | undefined;
+            if (row?.success === true && isPresenterToken(row.realtime_token)) {
+                return { status: 'allowed', token: row.realtime_token };
+            }
+            const message = typeof row?.error_message === 'string'
+                ? row.error_message
+                : 'Failed to join channel. Please verify the code and password.';
+            return message === 'Password required' || message === 'Invalid password'
+                ? { status: 'password', message }
+                : { status: 'refused', message };
+        } catch (err) {
+            return { status: 'network_error', message: err instanceof Error ? err.message : 'Failed to join channel.' };
+        }
+    }, []);
+
+    const startHostAbsenceMonitoring = useCallback((code: string, channel: PresenterConnection): void => {
         const normalizedCode = normalizePresenterChannelCode(code);
-        if (!normalizedCode || hostAbsenceCheckIntervalRef.current || channelHasHostPresence(channel)) {
+        if (!normalizedCode || hostAbsenceCheckIntervalRef.current || channel.hasHost()) {
             return;
         }
 
         hostMissingSinceRef.current = hostMissingSinceRef.current ?? Date.now();
 
+        let checks = 0;
         const checkHostAbsence = async () => {
-            if (!isMountedRef.current) return;
-            if (channelHasHostPresence(channel)) {
+            if (!isMountedRef.current || channelRef.current !== channel) return;
+            if (channel.hasHost()) {
                 stopHostAbsenceMonitoring();
                 return;
             }
@@ -840,24 +859,33 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
                 }
             }
 
-            await expireHostTimeoutIfNeeded(normalizedCode, channel);
+            if (await expireHostTimeoutIfNeeded(normalizedCode)) return;
+
+            // The host may have changed the password while this viewer was not listening.
+            checks += 1;
+            if (checks % ACCESS_CHECK_EVERY_N_CHECKS === 2) {
+                const access = await requestAccess(normalizedCode, joinPasswordRef.current);
+                if (channelRef.current !== channel) return;
+                const isCurrent = access.status === 'allowed' && access.token === channel.token;
+                if (!isCurrent && access.status !== 'network_error') rejoinRef.current(0);
+            }
         };
 
         void checkHostAbsence();
         hostAbsenceCheckIntervalRef.current = setInterval(() => {
             void checkHostAbsence();
         }, HOST_ABSENCE_CHECK_INTERVAL_MS);
-    }, [channelHasHostPresence, expireHostTimeoutIfNeeded, stopHostAbsenceMonitoring]);
+    }, [expireHostTimeoutIfNeeded, requestAccess, stopHostAbsenceMonitoring]);
 
-    const syncHostPresenceMonitoring = useCallback((code: string, channel: RealtimeChannel): void => {
-        if (channelHasHostPresence(channel)) {
+    const syncHostPresenceMonitoring = useCallback((code: string, channel: PresenterConnection): void => {
+        if (channel.hasHost()) {
             stopHostAbsenceMonitoring();
             return;
         }
         startHostAbsenceMonitoring(code, channel);
-    }, [channelHasHostPresence, startHostAbsenceMonitoring, stopHostAbsenceMonitoring]);
+    }, [startHostAbsenceMonitoring, stopHostAbsenceMonitoring]);
 
-    const startHostHeartbeat = useCallback((code: string, channel: RealtimeChannel): void => {
+    const startHostHeartbeat = useCallback((code: string, channel: PresenterConnection): void => {
         const normalizedCode = normalizePresenterChannelCode(code);
         if (!normalizedCode) return;
 
@@ -879,11 +907,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
 
                 if ((data as unknown) === true) {
                     updateChannelExpiry();
-                    void channel.send({
-                        type: 'broadcast',
-                        event: 'host_heartbeat',
-                        payload: { sentAt: Date.now() },
-                    });
+                    void channel.send('host_heartbeat', { sentAt: Date.now() });
                 }
             } catch (err) {
                 console.warn('[Presenter Host] Heartbeat failed:', err);
@@ -928,8 +952,12 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         pendingCursorUpdatesRef.current.clear();
         setParticipantLocations([]);
 
+        if (rejoinTimerRef.current) {
+            clearTimeout(rejoinTimerRef.current);
+            rejoinTimerRef.current = null;
+        }
         if (channel) {
-            channel.unsubscribe().catch(() => {});
+            closingRef.current = channel.close();
         }
     }, [stopHostAbsenceMonitoring, stopHostHeartbeat]);
 
@@ -960,15 +988,13 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         };
     }, [isHost, connected, channelCode, activeViewerCount, persistCheckpoint]);
 
-    const handlePresenceSync = useCallback((channel: RealtimeChannel): void => {
+    const handlePresenceSync = useCallback((channel: PresenterConnection): void => {
         if (!isMountedRef.current) return;
 
-        const presenceState = channel.presenceState();
         type NormalizedPresence = NonNullable<ReturnType<typeof normalizeParticipantPresence>>;
 
-        const allPresences = Object.values(presenceState)
-            .flat()
-            .map((p: Record<string, unknown>) => normalizeParticipantPresence(p))
+        const allPresences = channel.presences()
+            .map((p) => normalizeParticipantPresence(p))
             .filter((presence): presence is NormalizedPresence => presence !== null);
 
         // Deduplicate by odUserId (keep entry with highest phx_ref for correct ordering)
@@ -977,6 +1003,9 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             const existing = usersMap.get(user.odUserId);
             if (!existing) {
                 usersMap.set(user.odUserId, user);
+            } else if (user.isHost !== existing.isHost) {
+                // Nobody takes the place of the host by using the same id.
+                if (user.isHost) usersMap.set(user.odUserId, user);
             } else if (user._phxRef && existing._phxRef) {
                 // Compare phx_ref to determine which is more recent
                 // phx_ref format is typically "timestamp.counter" - compare numerically
@@ -1010,7 +1039,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
 
     // Coalesce presence sync processing in large rooms. The flush reads
     // channel.presenceState() at fire time, so the final roster is always correct.
-    const schedulePresenceSync = useCallback((channel: RealtimeChannel, followUp?: () => void): void => {
+    const schedulePresenceSync = useCallback((channel: PresenterConnection, followUp?: () => void): void => {
         pendingPresenceSyncRef.current = {
             channel,
             followUp: followUp ?? pendingPresenceSyncRef.current?.followUp,
@@ -1037,95 +1066,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         if (presenceSyncTimerRef.current) return;
         presenceSyncTimerRef.current = setTimeout(flush, delayMs);
     }, [handlePresenceSync]);
-
-    // =============================================================================
-    // PASSWORD FUNCTIONS
-    // =============================================================================
-
-    const checkPasswordRequired = useCallback(async (code: string): Promise<boolean> => {
-        const normalizedCode = normalizePresenterChannelCode(code);
-        if (!normalizedCode) return false;
-
-        // @ts-expect-error - RPC type inference issue
-        const { data, error: rpcError } = await supabase.rpc('channel_requires_password', {
-            p_channel_code: normalizedCode,
-        });
-
-        if (rpcError) {
-            console.error('Error checking password requirement:', rpcError);
-            return false;
-        }
-
-        return (data as unknown) === true;
-    }, []);
-
-    const verifyPassword = useCallback(async (code: string, password: string): Promise<boolean> => {
-        try {
-            const normalizedCode = normalizePresenterChannelCode(code);
-            if (!normalizedCode) return false;
-
-            // @ts-expect-error - RPC type inference issue
-            const { data, error: rpcError } = await supabase.rpc('verify_channel_password', {
-                p_channel_code: normalizedCode,
-                p_password: password,
-            });
-
-            if (rpcError) {
-                console.error('Error verifying password:', rpcError.message || rpcError.code || JSON.stringify(rpcError));
-                return false;
-            }
-
-            if ((data as unknown) === true) {
-                setPasswordVerified(true);
-                return true;
-            }
-
-            return false;
-        } catch (err) {
-            console.error('Exception verifying password:', err);
-            return false;
-        }
-    }, []);
-
-    const setChannelPassword = useCallback(async (password: string | null): Promise<boolean> => {
-        if (options?.enabled === false) {
-            console.warn('Presenter channel disabled; cannot set password');
-            return false;
-        }
-        if (!channelCode || !isHost) {
-            console.warn('Cannot set password: not host or no channel code');
-            return false;
-        }
-
-        try {
-            // Use NULL to clear password; non-empty trimmed string to set password.
-            const trimmedPassword = typeof password === 'string' ? password.trim() : null;
-            const passwordValue = trimmedPassword && trimmedPassword.length > 0 ? trimmedPassword : null;
-
-            // @ts-expect-error - RPC type inference issue
-            const { data, error: rpcError } = await supabase.rpc('set_channel_password', {
-                p_channel_code: channelCode,
-                p_password: passwordValue,
-            });
-
-            if (rpcError) {
-                console.error('Error setting password:', rpcError.message || rpcError.code || JSON.stringify(rpcError));
-                return false;
-            }
-
-            const success = (data as unknown) === true;
-            if (success) {
-                const hasPassword = passwordValue !== null;
-                setPasswordRequired(hasPassword);
-                setChannelPasswordState(passwordValue);
-                setPasswordVerified(true);
-            }
-            return success;
-        } catch (err) {
-            console.error('Exception setting password:', err);
-            return false;
-        }
-    }, [channelCode, isHost, options?.enabled]);
 
     // =============================================================================
     // CHANNEL PERSISTENCE FUNCTIONS
@@ -1165,243 +1105,104 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         }
     }, [user]);
 
-    /**
-     * Attempt a single channel subscription (helper for retry logic)
-     */
-    const attemptChannelSubscription = useCallback((code: string): Promise<boolean> => {
-        return new Promise((resolve, reject) => {
-            if (!user) {
-                reject(new Error('User not authenticated'));
-                return;
-            }
-            const normalizedCode = normalizePresenterChannelCode(code);
-            if (!normalizedCode) {
-                reject(new Error('Channel code is invalid.'));
-                return;
-            }
+    // =============================================================================
+    // LIVE CONNECTION
+    // =============================================================================
 
-            // Clean up any existing channel before attempting
-            if (channelRef.current) {
-                supabase.removeChannel(channelRef.current);
-                channelRef.current = null;
-            }
-
-            const channel = supabase.channel(`presenter:${normalizedCode}`, {
-                config: {
-                    presence: { key: user.id },
-                },
+    /** What host and viewers do with what comes in. The connection has checked who may send it. */
+    const listen = useCallback((connection: PresenterConnection, code: string): void => {
+        const isViewer = connection.role === 'viewer';
+        const isCurrent = () => isMountedRef.current && channelRef.current === connection;
+        const on = (event: string, handler: (payload: unknown, fromHost: boolean) => void) => {
+            connection.on(event, (payload, fromHost) => {
+                if (isCurrent()) handler(payload, fromHost);
             });
+        };
 
-            let resolved = false;
-            let subscriptionTimeout: NodeJS.Timeout | null = null;
+        on('viewer_annotation_add', handleIncomingAnnotationAdd);
+        on('viewer_annotation_remove', handleIncomingAnnotationRemove);
+        on('annotation_answer_add', handleIncomingAnswerAdd);
+        on('annotation_answer_remove', handleIncomingAnswerRemove);
+        on('viewer_chat_add', handleIncomingChatAdd);
+        on('viewer_chat_remove', handleIncomingChatRemove);
+        on('cursor_sync', handleIncomingCursorSync);
+        on('participant_location_sync', handleIncomingParticipantLocation);
 
-            // Safety timeout for subscription
-            subscriptionTimeout = setTimeout(() => {
-                if (!resolved) {
-                    resolved = true;
-                    supabase.removeChannel(channel);
-                    reject(new Error('Subscription timeout (30s)'));
+        if (isViewer) {
+            on('state_sync', handleIncomingPresenterState);
+            on('camera_sync', (payload) => {
+                const camera = normalizeCameraState(payload);
+                if (camera) optionsRef.current?.onCameraUpdate?.(camera);
+            });
+            on('temp_shapes_sync', (payload) => {
+                const shapes = normalizeTempShapes(payload);
+                if (shapes) optionsRef.current?.onTempShapesUpdate?.(shapes);
+            });
+            on('pointer_sync', (payload) => {
+                const pointer = payload === null ? null : normalizePointerState(payload);
+                if (pointer || payload === null) optionsRef.current?.onPointerUpdate?.(pointer);
+            });
+            on('delta_sync', (payload) => {
+                const deltas = normalizeStateDeltas(payload);
+                if (deltas.length > 0) optionsRef.current?.onDeltaSync?.(deltas);
+            });
+            on('settings_sync', (payload) => {
+                const settings = withLocalPollTimes(payload, normalizePresenterSettingsPayload(payload));
+                setPresenterSettings(settings);
+                optionsRef.current?.onSettingsUpdate?.(settings);
+            });
+            on('poll_start', (payload) => {
+                const poll = normalizePollPayload(payload);
+                if (poll) optionsRef.current?.onPollStart?.(pollClockRef.current(payload, poll));
+            });
+            on('poll_close', (payload) => {
+                const pollId = normalizePresenterEventId(payload);
+                if (pollId) optionsRef.current?.onPollClose?.(pollId);
+            });
+            on('poll_results', (payload) => {
+                const results = normalizePollResults(payload);
+                if (results) optionsRef.current?.onPollResults?.(results);
+            });
+            on('presenter_clear_annotations', () => optionsRef.current?.onAnnotationsClear?.());
+            on('team_assign', handleIncomingTeamRequest);
+            on('presenter_chat_clear', () => optionsRef.current?.onChatClear?.());
+            // Viewers go back to the waiting screen.
+            on('presentation_paused', () => optionsRef.current?.onPresentationPaused?.());
+            on('host_heartbeat', () => syncHostPresenceMonitoring(code, connection));
+            on('location_request_sync', handleIncomingLocationRequest);
+            on('access_changed', () => rejoinRef.current());
+            on('channel_closed', () => {
+                setIsChannelClosed(true);
+                optionsRef.current?.onChannelClosed?.();
+            });
+        } else {
+            on('request_sync', () => queueSyncResponse(connection));
+            on('viewer_edit', handleIncomingViewerEdit);
+            on('viewer_edit_batch', handleIncomingViewerEditBatch);
+            on('poll_vote', handleIncomingPollVote);
+            on('team_join_request', handleIncomingTeamRequest);
+        }
+
+        const watchHost = isViewer ? () => syncHostPresenceMonitoring(code, connection) : undefined;
+        connection
+            .onPresence('sync', () => {
+                if (isCurrent()) schedulePresenceSync(connection, watchHost);
+            })
+            .onPresence('join', () => {
+                if (isCurrent()) watchHost?.();
+            })
+            .onPresence('leave', (payload) => {
+                if (!isCurrent()) return;
+                const leftUserIds = getLeftPresenceUserIds(payload);
+                if (leftUserIds.length > 0) {
+                    setParticipantCursors(prev => prev.filter(cursor => !leftUserIds.includes(cursor.odUserId)));
+                    setParticipantLocations(prev => prev.filter(location => !leftUserIds.includes(location.odUserId)));
+                    leftUserIds.forEach(odUserId => optionsRef.current?.onCursorRemove?.(odUserId));
+                    leftUserIds.forEach(odUserId => optionsRef.current?.onParticipantLocationRemove?.(odUserId));
                 }
-            }, 30000);
-
-            channel
-                .on('presence', { event: 'sync' }, () => schedulePresenceSync(channel))
-                .on('broadcast', { event: 'request_sync' }, () => {
-                    if (!isMountedRef.current) return;
-                    queueSyncResponse(channelRef.current ?? channel);
-                })
-                // Handle viewer annotations
-                .on('broadcast', { event: 'viewer_annotation_add' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingAnnotationAdd(payload.payload);
-                })
-                .on('broadcast', { event: 'viewer_annotation_remove' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingAnnotationRemove(payload.payload);
-                })
-                // Handle annotation answers
-                .on('broadcast', { event: 'annotation_answer_add' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingAnswerAdd(payload.payload);
-                })
-                .on('broadcast', { event: 'annotation_answer_remove' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingAnswerRemove(payload.payload);
-                })
-                .on('broadcast', { event: 'viewer_edit_batch' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingViewerEditBatch(payload.payload);
-                })
-                // Handle viewer edits (when permissions allow collaborative editing)
-                .on('broadcast', { event: 'viewer_edit' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingViewerEdit(payload.payload);
-                })
-                // Handle poll votes from viewers
-                .on('broadcast', { event: 'poll_vote' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingPollVote(payload.payload);
-                })
-                // Handle team assignment requests
-                .on('broadcast', { event: 'team_join_request' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingTeamRequest(payload.payload);
-                })
-                // Handle chat messages from viewers
-                .on('broadcast', { event: 'viewer_chat_add' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingChatAdd(payload.payload);
-                })
-                .on('broadcast', { event: 'viewer_chat_remove' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingChatRemove(payload.payload);
-                })
-                // Handle participant cursor updates
-                .on('broadcast', { event: 'cursor_sync' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingCursorSync(payload.payload);
-                })
-                .on('broadcast', { event: 'participant_location_sync' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingParticipantLocation(payload.payload);
-                })
-                .on('presence', { event: 'leave' }, (payload) => {
-                    if (!isMountedRef.current) return;
-
-                    const leftUserIds = getLeftPresenceUserIds(payload);
-                    if (leftUserIds.length > 0) {
-                        setParticipantCursors(prev => prev.filter(cursor => !leftUserIds.includes(cursor.odUserId)));
-                        setParticipantLocations(prev => prev.filter(location => !leftUserIds.includes(location.odUserId)));
-                        leftUserIds.forEach(odUserId => optionsRef.current?.onCursorRemove?.(odUserId));
-                        leftUserIds.forEach(odUserId => optionsRef.current?.onParticipantLocationRemove?.(odUserId));
-                    }
-
-                    setTimeout(() => {
-                        const presenceState = channel.presenceState();
-                        const participantCount = Object.values(presenceState).flat().length;
-
-                        if (participantCount === 0) {
-                            isTimerKeeperRef.current = true;
-                            gracePeriodPendingRef.current = true;
-                            // @ts-expect-error - RPC type inference issue
-                            void supabase.rpc('mark_channel_empty', { p_channel_code: normalizedCode }).then(({ error }) => { if (error) console.error('[Channel] mark_channel_empty failed:', error.message || error.code || JSON.stringify(error)); });
-                            channel.send({
-                                type: 'broadcast',
-                                event: 'grace_period_started',
-                                payload: { startedAt: Date.now(), keeperId: clientIdRef.current },
-                            });
-                        } else if (participantCount === 1 && !isTimerKeeperRef.current) {
-                            isTimerKeeperRef.current = true;
-                        }
-                    }, 100);
-                })
-                .on('presence', { event: 'join' }, () => {
-                    if (!isMountedRef.current) return;
-                    const hadPendingGracePeriod = gracePeriodPendingRef.current || gracePeriodTimerRef.current !== null;
-                    if (gracePeriodTimerRef.current) {
-                        clearTimeout(gracePeriodTimerRef.current);
-                        gracePeriodTimerRef.current = null;
-                    }
-                    isTimerKeeperRef.current = false;
-                    electedTimerKeeperRef.current = null;
-                    // Only cancel over the wire when a grace period is actually pending;
-                    // doing this on every join is O(N²) traffic during large join waves.
-                    if (hadPendingGracePeriod) {
-                        gracePeriodPendingRef.current = false;
-                        // @ts-expect-error - RPC type inference issue
-                        void supabase.rpc('mark_channel_occupied', { p_channel_code: normalizedCode }).then(({ error }) => { if (error) console.error('[Channel] mark_channel_occupied failed:', error.message || error.code || JSON.stringify(error)); });
-                        channel.send({
-                            type: 'broadcast',
-                            event: 'grace_period_cancelled',
-                            payload: {},
-                        });
-                    }
-                })
-                .on('broadcast', { event: 'grace_period_started' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    gracePeriodPendingRef.current = true;
-                    const { keeperId } = (payload.payload as { startedAt: number; keeperId?: string }) || {};
-                    if (keeperId && keeperId === clientIdRef.current && !gracePeriodTimerRef.current) {
-                        electedTimerKeeperRef.current = keeperId;
-                        gracePeriodTimerRef.current = setTimeout(async () => {
-                            await expireEmptyGracePeriod(normalizedCode, channel);
-                        }, GRACE_PERIOD_MS);
-                    }
-                })
-                .on('broadcast', { event: 'grace_period_cancelled' }, () => {
-                    if (!isMountedRef.current) return;
-                    gracePeriodPendingRef.current = false;
-                    if (gracePeriodTimerRef.current) {
-                        clearTimeout(gracePeriodTimerRef.current);
-                        gracePeriodTimerRef.current = null;
-                    }
-                    isTimerKeeperRef.current = false;
-                    electedTimerKeeperRef.current = null;
-                })
-                .on('broadcast', { event: 'channel_closed' }, () => {
-                    if (!isMountedRef.current) return;
-                    setIsChannelClosed(true);
-                    optionsRef.current?.onChannelClosed?.();
-                })
-                .subscribe(async (status, err) => {
-                    if (resolved) return;
-
-                    console.log('[Presenter Host Reconnect] Channel status:', status, err?.message || '');
-
-                    if (status === 'SUBSCRIBED') {
-                        resolved = true;
-                        if (subscriptionTimeout) clearTimeout(subscriptionTimeout);
-
-                        try {
-                            await channel.track({
-                                odUserId: user.id,
-                                displayName: profile?.display_name || user.email?.split('@')[0] || 'Host',
-                                isHost: true,
-                            });
-
-                            channelRef.current = channel;
-
-                            // Recover latest durable checkpoint before resuming live broadcasts.
-                            await hydrateFromLatestCheckpoint(code);
-                            startHostHeartbeat(normalizedCode, channel);
-
-                            // Update activity to refresh the 7-day timer
-                            try {
-                                // @ts-expect-error - RPC type inference issue
-                                await supabase.rpc('update_channel_activity', { p_channel_code: normalizedCode });
-                                updateChannelExpiry();
-                            } catch (activityErr) {
-                                console.error('Failed to update channel activity:', activityErr);
-                            }
-
-                            resolve(true);
-                        } catch (trackErr) {
-                            supabase.removeChannel(channel);
-                            reject(trackErr);
-                        }
-                    } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-                        resolved = true;
-                        if (subscriptionTimeout) clearTimeout(subscriptionTimeout);
-
-                        const errorDetails = {
-                            status,
-                            code,
-                            userId: user?.id,
-                            timestamp: new Date().toISOString(),
-                            rawError: err?.message || 'Unknown error',
-                        };
-                        console.error('[Presenter Host Reconnect] Subscription failed:', errorDetails);
-
-                        supabase.removeChannel(channel);
-                        reject(err || new Error(`Subscription failed: ${status}`));
-                    } else if (status === 'CLOSED') {
-                        resolved = true;
-                        if (subscriptionTimeout) clearTimeout(subscriptionTimeout);
-                        supabase.removeChannel(channel);
-                        reject(new Error('Channel was closed unexpectedly'));
-                    }
-                });
-        });
+                // The list of those present is updated right after this event.
+                if (watchHost) setTimeout(() => { if (isCurrent()) watchHost(); }, 100);
+            });
     }, [
         handleIncomingAnnotationAdd,
         handleIncomingAnnotationRemove,
@@ -1410,19 +1211,186 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         handleIncomingChatAdd,
         handleIncomingChatRemove,
         handleIncomingCursorSync,
+        handleIncomingLocationRequest,
         handleIncomingParticipantLocation,
         handleIncomingPollVote,
+        handleIncomingPresenterState,
         handleIncomingTeamRequest,
         handleIncomingViewerEdit,
         handleIncomingViewerEditBatch,
-        schedulePresenceSync,
-        hydrateFromLatestCheckpoint,
-        expireEmptyGracePeriod,
-        profile,
         queueSyncResponse,
-        startHostHeartbeat,
-        user,
+        schedulePresenceSync,
+        syncHostPresenceMonitoring,
+        withLocalPollTimes,
     ]);
+
+    /**
+     * Opens the host's connection with the current token of the channel. Resolves when it is
+     * up. It becomes the one in use at once, or only then when it takes over from another.
+     */
+    const openHostConnection = useCallback(async (code: string, takeOver = false): Promise<void> => {
+        if (!user) throw new Error('User not authenticated');
+        const generation = joinGenerationRef.current;
+
+        // @ts-expect-error - RPC type inference issue
+        const { data: token, error: tokenError } = await supabase.rpc('get_presenter_realtime_token', {
+            p_channel_code: code,
+        }) as { data: unknown; error: { message?: string } | null };
+        if (tokenError) throw new Error(tokenError.message || 'Could not open the channel.');
+        if (!isPresenterToken(token)) throw new Error('Channel was closed.');
+
+        await closingRef.current;
+        if (generation !== joinGenerationRef.current || !isMountedRef.current) throw new Error('Connection was replaced.');
+
+        const previous = channelRef.current;
+        if (previous?.token === token) {
+            // Two connections cannot share a topic.
+            channelRef.current = null;
+            await previous.close();
+        }
+        const connection = new PresenterConnection({ client: supabase, role: 'host', token, presenceKey: user.id });
+        listen(connection, code);
+        if (!takeOver || !channelRef.current) channelRef.current = connection;
+
+        const ready = new Promise<void>((resolve, reject) => {
+            const timeout = setTimeout(() => reject(new Error('Subscription timeout')), HOST_SUBSCRIBE_TIMEOUT_MS);
+
+            void connection.open(async (status, err) => {
+                console.log('[Presenter Host] Channel status:', status, err?.message || '');
+
+                if (status !== 'SUBSCRIBED') {
+                    clearTimeout(timeout);
+                    reject(err ?? new Error(`Subscription failed: ${status}`));
+                    if (channelRef.current !== connection || !isMountedRef.current) return;
+                    setConnected(false);
+                    setError(status === 'TIMED_OUT' ? 'Connection timed out' : err?.message || 'Connection lost');
+                    if (status === 'DENIED' && connection.hasPresence()) void moveHostRef.current(code);
+                    return;
+                }
+
+                if (!connection.hasPresence()) {
+                    await connection.track({
+                        odUserId: user.id,
+                        displayName: profile?.display_name || user.email?.split('@')[0] || 'Host',
+                        isHost: true,
+                    });
+                }
+                clearTimeout(timeout);
+                if (!isMountedRef.current || generation !== joinGenerationRef.current) {
+                    reject(new Error('Connection was replaced.'));
+                    return;
+                }
+
+                channelRef.current = connection;
+                setConnected(true);
+                setError(null);
+                startHostHeartbeat(code, connection);
+                schedulePresenceSync(connection);
+                // Ends the countdown to closing that started when everybody had left.
+                // @ts-expect-error - RPC type inference issue
+                void supabase.rpc('mark_channel_occupied', { p_channel_code: code }).then(({ error: occupiedError }) => {
+                    if (occupiedError) console.error('[Channel] mark_channel_occupied failed:', occupiedError.message || occupiedError.code);
+                });
+                // For viewers who were here before the host.
+                queueSyncResponse(connection);
+                resolve();
+            }).catch(reject);
+        });
+
+        try {
+            await ready;
+        } catch (err) {
+            if (channelRef.current === connection) channelRef.current = null;
+            closingRef.current = connection.close();
+            throw err;
+        }
+
+        if (takeOver && previous && previous !== connection) {
+            // Leaves the last messages on the old topics time to get out.
+            setTimeout(() => void previous.close(), 500);
+        }
+    }, [listen, profile, queueSyncResponse, schedulePresenceSync, startHostHeartbeat, user]);
+
+    /** Opens the host's connection and tries again when that fails. Tells the user in the end. */
+    const openHostWithRetries = useCallback(async (code: string, takeOver: boolean): Promise<void> => {
+        const generation = joinGenerationRef.current;
+        for (let attempt = 0; attempt < RECONNECT_CONFIG.maxRetries; attempt += 1) {
+            if (attempt > 0) {
+                await new Promise(resolve => setTimeout(resolve, RECONNECT_CONFIG.baseDelayMs * 2 ** (attempt - 1)));
+            }
+            if (!isMountedRef.current || generation !== joinGenerationRef.current) return;
+            try {
+                await openHostConnection(code, takeOver);
+                return;
+            } catch (err) {
+                console.warn(`[Presenter Host] Attempt ${attempt + 1} to connect failed:`, (err as Error).message);
+            }
+        }
+        if (!isMountedRef.current || generation !== joinGenerationRef.current) return;
+        cleanupChannel();
+        setConnected(false);
+        setError('The presentation has lost its connection. Reload the page to continue presenting.');
+    }, [cleanupChannel, openHostConnection]);
+
+    /** Moves the host to the topics of a new token, after a change of password. */
+    const moveHostConnection = useCallback(async (code: string): Promise<void> => {
+        moveHostRequestsRef.current += 1;
+        // One move at a time. Another change in the meantime means one more move.
+        if (moveHostRequestsRef.current > 1) return;
+        let handled = 0;
+        while (handled < moveHostRequestsRef.current) {
+            handled = moveHostRequestsRef.current;
+            await openHostWithRetries(code, true);
+        }
+        moveHostRequestsRef.current = 0;
+    }, [openHostWithRetries]);
+
+    useEffect(() => {
+        moveHostRef.current = moveHostConnection;
+    }, [moveHostConnection]);
+
+    const setChannelPassword = useCallback(async (password: string | null): Promise<boolean> => {
+        if (options?.enabled === false) {
+            console.warn('Presenter channel disabled; cannot set password');
+            return false;
+        }
+        if (!channelCode || !isHost) {
+            console.warn('Cannot set password: not host or no channel code');
+            return false;
+        }
+
+        try {
+            // Use NULL to clear password; non-empty trimmed string to set password.
+            const trimmedPassword = typeof password === 'string' ? password.trim() : null;
+            const passwordValue = trimmedPassword && trimmedPassword.length > 0 ? trimmedPassword : null;
+
+            // @ts-expect-error - RPC type inference issue
+            const { data, error: rpcError } = await supabase.rpc('set_channel_password', {
+                p_channel_code: channelCode,
+                p_password: passwordValue,
+            });
+
+            if (rpcError) {
+                console.error('Error setting password:', rpcError.message || rpcError.code || JSON.stringify(rpcError));
+                return false;
+            }
+
+            const success = (data as unknown) === true;
+            if (success) {
+                const hasPassword = passwordValue !== null;
+                setPasswordRequired(hasPassword);
+                setChannelPasswordState(passwordValue);
+                setPasswordVerified(true);
+                // The topics have new names. Tell those who listen, and move there.
+                void channelRef.current?.send('access_changed', {});
+                void moveHostConnection(channelCode);
+            }
+            return success;
+        } catch (err) {
+            console.error('Exception setting password:', err);
+            return false;
+        }
+    }, [channelCode, isHost, moveHostConnection, options?.enabled]);
 
     /**
      * Reconnect to a previously created channel with retry logic
@@ -1461,6 +1429,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             }
 
             // Clean up any existing channel before retry loop
+            joinGenerationRef.current += 1;
             cleanupChannel();
 
             let lastError: Error | null = null;
@@ -1485,20 +1454,22 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
 
                 try {
                     console.log(`[Presenter Host Reconnect] Attempt ${attempt + 1}/${RECONNECT_CONFIG.maxRetries}`);
-                    const success = await attemptChannelSubscription(normalizedCode);
+                    await openHostConnection(normalizedCode);
+                    // Recover the latest durable checkpoint before resuming live broadcasts.
+                    await hydrateFromLatestCheckpoint(normalizedCode);
+                    // The channel stays open for another seven days.
+                    // @ts-expect-error - RPC type inference issue
+                    const { error: activityError } = await supabase.rpc('update_channel_activity', { p_channel_code: normalizedCode });
+                    if (activityError) console.error('Failed to update channel activity:', activityError);
+                    updateChannelExpiry();
 
-                    if (success) {
-                        // Success! Update state and return
-                        setChannelCode(normalizedCode);
-                        setIsHost(true);
-                        setIsChannelClosed(false);
-                        setPasswordVerified(true);
-                        setConnected(true);
-                        setError(null);
-                        setIsReconnecting(false);
-                        console.log('[Presenter Host Reconnect] Successfully reconnected');
-                        return true;
-                    }
+                    setChannelCode(normalizedCode);
+                    setIsHost(true);
+                    setIsChannelClosed(false);
+                    setPasswordVerified(true);
+                    setIsReconnecting(false);
+                    console.log('[Presenter Host Reconnect] Successfully reconnected');
+                    return true;
                 } catch (err) {
                     lastError = err as Error;
                     console.warn(`[Presenter Host Reconnect] Attempt ${attempt + 1} failed:`, (err as Error).message);
@@ -1526,7 +1497,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             setIsReconnecting(false);
             return false;
         }
-    }, [user, validatePersistedChannel, cleanupChannel, attemptChannelSubscription]);
+    }, [user, validatePersistedChannel, cleanupChannel, hydrateFromLatestCheckpoint, openHostConnection]);
 
     /**
      * Clear the persisted channel from localStorage
@@ -1549,6 +1520,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         if (!user) throw new Error('Must be logged in to host');
 
         setError(null);
+        joinGenerationRef.current += 1;
         cleanupChannel();
         // Don't auto-generate password - only use if explicitly provided
         const desiredPassword = password && password.trim().length > 0 ? password.trim() : null;
@@ -1570,215 +1542,10 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             setChannelPasswordState(desiredPassword);
         }
 
-        const channel = supabase.channel(`presenter:${code}`, {
-            config: {
-                presence: { key: user.id },
-            },
-        });
-
-        channel
-            .on('presence', { event: 'sync' }, () => schedulePresenceSync(channel))
-            .on('broadcast', { event: 'request_sync' }, () => {
-                if (!isMountedRef.current) return;
-                queueSyncResponse(channelRef.current ?? channel);
-            })
-            // Handle viewer annotations
-            .on('broadcast', { event: 'viewer_annotation_add' }, (payload) => {
-                if (!isMountedRef.current) return;
-                handleIncomingAnnotationAdd(payload.payload);
-            })
-            .on('broadcast', { event: 'viewer_annotation_remove' }, (payload) => {
-                if (!isMountedRef.current) return;
-                handleIncomingAnnotationRemove(payload.payload);
-            })
-            // Handle annotation answers
-            .on('broadcast', { event: 'annotation_answer_add' }, (payload) => {
-                if (!isMountedRef.current) return;
-                handleIncomingAnswerAdd(payload.payload);
-            })
-            .on('broadcast', { event: 'annotation_answer_remove' }, (payload) => {
-                if (!isMountedRef.current) return;
-                handleIncomingAnswerRemove(payload.payload);
-            })
-            .on('broadcast', { event: 'viewer_edit_batch' }, (payload) => {
-                if (!isMountedRef.current) return;
-                handleIncomingViewerEditBatch(payload.payload);
-            })
-            // Handle viewer edits (when permissions allow collaborative editing)
-            .on('broadcast', { event: 'viewer_edit' }, (payload) => {
-                if (!isMountedRef.current) return;
-                handleIncomingViewerEdit(payload.payload);
-            })
-            // Handle poll votes from viewers
-            .on('broadcast', { event: 'poll_vote' }, (payload) => {
-                if (!isMountedRef.current) return;
-                handleIncomingPollVote(payload.payload);
-            })
-            // Handle team assignment requests
-            .on('broadcast', { event: 'team_join_request' }, (payload) => {
-                if (!isMountedRef.current) return;
-                handleIncomingTeamRequest(payload.payload);
-            })
-            // Handle chat messages from viewers
-            .on('broadcast', { event: 'viewer_chat_add' }, (payload) => {
-                if (!isMountedRef.current) return;
-                handleIncomingChatAdd(payload.payload);
-            })
-            .on('broadcast', { event: 'viewer_chat_remove' }, (payload) => {
-                if (!isMountedRef.current) return;
-                handleIncomingChatRemove(payload.payload);
-            })
-            // Handle participant cursor updates
-            .on('broadcast', { event: 'cursor_sync' }, (payload) => {
-                if (!isMountedRef.current) return;
-                handleIncomingCursorSync(payload.payload);
-            })
-            .on('broadcast', { event: 'participant_location_sync' }, (payload) => {
-                if (!isMountedRef.current) return;
-                handleIncomingParticipantLocation(payload.payload);
-            })
-            // Grace period handlers (host also participates in the grace period system)
-            .on('presence', { event: 'leave' }, (payload) => {
-                if (!isMountedRef.current) return;
-
-                const leftUserIds = getLeftPresenceUserIds(payload);
-                if (leftUserIds.length > 0) {
-                    setParticipantCursors(prev => prev.filter(cursor => !leftUserIds.includes(cursor.odUserId)));
-                    setParticipantLocations(prev => prev.filter(location => !leftUserIds.includes(location.odUserId)));
-                    leftUserIds.forEach(odUserId => optionsRef.current?.onCursorRemove?.(odUserId));
-                    leftUserIds.forEach(odUserId => optionsRef.current?.onParticipantLocationRemove?.(odUserId));
-                }
-
-                // Check participant count after leave
-                setTimeout(() => {
-                    const presenceState = channel.presenceState();
-                    const participantCount = Object.values(presenceState).flat().length;
-
-                    if (participantCount === 0) {
-                        // Everyone left - start grace period (we become the timer keeper)
-                        console.log('[Presenter Host] All participants left - starting grace period');
-                        isTimerKeeperRef.current = true;
-                        gracePeriodPendingRef.current = true;
-                        // @ts-expect-error - RPC type inference issue
-                        void supabase.rpc('mark_channel_empty', { p_channel_code: code }).then(({ error }) => { if (error) console.error('[Channel] mark_channel_empty failed:', error.message || error.code || JSON.stringify(error)); });
-                        channel.send({
-                            type: 'broadcast',
-                            event: 'grace_period_started',
-                            payload: { startedAt: Date.now(), keeperId: clientIdRef.current },
-                        });
-                    } else if (participantCount === 1 && !isTimerKeeperRef.current) {
-                        // We're the last one - become timer keeper
-                        isTimerKeeperRef.current = true;
-                        console.log('[Presenter Host] Became timer keeper');
-                    }
-                }, 100);
-            })
-            .on('presence', { event: 'join' }, () => {
-                if (!isMountedRef.current) return;
-                const hadPendingGracePeriod = gracePeriodPendingRef.current || gracePeriodTimerRef.current !== null;
-                // Someone joined - always clear grace period timer (prevents stale timers)
-                if (gracePeriodTimerRef.current) {
-                    clearTimeout(gracePeriodTimerRef.current);
-                    gracePeriodTimerRef.current = null;
-                }
-                isTimerKeeperRef.current = false;
-                electedTimerKeeperRef.current = null;
-                // Only cancel over the wire when a grace period is actually pending;
-                // doing this on every join is O(N²) traffic during large join waves.
-                if (hadPendingGracePeriod) {
-                    gracePeriodPendingRef.current = false;
-                    console.log('[Presenter Host] Grace period cancelled - participant joined');
-                    // @ts-expect-error - RPC type inference issue
-                    void supabase.rpc('mark_channel_occupied', { p_channel_code: code }).then(({ error }) => { if (error) console.error('[Channel] mark_channel_occupied failed:', error.message || error.code || JSON.stringify(error)); });
-                    channel.send({
-                        type: 'broadcast',
-                        event: 'grace_period_cancelled',
-                        payload: {},
-                    });
-                }
-            })
-            .on('broadcast', { event: 'grace_period_started' }, (payload) => {
-                if (!isMountedRef.current) return;
-                gracePeriodPendingRef.current = true;
-                const { keeperId } = (payload.payload as { startedAt: number; keeperId?: string }) || {};
-                // Only the elected timer keeper should start the timer
-                if (keeperId && keeperId === clientIdRef.current && !gracePeriodTimerRef.current) {
-                    electedTimerKeeperRef.current = keeperId;
-                    console.log('[Presenter Host] Starting grace period timer (elected keeper)');
-                    gracePeriodTimerRef.current = setTimeout(async () => {
-                        console.log('[Presenter Host] Grace period expired - closing channel');
-                        await expireEmptyGracePeriod(code, channel);
-                    }, GRACE_PERIOD_MS);
-                }
-            })
-            .on('broadcast', { event: 'grace_period_cancelled' }, () => {
-                if (!isMountedRef.current) return;
-                gracePeriodPendingRef.current = false;
-                if (gracePeriodTimerRef.current) {
-                    clearTimeout(gracePeriodTimerRef.current);
-                    gracePeriodTimerRef.current = null;
-                }
-                isTimerKeeperRef.current = false;
-                electedTimerKeeperRef.current = null;
-            })
-            .on('broadcast', { event: 'channel_closed' }, () => {
-                if (!isMountedRef.current) return;
-                setIsChannelClosed(true);
-                optionsRef.current?.onChannelClosed?.();
-            })
-            .subscribe(async (status, err) => {
-                if (!isMountedRef.current) return;
-
-                console.log('[Presenter Host] Channel status:', status, err?.message || '');
-
-                if (status === 'SUBSCRIBED') {
-                    await channel.track({
-                        odUserId: user.id,
-                        displayName: profile?.display_name || user.email?.split('@')[0] || 'Host',
-                        isHost: true,
-                    });
-                    setConnected(true);
-                    setError(null);
-                    startHostHeartbeat(code, channel);
-                    // Clear any existing empty state when host joins
-                    // @ts-expect-error - RPC type inference issue
-                    void supabase.rpc('mark_channel_occupied', { p_channel_code: code }).then(({ error }) => { if (error) console.error('[Channel] mark_channel_occupied failed:', error.message || error.code || JSON.stringify(error)); });
-                } else if (status === 'CHANNEL_ERROR') {
-                    const errorMessage = err?.message || 'Connection lost';
-                    console.error('[Presenter Host] Channel error:', errorMessage);
-                    setError(errorMessage);
-                    setConnected(false);
-                } else if (status === 'TIMED_OUT') {
-                    setError('Connection timed out');
-                    setConnected(false);
-                } else if (status === 'CLOSED') {
-                    setConnected(false);
-                }
-            });
-
-        channelRef.current = channel;
+        // The screen follows the connection through "connected" and "error".
+        void openHostWithRetries(code, false);
         return code;
-    }, [
-        cleanupChannel,
-        handleIncomingAnnotationAdd,
-        handleIncomingAnnotationRemove,
-        handleIncomingAnswerAdd,
-        handleIncomingAnswerRemove,
-        handleIncomingChatAdd,
-        handleIncomingChatRemove,
-        handleIncomingCursorSync,
-        handleIncomingParticipantLocation,
-        handleIncomingPollVote,
-        handleIncomingTeamRequest,
-        handleIncomingViewerEdit,
-        handleIncomingViewerEditBatch,
-        schedulePresenceSync,
-        expireEmptyGracePeriod,
-        profile,
-        queueSyncResponse,
-        startHostHeartbeat,
-        user,
-    ]);
+    }, [cleanupChannel, openHostWithRetries, user]);
 
     // =============================================================================
     // JOIN CHANNEL (VIEWER)
@@ -1802,347 +1569,145 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             }
 
             setError(null);
+            const generation = ++joinGenerationRef.current;
+            const access = await requestAccess(normalizedCode, password || null);
+            if (generation !== joinGenerationRef.current || !isMountedRef.current) return false;
 
-            // Check if password is required
-            const needsPassword = await checkPasswordRequired(normalizedCode);
-            setPasswordRequired(needsPassword);
-
-            if (needsPassword && !password) {
-                setError('Password required');
-                return false;
-            }
-
-            // Verify password if required
-            if (needsPassword && password) {
-                const isValid = await verifyPassword(normalizedCode, password);
-                if (!isValid) {
-                    setError('Invalid password');
-                    return false;
-                }
-            }
-
-            // @ts-expect-error - RPC type inference issue
-            const { data: joinData, error: joinError } = await supabase.rpc('join_presenter_channel', {
-                p_channel_code: normalizedCode,
-                p_password: password || null,
-            }) as { data: { success: boolean; error_message?: string; channel_id?: string; scenario_id?: string; current_slide_index?: number }[] | null; error: Error | null };
-
-            const joinResult = Array.isArray(joinData) ? joinData[0] : joinData;
-
-            // Debug logging for join result
-            console.log('[Presenter Join] RPC response:', { joinData, joinError, joinResult });
-
-            if (joinError || !joinResult?.success) {
-                const fallbackMessage =
-                    joinResult?.error_message ||
-                    joinError?.message ||
-                    'Failed to join channel. Please verify the code and password.';
-                console.error('Presenter channel join error:', {
-                    joinError,
-                    joinResult,
-                    joinData,
-                    code: normalizedCode,
-                    hasPassword: !!password,
-                });
-                setError(fallbackMessage);
+            if (access.status !== 'allowed') {
+                setPasswordRequired(access.status === 'password');
+                setError(access.message);
                 return false;
             }
 
             cleanupChannel();
+            await closingRef.current;
+            if (generation !== joinGenerationRef.current || !isMountedRef.current) return false;
 
+            joinPasswordRef.current = password || null;
             setChannelCode(normalizedCode);
             setIsHost(false);
             setIsChannelClosed(false);
-            setPasswordVerified(!needsPassword || !!password);
+            setPasswordRequired(Boolean(password));
+            setPasswordVerified(true);
             setChannelPasswordState(password || null);
 
             const odUserId = getStableUserId();
+            const connection = new PresenterConnection({
+                client: supabase,
+                role: 'viewer',
+                token: access.token,
+                presenceKey: odUserId,
+            });
+            channelRef.current = connection;
+            listen(connection, normalizedCode);
 
-            const channel = supabase.channel(`presenter:${normalizedCode}`, {
-                config: {
-                    presence: { key: odUserId },
-                },
+            void connection.open(async (status, err) => {
+                if (!isMountedRef.current || channelRef.current !== connection) return;
+                console.log('[Presenter Receiver] Channel status:', status, err?.message || '');
+
+                if (status === 'DENIED') {
+                    setConnected(false);
+                    rejoinRef.current();
+                    return;
+                }
+                if (status !== 'SUBSCRIBED') {
+                    setError(status === 'TIMED_OUT' ? 'Connection timed out' : err?.message || 'Connection lost');
+                    setConnected(false);
+                    return;
+                }
+
+                if (!connection.hasPresence()) {
+                    // The name that the viewer gave in AudienceView comes first.
+                    const storedViewerName = safeLocalStorage.getItem('ihl-viewer-name');
+                    const displayName = storedViewerName || profile?.display_name || user?.email?.split('@')[0] || 'Viewer';
+                    currentDisplayNameRef.current = displayName;
+                    await connection.track({ odUserId, displayName, isHost: false });
+                }
+                rejoinAttemptsRef.current = 0;
+                if (rejoinTimerRef.current) {
+                    clearTimeout(rejoinTimerRef.current);
+                    rejoinTimerRef.current = null;
+                }
+                setConnected(true);
+                setError(null);
+                syncHostPresenceMonitoring(normalizedCode, connection);
+
+                // Hydrate durable state first so viewers can recover even if host misses request_sync.
+                await hydrateFromLatestCheckpoint(normalizedCode, joinPasswordRef.current);
+                void connection.send('request_sync', {});
+            }).catch((err: unknown) => {
+                console.error('[Presenter Receiver] Could not open the channel:', err);
+                if (!isMountedRef.current || channelRef.current !== connection) return;
+                setConnected(false);
+                setError('Connection lost');
             });
 
-            channel
-                .on('broadcast', { event: 'state_sync' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingPresenterState(payload.payload);
-                })
-                .on('broadcast', { event: 'camera_sync' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    const camera = normalizeCameraState(payload.payload);
-                    if (!camera) return;
-                    optionsRef.current?.onCameraUpdate?.(camera);
-                })
-                .on('broadcast', { event: 'temp_shapes_sync' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    if (!Array.isArray(payload.payload)) return;
-                    optionsRef.current?.onTempShapesUpdate?.(payload.payload.slice(0, 500) as TempShape[]);
-                })
-                .on('broadcast', { event: 'pointer_sync' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    if (payload.payload === null) {
-                        optionsRef.current?.onPointerUpdate?.(null);
-                        return;
-                    }
-                    const pointer = normalizePointerState(payload.payload);
-                    if (!pointer) return;
-                    optionsRef.current?.onPointerUpdate?.(pointer);
-                })
-                .on('broadcast', { event: 'delta_sync' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    const deltas = normalizeStateDeltas(payload.payload);
-                    if (deltas.length === 0) return;
-                    optionsRef.current?.onDeltaSync?.(deltas);
-                })
-                .on('broadcast', { event: 'settings_sync' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    const settings = normalizePresenterSettingsPayload(payload.payload);
-                    setPresenterSettings(settings);
-                    optionsRef.current?.onSettingsUpdate?.(settings);
-                })
-                .on('broadcast', { event: 'poll_start' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    const poll = normalizePollPayload(payload.payload);
-                    if (!poll) return;
-                    optionsRef.current?.onPollStart?.(poll);
-                })
-                .on('broadcast', { event: 'poll_close' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    const pollId = normalizePresenterEventId(payload.payload);
-                    if (!pollId) return;
-                    optionsRef.current?.onPollClose?.(pollId);
-                })
-                .on('broadcast', { event: 'viewer_annotation_add' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingAnnotationAdd(payload.payload);
-                })
-                .on('broadcast', { event: 'viewer_annotation_remove' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingAnnotationRemove(payload.payload);
-                })
-                // Handle annotation answers
-                .on('broadcast', { event: 'annotation_answer_add' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingAnswerAdd(payload.payload);
-                })
-                .on('broadcast', { event: 'annotation_answer_remove' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingAnswerRemove(payload.payload);
-                })
-                .on('broadcast', { event: 'presenter_clear_annotations' }, () => {
-                    if (!isMountedRef.current) return;
-                    optionsRef.current?.onAnnotationsClear?.();
-                })
-                .on('broadcast', { event: 'team_assign' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingTeamRequest(payload.payload);
-                })
-                // Chat events
-                .on('broadcast', { event: 'viewer_chat_add' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingChatAdd(payload.payload);
-                })
-                .on('broadcast', { event: 'viewer_chat_remove' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingChatRemove(payload.payload);
-                })
-                .on('broadcast', { event: 'presenter_chat_clear' }, () => {
-                    if (!isMountedRef.current) return;
-                    optionsRef.current?.onChatClear?.();
-                })
-                // Handle presentation paused/ended - viewers go back to waiting screen
-                .on('broadcast', { event: 'presentation_paused' }, () => {
-                    if (!isMountedRef.current) return;
-                    optionsRef.current?.onPresentationPaused?.();
-                })
-                .on('broadcast', { event: 'host_heartbeat' }, () => {
-                    if (!isMountedRef.current) return;
-                    syncHostPresenceMonitoring(normalizedCode, channel);
-                })
-                // Handle participant cursor updates
-                .on('broadcast', { event: 'cursor_sync' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingCursorSync(payload.payload);
-                })
-                .on('broadcast', { event: 'location_request_sync' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingLocationRequest(payload.payload);
-                })
-                .on('broadcast', { event: 'participant_location_sync' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    handleIncomingParticipantLocation(payload.payload);
-                })
-                .on('presence', { event: 'sync' }, () => {
-                    schedulePresenceSync(channel, () => syncHostPresenceMonitoring(normalizedCode, channel));
-                })
-                // Grace period: detect when anyone leaves
-                .on('presence', { event: 'leave' }, (payload) => {
-                    if (!isMountedRef.current) return;
-
-                    const leftUserIds = getLeftPresenceUserIds(payload);
-                    if (leftUserIds.length > 0) {
-                        setParticipantCursors(prev => prev.filter(cursor => !leftUserIds.includes(cursor.odUserId)));
-                        setParticipantLocations(prev => prev.filter(location => !leftUserIds.includes(location.odUserId)));
-                        leftUserIds.forEach(odUserId => optionsRef.current?.onCursorRemove?.(odUserId));
-                        leftUserIds.forEach(odUserId => optionsRef.current?.onParticipantLocationRemove?.(odUserId));
-                    }
-
-                    // Check participant count after leave
-                    setTimeout(() => {
-                        const presenceState = channel.presenceState();
-                        const participantCount = Object.values(presenceState).flat().length;
-
-                        if (participantCount === 0) {
-                            // Everyone left - start grace period (we become the timer keeper)
-                            console.log('[Presenter Viewer] All participants left - starting grace period');
-                            isTimerKeeperRef.current = true;
-                            gracePeriodPendingRef.current = true;
-                            channel.send({
-                                type: 'broadcast',
-                                event: 'grace_period_started',
-                                payload: { startedAt: Date.now(), keeperId: clientIdRef.current },
-                            });
-                        } else if (participantCount === 1 && !isTimerKeeperRef.current) {
-                            // We're the last one - become timer keeper
-                            isTimerKeeperRef.current = true;
-                            console.log('[Presenter Viewer] Became timer keeper');
-                        }
-
-                        syncHostPresenceMonitoring(normalizedCode, channel);
-                    }, 100);
-                })
-                .on('presence', { event: 'join' }, () => {
-                    if (!isMountedRef.current) return;
-                    const hadPendingGracePeriod = gracePeriodPendingRef.current || gracePeriodTimerRef.current !== null;
-                    // Someone joined - always clear grace period timer (prevents stale timers)
-                    if (gracePeriodTimerRef.current) {
-                        clearTimeout(gracePeriodTimerRef.current);
-                        gracePeriodTimerRef.current = null;
-                    }
-                    isTimerKeeperRef.current = false;
-                    electedTimerKeeperRef.current = null;
-                    // Only cancel over the wire when a grace period is actually pending;
-                    // doing this on every join is O(N²) traffic during large join waves.
-                    if (hadPendingGracePeriod) {
-                        gracePeriodPendingRef.current = false;
-                        console.log('[Presenter Viewer] Grace period cancelled - participant joined');
-                        channel.send({
-                            type: 'broadcast',
-                            event: 'grace_period_cancelled',
-                            payload: {},
-                        });
-                    }
-                    syncHostPresenceMonitoring(normalizedCode, channel);
-                })
-                // Grace period broadcast handlers
-                .on('broadcast', { event: 'grace_period_started' }, (payload) => {
-                    if (!isMountedRef.current) return;
-                    gracePeriodPendingRef.current = true;
-                    const { keeperId } = (payload.payload as { startedAt: number; keeperId?: string }) || {};
-                    // Only the elected timer keeper should start the timer
-                    if (keeperId && keeperId === clientIdRef.current && !gracePeriodTimerRef.current) {
-                        electedTimerKeeperRef.current = keeperId;
-                        console.log('[Presenter Viewer] Starting grace period timer (elected keeper)');
-                        gracePeriodTimerRef.current = setTimeout(async () => {
-                            console.log('[Presenter Viewer] Grace period expired - closing channel');
-                            await expireEmptyGracePeriod(normalizedCode, channel);
-                        }, GRACE_PERIOD_MS);
-                    }
-                })
-                .on('broadcast', { event: 'grace_period_cancelled' }, () => {
-                    if (!isMountedRef.current) return;
-                    gracePeriodPendingRef.current = false;
-                    if (gracePeriodTimerRef.current) {
-                        clearTimeout(gracePeriodTimerRef.current);
-                        gracePeriodTimerRef.current = null;
-                    }
-                    electedTimerKeeperRef.current = null;
-                    isTimerKeeperRef.current = false;
-                })
-                .on('broadcast', { event: 'channel_closed' }, () => {
-                    if (!isMountedRef.current) return;
-                    setIsChannelClosed(true);
-                    optionsRef.current?.onChannelClosed?.();
-                })
-                .subscribe(async (status, err) => {
-                    if (!isMountedRef.current) return;
-
-                    console.log('[Presenter Receiver] Channel status:', status, err?.message || '');
-
-                    if (status === 'SUBSCRIBED') {
-                        // Check localStorage for viewer name (set by AudienceView name prompt)
-                        const storedViewerName = safeLocalStorage.getItem('ihl-viewer-name');
-                        const displayName = storedViewerName || profile?.display_name || user?.email?.split('@')[0] || 'Viewer';
-                        currentDisplayNameRef.current = displayName;
-                        await channel.track({
-                            odUserId,
-                            displayName,
-                            isHost: false,
-                        });
-                        setConnected(true);
-                        setError(null);
-                        syncHostPresenceMonitoring(normalizedCode, channel);
-
-                        // Hydrate durable state first so viewers can recover even if host misses request_sync.
-                        await hydrateFromLatestCheckpoint(normalizedCode, password || null);
-
-                        channel.send({
-                            type: 'broadcast',
-                            event: 'request_sync',
-                            payload: {},
-                        });
-                    } else if (status === 'CHANNEL_ERROR') {
-                        const errorMessage = err?.message || 'Connection lost';
-                        console.error('[Presenter Receiver] Channel error:', errorMessage);
-                        setError(errorMessage);
-                        setConnected(false);
-                    } else if (status === 'TIMED_OUT') {
-                        setError('Connection timed out');
-                        setConnected(false);
-                    } else if (status === 'CLOSED') {
-                        setConnected(false);
-                    }
-                });
-
-            channelRef.current = channel;
             return true;
         },
         [
             user,
             profile,
             cleanupChannel,
-            checkPasswordRequired,
-            verifyPassword,
             options?.enabled,
             getStableUserId,
             hydrateFromLatestCheckpoint,
-            handleIncomingPresenterState,
-            handleIncomingAnnotationAdd,
-            handleIncomingAnnotationRemove,
-            handleIncomingAnswerAdd,
-            handleIncomingAnswerRemove,
-            handleIncomingTeamRequest,
-            handleIncomingChatAdd,
-            handleIncomingChatRemove,
-            handleIncomingCursorSync,
-            handleIncomingLocationRequest,
-            handleIncomingParticipantLocation,
-            schedulePresenceSync,
-            expireEmptyGracePeriod,
+            listen,
+            requestAccess,
             syncHostPresenceMonitoring,
         ]
     );
 
+    // The topics got new names, or stopped opening. A viewer asks to be let in again with the
+    // password it has, and is asked for the new one when that no longer works.
+    useEffect(() => {
+        rejoinRef.current = (delayMs = rejoinAttemptsRef.current === 0
+            ? 200 + Math.random() * REJOIN_SPREAD_MS
+            : Math.min(REJOIN_MAX_DELAY_MS, 2000 * 2 ** rejoinAttemptsRef.current) * (0.5 + Math.random() / 2)
+        ) => {
+            const connection = channelRef.current;
+            const code = channelCode;
+            if (!connection || !code || rejoinTimerRef.current) return;
+
+            rejoinTimerRef.current = setTimeout(async () => {
+                const password = joinPasswordRef.current;
+                const access = await requestAccess(code, password);
+                if (!isMountedRef.current || channelRef.current !== connection) return;
+                rejoinTimerRef.current = null;
+
+                if (access.status === 'network_error') {
+                    rejoinAttemptsRef.current += 1;
+                    rejoinRef.current();
+                    return;
+                }
+                if (access.status === 'allowed') {
+                    if (access.token === connection.token) {
+                        if (connection.isOpen()) return;
+                        // Refused for another reason than the token.
+                        rejoinAttemptsRef.current += 1;
+                    }
+                    await joinChannel(code, password ?? undefined);
+                    return;
+                }
+
+                cleanupChannel();
+                setConnected(false);
+                setParticipants([]);
+                if (access.status === 'password') {
+                    joinPasswordRef.current = null;
+                    setPasswordRequired(true);
+                    setError('Password required');
+                } else {
+                    setIsChannelClosed(true);
+                    optionsRef.current?.onChannelClosed?.();
+                }
+            }, delayMs);
+        };
+    }, [channelCode, cleanupChannel, joinChannel, requestAccess]);
+
     const requestStateSync = useCallback((): boolean => {
         if (!channelRef.current || isHost) return false;
 
-        void channelRef.current.send({
-            type: 'broadcast',
-            event: 'request_sync',
-            payload: { requestedAt: Date.now() },
-        }).then((result) => {
+        void channelRef.current.send('request_sync', { requestedAt: Date.now() }).then((result) => {
             if (result !== 'ok') {
                 console.warn('[Presenter Receiver] Sync request failed:', result);
             }
@@ -2163,11 +1728,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             const normalizedPayload = normalizePresenterSyncPayload(state, 'state');
             if (!normalizedPayload) return;
 
-            void channelRef.current.send({
-                type: 'broadcast',
-                event: 'state_sync',
-                payload: normalizedPayload,
-            }).then((result) => {
+            void channelRef.current.send('state_sync', toAudienceState(normalizedPayload)).then((result) => {
                 if (result !== 'ok') {
                     console.warn('[Presenter state] Broadcast failed:', result);
                     setError('Unable to broadcast the current presenter state. Viewers may receive it from the latest checkpoint.');
@@ -2188,22 +1749,14 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
     const broadcastPresentationPaused = useCallback((): void => {
         if (!channelRef.current || !isHost) return;
 
-        channelRef.current.send({
-            type: 'broadcast',
-            event: 'presentation_paused',
-            payload: {},
-        });
+        channelRef.current.send('presentation_paused', {});
     }, [isHost]);
 
     const broadcastCamera = useCallback(
         (camera: CameraState): void => {
             if (!channelRef.current || !isHost) return;
 
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'camera_sync',
-                payload: camera,
-            });
+            channelRef.current.send('camera_sync', camera);
         },
         [isHost]
     );
@@ -2212,11 +1765,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         (tempShapes: TempShape[]): void => {
             if (!channelRef.current || !isHost) return;
 
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'temp_shapes_sync',
-                payload: tempShapes,
-            });
+            channelRef.current.send('temp_shapes_sync', tempShapes);
         },
         [isHost]
     );
@@ -2225,11 +1774,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         (pointer: PointerState | null): void => {
             if (!channelRef.current || !isHost) return;
 
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'pointer_sync',
-                payload: pointer,
-            });
+            channelRef.current.send('pointer_sync', pointer);
         },
         [isHost]
     );
@@ -2240,26 +1785,18 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             const safeRequest = normalizeLocationRequestPayload(request);
             if (!safeRequest) return;
 
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'location_request_sync',
-                payload: safeRequest,
-            });
+            channelRef.current.send('location_request_sync', safeRequest);
         },
         [isHost]
     );
 
     const broadcastParticipantLocation = useCallback(
-        (location: ParticipantLocation): void => {
+        (location: ParticipantLocation, { onlyToHost = false } = {}): void => {
             if (!channelRef.current) return;
             const safeLocation = normalizeParticipantLocation(location);
             if (!safeLocation) return;
 
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'participant_location_sync',
-                payload: safeLocation,
-            });
+            channelRef.current.send('participant_location_sync', safeLocation, { onlyToHost });
         },
         []
     );
@@ -2281,11 +1818,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
                 if (!toSend || !channelRef.current) return;
 
                 try {
-                    const result = await channelRef.current.send({
-                        type: 'broadcast',
-                        event: 'settings_sync',
-                        payload: toSend,
-                    });
+                    const result = await channelRef.current.send('settings_sync', toAudienceSettings(toSend));
                     if (result === 'ok') {
                         // Only save locally after successful broadcast
                         setPresenterSettings(toSend);
@@ -2309,11 +1842,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             const safeCursor = normalizeParticipantCursor(cursor);
             if (!safeCursor) return;
 
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'cursor_sync',
-                payload: safeCursor,
-            });
+            channelRef.current.send('cursor_sync', safeCursor);
         },
         []
     );
@@ -2331,11 +1860,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
                 deltas: [...prev.deltas, ...safeDeltas].slice(-100), // Keep last 100 deltas
             }));
 
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'delta_sync',
-                payload: safeDeltas,
-            });
+            channelRef.current.send('delta_sync', safeDeltas);
         },
         [isHost, syncState.version]
     );
@@ -2350,11 +1875,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             const safePoll = normalizePollPayload(poll);
             if (!safePoll) return;
 
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'poll_start',
-                payload: safePoll,
-            });
+            channelRef.current.send('poll_start', toAudiencePoll(safePoll));
         },
         [isHost]
     );
@@ -2365,11 +1886,15 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             const safePollId = normalizePresenterEventId(pollId);
             if (!safePollId) return;
 
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'poll_close',
-                payload: safePollId,
-            });
+            channelRef.current.send('poll_close', safePollId);
+        },
+        [isHost]
+    );
+
+    const broadcastPollResults = useCallback(
+        (results: PollResultsForAudience): void => {
+            if (!channelRef.current || !isHost) return;
+            channelRef.current.send('poll_results', results);
         },
         [isHost]
     );
@@ -2384,14 +1909,13 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             const safeAnnotation = normalizeViewerAnnotation(annotation);
             if (!safeAnnotation) return false;
 
+            if (safeAnnotation.isPresenter) presenterItemIdsRef.current.add(safeAnnotation.id);
             // Optimistic update
             optionsRef.current?.onAnnotationAdd?.(safeAnnotation);
 
             try {
-                const result = await channelRef.current.send({
-                    type: 'broadcast',
-                    event: 'viewer_annotation_add',
-                    payload: safeAnnotation,
+                const result = await channelRef.current.send('viewer_annotation_add', safeAnnotation, {
+                    onlyToHost: safeAnnotation.visible === 'presenter',
                 });
                 if (result !== 'ok') {
                     // Rollback on failure
@@ -2415,11 +1939,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             if (!safeAnnotationId) return false;
 
             try {
-                const result = await channelRef.current.send({
-                    type: 'broadcast',
-                    event: 'viewer_annotation_remove',
-                    payload: safeAnnotationId,
-                });
+                const result = await channelRef.current.send('viewer_annotation_remove', safeAnnotationId);
                 return result === 'ok';
             } catch (err) {
                 console.error('[Annotation] Remove broadcast failed:', err);
@@ -2439,15 +1959,12 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             });
             if (!safeAnnotationId || !safeAnswer) return false;
 
+            if (safeAnswer.isPresenter) presenterItemIdsRef.current.add(safeAnswer.id);
             // Optimistic update
             optionsRef.current?.onAnswerAdd?.(safeAnnotationId, safeAnswer);
 
             try {
-                const result = await channelRef.current.send({
-                    type: 'broadcast',
-                    event: 'annotation_answer_add',
-                    payload: { annotationId: safeAnnotationId, answer: safeAnswer },
-                });
+                const result = await channelRef.current.send('annotation_answer_add', { annotationId: safeAnnotationId, answer: safeAnswer });
                 if (result !== 'ok') {
                     // Rollback on failure
                     optionsRef.current?.onAnswerRemove?.(safeAnnotationId, safeAnswer.id);
@@ -2471,11 +1988,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             if (!safeAnnotationId || !safeAnswerId) return false;
 
             try {
-                const result = await channelRef.current.send({
-                    type: 'broadcast',
-                    event: 'annotation_answer_remove',
-                    payload: { annotationId: safeAnnotationId, answerId: safeAnswerId },
-                });
+                const result = await channelRef.current.send('annotation_answer_remove', { annotationId: safeAnnotationId, answerId: safeAnswerId });
                 return result === 'ok';
             } catch (err) {
                 console.error('[Answer] Remove broadcast failed:', err);
@@ -2489,11 +2002,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         (): void => {
             if (!channelRef.current || !isHost) return;
 
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'presenter_clear_annotations',
-                payload: {},
-            });
+            channelRef.current.send('presenter_clear_annotations', {});
         },
         [isHost]
     );
@@ -2520,11 +2029,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         const payload = edits.length === 1 ? edits[0] : edits;
 
         try {
-            const result = await channelRef.current.send({
-                type: 'broadcast',
-                event,
-                payload,
-            });
+            const result = await channelRef.current.send(event, payload);
             if (result !== 'ok') {
                 console.error('[Viewer Edit] Broadcast failed:', result);
             }
@@ -2569,11 +2074,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             if (!safeVote) return false;
 
             try {
-                const result = await channelRef.current.send({
-                    type: 'broadcast',
-                    event: 'poll_vote',
-                    payload: safeVote,
-                });
+                const result = await channelRef.current.send('poll_vote', safeVote);
                 return result === 'ok';
             } catch (err) {
                 console.error('[Vote] Broadcast failed:', err);
@@ -2594,11 +2095,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             const odUserId = getStableUserId();
             const safeTeamId = teamId.trim() === '' ? '' : normalizePresenterEventId(teamId);
             if (safeTeamId === null) return;
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'team_join_request',
-                payload: { viewerId: odUserId, teamId: safeTeamId },
-            });
+            channelRef.current.send('team_join_request', { viewerId: odUserId, teamId: safeTeamId });
         },
         [isHost, getStableUserId]
     );
@@ -2670,11 +2167,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
                     : p
             ));
 
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'team_assign',
-                payload: { viewerId: safeViewerId, teamId: safeTeamId },
-            });
+            channelRef.current.send('team_assign', { viewerId: safeViewerId, teamId: safeTeamId });
         },
         [isHost]
     );
@@ -2691,15 +2184,14 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
 
             // Track this message ID to skip when the broadcast echoes back from Supabase
             sentChatMessageIdsRef.current.add(safeMessage.id);
+            if (safeMessage.isPresenter) presenterItemIdsRef.current.add(safeMessage.id);
 
             // Add to local state immediately for instant feedback (optimistic update)
             optionsRef.current?.onChatMessageAdd?.(safeMessage);
 
             try {
-                const result = await channelRef.current.send({
-                    type: 'broadcast',
-                    event: 'viewer_chat_add',
-                    payload: safeMessage,
+                const result = await channelRef.current.send('viewer_chat_add', safeMessage, {
+                    onlyToHost: safeMessage.visible === 'presenter',
                 });
                 if (result !== 'ok') {
                     // Rollback on failure
@@ -2725,11 +2217,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             const safeMessageId = normalizePresenterEventId(messageId);
             if (!safeMessageId) return;
 
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'viewer_chat_remove',
-                payload: safeMessageId,
-            });
+            channelRef.current.send('viewer_chat_remove', safeMessageId);
         },
         []
     );
@@ -2738,11 +2226,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         (): void => {
             if (!channelRef.current || !isHost) return;
 
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'presenter_chat_clear',
-                payload: {},
-            });
+            channelRef.current.send('presenter_chat_clear', {});
         },
         [isHost]
     );
@@ -2756,21 +2240,18 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         const wasHost = isHost;
 
         // Check if we're the last participant before leaving
-        const presenceState = channelRef.current?.presenceState();
-        const participantCount = presenceState ? Object.values(presenceState).flat().length : 0;
+        const participantCount = channelRef.current?.presences().length ?? 0;
         const isLastParticipant = participantCount <= 1;
 
         if (!wasHost && pendingViewerEditsRef.current.length > 0) {
             await flushPendingViewerEdits();
         }
 
+        joinGenerationRef.current += 1;
+        joinPasswordRef.current = null;
+        presenterItemIdsRef.current.clear();
         cleanupChannel();
 
-        // Clear grace period timer
-        if (gracePeriodTimerRef.current) {
-            clearTimeout(gracePeriodTimerRef.current);
-            gracePeriodTimerRef.current = null;
-        }
         if (checkpointIntervalRef.current) {
             clearInterval(checkpointIntervalRef.current);
             checkpointIntervalRef.current = null;
@@ -2779,8 +2260,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         checkpointWriteCountRef.current = 0;
         lastCheckpointVersionRef.current = 0;
         lastCheckpointPayloadSignatureRef.current = null;
-        isTimerKeeperRef.current = false;
-        gracePeriodPendingRef.current = false;
 
         // If the host leaves without ending, start the DB-backed presenter grace period.
         if (currentCode && wasHost && !isChannelClosed) {
@@ -2806,12 +2285,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         setChannelPasswordState(null);
         // Note: presenterSettings are NOT reset here - they persist across sessions
         setSyncState({ version: 0, lastFullSync: 0, deltas: [] });
-
-        // Clear disconnect timer (legacy)
-        if (disconnectTimerRef.current) {
-            clearTimeout(disconnectTimerRef.current);
-            disconnectTimerRef.current = null;
-        }
     }, [isHost, channelCode, cleanupChannel, flushPendingViewerEdits, isChannelClosed]);
 
     // =============================================================================
@@ -2834,11 +2307,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
 
         // Broadcast the closed event
         if (channelRef.current) {
-            channelRef.current.send({
-                type: 'broadcast',
-                event: 'channel_closed',
-                payload: { reason: 'host_ended' },
-            });
+            channelRef.current.send('channel_closed', { reason: 'host_ended' });
         }
 
         // Then leave the channel
@@ -2863,13 +2332,8 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         return () => {
             isMountedRef.current = false;
             if (channelRef.current) {
-                channelRef.current.unsubscribe().catch(() => {});
+                closingRef.current = channelRef.current.close();
                 channelRef.current = null;
-            }
-            // Clear grace period timer on unmount
-            if (gracePeriodTimerRef.current) {
-                clearTimeout(gracePeriodTimerRef.current);
-                gracePeriodTimerRef.current = null;
             }
             if (checkpointIntervalRef.current) {
                 clearInterval(checkpointIntervalRef.current);
@@ -2882,11 +2346,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             if (hostAbsenceCheckIntervalRef.current) {
                 clearInterval(hostAbsenceCheckIntervalRef.current);
                 hostAbsenceCheckIntervalRef.current = null;
-            }
-            // Clear disconnect timer on unmount (legacy)
-            if (disconnectTimerRef.current) {
-                clearTimeout(disconnectTimerRef.current);
-                disconnectTimerRef.current = null;
             }
             // Clear settings debounce timer on unmount
             if (settingsDebounceTimerRef.current) {
@@ -2932,7 +2391,6 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
 
         // Password management
         setChannelPassword,
-        verifyPassword,
         generatePassword: generateSecurePassword,
 
         // Broadcast functions (host)
@@ -2945,6 +2403,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         broadcastDeltas,
         broadcastPollStart,
         broadcastPollClose,
+        broadcastPollResults,
         clearAllAnnotations,
         assignTeam,
 

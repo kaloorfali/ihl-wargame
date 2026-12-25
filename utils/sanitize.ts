@@ -175,29 +175,6 @@ export function sanitizeImageSourceUrl(url: unknown): string {
     return sanitizeUrl(trimmed, false);
 }
 
-export function isSafeImageSourceUrl(url: unknown): url is string {
-    return sanitizeImageSourceUrl(url) !== '';
-}
-
-/**
- * Creates a safe HTML string for use in map marker HTML
- * Escapes both the text content and validates the color
- *
- * @param text - The text to display (will be escaped)
- * @param color - The color to apply (will be validated)
- * @param additionalStyles - Additional CSS styles (should be static, not user-controlled)
- * @returns A safe HTML string
- */
-export function createSafeDivIconHtml(
-    text: string,
-    color: string,
-    additionalStyles: string = ''
-): string {
-    const safeText = escapeHtml(text);
-    const safeColor = sanitizeColor(color);
-    return `<div style="color:${safeColor};${additionalStyles}">${safeText}</div>`;
-}
-
 /**
  * Normalizes plain user-controlled text for storage in app state.
  * This removes unsafe control characters and caps length without HTML-escaping,

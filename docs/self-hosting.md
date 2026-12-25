@@ -56,6 +56,7 @@ It lets people connect Claude, ChatGPT or another client to their cloud saves, a
 | `SUPABASE_SERVICE_ROLE_KEY` | Secret key. Only this server may have it. |
 | `MCP_PUBLIC_ORIGIN` | The server's public address, such as `https://mcp.example.org` |
 | `IHL_APP_ORIGIN` | The app's public address |
+| `MCP_TRUSTED_PROXY_HOPS` | How many proxies stand in front of the server, usually `1`. The limits on sign-in attempts need it to tell visitors apart. |
 
 ```bash
 npm run mcp:build
@@ -63,6 +64,8 @@ npm run mcp:start
 ```
 
 It listens on port 7001 or `PORT`. Set `NEXT_PUBLIC_MCP_URL=https://mcp.example.org/mcp` when you build the app, so that **Connect AI** shows the right address.
+
+People can see and disconnect their AI clients at `/connections` on the MCP server. Run one copy of the server only: its limits are kept in memory.
 
 ## Large audiences
 
@@ -75,6 +78,8 @@ SET max_concurrent_users = 500,
     max_bytes_per_second  = 5000000,
     max_joins_per_second  = 200;
 ```
+
+A viewer joins two topics and the presenter three, so `max_joins_per_second` must be at least twice the number of viewers who join in the same second, plus three.
 
 With `SEED_SELF_HOST: true`, Realtime goes back to its default limits every time it starts. Set it to `"false"` in the compose file of Supabase after the first start to keep yours. Set it to `true` for one start when you change `JWT_SECRET`.
 

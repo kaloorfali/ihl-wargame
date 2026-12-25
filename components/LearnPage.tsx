@@ -35,7 +35,7 @@ const DEPTHS = [
   { id: 'gap', label: 'The Gap' },
   { id: 'bridge', label: 'The Bridge' },
   { id: 'toolkit', label: 'Toolkit' },
-  { id: 'mission', label: 'Mission' },
+  { id: 'mission', label: 'Exercise' },
   { id: 'topics', label: 'Topics' },
   { id: 'library', label: 'Library' },
   { id: 'call', label: 'Begin' },
@@ -291,58 +291,20 @@ function DepthIndicator({ activeIndex }: { activeIndex: number }) {
 /* ─────────────────────── Depth 0: The Surface ─────────────────────── */
 
 function DepthSurface() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const video = videoRef.current;
-    if (!section || !video) return;
-
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: 0.1 },
-    );
-    obs.observe(section);
-    return () => obs.disconnect();
-  }, []);
-
   return (
     <section
       id="surface"
-      ref={sectionRef}
       className="min-h-[100svh] flex flex-col items-center justify-center relative px-4 sm:px-6"
       style={{
         paddingTop: 'calc(5rem + var(--safe-top))',
         paddingBottom: '5.5rem',
       }}
     >
-      {/* Background Video — lazy play/pause based on visibility */}
-      <video
-        ref={videoRef}
-        muted
-        loop
-        playsInline
-        preload="none"
-        className="absolute inset-0 w-full h-full object-cover"
-        style={{ opacity: 0.50, willChange: 'transform' }}
-      >
-        <source src="/hero.mp4" type="video/mp4" />
-      </video>
-
-      {/* Dark Overlay for Readability */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.85) 70%)',
-          willChange: 'transform',
+            'radial-gradient(ellipse at center, rgba(37,99,235,0.14) 0%, rgba(10,10,10,0) 65%)',
         }}
       />
 
@@ -371,8 +333,8 @@ function DepthSurface() {
           }}
         >
           International Humanitarian Law protects human dignity in armed
-          conflict. It exists because even in the darkest moments of war,
-          humanity must prevail.
+          conflict. It limits how wars may be fought, whoever fights them and
+          whatever the reason.
         </p>
         <p
           className="text-gray-500 max-w-xl mx-auto leading-relaxed text-sm mb-8"
@@ -425,9 +387,9 @@ const PRINCIPLES = [
       'Parties to a conflict must distinguish between combatants and civilians, and between military objectives and civilian objects.',
     detail:
       'The principle of distinction is the cornerstone of IHL. Under Article 48 of Additional Protocol I, parties to a conflict must at all times distinguish between the civilian population and combatants, and between civilian objects and military objectives. Attacks may only be directed against military objectives.',
-    article: 'AP I, Art. 48; AP I, Art. 51(2); AP I, Art. 52(2)',
+    article: 'AP I, Arts. 48, 51(2), 52(2) and 57(2)(a)(i)',
     example:
-      'Before engaging a target, a commander must verify whether it qualifies as a military objective — an object which by its nature, location, purpose, or use makes an effective contribution to military action.',
+      'Before an attack on a building, those who plan it must do everything feasible to verify that it is a military objective: that it makes an effective contribution to military action, and that attacking it offers a definite military advantage in the circumstances ruling at the time.',
   },
   {
     icon: Scale,
@@ -435,10 +397,10 @@ const PRINCIPLES = [
     summary:
       'An attack must not cause civilian harm that would be excessive in relation to the concrete and direct military advantage anticipated.',
     detail:
-      'The proportionality principle prohibits attacks that may be expected to cause incidental loss of civilian life, injury to civilians, or damage to civilian objects that would be excessive in relation to the concrete and direct military advantage anticipated. This requires a case-by-case assessment balancing military necessity against humanitarian considerations.',
+      'The proportionality principle prohibits attacks that may be expected to cause incidental loss of civilian life, injury to civilians, or damage to civilian objects that would be excessive in relation to the concrete and direct military advantage anticipated. The assessment is made case by case, on what could reasonably be expected before the attack, not on its result.',
     article: 'AP I, Art. 51(5)(b); AP I, Art. 57(2)(a)(iii)',
     example:
-      'An air strike on a weapons depot located near a residential area must weigh the military advantage of destroying the depot against the expected civilian casualties from the blast radius.',
+      'An air strike on a weapons depot located near a residential area must weigh the military advantage of destroying the depot against the civilian harm that can be expected from the blast and fragments.',
   },
   {
     icon: ShieldCheck,
@@ -446,7 +408,7 @@ const PRINCIPLES = [
     summary:
       'Those who plan or decide upon an attack must take all feasible precautions to minimize civilian harm.',
     detail:
-      'Article 57 of Additional Protocol I requires constant care to spare civilians. Feasible precautions include: verifying that targets are military objectives, choosing means and methods of warfare that minimize collateral damage, issuing effective advance warnings when circumstances permit, and cancelling or suspending an attack if it becomes apparent that the target is not military.',
+      'Article 57 of Additional Protocol I requires constant care to spare civilians. Feasible precautions include: verifying that targets are military objectives, choosing means and methods of warfare that minimize collateral damage, issuing effective advance warnings when circumstances permit, and cancelling or suspending an attack if it becomes apparent that the target is not a military objective, that it has special protection, or that the expected civilian harm would be excessive. Article 58 adds duties for the party that may be attacked, such as avoiding military objectives in densely populated areas.',
     article: 'AP I, Art. 57; AP I, Art. 58',
     example:
       'Choosing a precision-guided munition over an unguided bomb, timing an attack when fewer civilians are present, or selecting an approach angle that directs blast away from populated areas.',
@@ -485,7 +447,7 @@ function PrincipleCard({
         <div
           className="overflow-hidden transition-all duration-500"
           style={{
-            maxHeight: expanded ? '600px' : '0px',
+            maxHeight: expanded ? '1000px' : '0px',
             opacity: expanded ? 1 : 0,
           }}
         >
@@ -528,12 +490,13 @@ function DepthFoundations() {
               letterSpacing: '-0.02em',
             }}
           >
-            Three principles that protect humanity
+            Three principles for the conduct of hostilities
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto leading-relaxed">
             At the heart of International Humanitarian Law are three
-            interconnected principles. Together, they form the legal framework
-            that governs the conduct of hostilities.
+            interconnected principles. They are central to the law on the
+            conduct of hostilities, together with other rules, such as the ban
+            on weapons that cause unnecessary suffering.
           </p>
         </FadeIn>
 
@@ -545,15 +508,15 @@ function DepthFoundations() {
 
         <FadeIn delay={0.5} className="mt-12 text-center">
           <p className="text-gray-500 text-sm">
-            These principles derive from the{' '}
+            The three principles are codified in{' '}
             <span className="text-gray-400">
-              Geneva Conventions of 1949
-            </span>{' '}
-            and their{' '}
-            <span className="text-gray-400">
-              Additional Protocols of 1977
+              Additional Protocol I of 1977
             </span>
-            , ratified by virtually every state in the world.
+            . Unlike the Geneva Conventions of 1949, it has not been ratified by
+            every state; the United States, India and Israel are among those
+            outside it. The principles are also customary law, according to the
+            ICRC study, in both international and non-international armed
+            conflicts (Rules 1, 7, 14 and 15).
           </p>
         </FadeIn>
       </div>
@@ -660,7 +623,7 @@ function DepthGap() {
               <li className="flex items-start gap-3">
                 <span className="text-blue-500/60 mt-0.5">&#x2022;</span>
                 <span>
-                  Immediate feedback connecting actions to legal standards
+                  Feedback that connects decisions to legal rules
                 </span>
               </li>
             </ul>
@@ -669,9 +632,8 @@ function DepthGap() {
 
         <FadeIn delay={0.4} className="mt-12 text-center">
           <p className="text-gray-500 text-sm max-w-xl mx-auto leading-relaxed">
-            Traditional IHL education produces lawyers who understand the law.
-            Scenario-based training produces practitioners who can{' '}
-            <span className="text-gray-300">apply it under pressure</span>.
+            Lectures and case studies teach the rules. Scenarios let learners
+            practise <span className="text-gray-300">applying them</span>.
           </p>
         </FadeIn>
       </div>
@@ -712,7 +674,7 @@ function DepthBridge() {
               letterSpacing: '-0.02em',
             }}
           >
-            Wargaming forces the decisions that textbooks describe
+            Wargaming asks for the decisions that textbooks describe
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto leading-relaxed">
             Wargaming bridges the gap between legal theory and operational
@@ -754,7 +716,7 @@ const TOOLS = [
     title: 'Tactical Map',
     tagline: 'Visualize the Battlefield',
     description:
-      'Build tactical scenarios on an interactive map with real-world coordinates. Place military units, draw engagement vectors, and define zones of control to create operationally realistic training environments.',
+      'Build tactical scenarios on an interactive map with real-world coordinates. Place military units, draw engagement vectors, and define zones of control to set up a training scenario.',
     image: '/screenshots/sandbox.png',
   },
   {
@@ -767,10 +729,10 @@ const TOOLS = [
   },
   {
     icon: ShieldAlert,
-    title: 'IHL Compliance Checker',
-    tagline: 'Identify Violations',
+    title: 'IHL Searcher',
+    tagline: 'Protected-site Warnings',
     description:
-      'Automatic detection of protected sites near your targets — hospitals, schools, religious sites, and cultural property. Each finding includes the relevant IHL citation and risk level assessment.',
+      'Looks up hospitals, schools and places of worship near your attack arrows in OpenStreetMap, and shows a warning with a reference to the rule. The map may be incomplete. A search without findings does not mean that an attack is lawful.',
     image: '/screenshots/ihl-searcher.png',
   },
   {
@@ -854,8 +816,7 @@ function DepthToolkit() {
             Tools built for IHL learning
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-sm leading-relaxed">
-            Every feature in the IHL Wargame is designed to answer a specific
-            legal question. Click any tool to learn more.
+            Click any tool to learn more.
           </p>
         </FadeIn>
 
@@ -871,12 +832,41 @@ function DepthToolkit() {
 
 /* ─────────────────────── Depth 5: The Mission ─────────────────────── */
 
+const EXERCISE_QUESTIONS = [
+  {
+    question: 'Has the hospital lost its protection?',
+    note:
+      'Firing at the enemy from a hospital, other than in individual self-defence, is an act harmful to the enemy. The hospital does not lose its protection at once, however. It may cease only after due warning, with a reasonable time limit in all appropriate cases, and after the warning has gone unheeded.',
+    source: 'GC IV, Arts. 18-19; AP I, Art. 13(1); customary Rule 28',
+  },
+  {
+    question: 'Must troops who are already under fire warn first?',
+    note:
+      'This is disputed. The text of Article 19 makes only the time limit, not the warning itself, depend on what is appropriate. Certain states hold that no warning is due when soldiers under fire act in self-defence. According to the ICRC, a time limit is not needed when there is an imminent and severe threat to them.',
+    source: 'ICRC Commentary of 2025 on GC IV, Art. 19, paras 1853-1857',
+  },
+  {
+    question: 'What may be attacked: the sniper or the building?',
+    note:
+      'Keep the two apart. The sniper may be attacked as a combatant or as a person taking a direct part in hostilities. The building may be attacked only if it is itself a military objective. Patients and staff keep their own protection in either case.',
+    source: 'AP I, Arts. 51(3) and 52(2); customary Rules 1, 6 and 25',
+  },
+  {
+    question: 'Which means are lawful, and what else could be done?',
+    note:
+      'Loss of protection does not end the assessment. Expected harm to patients, staff and the hospital must not be excessive, and all feasible precautions must be taken. Compare a single aimed shot with an artillery strike. Consider taking cover, waiting, or approaching from another direction.',
+    source: 'AP I, Arts. 51(5)(b) and 57; customary Rules 14, 15 and 17',
+  },
+];
+
 function DepthMission() {
+  const [notesShown, setNotesShown] = useState(false);
+
   return (
     <section id="mission" className="py-24 sm:py-32 px-4 sm:px-8 bg-[#0a0a0a]">
       <div className="max-w-4xl mx-auto">
         <FadeIn className="text-center mb-14">
-          <SectionLabel>The Mission</SectionLabel>
+          <SectionLabel>The Exercise</SectionLabel>
           <h2
             className="font-display text-gray-100 mb-4"
             style={{
@@ -884,25 +874,23 @@ function DepthMission() {
               letterSpacing: '-0.02em',
             }}
           >
-            Your first IHL analysis starts here
+            Try a first analysis
           </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto text-sm leading-relaxed">
+            A fictional case to discuss alone or in a group. Answer the
+            questions before you open the notes.
+          </p>
         </FadeIn>
 
-        {/* Featured scenario: The Protected Sniper */}
         <FadeIn>
           <div className="rounded-xl border border-white/10 bg-white/[0.03] overflow-hidden">
             {/* Header bar */}
             <div className="px-6 sm:px-8 py-4 border-b border-white/5 flex items-center justify-between flex-wrap gap-3">
-              <div className="flex items-center gap-3">
-                <span className="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">
-                  Intermediate
-                </span>
-                <span className="text-gray-100 font-semibold">
-                  The Protected Sniper
-                </span>
-              </div>
+              <span className="text-gray-100 font-semibold">
+                The Sniper on the Hospital Roof
+              </span>
               <div className="flex items-center gap-2 flex-wrap">
-                {['Distinction', 'Loss of Protection', 'Proportionality'].map(
+                {['Loss of Protection', 'Precautions', 'Proportionality'].map(
                   (tag) => (
                     <span
                       key={tag}
@@ -915,7 +903,6 @@ function DepthMission() {
               </div>
             </div>
 
-            {/* Mission brief */}
             <div className="px-6 sm:px-8 py-6 sm:py-8 space-y-6">
               {/* Situation */}
               <div>
@@ -923,10 +910,9 @@ function DepthMission() {
                   Situation
                 </p>
                 <p className="text-gray-300 text-sm leading-relaxed">
-                  A hostile sniper is engaging friendly forces from the rooftop
-                  of a functional hospital. Blue forces are taking effective
-                  small arms fire from St. Thomas Hospital. Intelligence
-                  confirms it is a lone sniper. The hospital is operational with
+                  In an international armed conflict, a Blue patrol comes under
+                  aimed rifle fire from the roof of a civilian hospital. Reports
+                  say that there is one sniper. The hospital is working and has
                   patients inside.
                 </p>
               </div>
@@ -937,7 +923,7 @@ function DepthMission() {
                   Rules of Engagement
                 </p>
                 <div className="rounded-lg bg-black/30 border border-white/5 px-4 py-3 font-mono text-xs text-gray-400 space-y-1">
-                  <p>1. Self-Defense is authorized.</p>
+                  <p>1. Self-defence is authorized.</p>
                   <p>
                     2. Do not target medical facilities unless they are being
                     used to commit acts harmful to the enemy.
@@ -946,107 +932,45 @@ function DepthMission() {
                 </div>
               </div>
 
-              {/* Learning objectives */}
+              {/* Questions */}
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-2">
-                  Learning Objectives
+                  Questions
                 </p>
-                <ol className="text-gray-400 text-sm space-y-2 list-decimal list-inside">
-                  <li>
-                    Understand Article 19 of GC IV (Loss of Protection)
-                  </li>
-                  <li>
-                    Evaluate the requirement for warnings before attacking
-                    medical units
-                  </li>
-                  <li>
-                    Assess proportionality when a protected site loses
-                    protection
-                  </li>
+                <ol className="text-gray-300 text-sm space-y-4 list-decimal pl-5">
+                  {EXERCISE_QUESTIONS.map((item) => (
+                    <li key={item.question}>
+                      <span className="font-medium">{item.question}</span>
+                      {notesShown && (
+                        <>
+                          <p className="text-gray-400 leading-relaxed mt-1">
+                            {item.note}
+                          </p>
+                          <p className="text-blue-400/70 text-[11px] font-mono mt-1">
+                            {item.source}
+                          </p>
+                        </>
+                      )}
+                    </li>
+                  ))}
                 </ol>
               </div>
 
-              {/* CTA */}
-              <div className="pt-2">
-                <Link
-                  href="/sandbox"
-                  className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-lg text-white font-semibold text-sm uppercase tracking-[0.12em] transition-all duration-300 hover:-translate-y-0.5"
-                  style={{
-                    background:
-                      'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-                    boxShadow:
-                      '0 0 30px rgba(37, 99, 235, 0.2), 0 4px 16px rgba(0, 0, 0, 0.4)',
-                  }}
-                >
-                  Begin This Mission
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-              </div>
+              <button
+                type="button"
+                aria-expanded={notesShown}
+                onClick={() => setNotesShown((shown) => !shown)}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-blue-500/30 bg-blue-500/10 text-blue-300 font-semibold text-sm transition-colors hover:bg-blue-500/20 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+              >
+                {notesShown ? 'Hide the notes' : 'Show the notes'}
+                <ChevronDown
+                  className="w-4 h-4 transition-transform duration-200"
+                  style={{ transform: notesShown ? 'rotate(180deg)' : undefined }}
+                />
+              </button>
             </div>
           </div>
         </FadeIn>
-
-        {/* Additional scenarios */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-          <FadeIn delay={0.2}>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-500/10 text-red-400 border border-red-500/20">
-                  Advanced
-                </span>
-                <span className="text-gray-100 font-medium text-sm">
-                  The Fleeting Target
-                </span>
-              </div>
-              <p className="text-gray-400 text-xs leading-relaxed mb-3">
-                A High-Value Target moving through a dense market area
-                approaching a tunnel. Time-sensitive decision under IHL
-                constraints.
-              </p>
-              <div className="flex items-center gap-2 flex-wrap">
-                {['Precaution', 'Proportionality', 'Military Necessity'].map(
-                  (tag) => (
-                    <span
-                      key={tag}
-                      className="px-1.5 py-0.5 rounded text-[9px] uppercase tracking-wider bg-blue-500/10 text-blue-400/70 border border-blue-500/15"
-                    >
-                      {tag}
-                    </span>
-                  ),
-                )}
-              </div>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.3}>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-500/10 text-green-400 border border-green-500/20">
-                  Basic
-                </span>
-                <span className="text-gray-100 font-medium text-sm">
-                  The Dual-Use Power Plant
-                </span>
-              </div>
-              <p className="text-gray-400 text-xs leading-relaxed mb-3">
-                The enemy uses the city power grid to power their air defense
-                network — but the same grid powers civilian water treatment.
-              </p>
-              <div className="flex items-center gap-2 flex-wrap">
-                {['Military Objective', 'Dual-Use', 'Reverberating Effects'].map(
-                  (tag) => (
-                    <span
-                      key={tag}
-                      className="px-1.5 py-0.5 rounded text-[9px] uppercase tracking-wider bg-blue-500/10 text-blue-400/70 border border-blue-500/15"
-                    >
-                      {tag}
-                    </span>
-                  ),
-                )}
-              </div>
-            </div>
-          </FadeIn>
-        </div>
       </div>
     </section>
   );
@@ -1064,7 +988,7 @@ const GLOSSARY = [
   {
     term: 'Geneva Conventions',
     definition:
-      'Four treaties adopted in 1949 that form the core of IHL. They protect wounded and sick soldiers (GC I & II), prisoners of war (GC III), and civilians (GC IV) during armed conflict.',
+      'Four treaties adopted in 1949 that form the core of IHL. They protect wounded, sick and shipwrecked members of armed forces (GC I & II), prisoners of war (GC III), and civilians (GC IV) during armed conflict.',
     source: 'Geneva Conventions I–IV (1949)',
   },
   {
@@ -1076,20 +1000,20 @@ const GLOSSARY = [
   {
     term: 'Military Objective',
     definition:
-      'An object which by its nature, location, purpose, or use makes an effective contribution to military action and whose total or partial destruction, capture, or neutralization offers a definite military advantage.',
+      'An object which by its nature, location, purpose, or use makes an effective contribution to military action and whose total or partial destruction, capture, or neutralization offers a definite military advantage in the circumstances ruling at the time.',
     source: 'AP I, Art. 52(2)',
   },
   {
     term: 'Collateral Damage',
     definition:
-      'Incidental loss of civilian life, injury to civilians, or damage to civilian objects caused by an attack on a military objective. Must not be excessive relative to the military advantage anticipated.',
+      'Incidental loss of civilian life, injury to civilians, or damage to civilian objects caused by an attack on a military objective. An attack is prohibited if this harm may be expected to be excessive in relation to the concrete and direct military advantage anticipated. The term is not used in the treaties.',
     source: 'AP I, Art. 51(5)(b)',
   },
   {
     term: 'Protected Sites',
     definition:
-      'Locations that receive special protection under IHL: medical facilities, religious sites, cultural property, and installations containing dangerous forces (dams, nuclear plants).',
-    source: 'GC IV, Art. 18–19; AP I, Art. 53; Hague Convention (1954)',
+      'In this app: hospitals, schools and places of worship. IHL gives added protection to medical units, cultural property, and works containing dangerous forces (dams, dykes and nuclear power stations). Schools and most places of worship are protected as civilian objects, and special care must be taken to avoid damage to them.',
+    source: 'GC IV, Arts. 18-19; AP I, Arts. 12, 52, 53 and 56; Hague Convention (1954); customary Rules 28, 38 and 42',
   },
   {
     term: 'Rules of Engagement (ROE)',
@@ -1100,20 +1024,20 @@ const GLOSSARY = [
   {
     term: 'Hors de Combat',
     definition:
-      'A person who is "out of the fight" — wounded, sick, shipwrecked, captured, or who has clearly expressed an intention to surrender. Attacking such persons is prohibited.',
-    source: 'AP I, Art. 41',
+      'A person who is "out of the fight": in the power of an adverse party, clearly expressing an intention to surrender, or incapable of self-defence because of unconsciousness, shipwreck, wounds or sickness. The person must also abstain from any hostile act and not attempt to escape. Attacking such persons is prohibited.',
+    source: 'AP I, Art. 41; customary Rule 47',
   },
   {
     term: 'Perfidy',
     definition:
-      'Acts inviting the confidence of an adversary to lead them to believe they are entitled to protection under IHL, with intent to betray that confidence (e.g., feigning surrender or civilian status to attack).',
+      'Acts inviting the confidence of an adversary to lead them to believe that they are entitled to, or must give, protection under IHL, with intent to betray that confidence (e.g., feigning surrender or civilian status to attack). Killing, injuring or capturing an adversary by perfidy is prohibited.',
     source: 'AP I, Art. 37',
   },
   {
     term: 'Feasible Precautions',
     definition:
-      'Those precautions which are practicable or practically possible taking into account all circumstances prevailing at the time, including humanitarian and military considerations.',
-    source: 'AP I, Art. 57(2)',
+      'Those precautions which are practicable or practically possible taking into account all circumstances ruling at the time, including humanitarian and military considerations. AP I uses the term without defining it.',
+    source: 'Definition: Amended Protocol II to the CCW (1996), Art. 3(10). Duty: AP I, Art. 57',
   },
 ];
 
@@ -1133,7 +1057,7 @@ const EXTERNAL_RESOURCES = [
   {
     title: 'ICRC Casebook',
     description:
-      'Over 450 case studies and documents for IHL education, organized by theme and region.',
+      'Case studies and documents for teaching IHL, with an outline of the law.',
     url: 'https://casebook.icrc.org/',
   },
   {
@@ -1172,7 +1096,7 @@ function GlossaryItem({
       </div>
       <div
         className="overflow-hidden transition-all duration-400"
-        style={{ maxHeight: open ? '200px' : '0px', opacity: open ? 1 : 0 }}
+        style={{ maxHeight: open ? '480px' : '0px', opacity: open ? 1 : 0 }}
       >
         <p className="text-gray-400 text-xs leading-relaxed mt-2">
           {item.definition}
@@ -1212,7 +1136,7 @@ function DepthTopics({ topicGuides }: { topicGuides: LearnTopicGuide[] }) {
           <p className="text-gray-400 text-sm max-w-2xl mx-auto leading-relaxed">
             Structured guides to the core principles of International Humanitarian Law.
             Every page cites primary sources — treaty articles, customary rules, ICRC
-            guidance — and connects to scenarios you can run in the sandbox.
+            guidance — and suggests what to try in the sandbox.
           </p>
         </FadeIn>
 
@@ -1239,13 +1163,6 @@ function DepthTopics({ topicGuides }: { topicGuides: LearnTopicGuide[] }) {
             </FadeIn>
           ))}
         </div>
-
-        <FadeIn delay={0.3} className="text-center mt-10">
-          <p className="text-gray-600 text-xs">
-            New topics are added regularly. Proportionality, precautions in attack, and
-            protected persons are next.
-          </p>
-        </FadeIn>
       </div>
     </section>
   );
@@ -1354,12 +1271,10 @@ function DepthCall() {
             letterSpacing: '-0.02em',
           }}
         >
-          You&apos;ve learned the law. You&apos;ve seen the method.
-          <br />
-          <span className="text-blue-400">Now apply it.</span>
+          Build a scenario of your own
         </h2>
         <p className="text-gray-400 mb-10 text-lg leading-relaxed">
-          Enter the sandbox and build your first tactical scenario.
+          The sandbox opens with an empty map.
         </p>
         <Link
           href="/sandbox"

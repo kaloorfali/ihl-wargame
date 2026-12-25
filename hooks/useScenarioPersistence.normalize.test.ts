@@ -19,7 +19,7 @@ describe('normalizeCloudSlotPayload', () => {
                 environment: {
                     time: '1200',
                     weather: 'CLEAR',
-                    visibility: 'GOOD',
+                    visibility: 5000,
                     civilianPattern: 'NORMAL',
                 },
             },
@@ -211,15 +211,15 @@ describe('normalizeCloudSlotPayload', () => {
         expect(normalized.slides[1].id).toBe('phase-2');
     });
 
-    it('converts numeric legacy environment visibility to enum values', () => {
+    it('translates an old environment', () => {
         const legacyState = {
             units: [],
             arrows: [],
             rulers: [],
             environment: {
                 time: 930,
-                visibility: 8000,
-                weather: 'CLOUDY',
+                visibility: 'POOR',
+                weather: 'OVERCAST',
             },
         };
 
@@ -228,7 +228,7 @@ describe('normalizeCloudSlotPayload', () => {
                 state: {
                     environment: {
                         time: string;
-                        visibility: string;
+                        visibility: number;
                         weather: string;
                     };
                 };
@@ -236,7 +236,7 @@ describe('normalizeCloudSlotPayload', () => {
         };
 
         expect(normalized.slides[0].state.environment.time).toBe('0930');
-        expect(normalized.slides[0].state.environment.visibility).toBe('GOOD');
-        expect(normalized.slides[0].state.environment.weather).toBe('OVERCAST');
+        expect(normalized.slides[0].state.environment.visibility).toBe(500);
+        expect(normalized.slides[0].state.environment.weather).toBe('CLOUDY');
     });
 });

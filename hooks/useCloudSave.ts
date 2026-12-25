@@ -8,11 +8,8 @@ interface UseCloudSaveOptions {
     activeSlotId?: string | null;
     activeSlotUpdatedAt?: string | null;
     payload: Record<string, unknown>;
-    onSaveSuccess?: (slot: CloudSaveSlotSummary) => void;
-}
-
-export interface TriggerCloudSaveOptions {
-    // Reserved for future options
+    /** `savedPayload` is what was sent. The scenario may have changed since. */
+    onSaveSuccess?: (slot: CloudSaveSlotSummary, savedPayload: Record<string, unknown>) => void;
 }
 
 export interface SaveCloudSlotResult {
@@ -26,7 +23,7 @@ export interface UseCloudSaveResult {
     saveStatus: CloudSaveStatus;
     lastSavedAt: Date | null;
     saveError: string | null;
-    triggerSave: (options?: TriggerCloudSaveOptions) => Promise<SaveCloudSlotResult>;
+    triggerSave: () => Promise<SaveCloudSlotResult>;
 }
 
 export function useCloudSave({
@@ -94,17 +91,18 @@ export function useCloudSave({
                         message: 'No active project. Save to create one.',
                     };
                 }
+                const savedPayload = latestPayloadRef.current;
                 slot = await updateCloudSaveSlot({
                     ownerId,
                     slotId: effectiveActiveSlotId,
-                    payload: latestPayloadRef.current,
+                    payload: savedPayload,
                     expectedUpdatedAt: effectiveExpectedUpdatedAt,
                 });
                 fallbackActiveSlotId = slot.id;
                 fallbackExpectedUpdatedAt = slot.updatedAt;
                 latestActiveSlotUpdatedAtRef.current = slot.updatedAt;
 
-                onSaveSuccess?.(slot);
+                onSaveSuccess?.(slot, savedPayload);
 
                 if (hasQueuedSaveRef.current) {
                     // Allow pending React updates to commit before replaying queued save.

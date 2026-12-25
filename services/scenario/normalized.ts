@@ -94,19 +94,3 @@ export function normalizeScenarioState(state: ScenarioState): NormalizedScenario
         itemLayerIds,
     };
 }
-
-export function denormalizeScenarioState(normalized: NormalizedScenarioState): ScenarioState {
-    let state: ScenarioState = {
-        ...normalized.source,
-        layerStack: normalized.layers,
-    };
-
-    getScenarioMapItemRegistryEntries().forEach((entry) => {
-        state = {
-            ...state,
-            [entry.stateKey]: normalized.itemsByType[entry.selectionType],
-        };
-    });
-
-    return state;
-}

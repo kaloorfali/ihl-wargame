@@ -22,6 +22,7 @@ import {
 } from '../../utils/validation';
 import { expandScenarioFile } from './compact';
 import { withNormalizedLayerStack } from './layers';
+import { repairScenarioFile, ScenarioRepair } from './repair';
 import { normalizeScenarioTimeline } from '../timeline';
 
 export const CURRENT_SCENARIO_SCHEMA_VERSION = '3.0';
@@ -253,12 +254,30 @@ export function migrateScenarioFileToCurrent(data: unknown): CurrentScenarioFile
     });
 }
 
-export function parseAndMigrateScenario(jsonString: string): CurrentScenarioFile {
-    let data: unknown;
+function parseScenarioJson(jsonString: string): unknown {
     try {
-        data = JSON.parse(jsonString);
+        return JSON.parse(jsonString);
     } catch {
         throw new Error('Invalid JSON format');
     }
-    return migrateScenarioFileToCurrent(data);
+}
+
+/** Refuses a file with anything wrong in it. Use openScenario when a person opens their own work. */
+export function parseAndMigrateScenario(jsonString: string): CurrentScenarioFile {
+    return migrateScenarioFileToCurrent(parseScenarioJson(jsonString));
+}
+
+/**
+ * Opens a scenario even if single things in it are damaged: those are left out, and `repair`
+ * says so. Throws only when there is nothing to open.
+ */
+export function openScenario(jsonString: string): { data: CurrentScenarioFile; repair: ScenarioRepair | null } {
+    const raw = parseScenarioJson(jsonString);
+    try {
+        return { data: migrateScenarioFileToCurrent(raw), repair: null };
+    } catch (error) {
+        const repaired = repairScenarioFile(expandScenarioFile(raw));
+        if (!repaired) throw error;
+        return { data: migrateScenarioFileToCurrent(repaired.data), repair: repaired.repair };
+    }
 }

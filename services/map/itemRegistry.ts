@@ -465,11 +465,3 @@ export function getScenarioMapItemFallbackPosition<TType extends ScenarioMapItem
 ): Position | undefined {
     return getScenarioMapItemRegistryEntry(type).getFallbackPosition(item, state);
 }
-
-export function getScenarioMapItemEntity<TType extends ScenarioMapItemType>(
-    state: ScenarioState,
-    type: TType,
-    item: ScenarioMapItemTypeMap[TType]
-): MapEntity<MapGeometry> {
-    return getScenarioMapItemRegistryEntry(type).toEntity(item, state);
-}

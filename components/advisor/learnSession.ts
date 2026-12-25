@@ -102,19 +102,20 @@ export const buildScenarioLearnSession = (slide: Slide): LearnSessionState | nul
     };
 };
 
-const legalAssessmentToRubricScore = (assessment?: LegalAssessment): LearnRubricScore => {
+const formatAssessment = (assessment: LegalAssessment): string => assessment.replace(/_/g, ' ').toLowerCase();
+
+/** Null means that the choice is not scored: the law or the facts are open, or the author gave no assessment. */
+const legalAssessmentToRubricScore = (assessment?: LegalAssessment): LearnRubricScore | null => {
     switch (assessment) {
         case 'LAWFUL':
             return 'EXCELLENT';
         case 'LIKELY_LAWFUL':
             return 'GOOD';
-        case 'UNCERTAIN':
-            return 'DEVELOPING';
         case 'LIKELY_UNLAWFUL':
         case 'UNLAWFUL':
             return 'MISSED';
         default:
-            return 'DEVELOPING';
+            return null;
     }
 };
 
@@ -127,28 +128,40 @@ const buildLearnDebrief = (card: LearnCard, option?: LearnCardOption): string =>
         return `Decision recorded for ${card.title}.`;
     }
 
-    const legalLine = option.legalAssessment ? ` Assessment: ${option.legalAssessment}.` : '';
+    const legalLine = option.legalAssessment ? ` Scenario author's assessment: ${formatAssessment(option.legalAssessment)}.` : '';
     const consequenceLine = option.consequences ? ` Consequence: ${option.consequences}` : '';
     const implicationLine = card.legalImplications ? ` Legal focus: ${card.legalImplications}` : '';
     return `${option.label} selected.${legalLine}${consequenceLine}${implicationLine}`.trim();
 };
 
 const buildLearnRubric = (session: LearnSessionState): { rubric: LearnRubricCriterion[]; finalAssessment: string } => {
-    const rubric = session.cards.map((card) => {
+    // Events are only acknowledged, so they are not scored.
+    const decisions = session.cards.filter(card => card.kind === 'decision');
+    const rubric = decisions.flatMap((card): LearnRubricCriterion[] => {
         const response = session.responses.find(item => item.cardId === card.id);
         const option = card.options?.find(item => item.id === response?.optionId);
         const score = legalAssessmentToRubricScore(option?.legalAssessment);
-        const feedback = option?.consequences
-            || card.legalImplications
-            || (card.kind === 'inject' ? 'You acknowledged the inject and adapted the scenario picture.' : 'Decision recorded.');
+        if (!score) return [];
 
-        return {
+        return [{
             id: card.id,
             objective: card.title,
             score,
-            feedback,
-        };
+            feedback: option?.consequences || card.legalImplications || 'Decision recorded.',
+        }];
     });
+
+    const unscored = decisions.length - rubric.length;
+    const unscoredLine = unscored > 0
+        ? ` ${unscored === 1 ? 'One decision was' : `${unscored} decisions were`} not scored, because the author marked the choice as uncertain or gave no assessment. Discuss which facts or legal views would settle it.`
+        : '';
+
+    if (rubric.length === 0) {
+        return {
+            rubric,
+            finalAssessment: `Exercise completed. Nothing was scored.${unscoredLine}`,
+        };
+    }
 
     const scoreWeight: Record<LearnRubricScore, number> = {
         EXCELLENT: 4,
@@ -156,16 +169,14 @@ const buildLearnRubric = (session: LearnSessionState): { rubric: LearnRubricCrit
         DEVELOPING: 2,
         MISSED: 1,
     };
-    const average = rubric.length > 0
-        ? rubric.reduce((sum, item) => sum + scoreWeight[item.score], 0) / rubric.length
-        : 0;
-    const finalAssessment = average >= 3.5
-        ? 'Strong performance. Your decisions stayed close to lawful and well-precautioned outcomes.'
-        : average >= 2.5
-            ? 'Mixed performance. Several choices were workable, but the legal risk picture still needs tightening.'
-            : 'High-risk performance. Revisit target verification, civilian harm mitigation, and feasible precautions.';
+    const average = rubric.reduce((sum, item) => sum + scoreWeight[item.score], 0) / rubric.length;
+    const summary = average >= 3
+        ? 'Your choices were mostly ones that the scenario author assessed as lawful or likely lawful.'
+        : average >= 2
+            ? 'Your choices were mixed: the scenario author assessed some of them as unlawful or likely unlawful.'
+            : 'The scenario author assessed most of your choices as unlawful or likely unlawful. Go back to target verification, expected civilian harm and feasible precautions.';
 
-    return { rubric, finalAssessment };
+    return { rubric, finalAssessment: `${summary}${unscoredLine}` };
 };
 
 export const isValidLearnSession = (obj: unknown): obj is LearnSessionState => {

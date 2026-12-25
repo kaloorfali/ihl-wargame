@@ -65,8 +65,8 @@ export function createSearchResult(
         return {
             id: arrowId,
             riskLevel: 'INFO',
-            warning: 'Target area clear of mapped protected infrastructure.',
-            citation: 'Cleared',
+            warning: 'No protected site was found on the map near the target. The map may be incomplete, and this does not say that the attack is lawful.',
+            citation: 'No match',
             location: target
         };
     }
@@ -93,8 +93,8 @@ export function createSearchResult(
         return {
             id: arrowId,
             riskLevel: 'INFO',
-            warning: 'No significant protected sites in immediate danger zone.',
-            citation: 'Cleared',
+            warning: 'No protected site at high or medium risk was found on the map. The map may be incomplete, and this does not say that the attack is lawful.',
+            citation: 'No match',
             location: target
         };
     }

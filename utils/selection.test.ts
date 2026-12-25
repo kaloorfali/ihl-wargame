@@ -5,7 +5,6 @@ import {
     getSelectedTypes,
     isItemSelected,
     normalizeSelectionGroups,
-    removeSelectionGroups,
     setSingleSelection,
     toggleSelectionItem,
 } from './selection';
@@ -32,7 +31,5 @@ describe('selection utils', () => {
         });
         const toggled = toggleSelectionItem(selection, 'ANNOTATION', 'a1');
         expect(toggled).toEqual({ groups: { UNIT: ['u1'] } });
-
-        expect(removeSelectionGroups(selection, { UNIT: ['u1'], ANNOTATION: ['a1'] })).toBeNull();
     });
 });

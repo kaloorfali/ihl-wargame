@@ -1,0 +1,24 @@
+name: Correction to the legal content
+description: Something about the law is wrong, unclear or out of date.
+labels: [legal content]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where does it say so?
+      description: Page, warning or tool, or the address of the page.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Treaty article, ICRC customary law rule, judgment or literature. Say so if the question is disputed.
+    validations:
+      required: true

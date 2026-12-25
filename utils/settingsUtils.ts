@@ -200,16 +200,6 @@ function normalizeMarkPersistence(value: unknown): MarkPersistence {
         : DEFAULT_DISPLAY_SETTINGS.markPersistence;
 }
 
-export const serializeSettings = (settings: DisplaySettings): DisplaySettings => {
-    return deserializeSettings({
-        ...settings,
-        mapEngine: normalizeMapEngine(settings.mapEngine),
-        gridSize: normalizeGridSizeMeters(settings.gridSize, settings.gridSizeUnit ?? 'meters'),
-        gridSizeUnit: 'meters',
-        gridSnapAnchor: normalizeGridSnapAnchor(settings.gridSnapAnchor, settings.gridType),
-    });
-};
-
 const normalizeMapEngine = (value: unknown): MapEngineId => {
     if (value === 'auto') {
         return DEFAULT_DISPLAY_SETTINGS.mapEngine;

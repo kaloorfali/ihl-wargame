@@ -7,8 +7,14 @@ export interface McpServerConfig {
     supabaseServiceRoleKey: string;
     accessTokenTtlSeconds: number;
     refreshTokenTtlSeconds: number;
+    /** After this long the user has to sign in again, however often the client has refreshed. */
+    sessionTtlSeconds: number;
     maxRequestBodyBytes: number;
+    /** How many proxies in front of the server add to X-Forwarded-For. 0 means that the header is ignored. */
+    trustedProxyHops: number;
 }
+
+const DAY = 24 * 60 * 60;
 
 function readEnv(name: string): string | undefined {
     const value = process.env[name]?.trim();
@@ -40,7 +46,9 @@ export function getConfig(): McpServerConfig {
         supabaseAnonKey: requireEnv('SUPABASE_ANON_KEY', 'NEXT_PUBLIC_SUPABASE_ANON_KEY'),
         supabaseServiceRoleKey: requireEnv('SUPABASE_SERVICE_ROLE_KEY'),
         accessTokenTtlSeconds: readNumberEnv('MCP_ACCESS_TOKEN_TTL_SECONDS', 60 * 60),
-        refreshTokenTtlSeconds: readNumberEnv('MCP_REFRESH_TOKEN_TTL_SECONDS', 30 * 24 * 60 * 60),
+        refreshTokenTtlSeconds: readNumberEnv('MCP_REFRESH_TOKEN_TTL_SECONDS', 30 * DAY),
+        sessionTtlSeconds: readNumberEnv('MCP_SESSION_TTL_SECONDS', 90 * DAY),
         maxRequestBodyBytes: readNumberEnv('MCP_MAX_REQUEST_BODY_BYTES', 6 * 1024 * 1024),
+        trustedProxyHops: Math.floor(readNumberEnv('MCP_TRUSTED_PROXY_HOPS', 0)),
     };
 }

@@ -237,7 +237,7 @@ describe('InfoPanel', () => {
             />
         );
 
-        expect(screen.getByText('Current IHL Assessment')).toBeInTheDocument();
+        expect(screen.getByText('Protected Sites Nearby')).toBeInTheDocument();
         expect(screen.getByText('Protected hospital nearby')).toBeInTheDocument();
         expect(screen.getByText('Civilian harm radius overlap')).toBeInTheDocument();
     });

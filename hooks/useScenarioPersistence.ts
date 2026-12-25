@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AILiveSessionAction, CloudSaveSlotSummary, FactionDefinition, McpEditLogEntry, PresenterSettings, ScenarioTimeline, Slide, UnitDefinition } from '../types';
+import { INITIAL_STATE } from '../constants';
 import { compactScenarioFile } from '../services/scenario/compact';
 import { useCloudSave } from './useCloudSave';
 import {
@@ -14,8 +15,11 @@ import {
 } from '../services/cloudSaveService';
 import {
     createCurrentScenarioFile,
-    parseAndMigrateScenario,
+    openScenario,
+    type CurrentScenarioFile,
 } from '../services/scenario/schema';
+import { normalizeLegacyEnvironment } from '../services/scenario/legacyEnvironment';
+import { describeScenarioRepair } from '../services/scenario/repair';
 import { stableSerialize } from '../utils/stableSerialize';
 import { safeConfirm, safeLocalStorage } from '../utils/browserGuards';
 import { isSupabasePoolBackoffActive, SUPABASE_POOL_SATURATED_MESSAGE } from '../utils/supabasePoolHealth';
@@ -38,8 +42,12 @@ interface UseScenarioPersistenceOptions {
     bottomOpen: boolean;
     presenterSettings: PresenterSettings;
     addToast: (input: { message: string; type: 'success' | 'error' | 'warning' | 'info' }) => void;
-    applyScenarioData: (data: ReturnType<typeof parseAndMigrateScenario>, source?: 'saved' | 'imported') => void;
+    applyScenarioData: (data: CurrentScenarioFile, source?: 'saved' | 'imported') => void;
     onMcpLiveSessionAction?: (action: AILiveSessionAction) => void;
+    /** The copy on this device could not be opened. It is kept, but the next one replaces it. */
+    onUnreadableGuestCopy?: (text: string, markAsDownloaded: () => void) => void;
+    /** Someone who has just signed in made a scenario as a guest. */
+    onGuestScenarioFound?: (scenarioName: string, open: () => void) => void;
 }
 
 type CloudActionType = 'create' | 'save' | 'load' | 'rename' | 'delete' | null;
@@ -48,6 +56,9 @@ interface RefreshCloudSaveSlotsOptions {
 }
 
 const GUEST_SCENARIO_STORAGE_KEY = 'ihl_guest_scenario_v1';
+const UNREADABLE_GUEST_COPY_STORAGE_KEY = 'ihl_guest_scenario_unreadable_v1';
+/** The fingerprint of the guest scenario that a signed-in user was last asked about. */
+const GUEST_SCENARIO_ASKED_STORAGE_KEY = 'ihl_guest_scenario_asked_v1';
 const GUEST_SAVE_DEBOUNCE_MS = 2500;
 // localStorage quota is ~5MB in most browsers; leave headroom for other keys.
 const MAX_GUEST_SCENARIO_BYTES = 4 * 1024 * 1024;
@@ -73,13 +84,6 @@ function useThrottledValue<T>(value: T, delayMs: number): T {
 
     return throttled;
 }
-const LEGACY_ENVIRONMENT_DEFAULTS = {
-    time: '1200',
-    weather: 'CLEAR',
-    visibility: 'GOOD',
-    civilianPattern: 'NORMAL',
-};
-const LEGACY_VISIBILITY_ORDER = ['EXCELLENT', 'GOOD', 'MODERATE', 'POOR', 'VERY_POOR'] as const;
 
 function extractFirstValidationIssue(message: string): string | null {
     const lines = message.split('\n').map(line => line.trim());
@@ -102,65 +106,6 @@ function isScenarioContainerLike(value: unknown): value is Record<string, unknow
     if (!isRecord(value)) return false;
     return Array.isArray(value.slides)
         || Array.isArray((value as { phases?: unknown }).phases);
-}
-
-function normalizeLegacyVisibility(rawVisibility: unknown): string {
-    if (typeof rawVisibility === 'string') {
-        const trimmed = rawVisibility.trim().toUpperCase();
-        if ((LEGACY_VISIBILITY_ORDER as readonly string[]).includes(trimmed)) {
-            return trimmed;
-        }
-
-        const numeric = Number(trimmed);
-        if (Number.isFinite(numeric)) {
-            rawVisibility = numeric;
-        } else if (trimmed.length > 0) {
-            // Keep unknown but valid legacy strings to avoid destructive coercion.
-            return trimmed;
-        }
-    }
-
-    if (typeof rawVisibility === 'number' && Number.isFinite(rawVisibility)) {
-        if (rawVisibility >= 10000) return 'EXCELLENT';
-        if (rawVisibility >= 5000) return 'GOOD';
-        if (rawVisibility >= 2000) return 'MODERATE';
-        if (rawVisibility >= 500) return 'POOR';
-        return 'VERY_POOR';
-    }
-
-    return LEGACY_ENVIRONMENT_DEFAULTS.visibility;
-}
-
-function normalizeLegacyEnvironment(environment: unknown): Record<string, unknown> {
-    const source = isRecord(environment) ? environment : {};
-
-    const rawTime = source.time;
-    let normalizedTime = LEGACY_ENVIRONMENT_DEFAULTS.time;
-    if (typeof rawTime === 'string' && rawTime.trim()) {
-        normalizedTime = rawTime;
-    } else if (typeof rawTime === 'number' && Number.isFinite(rawTime)) {
-        normalizedTime = Math.max(0, Math.floor(rawTime)).toString().padStart(4, '0').slice(-4);
-    }
-
-    const rawWeather = typeof source.weather === 'string' ? source.weather.toUpperCase() : source.weather;
-    const normalizedWeather = rawWeather === 'CLOUDY'
-        ? 'OVERCAST'
-        : rawWeather === 'SANDSTORM'
-            ? 'STORM'
-            : (typeof source.weather === 'string' && source.weather.trim()
-                ? source.weather
-                : LEGACY_ENVIRONMENT_DEFAULTS.weather);
-
-    const rawPattern = typeof source.civilianPattern === 'string' ? source.civilianPattern.trim() : '';
-    const normalizedPattern = rawPattern.length > 0 ? rawPattern : LEGACY_ENVIRONMENT_DEFAULTS.civilianPattern;
-
-    return {
-        ...source,
-        time: normalizedTime,
-        weather: normalizedWeather,
-        visibility: normalizeLegacyVisibility(source.visibility),
-        civilianPattern: normalizedPattern,
-    };
 }
 
 function getNestedStateCandidate(input: Record<string, unknown>): unknown {
@@ -373,6 +318,23 @@ export function normalizeCloudSlotPayload(payload: unknown): unknown {
     return normalized;
 }
 
+/** Tells one text from another without keeping a second copy of it. */
+function getFingerprint(text: string): string {
+    let hash = 0;
+    for (let index = 0; index < text.length; index += 1) {
+        hash = Math.imul(hash, 31) + text.charCodeAt(index) | 0;
+    }
+    return `${text.length}:${hash}`;
+}
+
+/** Whether someone has made anything, so that it is worth asking about. */
+function hasContent({ slides }: CurrentScenarioFile): boolean {
+    return slides.length > 1 || slides.some(({ state }) => [
+        state.units, state.arrows, state.zones, state.annotations, state.rulers, state.drawings, state.mapImages,
+        state.buildingClassifications, state.missionBinder, state.notes, state.operationalNotes,
+    ].some((value) => Boolean(value?.length)) || Boolean(state.roe && state.roe !== INITIAL_STATE.roe));
+}
+
 function sortCloudSaveSlots(slots: CloudSaveSlotSummary[]): CloudSaveSlotSummary[] {
     return [...slots].sort((a, b) => {
         const aTime = new Date(a.updatedAt).getTime();
@@ -399,6 +361,8 @@ export function useScenarioPersistence({
     addToast,
     applyScenarioData,
     onMcpLiveSessionAction,
+    onUnreadableGuestCopy,
+    onGuestScenarioFound,
 }: UseScenarioPersistenceOptions) {
     const activeSlotStorageKey = userId ? `ihl_active_cloud_slot_${userId}` : null;
     const [isCloudSavesModalOpen, setIsCloudSavesModalOpen] = useState(false);
@@ -525,16 +489,29 @@ export function useScenarioPersistence({
         if (!isGuestLocal || guestRestoreAttemptedRef.current) return;
         guestRestoreAttemptedRef.current = true;
         const raw = safeLocalStorage.getItem(GUEST_SCENARIO_STORAGE_KEY);
-        if (!raw) return;
-        try {
-            const data = parseAndMigrateScenario(raw);
-            applyScenarioData(data, 'saved');
-            addToast({ message: 'Restored your last session (saved on this device).', type: 'info' });
-        } catch (err) {
-            console.warn('Failed to restore local guest scenario:', err);
-            safeLocalStorage.removeItem(GUEST_SCENARIO_STORAGE_KEY);
+        if (raw) {
+            try {
+                const { data, repair } = openScenario(raw);
+                applyScenarioData(data, 'saved');
+                const repairMessage = describeScenarioRepair(repair);
+                addToast(repairMessage
+                    ? { message: repairMessage, type: 'warning' }
+                    : { message: 'Restored your last session (saved on this device).', type: 'info' });
+            } catch (err) {
+                console.warn('Failed to restore local guest scenario:', err);
+                // Move it first: there may not be room for both, and the next save would replace it.
+                safeLocalStorage.removeItem(GUEST_SCENARIO_STORAGE_KEY);
+                safeLocalStorage.setItem(UNREADABLE_GUEST_COPY_STORAGE_KEY, raw);
+                onUnreadableGuestCopy?.(raw, () => safeLocalStorage.removeItem(UNREADABLE_GUEST_COPY_STORAGE_KEY));
+                return;
+            }
         }
-    }, [isGuestLocal, applyScenarioData, addToast]);
+        // Ask at every visit until it has been downloaded.
+        const unreadable = safeLocalStorage.getItem(UNREADABLE_GUEST_COPY_STORAGE_KEY);
+        if (unreadable) {
+            onUnreadableGuestCopy?.(unreadable, () => safeLocalStorage.removeItem(UNREADABLE_GUEST_COPY_STORAGE_KEY));
+        }
+    }, [isGuestLocal, applyScenarioData, addToast, onUnreadableGuestCopy]);
 
     useEffect(() => {
         if (!isGuestLocal || !guestRestoreAttemptedRef.current) return undefined;
@@ -559,6 +536,31 @@ export function useScenarioPersistence({
         window.addEventListener('beforeunload', flush);
         return () => window.removeEventListener('beforeunload', flush);
     }, [isGuestLocal, persistGuestScenario]);
+
+    const guestScenarioAskedForRef = useRef<string | null>(null);
+    useEffect(() => {
+        if (!userId || !onGuestScenarioFound || guestScenarioAskedForRef.current === userId) return;
+        guestScenarioAskedForRef.current = userId;
+        const raw = safeLocalStorage.getItem(GUEST_SCENARIO_STORAGE_KEY);
+        if (!raw) return;
+        try {
+            const { data, repair } = openScenario(raw);
+            const fingerprint = getFingerprint(raw);
+            if (!hasContent(data) || safeLocalStorage.getItem(GUEST_SCENARIO_ASKED_STORAGE_KEY) === fingerprint) return;
+            safeLocalStorage.setItem(GUEST_SCENARIO_ASKED_STORAGE_KEY, fingerprint);
+            onGuestScenarioFound(data.scenarioName ?? 'Untitled', () => {
+                applyScenarioData(data, 'saved');
+                // It is not in any project yet.
+                setActiveCloudSaveSlotId(null);
+                setCloudBaselineSignature('');
+                const repairMessage = describeScenarioRepair(repair);
+                if (repairMessage) addToast({ message: repairMessage, type: 'warning' });
+            });
+        } catch (err) {
+            // It stays on this device, where the guest is told about it.
+            console.warn('The guest scenario could not be opened:', err);
+        }
+    }, [userId, onGuestScenarioFound, applyScenarioData, addToast]);
 
     const upsertCloudSaveSlot = useCallback((slot: CloudSaveSlotSummary) => {
         setCloudSaveSlots(previous => {
@@ -593,12 +595,12 @@ export function useScenarioPersistence({
         activeSlotId: activeCloudSaveSlotId,
         activeSlotUpdatedAt: activeCloudSaveSlot?.updatedAt ?? null,
         payload: scenarioPayload,
-        onSaveSuccess: (slot) => {
+        onSaveSuccess: (slot, savedPayload) => {
             upsertCloudSaveSlot(slot);
             setHasRequestedCloudSaveSlots(true);
             setHasLoadedCloudSlots(true);
             setActiveCloudSaveSlotId(slot.id);
-            setCloudBaselineSignature(scenarioSignatureRef.current);
+            setCloudBaselineSignature(stableSerialize(savedPayload));
         },
     });
 
@@ -810,7 +812,7 @@ export function useScenarioPersistence({
             // The project and the scenario share one name. Without this the old
             // scenario name would replace the name that was just chosen.
             setScenarioName(slot.slotName);
-            scheduleCloudBaselineAlignment();
+            setCloudBaselineSignature(stableSerialize({ ...scenarioPayload, scenarioName: slot.slotName }));
             addToast({ message: `Created cloud save "${slot.slotName}".`, type: 'success' });
         } catch (err) {
             addToast({ message: err instanceof Error ? err.message : 'Failed to create cloud save.', type: 'error' });
@@ -818,7 +820,7 @@ export function useScenarioPersistence({
             setCloudActionType(null);
             setCloudActionSlotId(null);
         }
-    }, [userId, scenarioName, setScenarioName, scenarioPayload, scheduleCloudBaselineAlignment, upsertCloudSaveSlot, addToast]);
+    }, [userId, scenarioName, setScenarioName, scenarioPayload, upsertCloudSaveSlot, addToast]);
 
     const saveCurrentToCloudSlot = useCallback(async (slotId: string) => {
         if (!userId) {
@@ -842,7 +844,7 @@ export function useScenarioPersistence({
             setHasRequestedCloudSaveSlots(true);
             setHasLoadedCloudSlots(true);
             setActiveCloudSaveSlotId(slot.id);
-            setCloudBaselineSignature(scenarioSignatureRef.current);
+            setCloudBaselineSignature(stableSerialize(scenarioPayload));
             addToast({ message: `Saved to "${slot.slotName}".`, type: 'success' });
         } catch (err) {
             addToast({ message: err instanceof Error ? err.message : 'Cloud save failed.', type: 'error' });
@@ -886,12 +888,15 @@ export function useScenarioPersistence({
             setHasRequestedCloudSaveSlots(true);
             setHasLoadedCloudSlots(true);
             const normalizedPayload = normalizeCloudSlotPayload(slot.payload);
-            const parsed = parseAndMigrateScenario(JSON.stringify(normalizedPayload));
-            applyScenarioData({ ...parsed, scenarioName: slot.slotName }, 'saved');
+            const { data, repair } = openScenario(JSON.stringify(normalizedPayload));
+            applyScenarioData({ ...data, scenarioName: slot.slotName }, 'saved');
             scheduleCloudBaselineAlignment();
             setActiveCloudSaveSlotId(slotId);
             setIsCloudSavesModalOpen(false);
-            addToast({ message: `Loaded cloud save "${slot.slotName}".`, type: 'success' });
+            const repairMessage = describeScenarioRepair(repair);
+            addToast(repairMessage
+                ? { message: repairMessage, type: 'warning' }
+                : { message: `Loaded cloud save "${slot.slotName}".`, type: 'success' });
 
             // Metadata sync should not block successful scenario load.
             void markCloudSaveSlotLoaded(userId, slotId)
@@ -930,6 +935,7 @@ export function useScenarioPersistence({
         const channel = supabase.channel(`mcp-cloud:${userId}:${activeCloudSaveSlotId}`, {
             config: {
                 broadcast: { self: false },
+                private: true,
             },
         });
 
@@ -982,8 +988,14 @@ export function useScenarioPersistence({
                 }
 
                 onMcpLiveSessionAction(payload.action as AILiveSessionAction);
+            });
+
+        // The channel opens only for its owner, so the sign-in must be in place first.
+        void supabase.realtime.setAuth()
+            .then(() => {
+                if (!cancelled) channel.subscribe();
             })
-            .subscribe();
+            .catch((error: unknown) => console.warn('Updates from AI assistants are off:', error));
 
         return () => {
             cancelled = true;

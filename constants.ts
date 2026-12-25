@@ -376,16 +376,16 @@ export const DEFAULT_MILITARY_UNITS: UnitDefinition[] = ([
 // =============================================================================
 
 const DEFAULT_CIVILIAN_UNIT_UPGRADES = new Map<string, UnitDefinition>([
-    createApp6UnitDefinition({ id: 'HOSPITAL', label: 'Hospital', type: 'CIVILIAN', symbolSet: '20', mainIcon: '120702', categoryId: 'cat_protected', capabilities: ['Medical Care', 'Protected Status (Art. 18 GC IV)'] }),
-    createApp6UnitDefinition({ id: 'SCHOOL', label: 'School', type: 'CIVILIAN', symbolSet: '20', mainIcon: '120402', categoryId: 'cat_protected', capabilities: ['Education', 'Protected Status (Art. 52 AP I)'] }),
-    createApp6UnitDefinition({ id: 'RELIGIOUS', label: 'Religious Site', type: 'CIVILIAN', symbolSet: '20', mainIcon: '121004', categoryId: 'cat_protected', capabilities: ['Worship', 'Cultural Protection (Art. 53 AP I)'] }),
-    createApp6UnitDefinition({ id: 'CIVILIAN', label: 'Civilian', type: 'PERSONNEL', symbolSet: '11', mainIcon: '110000', categoryId: 'cat_personnel', capabilities: ['Non-Combatant', 'Protected Person (Art. 4 GC IV)'] }),
-    createApp6UnitDefinition({ id: 'CIV_GROUP', label: 'Civilian Group', type: 'PERSONNEL', symbolSet: '11', mainIcon: '110400', categoryId: 'cat_personnel', capabilities: ['Non-Combatants', 'Protected Persons'] }),
-    createApp6UnitDefinition({ id: 'REFUGEES', label: 'Refugees / Displaced Persons', type: 'PERSONNEL', symbolSet: '11', mainIcon: '110000', modifier1: '09', categoryId: 'cat_personnel', capabilities: ['Displaced Persons', 'Protected (Art. 4 GC IV)'] }),
+    createApp6UnitDefinition({ id: 'HOSPITAL', label: 'Hospital', type: 'CIVILIAN', symbolSet: '20', mainIcon: '120702', categoryId: 'cat_protected', capabilities: ['Medical Care', 'Protected Status (Arts. 18-19 GC IV)'] }),
+    createApp6UnitDefinition({ id: 'SCHOOL', label: 'School', type: 'CIVILIAN', symbolSet: '20', mainIcon: '120402', categoryId: 'cat_protected', capabilities: ['Education', 'Civilian Object (Art. 52 AP I)'] }),
+    createApp6UnitDefinition({ id: 'RELIGIOUS', label: 'Religious Site', type: 'CIVILIAN', symbolSet: '20', mainIcon: '121004', categoryId: 'cat_protected', capabilities: ['Worship', 'Civilian Object (Art. 52 AP I)', 'Cultural Protection if Heritage (Art. 53 AP I)'] }),
+    createApp6UnitDefinition({ id: 'CIVILIAN', label: 'Civilian', type: 'PERSONNEL', symbolSet: '11', mainIcon: '110000', categoryId: 'cat_personnel', capabilities: ['Non-Combatant', 'Civilian Protection (Art. 51 AP I)'] }),
+    createApp6UnitDefinition({ id: 'CIV_GROUP', label: 'Civilian Group', type: 'PERSONNEL', symbolSet: '11', mainIcon: '110400', categoryId: 'cat_personnel', capabilities: ['Non-Combatants', 'Civilian Protection (Art. 51 AP I)'] }),
+    createApp6UnitDefinition({ id: 'REFUGEES', label: 'Refugees / Displaced Persons', type: 'PERSONNEL', symbolSet: '11', mainIcon: '110000', modifier1: '09', categoryId: 'cat_personnel', capabilities: ['Displaced Persons', 'Civilian Protection (Art. 51 AP I)'] }),
     createApp6UnitDefinition({ id: 'AID_WORKER', label: 'Humanitarian / NGO Worker', type: 'PERSONNEL', symbolSet: '11', mainIcon: '110000', modifier1: '14', categoryId: 'cat_personnel', capabilities: ['Aid Distribution', 'Protected Status'] }),
-    createApp6UnitDefinition({ id: 'MED_PERSONNEL', label: 'Medical Personnel', type: 'PERSONNEL', symbolSet: '11', mainIcon: '111000', categoryId: 'cat_personnel', capabilities: ['Healthcare', 'Protected Status (Art. 24 GC I)'] }),
+    createApp6UnitDefinition({ id: 'MED_PERSONNEL', label: 'Medical Personnel', type: 'PERSONNEL', symbolSet: '11', mainIcon: '111000', categoryId: 'cat_personnel', capabilities: ['Healthcare', 'Protected Status (Art. 15 AP I, Art. 20 GC IV)'] }),
     createApp6UnitDefinition({ id: 'HOUSE', label: 'Home / House', type: 'CIVILIAN', symbolSet: '20', mainIcon: '112300', categoryId: 'cat_residential', capabilities: ['Shelter', 'Residential'] }),
-    createApp6UnitDefinition({ id: 'REFUGEE_CAMP', label: 'Refugee Camp', type: 'CIVILIAN', symbolSet: '20', mainIcon: '111901', categoryId: 'cat_residential', capabilities: ['Displaced Persons', 'Protected (Art. 4 GC IV)'] }),
+    createApp6UnitDefinition({ id: 'REFUGEE_CAMP', label: 'Refugee Camp', type: 'CIVILIAN', symbolSet: '20', mainIcon: '111901', categoryId: 'cat_residential', capabilities: ['Displaced Persons', 'Civilian Protection (Art. 51 AP I)'] }),
     createApp6UnitDefinition({ id: 'MARKET', label: 'Market / Food Retail', type: 'CIVILIAN', symbolSet: '20', mainIcon: '120107', categoryId: 'cat_residential', capabilities: ['Commerce', 'Food Retail', 'High Civilian Density'] }),
     createApp6UnitDefinition({ id: 'POWER_STATION', label: 'Electric Power', type: 'INFRASTRUCTURE', symbolSet: '20', mainIcon: '120501', categoryId: 'cat_infrastructure', capabilities: ['Electricity', 'Dual-Use', 'Essential Services'] }),
     createApp6UnitDefinition({ id: 'WATER_PLANT', label: 'Water Treatment', type: 'INFRASTRUCTURE', symbolSet: '20', mainIcon: '121411', categoryId: 'cat_infrastructure', capabilities: ['Sanitation', 'Essential (Art. 54 AP I)'] }),
@@ -406,15 +406,15 @@ const DEFAULT_CIVILIAN_ADDITIONAL_UNITS: UnitDefinition[] = [
 ];
 
 export const DEFAULT_CIVILIAN_UNITS: UnitDefinition[] = ([
-    // Protected Buildings (Geneva Convention)
-    { id: 'HOSPITAL', label: 'Hospital', symbol: createTextSymbol('H+'), type: 'CIVILIAN', categoryId: 'cat_protected', capabilities: ['Medical Care', 'Protected Status (Art. 18 GC IV)'] },
-    { id: 'SCHOOL', label: 'School', symbol: createTextSymbol('SCH'), type: 'CIVILIAN', categoryId: 'cat_protected', capabilities: ['Education', 'Protected Status (Art. 52 AP I)'] },
-    { id: 'RELIGIOUS', label: 'Religious Site', symbol: createTextSymbol('†'), type: 'CIVILIAN', categoryId: 'cat_protected', capabilities: ['Worship', 'Cultural Protection (Art. 53 AP I)'] },
+    // Hospitals, schools and places of worship
+    { id: 'HOSPITAL', label: 'Hospital', symbol: createTextSymbol('H+'), type: 'CIVILIAN', categoryId: 'cat_protected', capabilities: ['Medical Care', 'Protected Status (Arts. 18-19 GC IV)'] },
+    { id: 'SCHOOL', label: 'School', symbol: createTextSymbol('SCH'), type: 'CIVILIAN', categoryId: 'cat_protected', capabilities: ['Education', 'Civilian Object (Art. 52 AP I)'] },
+    { id: 'RELIGIOUS', label: 'Religious Site', symbol: createTextSymbol('†'), type: 'CIVILIAN', categoryId: 'cat_protected', capabilities: ['Worship', 'Civilian Object (Art. 52 AP I)', 'Cultural Protection if Heritage (Art. 53 AP I)'] },
 
     // Residential
     { id: 'HOUSE', label: 'House', symbol: createTextSymbol('H'), type: 'CIVILIAN', categoryId: 'cat_residential', capabilities: ['Shelter', 'Residential'] },
     { id: 'APARTMENT', label: 'Apartment Block', symbol: createTextSymbol('APT'), type: 'CIVILIAN', categoryId: 'cat_residential', capabilities: ['High-Density Residential', 'Multiple Families'] },
-    { id: 'REFUGEE_CAMP', label: 'Refugee Camp', symbol: createTextSymbol('RC'), type: 'CIVILIAN', categoryId: 'cat_residential', capabilities: ['Displaced Persons', 'Protected (Art. 4 GC IV)'] },
+    { id: 'REFUGEE_CAMP', label: 'Refugee Camp', symbol: createTextSymbol('RC'), type: 'CIVILIAN', categoryId: 'cat_residential', capabilities: ['Displaced Persons', 'Civilian Protection (Art. 51 AP I)'] },
 
     // Critical Infrastructure (Dual-Use)
     { id: 'POWER_STATION', label: 'Power Station', symbol: createTextSymbol('PWR'), type: 'INFRASTRUCTURE', categoryId: 'cat_infrastructure', capabilities: ['Electricity', 'Dual-Use', 'Essential Services'] },
@@ -434,11 +434,11 @@ export const DEFAULT_CIVILIAN_UNITS: UnitDefinition[] = ([
     { id: 'AID_CONVOY', label: 'Aid Convoy', symbol: createTextSymbol('AID'), type: 'VEHICLE', categoryId: 'cat_vehicle', capabilities: ['Humanitarian', 'Protected Status'] },
 
     // Civilian Personnel
-    { id: 'CIVILIAN', label: 'Civilian', symbol: createTextSymbol('●'), type: 'PERSONNEL', categoryId: 'cat_personnel', capabilities: ['Non-Combatant', 'Protected Person (Art. 4 GC IV)'] },
-    { id: 'CIV_GROUP', label: 'Civilian Group', symbol: createTextSymbol('CIV'), type: 'PERSONNEL', categoryId: 'cat_personnel', capabilities: ['Non-Combatants', 'Protected Persons'] },
-    { id: 'REFUGEES', label: 'Refugee Column', symbol: createTextSymbol('REF'), type: 'PERSONNEL', categoryId: 'cat_personnel', capabilities: ['Displaced Persons', 'Protected (Art. 4 GC IV)'] },
-    { id: 'MED_PERSONNEL', label: 'Medical Personnel', symbol: createTextSymbol('MED'), type: 'PERSONNEL', categoryId: 'cat_personnel', capabilities: ['Healthcare', 'Protected Status (Art. 24 GC I)'] },
-    { id: 'JOURNALIST', label: 'Press/Media', symbol: createTextSymbol('PRS'), type: 'PERSONNEL', categoryId: 'cat_personnel', capabilities: ['Reporting', 'Protected (Art. 79 AP I)'] },
+    { id: 'CIVILIAN', label: 'Civilian', symbol: createTextSymbol('●'), type: 'PERSONNEL', categoryId: 'cat_personnel', capabilities: ['Non-Combatant', 'Civilian Protection (Art. 51 AP I)'] },
+    { id: 'CIV_GROUP', label: 'Civilian Group', symbol: createTextSymbol('CIV'), type: 'PERSONNEL', categoryId: 'cat_personnel', capabilities: ['Non-Combatants', 'Civilian Protection (Art. 51 AP I)'] },
+    { id: 'REFUGEES', label: 'Refugee Column', symbol: createTextSymbol('REF'), type: 'PERSONNEL', categoryId: 'cat_personnel', capabilities: ['Displaced Persons', 'Civilian Protection (Art. 51 AP I)'] },
+    { id: 'MED_PERSONNEL', label: 'Medical Personnel', symbol: createTextSymbol('MED'), type: 'PERSONNEL', categoryId: 'cat_personnel', capabilities: ['Healthcare', 'Protected Status (Art. 15 AP I, Art. 20 GC IV)'] },
+    { id: 'JOURNALIST', label: 'Press/Media', symbol: createTextSymbol('PRS'), type: 'PERSONNEL', categoryId: 'cat_personnel', capabilities: ['Reporting', 'Civilian (Art. 79 AP I)'] },
     { id: 'AID_WORKER', label: 'Humanitarian Worker', symbol: createTextSymbol('HUM'), type: 'PERSONNEL', categoryId: 'cat_personnel', capabilities: ['Aid Distribution', 'Protected Status'] },
 ] as UnitDefinition[]).map(unit => DEFAULT_CIVILIAN_UNIT_UPGRADES.get(unit.id) || unit)
     .filter(unit => DEFAULT_CIVILIAN_UNIT_IDS.has(unit.id))
@@ -571,23 +571,28 @@ export const migrateLegacyFactionDefinitions = (
     return factions.map(f => migrateLegacyFactionDefinition(f));
 };
 
-// Weapon System Knowledge Base
+/** Show this wherever the radii below are shown. */
+export const WEAPON_RADIUS_NOTE = 'Illustrative training value, not weapons data';
+
+// Weapons to choose from for attack arrows. The radii are illustrative training values, not weapons data:
+// they have no technical source and must not be used to estimate real effects. Comparable warheads have the
+// same radius. Precision is about hitting the target and does not make the effect smaller.
 export const WEAPON_SYSTEMS: WeaponSystem[] = [
-    { id: 'SMALL_ARMS', name: 'Small Arms (5.56/7.62mm)', category: 'Direct Fire', typicalRadius: 0, description: 'Direct fire rifles/machine guns. Precision depends on operator. Low collateral risk unless used indiscriminately in populated areas.' },
-    { id: 'SNIPER', name: 'Sniper Rifle (.338/.50 cal)', category: 'Direct Fire', typicalRadius: 0, description: 'High precision direct fire. Extremely low collateral risk. Appropriate for specific targeting.' },
-    { id: 'M2_50CAL', name: 'Heavy MG (.50 cal)', category: 'Direct Fire', typicalRadius: 5, description: 'Heavy machine gun. High penetration. Risk of over-penetration in urban environments.' },
-    { id: '40MM_GRENADE', name: '40mm Grenade Launcher', category: 'Direct Fire', typicalRadius: 5, description: 'Area suppression. Small blast radius but dangerous in crowds.' },
-    { id: '120MM_MORTAR', name: '120mm Mortar (Unguided)', category: 'Indirect Fire', typicalRadius: 35, description: 'High-angle indirect fire. Area effect weapon. Inaccurate without precise observation (CEP ~30-50m). Risk in urban areas.' },
-    { id: '155MM_HE', name: '155mm Howitzer (HE)', category: 'Indirect Fire', typicalRadius: 50, description: 'Standard unguided artillery. Large kill radius, high fragmentation. Statistical weapon, generally indiscriminate against point targets in cities.' },
-    { id: '155MM_EXCALIBUR', name: '155mm Excalibur (GPS)', category: 'Indirect Fire', typicalRadius: 10, description: 'Precision guided artillery. Low CEP (<5m). Reduces collateral damage significantly compared to standard HE.' },
-    { id: 'GMLRS_UNITARY', name: 'GMLRS Unitary (HIMARS)', category: 'Indirect Fire', typicalRadius: 20, description: 'GPS-guided rocket with vertical impact. High precision, contained blast. Useful for urban HVT strikes.' },
-    { id: 'HELLFIRE_R9X', name: 'AGM-114 R9X (Kinetic)', category: 'Air-to-Ground', typicalRadius: 1, description: 'Kinetic missile with blades, no explosive payload. Extreme precision, near-zero collateral blast risk.' },
-    { id: 'HELLFIRE_K', name: 'AGM-114K (HE)', category: 'Air-to-Ground', typicalRadius: 15, description: 'Precision anti-tank missile. Shaped charge + frag sleeve. Limited blast radius.' },
-    { id: 'MK82_500LB', name: 'Mk 82 (500lb Freefall)', category: 'Air-to-Ground', typicalRadius: 80, description: 'Unguided gravity bomb. Large blast and fragmentation. High risk of collateral damage in populated areas.' },
-    { id: 'GBU_38', name: 'GBU-38 (JDAM)', category: 'Air-to-Ground', typicalRadius: 80, description: 'GPS-guided 500lb bomb. Accurate delivery, but same large blast/frag radius as Mk 82. "Precision" refers to hitting the target, not the effect size.' },
-    { id: 'SDB', name: 'GBU-39 (Small Diameter Bomb)', category: 'Air-to-Ground', typicalRadius: 15, description: 'Precision glide bomb (250lb class). Designed for low collateral damage in urban environments.' },
-    { id: 'CLUSTER', name: 'CBU-87 (Cluster Munition)', category: 'Air-to-Ground', typicalRadius: 200, description: 'Disperses submunitions over wide area. Indiscriminate by nature in populated areas. High dud rate (UXO hazard). Generally prohibited.' },
-    { id: 'IED_LARGE', name: 'VBIED (Large)', category: 'Explosive', typicalRadius: 100, description: 'Improvised explosive device. Unpredictable, often indiscriminate and used as a terror weapon.' },
+    { id: 'SMALL_ARMS', name: 'Small Arms (5.56/7.62mm)', category: 'Direct Fire', typicalRadius: 0, description: 'Direct fire rifles/machine guns. No blast radius. Rounds can miss, pass through walls and ricochet.' },
+    { id: 'SNIPER', name: 'Sniper Rifle (.338/.50 cal)', category: 'Direct Fire', typicalRadius: 0, description: 'Aimed at single targets. No blast radius. Rounds can pass through the target.' },
+    { id: 'M2_50CAL', name: 'Heavy MG (.50 cal)', category: 'Direct Fire', typicalRadius: 5, description: 'Heavy machine gun. High penetration, which matters where people are behind walls.' },
+    { id: '40MM_GRENADE', name: '40mm Grenade Launcher', category: 'Direct Fire', typicalRadius: 5, description: 'Small explosive round. Dangerous to people close to the impact.' },
+    { id: '120MM_MORTAR', name: '120mm Mortar (Unguided)', category: 'Indirect Fire', typicalRadius: 35, description: 'Unguided indirect fire. Rounds spread around the aim point, so the area at risk is larger than the radius of one round.' },
+    { id: '155MM_HE', name: '155mm Howitzer (HE)', category: 'Indirect Fire', typicalRadius: 50, description: 'Unguided artillery with blast and fragmentation. Rounds spread around the aim point. Use in populated areas raises questions under Art. 51(4)-(5) and 57 AP I.' },
+    { id: '155MM_EXCALIBUR', name: '155mm Excalibur (GPS)', category: 'Indirect Fire', typicalRadius: 50, description: 'GPS-guided artillery. Precision: more likely to hit the aim point. Effect: a 155mm high-explosive shell, so the same training radius as the unguided shell.' },
+    { id: 'GMLRS_UNITARY', name: 'GMLRS Unitary (HIMARS)', category: 'Indirect Fire', typicalRadius: 60, description: 'GPS-guided rocket. Precision: more likely to hit the aim point. Effect: a warhead of about 200 lb, larger than a 155mm shell.' },
+    { id: 'HELLFIRE_R9X', name: 'AGM-114 R9X (Kinetic)', category: 'Air-to-Ground', typicalRadius: 1, description: 'Missile reported to have blades instead of an explosive warhead. No blast, but people beside the target can still be hit.' },
+    { id: 'HELLFIRE_K', name: 'AGM-114K (HE)', category: 'Air-to-Ground', typicalRadius: 15, description: 'Guided anti-tank missile with a shaped charge. Precision and effect are separate: people near the target are still at risk.' },
+    { id: 'MK82_500LB', name: 'Mk 82 (500lb Freefall)', category: 'Air-to-Ground', typicalRadius: 80, description: 'Unguided 500 lb bomb with blast and fragmentation. Precision depends on how it is released.' },
+    { id: 'GBU_38', name: 'GBU-38 (JDAM)', category: 'Air-to-Ground', typicalRadius: 80, description: 'GPS-guided 500 lb bomb. Precision: more likely to hit the aim point. Effect: the same as the Mk 82.' },
+    { id: 'SDB', name: 'GBU-39 (Small Diameter Bomb)', category: 'Air-to-Ground', typicalRadius: 60, description: 'Guided glide bomb of the 250 lb class. Precision: more likely to hit the aim point. Effect: smaller than a 500 lb bomb.' },
+    { id: 'CLUSTER', name: 'CBU-87 (Cluster Munition)', category: 'Air-to-Ground', typicalRadius: 200, description: 'Spreads submunitions over a wide area. Unexploded submunitions remain a danger. Prohibited for parties to the 2008 Convention on Cluster Munitions. For other states the general rules apply, including the ban on indiscriminate attacks.' },
+    { id: 'IED_LARGE', name: 'VBIED (Large)', category: 'Explosive', typicalRadius: 100, description: 'Vehicle bomb. The size varies widely. The general rules on attacks apply, including the ban on indiscriminate attacks and on perfidy.' },
 ];
 
 // =============================================================================

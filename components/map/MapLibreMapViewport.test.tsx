@@ -51,7 +51,7 @@ const maplibreMock = vi.hoisted(() => {
         doubleClickZoom = { enable: vi.fn(), disable: vi.fn() };
         touchZoomRotate = { enable: vi.fn(), disable: vi.fn() };
 
-        constructor(options: { style: string | MockStyle }) {
+        constructor(public options: { style: string | MockStyle; center?: [number, number] }) {
             this.applyStyle(options.style);
             MockMap.instances.push(this);
         }
@@ -785,5 +785,25 @@ describe('MapLibreMapViewport', () => {
         expect(touchEnd.preventDefault).toHaveBeenCalled();
         expect(map.touchZoomRotate.disable).toHaveBeenCalled();
         expect(map.touchZoomRotate.enable).toHaveBeenCalled();
+    });
+
+    it('starts with a view that arrived while the map was loading', async () => {
+        const forcedView = { center: { lat: 59, lng: 18 }, zoom: 12, bearing: 0, pitch: 0 };
+        const { rerender } = render(<MapLibreMapViewport {...createProps()} />);
+        rerender(<MapLibreMapViewport {...createProps({ forcedView })} />);
+
+        await waitFor(() => expect(maplibreMock.MockMap.instances).toHaveLength(1));
+        const map = maplibreMock.MockMap.instances[0];
+        expect(map.options.center).toEqual([18, 59]);
+    });
+
+    it('reports a position past the date line with a longitude that exists', async () => {
+        const onWorldPointerDown = vi.fn();
+        render(<MapLibreMapViewport {...createProps({ onWorldPointerDown })} />);
+        await waitFor(() => expect(maplibreMock.MockMap.instances).toHaveLength(1));
+
+        maplibreMock.MockMap.instances[0].trigger('touchstart', createMapTouchEvent(10, 190, 100, 200));
+
+        expect(onWorldPointerDown.mock.calls[0][0]).toEqual({ lat: 10, lng: -170 });
     });
 });

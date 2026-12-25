@@ -22,6 +22,7 @@ import {
     MAPLIBRE_TERRAIN_SOURCE_ID,
 } from '../../services/map/mapLibreAdapter';
 import { INITIAL_MAP_VIEW } from '../../config/map.config';
+import { normalizeLongitude } from '../../utils/spatial';
 import type { SharedMapViewportProps, WorldPointerDetail } from './mapViewportTypes';
 import type { CameraState, MapTheme, Position, TerrainDemProvider } from '../../types';
 import { applyMaritimeZonesLayerState, type MaritimeZoneKey } from './maritimeZones';
@@ -132,6 +133,9 @@ const MAPLIBRE_HILLSHADE_LAYER: LayerSpecification = {
         'hillshade-accent-color': '#6b8f71',
     },
 };
+
+/** MapLibre counts on past 180 degrees when the map is moved over the edge of the world. */
+const toPosition = ({ lat, lng }: { lat: number; lng: number }): Position => ({ lat, lng: normalizeLongitude(lng) });
 
 const normalizeBearing = (bearing: number): number => ((bearing % 360) + 360) % 360;
 const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
@@ -1061,7 +1065,7 @@ const MapLibreMapViewport: React.FC<SharedMapViewportProps> = ({
 
             const handleMove = (event: MapMouseEvent) => {
                 emitWorldPointerMove(
-                    { lat: event.lngLat.lat, lng: event.lngLat.lng },
+                    toPosition(event.lngLat),
                     buildWorldPointerDetail(event),
                 );
             };
@@ -1069,7 +1073,7 @@ const MapLibreMapViewport: React.FC<SharedMapViewportProps> = ({
             const handleMouseDown = (event: MapMouseEvent) => {
                 suppressClickRef.current = false;
                 const shouldCapture = callbacksRef.current.onWorldPointerDown?.(
-                    { lat: event.lngLat.lat, lng: event.lngLat.lng },
+                    toPosition(event.lngLat),
                     buildWorldPointerDetail(event),
                 ) === true;
 
@@ -1082,7 +1086,7 @@ const MapLibreMapViewport: React.FC<SharedMapViewportProps> = ({
 
             const handleMouseUp = (event: MapMouseEvent) => {
                 callbacksRef.current.onWorldPointerUp?.(
-                    { lat: event.lngLat.lat, lng: event.lngLat.lng },
+                    toPosition(event.lngLat),
                     buildWorldPointerDetail(event),
                 );
                 if (interactionCaptureRef.current) {
@@ -1098,7 +1102,7 @@ const MapLibreMapViewport: React.FC<SharedMapViewportProps> = ({
 
                 suppressClickRef.current = false;
                 const shouldCapture = callbacksRef.current.onWorldPointerDown?.(
-                    { lat: event.lngLat.lat, lng: event.lngLat.lng },
+                    toPosition(event.lngLat),
                     buildWorldPointerDetail(event),
                 ) === true;
 
@@ -1120,14 +1124,14 @@ const MapLibreMapViewport: React.FC<SharedMapViewportProps> = ({
                 }
 
                 emitWorldPointerMove(
-                    { lat: event.lngLat.lat, lng: event.lngLat.lng },
+                    toPosition(event.lngLat),
                     buildWorldPointerDetail(event),
                 );
             };
 
             const handleTouchEnd = (event: MapTouchEvent) => {
                 callbacksRef.current.onWorldPointerUp?.(
-                    { lat: event.lngLat.lat, lng: event.lngLat.lng },
+                    toPosition(event.lngLat),
                     buildWorldPointerDetail(event),
                 );
                 if (interactionCaptureRef.current) {
@@ -1154,7 +1158,7 @@ const MapLibreMapViewport: React.FC<SharedMapViewportProps> = ({
                 }
 
                 callbacksRef.current.onWorldClick?.(
-                    { lat: event.lngLat.lat, lng: event.lngLat.lng },
+                    toPosition(event.lngLat),
                     buildWorldPointerDetail(event),
                 );
             };
@@ -1162,7 +1166,7 @@ const MapLibreMapViewport: React.FC<SharedMapViewportProps> = ({
             const handleContextMenu = (event: MapMouseEvent) => {
                 event.preventDefault();
                 callbacksRef.current.onWorldContextMenu?.(
-                    { lat: event.lngLat.lat, lng: event.lngLat.lng },
+                    toPosition(event.lngLat),
                     buildWorldPointerDetail(event),
                 );
             };
@@ -1452,12 +1456,13 @@ const MapLibreMapViewport: React.FC<SharedMapViewportProps> = ({
     }, [forcedView]);
 
     useEffect(() => {
-        if (!forcedView || !adapterRef.current) {
+        if (!forcedView) {
             return;
         }
 
+        // The map may still be loading. It then starts with this view.
         cameraRef.current = forcedView;
-        adapterRef.current.setCamera(forcedView, { animate: false });
+        adapterRef.current?.setCamera(forcedView, { animate: false });
     }, [forcedView]);
 
     return (

@@ -6,7 +6,6 @@ import { Loader2 } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { AuthProvider, SandboxProviders, useAuth } from '@/contexts';
 import { sanitizePostAuthRedirectPath } from '@/utils/authFlow';
-import { MobileWarningBanner } from '@/components/MobileWarningBanner';
 import ClientOnly from '@/components/common/ClientOnly';
 
 const SANDBOX_STATUS_MESSAGE = 'Checking sandbox access...';
@@ -68,7 +67,6 @@ function SandboxContent() {
 
   return (
     <SandboxProviders>
-      <MobileWarningBanner />
       <ClientOnly fallback={<SandboxStatus message={SANDBOX_STATUS_MESSAGE} />}>
         <App />
       </ClientOnly>
