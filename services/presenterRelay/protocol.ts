@@ -1,6 +1,7 @@
 /**
  * What the browser and the server agree on in a live presentation. The server sends one JSON
- * message per line over a request that stays open, and the browser posts its messages.
+ * message per line over a request that stays open, and the browser posts its messages. On
+ * Cloudflare both go over one WebSocket instead.
  */
 
 export type PresenterRole = 'host' | 'viewer';
@@ -35,10 +36,13 @@ export type ServerMessage =
     | { t: 'here'; connection: string; presence: Presence }
     | { t: 'gone'; connection: string }
     | { t: 'event'; event: string; payload: unknown; fromHost: boolean }
-    | { t: 'end'; reason: EndReason };
+    | { t: 'end'; reason: EndReason }
+    /** Only over a WebSocket: what became of the messages that were sent with this id, as an HTTP status. */
+    | { t: 'done'; id: number; status: number };
 
 export type ClientMessage =
-    | { event: string; payload: unknown; onlyToHost?: boolean }
+    /** A viewer can send something to the host alone, and the host to one person (`onlyTo`). */
+    | { event: string; payload: unknown; onlyToHost?: boolean; onlyTo?: string }
     | { presence: Record<string, unknown> };
 
 /** The server says something at least this often, so that a lost connection is noticed. */
@@ -47,6 +51,12 @@ export const SERVER_PING_MS = 15_000;
 export const CLIENT_PING_MS = 30_000;
 
 export const MAX_MESSAGES_PER_POST = 100;
+export const MAX_POST_BYTES: Record<PresenterRole, number> = { host: 8 * 1024 * 1024, viewer: 512 * 1024 };
+
+/** A WebSocket is closed with this plus the HTTP status when the server does not let someone in. */
+export const SOCKET_REFUSED = 4000;
+/** The browser says over a WebSocket how much it has got, each time it has got this much more. */
+export const SOCKET_REPORT_BYTES = 32 * 1024;
 
 /** Nothing that comes from a viewer was made by the presenter. */
 export function withoutPresenterMark(payload: unknown): unknown {

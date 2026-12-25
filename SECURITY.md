@@ -16,6 +16,7 @@ Only the latest version receives fixes.
 ## What a presentation protects
 
 - Viewers get in with the link, and with the password if there is one. A new password puts everybody out until they give it.
-- Only the presenter can change what viewers see. The browser of the presenter holds a key for that, which is never shown or part of the link. Votes, and messages to the presenter alone, reach only the presenter. The right answers of a quiz are sent when it is closed.
+- Only the presenter can change the scenario that viewers see. The browser of the presenter holds a key for that, which is never shown or part of the link. Votes, and messages to the presenter alone, reach only the presenter, and the answer goes only to the one who asked. The right answers of a quiz are sent when it is closed.
 - A presentation is kept in the memory of the server only, and is gone when it ends.
+- Anyone who got in can take part in the chat and mark the map. With a changed program they could also remove what other viewers wrote, or use up the places. A new password shuts them out.
 - Viewers have no accounts, so their names and teams are what they say they are. What is meant for one team is hidden in the app, but it is sent to everyone who got in. Don't use it for secrets.

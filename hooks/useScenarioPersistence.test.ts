@@ -84,6 +84,51 @@ describe('useScenarioPersistence', () => {
         expect(result.current.saveStatus).toBe('error');
     });
 
+    it('does not replace what another tab has saved since, unless asked to', () => {
+        const { result, rerender, options } = render();
+        act(() => { vi.advanceTimersByTime(3000); });
+
+        // The other tab goes on.
+        const other = render({ ...createOptions(), slides: slidesWith(unit('a'), unit('b')) });
+        act(() => { vi.advanceTimersByTime(3000); });
+        const newer = stored[KEY];
+        expect(JSON.parse(newer).slides[0].state.units).toHaveLength(2);
+
+        // Nothing is lost when only the look of this one has changed.
+        rerender({ ...options, leftOpen: false });
+        act(() => { vi.advanceTimersByTime(3000); });
+        expect(stored[KEY]).toBe(newer);
+        expect(options.addToast).not.toHaveBeenCalled();
+
+        rerender({ ...options, slides: slidesWith(unit('c')) });
+        act(() => { vi.advanceTimersByTime(3000); });
+        expect(stored[KEY]).toBe(newer);
+        expect(result.current.saveStatus).toBe('error');
+        expect(options.addToast).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ message: expect.stringContaining('Another tab') }));
+        expect(leavePage()).toBe(true);
+
+        act(() => { expect(result.current.saveOnThisDevice()).toBe(true); });
+        expect(JSON.parse(stored[KEY]).slides[0].state.units).toMatchObject([{ id: 'c' }]);
+        other.unmount();
+    });
+
+    it('saves on when another tab only has the same scenario, or an empty one', () => {
+        const { rerender, options } = render();
+        act(() => { vi.advanceTimersByTime(3000); });
+        stored[KEY] = JSON.stringify({ ...JSON.parse(stored[KEY]), viewSettings: { leftPanelOpen: false } });
+        rerender({ ...options, slides: slidesWith(unit('c')) });
+        act(() => { vi.advanceTimersByTime(3000); });
+        expect(JSON.parse(stored[KEY]).slides[0].state.units).toMatchObject([{ id: 'c' }]);
+
+        const empty = JSON.parse(stored[KEY]);
+        delete empty.slides[0].state.units;
+        stored[KEY] = JSON.stringify(empty);
+        rerender({ ...options, slides: slidesWith(unit('d')) });
+        act(() => { vi.advanceTimersByTime(3000); });
+        expect(JSON.parse(stored[KEY]).slides[0].state.units).toMatchObject([{ id: 'd' }]);
+        expect(options.addToast).not.toHaveBeenCalled();
+    });
+
     it('knows whether the work also exists as a file', () => {
         const { result, rerender, options } = render();
         expect(result.current.hasUnsavedWork()).toBe(true);

@@ -155,7 +155,7 @@ interface UsePresenterChannelOptions {
     // Viewer edit callbacks (when permissions allow collaborative editing)
     onViewerEdit?: (edit: ViewerEdit) => void;
     onViewerEditBatch?: (edits: ViewerEdit[]) => void;
-    // Optional caller-provided stable viewer ID override (used for guest identity consistency)
+    // The id of this viewer, when the caller keeps one that lasts longer than the page
     viewerId?: string;
     enabled?: boolean;
 }
@@ -211,12 +211,16 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
     const connectAsHostRef = useRef<(presentation: OpenedPresentation) => void>(() => {});
     /** Proves to the server that this browser is the presenter's. */
     const hostKeyRef = useRef<string | null>(null);
+    /** Another tab can have a presentation of its own, so what is saved in the browser may be about that one. */
+    const hostPasswordRef = useRef<string | null>(null);
     const viewerTeamRef = useRef<{ teamId?: string; teamColor?: string }>({});
     // Counts joins and leaves, so that a slow answer to an earlier one is ignored.
     const joinGenerationRef = useRef(0);
     const pollClockRef = useRef(createPollClock());
     // What the presenter wrote. Viewers can take back their own things, but not these.
     const presenterItemIdsRef = useRef<Set<string>>(new Set());
+    // Who made the marks and questions that are for the presenter alone. The answers go to them only.
+    const privateAskersRef = useRef<Map<string, string>>(new Map());
     const optionsRef = useRef(options);
     const isMountedRef = useRef(true);
     const presenterSettingsRef = useRef(presenterSettings);
@@ -459,6 +463,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
     const handleIncomingAnnotationAdd = useCallback((payload: unknown): void => {
         const annotation = normalizeViewerAnnotation(payload);
         if (!annotation) return;
+        if (annotation.visible === 'presenter') privateAskersRef.current.set(annotation.id, annotation.viewerId);
         if (annotation.isPresenter) presenterItemIdsRef.current.add(annotation.id);
         optionsRef.current?.onAnnotationAdd?.(annotation);
     }, []);
@@ -498,7 +503,8 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
 
     const handleIncomingViewerEditBatch = useCallback((payload: unknown): void => {
         if (!Array.isArray(payload)) return;
-        dispatchViewerEdits(payload.slice(0, PRESENTER_EVENT_LIMITS.maxViewerEditBatchSize) as ViewerEdit[]);
+        const edits = payload.slice(0, PRESENTER_EVENT_LIMITS.maxViewerEditBatchSize);
+        dispatchViewerEdits(edits.filter((edit) => edit && typeof edit === 'object') as ViewerEdit[]);
     }, [dispatchViewerEdits]);
 
     const handleIncomingPollVote = useCallback((payload: unknown): void => {
@@ -609,6 +615,10 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         if (rejoinTimerRef.current) {
             clearTimeout(rejoinTimerRef.current);
             rejoinTimerRef.current = null;
+        }
+        if (lostTimerRef.current) {
+            clearTimeout(lostTimerRef.current);
+            lostTimerRef.current = null;
         }
         channel?.close();
     }, []);
@@ -831,6 +841,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
         const connection = new PresenterConnection({ code, role: 'host', token: hostKey });
         channelRef.current = connection;
         hostKeyRef.current = hostKey;
+        hostPasswordRef.current = password;
         listen(connection);
 
         setChannelCode(code);
@@ -843,7 +854,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
 
         const reopen = async (): Promise<void> => {
             try {
-                const opened = await openPresentation({ hostKey, password: loadChannelFromLocal()?.password ?? null });
+                const opened = await openPresentation({ hostKey, password: hostPasswordRef.current });
                 if (isMountedRef.current && channelRef.current === connection) connectAsHostRef.current(opened);
             } catch (err) {
                 if (!isMountedRef.current || channelRef.current !== connection) return;
@@ -931,6 +942,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             console.error('Error setting password:', (err as Error).message);
             return false;
         }
+        hostPasswordRef.current = nextPassword;
         setPasswordRequired(nextPassword !== null);
         setChannelPasswordState(nextPassword);
         saveChannelToLocal({ channelCode, hostKey, password: nextPassword });
@@ -1225,6 +1237,7 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             if (!safeAnnotation) return false;
 
             if (safeAnnotation.isPresenter) presenterItemIdsRef.current.add(safeAnnotation.id);
+            if (safeAnnotation.visible === 'presenter') privateAskersRef.current.set(safeAnnotation.id, safeAnnotation.viewerId);
             // Optimistic update
             optionsRef.current?.onAnnotationAdd?.(safeAnnotation);
 
@@ -1279,7 +1292,13 @@ export function usePresenterChannel(options?: UsePresenterChannelOptions) {
             optionsRef.current?.onAnswerAdd?.(safeAnnotationId, safeAnswer);
 
             try {
-                const result = await channelRef.current.send('annotation_answer_add', { annotationId: safeAnnotationId, answer: safeAnswer });
+                const asker = privateAskersRef.current.get(safeAnnotationId);
+                const result = await channelRef.current.send(
+                    'annotation_answer_add',
+                    { annotationId: safeAnnotationId, answer: safeAnswer },
+                    // Only the host can choose whom to send to. The one who asked answers the host.
+                    channelRef.current.role === 'host' ? { onlyTo: asker } : { onlyToHost: asker !== undefined },
+                );
                 if (result !== 'ok') {
                     // Rollback on failure
                     optionsRef.current?.onAnswerRemove?.(safeAnnotationId, safeAnswer.id);

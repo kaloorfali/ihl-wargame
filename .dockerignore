@@ -11,6 +11,8 @@
 *.local
 node_modules
 .next
+.cloudflare
+.vinext
 out
 dist
 coverage

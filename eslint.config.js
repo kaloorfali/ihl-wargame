@@ -6,6 +6,8 @@ export default [
   {
     ignores: [
       '.next/**',
+      '.cloudflare/**',
+      '.vinext/**',
       'coverage/**',
       'dist/**',
       '**/dist/**',

@@ -65,7 +65,7 @@ export function createSearchResult(
         return {
             id: arrowId,
             riskLevel: 'INFO',
-            warning: 'No protected site was found on the map near the target. The map may be incomplete, and this does not say that the attack is lawful.',
+            warning: `No protected site was found on the map within ${Math.round(dangerZone)} m of the target. The map may be incomplete, and this does not say that the attack is lawful.`,
             citation: 'No match',
             location: target
         };
@@ -93,7 +93,7 @@ export function createSearchResult(
         return {
             id: arrowId,
             riskLevel: 'INFO',
-            warning: 'No protected site at high or medium risk was found on the map. The map may be incomplete, and this does not say that the attack is lawful.',
+            warning: `No protected site at high or medium risk was found on the map within ${Math.round(dangerZone)} m of the target. The map may be incomplete, and this does not say that the attack is lawful.`,
             citation: 'No match',
             location: target
         };

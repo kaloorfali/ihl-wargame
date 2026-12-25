@@ -36,6 +36,7 @@ const SCAN_DIRS = [
     '.github',
     'app',
     'apps',
+    'cloudflare',
     'components',
     'config',
     'contexts',

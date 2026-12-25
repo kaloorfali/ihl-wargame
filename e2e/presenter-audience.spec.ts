@@ -227,6 +227,11 @@ test.describe('getting in and staying in', () => {
             if (route.request().method() === 'GET') await new Promise((resolve) => setTimeout(resolve, 5_000));
             await route.continue();
         });
+        // The Cloudflare edition connects with a WebSocket instead.
+        await page.routeWebSocket('**/api/presentations/*', async (socket) => {
+            await new Promise((resolve) => setTimeout(resolve, 5_000));
+            socket.connectToServer();
+        });
         const host = await startPresentation(page);
         await expect(host.dialog.getByText('Starting...')).toBeVisible();
         await expect(host.dialog.getByRole('button', { name: 'End Presentation' })).toBeVisible({ timeout: 20_000 });

@@ -75,6 +75,29 @@ describe('PresenterConnection', () => {
         expect(await viewer.connection.send('state_sync', {})).toBe('error');
     });
 
+    it('stays connected when a message cannot be used', async () => {
+        const { host, viewer } = await start();
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        host.connection.on('viewer_edit_batch', (payload) => { (payload as { id: string }[])[0].id.trim(); });
+        await viewer.connection.send('viewer_edit_batch', [null]);
+        await viewer.connection.send('poll_vote', 1);
+        await vi.waitFor(() => expect(host.heard).toEqual([['poll_vote', 1, false]]));
+        expect(warn).toHaveBeenCalledOnce();
+        expect(host.statuses).toEqual(['SUBSCRIBED']);
+    });
+
+    it('refuses a presence that holds anything but a short name and team', async () => {
+        const { code, viewer } = await start();
+        const post = (presence: unknown) => fetch(`/api/presentations/${code}`, {
+            method: 'POST',
+            headers: { 'X-Connection': (viewer.connection as unknown as { connection: string }).connection },
+            body: JSON.stringify({ messages: [{ presence }] }),
+        });
+        expect((await post({ odUserId: 'a', displayName: 'x'.repeat(500) })).status).toBe(400);
+        expect((await post({ odUserId: 'a', displayName: 'Anna', extra: 'x'.repeat(9000) })).status).toBe(200);
+        await vi.waitFor(() => expect(viewer.connection.presences()).toEqual([{ odUserId: 'a', displayName: 'Anna', isHost: false }]));
+    });
+
     it('tells the others when someone leaves', async () => {
         const { host, viewer } = await start();
         const onLeave = vi.fn();

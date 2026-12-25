@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Building2, ChevronLeft, ChevronRight, Cloud, Globe, GraduationCap, GripHorizontal, Info, Minus, Mountain, Plus, Waves, X } from 'lucide-react';
+import { BookOpen, Building2, ChevronLeft, ChevronRight, Cloud, Globe, GraduationCap, GripHorizontal, Info, Minimize2, Minus, Mountain, Plus, SlidersHorizontal, Waves, X } from 'lucide-react';
 import { useDraggable } from '../../hooks/useDraggable';
 import type {
     BoundingBox,
@@ -16,6 +16,7 @@ import { metersToLongitudeDegrees } from '../../utils/spatial';
 import { getRoundedScaleDisplay } from '../../utils/mapOverlayGeometry';
 import { getSemanticColor } from '../../utils/accessibleColors';
 import { getThemeColors } from '../../utils/themeColors';
+import { safeLocalStorage } from '../../utils/browserGuards';
 import { MARITIME_ZONE_DEFINITIONS, type MaritimeZoneKey } from './maritimeZones';
 
 const LAYOUT = {
@@ -28,6 +29,7 @@ const CAMERA_CONTROL_ROTATION_DEGREES_PER_PIXEL = 0.45;
 const CAMERA_CONTROL_PITCH_DEGREES_PER_PIXEL = 0.5;
 const CAMERA_CONTROL_DRAG_THRESHOLD_PIXELS = 4;
 const MAX_3D_PITCH = 85;
+const MINIMIZED_KEY = 'ihl-map-controls-minimized';
 
 const formatCoordinate = (lat: number, lng: number): string => (
     `${lat.toFixed(5)}, ${lng.toFixed(5)}`
@@ -143,6 +145,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
 }) => {
     const [legendOpen, setLegendOpen] = useState(false);
     const [maritimePanelOpen, setMaritimePanelOpen] = useState(false);
+    const [isMinimized, setIsMinimized] = useState(() => safeLocalStorage.getItem(MINIMIZED_KEY) === '1');
     const [scaleLabel, setScaleLabel] = useState('100 m');
     const [scaleWidth, setScaleWidth] = useState(100);
     const [coordinateText, setCoordinateText] = useState<string | null>(null);
@@ -592,6 +595,13 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
             </button>
         ) : null,
     ].filter((button): button is React.ReactElement => Boolean(button));
+    const toggleMinimized = () => {
+        setIsMinimized(!isMinimized);
+        safeLocalStorage.setItem(MINIMIZED_KEY, isMinimized ? '0' : '1');
+    };
+    const canMinimize = showCameraNavigationControls || (shouldShowLayerControls && layerControlButtons.length > 0);
+    const minimizeLabel = isMinimized ? 'Show map controls' : 'Minimize map controls';
+    const MinimizeIcon = isMinimized ? SlidersHorizontal : Minimize2;
     const primaryLayerControls = layerControlButtons.slice(0, 3);
     const secondaryLayerControls = layerControlButtons.slice(3);
     const hasFloatingMapControls = (
@@ -615,19 +625,22 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                         className="flex items-start gap-1"
                         aria-label="Map controls"
                     >
-                        {shouldShowLayerControls && primaryLayerControls.length > 0 && (
+                        {!isMinimized && shouldShowLayerControls && primaryLayerControls.length > 0 && (
                             <div className="flex flex-col items-center gap-1" aria-label="Map primary layer controls">
                                 {primaryLayerControls}
                             </div>
                         )}
                         <div className="flex flex-col items-end gap-1">
                             <div className="flex items-start gap-1">
-                                {shouldShowLayerControls && secondaryLayerControls.length > 0 && (
+                                {!isMinimized && shouldShowLayerControls && secondaryLayerControls.length > 0 && (
                                     <div className="flex flex-col items-center gap-1" aria-label="Map secondary layer controls">
                                         {secondaryLayerControls}
                                     </div>
                                 )}
-                        {showCameraNavigationControls && (
+                        {canMinimize && (
+                        <div className="flex flex-col items-end justify-between gap-1 self-stretch">
+                        {!isMinimized && showCameraNavigationControls && (
+                        <div className="flex items-start gap-1">
                             <div className="flex flex-col" aria-label="Map zoom controls">
                                 <button
                                     type="button"
@@ -646,8 +659,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                                     <Minus className="w-3.5 h-3.5" />
                                 </button>
                             </div>
-                        )}
-                        {showCameraNavigationControls && supportsBearingControl && currentCamera && (
+                        {supportsBearingControl && currentCamera && (
                             <button
                                     type="button"
                                     aria-label={supportsPitchControl
@@ -656,7 +668,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                                     title={supportsPitchControl
                                         ? 'Reset north. Drag to rotate and tilt.'
                                         : 'Reset north. Drag to rotate.'}
-                                    className={`${layerToggleInactive} group relative flex w-7 pointer-coarse:w-9 touch-none select-none flex-col items-center cursor-grab rounded-md border shadow-lg backdrop-blur-sm transition-colors active:cursor-grabbing ${supportsPitchControl ? 'h-[56px]' : 'h-7'}`}
+                                    className={`${layerToggleInactive} group relative flex w-7 pointer-coarse:w-9 touch-none select-none flex-col items-center cursor-grab rounded-md border shadow-lg backdrop-blur-sm transition-colors active:cursor-grabbing ${supportsPitchControl ? 'h-[56px] pointer-coarse:h-[72px]' : 'h-7'}`}
                                     onClick={handleResetNorth}
                                     onPointerDown={handleCameraControlPointerDown}
                                 >
@@ -712,6 +724,20 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                                         </div>
                                     )}
                             </button>
+                        )}
+                        </div>
+                        )}
+                            <button
+                                type="button"
+                                aria-label={minimizeLabel}
+                                aria-expanded={!isMinimized}
+                                title={minimizeLabel}
+                                className={`${layerToggleInactive} ${isMinimized ? 'w-7 pointer-coarse:w-9' : 'w-full'} flex h-7 pointer-coarse:h-9 items-center justify-center rounded-md border shadow-lg backdrop-blur-sm transition-colors`}
+                                onClick={toggleMinimized}
+                            >
+                                <MinimizeIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                            </button>
+                        </div>
                         )}
                         </div>
                         {onNavigatePhase && (

@@ -47,6 +47,9 @@ function dispatchPointerEvent(target: EventTarget, type: string, props: Partial<
 describe('MapEngineOverlayChrome', () => {
     beforeEach(() => {
         vi.clearAllMocks();
+        const store = new Map<string, string>();
+        vi.mocked(localStorage.getItem).mockImplementation((key) => store.get(key) ?? null);
+        vi.mocked(localStorage.setItem).mockImplementation((key, value) => { store.set(key, value); });
         Object.defineProperty(HTMLElement.prototype, 'setPointerCapture', {
             configurable: true,
             value: vi.fn(),
@@ -98,8 +101,9 @@ describe('MapEngineOverlayChrome', () => {
         expect(mapControls.className).not.toContain('bg-[#1c1c1e]/95');
         expect(mapControls.children[0]).toBe(primaryLayerControls);
         expect(mapControlsTopRow.children[0]).toBe(secondaryLayerControls);
-        expect(mapControlsTopRow.children[1]).toBe(zoomControls);
-        expect(mapControlsTopRow.children[2]).toBe(resetNorth);
+        const cameraControls = mapControlsTopRow.children[1].children[0];
+        expect(cameraControls.children[0]).toBe(zoomControls);
+        expect(cameraControls.children[1]).toBe(resetNorth);
         expect(primaryLayerControls.children).toHaveLength(3);
         expect(secondaryLayerControls.children).toHaveLength(2);
         expect(primaryLayerControls).toContainElement(terrain);
@@ -128,6 +132,22 @@ describe('MapEngineOverlayChrome', () => {
         expect(onSetMapBuildingsEnabled).toHaveBeenCalledWith(true);
         expect(onSetMapGlobeEnabled).toHaveBeenCalledWith(false);
         expect(onSetMapSkyEnabled).toHaveBeenCalledWith(true);
+    });
+
+    it('minimizes to one button, keeps the phases, and remembers the choice', () => {
+        const props = { showLegend: true, onNavigatePhase: vi.fn(), currentPhaseIndex: 0, phaseCount: 2 };
+        renderOverlay(props);
+        fireEvent.click(screen.getByRole('button', { name: 'Minimize map controls' }));
+
+        const names = () => screen.getAllByRole('button').map((button) => button.getAttribute('aria-label'));
+        expect(names()).toEqual(['Show map controls', 'Previous phase', 'Next phase']);
+
+        cleanup();
+        renderOverlay(props);
+        expect(names()).toHaveLength(3);
+        fireEvent.click(screen.getByRole('button', { name: 'Show map controls' }));
+        expect(screen.getByRole('button', { name: 'Zoom in' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Toggle 3D terrain' })).toBeInTheDocument();
     });
 
     it('hides globe and sky layer controls outside the 3D engine', () => {

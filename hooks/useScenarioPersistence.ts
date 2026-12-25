@@ -66,6 +66,16 @@ function hasContent({ slides }: Pick<CurrentScenarioFile, 'slides'>): boolean {
 const getContentSignature = ({ scenarioName, slides, factions, unitDefinitions }: CurrentScenarioFile): string =>
     stableSerialize({ scenarioName, slides, factions, unitDefinitions });
 
+/** The content of a copy, or null when there is nothing in it to lose. */
+const getSignatureOfCopy = (text: string | null): string | null => {
+    try {
+        const data = text ? openScenario(text).data : null;
+        return data && hasContent(data) ? getContentSignature(data) : null;
+    } catch {
+        return null;
+    }
+};
+
 /**
  * Keeps one copy of the scenario on this device, so that a reload loses nothing.
  * Everything else is saved as files.
@@ -127,6 +137,9 @@ export function useScenarioPersistence({
     const restoreAttemptedRef = useRef(false);
     const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const sizeWarnedRef = useRef(false);
+    const otherTabWarnedRef = useRef(false);
+    /** The copy on this device as this tab last read or wrote it. */
+    const knownCopyRef = useRef<string | null>(null);
 
     /** Call after the scenario has been opened from a file or written to one. */
     const markAsInFile = useCallback(() => {
@@ -142,8 +155,21 @@ export function useScenarioPersistence({
         && getContentSignature(scenarioPayloadRef.current) !== signatureInFileRef.current
     ), []);
 
-    /** Returns whether the scenario really is on this device now. */
-    const saveOnThisDevice = useCallback((): boolean => {
+    /** Compares this scenario with the copy on this device, which another tab may have changed. */
+    const compareWithCopy = useCallback((serialized: string): 'may-replace' | 'nothing-new' | 'conflict' => {
+        const copy = safeLocalStorage.getItem(STORAGE_KEY);
+        const known = knownCopyRef.current;
+        if (copy === null || copy === known) return 'may-replace';
+        const [inCopy, inKnown, here] = [copy, known, serialized].map(getSignatureOfCopy);
+        if (inCopy === null || inCopy === inKnown || inCopy === here) return 'may-replace';
+        return here === inKnown ? 'nothing-new' : 'conflict';
+    }, []);
+
+    /**
+     * Returns whether the scenario really is on this device now. When another tab has saved
+     * something else since, that is only replaced if the user has asked for it.
+     */
+    const saveOnThisDevice = useCallback(({ replaceOtherTab = true } = {}): boolean => {
         const save = (): boolean => {
             try {
                 const serialized = JSON.stringify(compactScenarioFile(scenarioPayloadRef.current));
@@ -157,9 +183,24 @@ export function useScenarioPersistence({
                     }
                     return false;
                 }
+                const comparison = replaceOtherTab ? 'may-replace' : compareWithCopy(serialized);
+                if (comparison === 'nothing-new') return true;
+                if (comparison === 'conflict') {
+                    if (!otherTabWarnedRef.current) {
+                        otherTabWarnedRef.current = true;
+                        addToast({
+                            message: 'Another tab has saved a different scenario on this device. To keep this one, export it to a file, or choose Save on This Device to replace the other.',
+                            type: 'warning',
+                        });
+                    }
+                    return false;
+                }
                 safeLocalStorage.setItem(STORAGE_KEY, serialized);
                 // The browser can refuse silently, for example when its storage is full.
-                return safeLocalStorage.getItem(STORAGE_KEY) === serialized;
+                if (safeLocalStorage.getItem(STORAGE_KEY) !== serialized) return false;
+                knownCopyRef.current = serialized;
+                otherTabWarnedRef.current = false;
+                return true;
             } catch (err) {
                 console.warn('Keeping the scenario on this device failed:', err);
                 return false;
@@ -170,13 +211,14 @@ export function useScenarioPersistence({
         setSaveStatus(isSaved ? 'saved' : 'error');
         if (isSaved) setLastSavedAt(new Date());
         return isSaved;
-    }, [addToast]);
+    }, [addToast, compareWithCopy]);
 
     useEffect(() => {
         if (restoreAttemptedRef.current) return;
         restoreAttemptedRef.current = true;
         const markAsDownloaded = () => safeLocalStorage.removeItem(UNREADABLE_STORAGE_KEY);
         const raw = safeLocalStorage.getItem(STORAGE_KEY);
+        knownCopyRef.current = raw;
         if (raw) {
             try {
                 const { data, repair } = openScenario(raw);
@@ -201,7 +243,7 @@ export function useScenarioPersistence({
     useEffect(() => {
         saveTimerRef.current = setTimeout(() => {
             saveTimerRef.current = null;
-            saveOnThisDevice();
+            saveOnThisDevice({ replaceOtherTab: false });
         }, SAVE_DEBOUNCE_MS);
         return () => {
             if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
@@ -211,11 +253,10 @@ export function useScenarioPersistence({
 
     useEffect(() => {
         const saveNow = (): boolean => {
-            // Another tab may have saved something newer than what has long been saved here.
             if (!saveTimerRef.current) return true;
             clearTimeout(saveTimerRef.current);
             saveTimerRef.current = null;
-            return saveOnThisDevice();
+            return saveOnThisDevice({ replaceOtherTab: false });
         };
         const handleBeforeUnload = (event: BeforeUnloadEvent) => {
             const isSaved = saveNow() && saveStatus !== 'error';

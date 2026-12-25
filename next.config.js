@@ -36,7 +36,8 @@ const nextConfig = {
   agentRules: false,
   // Next/Turbopack currently emits traced chunk names like `node:inspector`,
   // which cannot be copied into standalone output on Windows filesystems.
-  output: isWindows ? undefined : 'standalone',
+  // The Cloudflare edition (vite.config.ts) is no standalone server either.
+  output: isWindows || process.env.NEXT_PUBLIC_PRESENTER_SOCKET === '1' ? undefined : 'standalone',
   reactStrictMode: true,
 
   // Optimize browser-side package imports where Next can safely split them.
@@ -99,13 +100,14 @@ const nextConfig = {
       joinSources("img-src 'self' data: blob:", mapTileOriginList),
       // Media: self only
       "media-src 'self'",
-      // Connect: self + map tiles + Google Analytics + Sentry
+      // Connect: self + map tiles + Google Analytics
       joinSources(
         "connect-src 'self'",
+        // Older versions of Safari do not count a WebSocket as 'self'.
+        servedOverHttps && `wss://${siteHost}`,
         mapTileOriginList,
         'https://overpass-api.de https://nominatim.openstreetmap.org',
         'https://*.google-analytics.com https://analytics.google.com',
-        'https://*.sentry.io https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io',
       ),
       // Fonts: self + Google Fonts
       "font-src 'self' https://fonts.gstatic.com",

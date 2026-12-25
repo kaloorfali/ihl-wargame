@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: ['security:check-secrets', lint, typecheck, 'test:run', build, 'mcp:build']
+        task: ['security:check-secrets', lint, typecheck, 'test:run', build, 'cloudflare:check', 'mcp:build']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

@@ -64,7 +64,7 @@ More in the [MCP guide](apps/mcp-server/README.md).
 
 ## Host it for others
 
-To present to people on other computers, the app must run where they can reach it. It is one container without a database. See the [hosting guide](docs/self-hosting.md).
+To present to people on other computers, the app must run where they can reach it. It is one container without a database. See the [hosting guide](docs/self-hosting.md), or [run it on Cloudflare](docs/cloudflare.md).
 
 ## Develop
 

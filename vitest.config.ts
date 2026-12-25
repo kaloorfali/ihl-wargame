@@ -9,7 +9,7 @@ export default defineConfig({
         // Slow computers need more than the default five seconds for the first render.
         testTimeout: 20_000,
         setupFiles: ['./test/setup.ts'],
-        exclude: ['node_modules', '.next', 'e2e/**'],
+        exclude: ['node_modules', '.next', '.cloudflare', '.vinext', 'e2e/**'],
         // Starting a simulated browser takes most of the time, so only component
         // tests get one. A .test.ts file that needs it says so on its first line:
         // @vitest-environment jsdom

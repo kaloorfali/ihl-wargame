@@ -5,7 +5,6 @@
  * Allows the app's own origin plus the origins configured in the environment.
  */
 
-import { NextRequest } from 'next/server';
 import { getConfiguredOrigins } from '../config/site';
 
 const DEV_LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
@@ -25,10 +24,10 @@ function isDevLoopbackOrigin(origin: string): boolean {
 /**
  * True when the request comes from a page served by this same app.
  */
-function isSameOrigin(origin: string, request: NextRequest): boolean {
+function isSameOrigin(origin: string, request: Request): boolean {
     const host = request.headers.get('x-forwarded-host')?.split(',')[0].trim()
         || request.headers.get('host')
-        || request.nextUrl.host;
+        || new URL(request.url).host;
     try {
         return new URL(origin).host === host;
     } catch {
@@ -40,7 +39,7 @@ function isSameOrigin(origin: string, request: NextRequest): boolean {
  * Validate if an origin is allowed. Pass the request so the app's own origin
  * is accepted without configuration.
  */
-export function isOriginAllowed(origin: string | null, request?: NextRequest): boolean {
+export function isOriginAllowed(origin: string | null, request?: Request): boolean {
     if (!origin) return false;
     if (getConfiguredOrigins().includes(origin)) return true;
     if (request && isSameOrigin(origin, request)) return true;
@@ -53,7 +52,7 @@ export function isOriginAllowed(origin: string | null, request?: NextRequest): b
  * Get CORS headers for a response
  * Only sets Access-Control-Allow-Origin if origin is allowed
  */
-export function getCorsHeaders(origin: string | null, request?: NextRequest): Record<string, string> {
+export function getCorsHeaders(origin: string | null, request?: Request): Record<string, string> {
     const headers: Record<string, string> = {
         'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With',
