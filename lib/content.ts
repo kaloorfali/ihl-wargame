@@ -10,15 +10,13 @@
  *
  * Frontmatter is validated with Zod at load time, so malformed content fails
  * the build (and the content validation test) instead of shipping broken
- * metadata. Server-side only — uses Node fs.
+ * metadata. Server-side only: `contentFiles.ts` reads the disk.
  */
 
-import fs from 'fs';
-import path from 'path';
 import matter from 'gray-matter';
 import { z } from 'zod';
+import { getContentFiles } from './contentFiles';
 
-const CONTENT_ROOT = path.join(process.cwd(), 'content');
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const WORDS_PER_MINUTE = 200;
 
@@ -103,8 +101,7 @@ const estimateReadingTimeMinutes = (markdown: string): number => {
 };
 
 const readMarkdownFile = (filePath: string): { data: unknown; content: string } => {
-    const raw = fs.readFileSync(filePath, 'utf8');
-    const parsed = matter(raw);
+    const parsed = matter(getContentFiles()[filePath]);
     return { data: parsed.data, content: parsed.content.trim() };
 };
 
@@ -114,7 +111,7 @@ const parseOrThrow = <S extends z.ZodTypeAny>(schema: S, data: unknown, filePath
         const issues = result.error.issues
             .map(issue => `${issue.path.join('.') || '(root)'}: ${issue.message}`)
             .join('; ');
-        throw new Error(`Invalid frontmatter in ${path.relative(process.cwd(), filePath)}: ${issues}`);
+        throw new Error(`Invalid frontmatter in content/${filePath}: ${issues}`);
     }
     return result.data;
 };
@@ -122,27 +119,23 @@ const parseOrThrow = <S extends z.ZodTypeAny>(schema: S, data: unknown, filePath
 const assertSlug = (slug: string, filePath: string): string =>
     parseOrThrow(slugSchema, slug, filePath);
 
-const listMarkdownFiles = (dir: string): string[] => {
-    if (!fs.existsSync(dir)) return [];
-    return fs.readdirSync(dir, { withFileTypes: true })
-        .filter(entry => entry.isFile() && /\.mdx?$/.test(entry.name))
-        .map(entry => path.join(dir, entry.name));
-};
+const baseName = (filePath: string): string => filePath.split('/').pop() ?? '';
 
-const listDirectories = (dir: string): string[] => {
-    if (!fs.existsSync(dir)) return [];
-    return fs.readdirSync(dir, { withFileTypes: true })
-        .filter(entry => entry.isDirectory())
-        .map(entry => path.join(dir, entry.name));
-};
+/** The files right in a folder, not those in folders below it. */
+const listMarkdownFiles = (dir: string): string[] =>
+    Object.keys(getContentFiles()).filter(file => file === `${dir}/${baseName(file)}`);
 
-const fileSlug = (filePath: string): string => path.basename(filePath).replace(/\.mdx?$/, '');
+const listDirectories = (dir: string): string[] => [...new Set(
+    Object.keys(getContentFiles())
+        .filter(file => file.startsWith(`${dir}/`) && file.slice(dir.length + 1).includes('/'))
+        .map(file => `${dir}/${file.slice(dir.length + 1).split('/')[0]}`)
+)];
+
+const fileSlug = (filePath: string): string => baseName(filePath).replace(/\.mdx?$/, '');
 
 function loadLearnCategories(): LearnCategory[] {
-    const learnRoot = path.join(CONTENT_ROOT, 'learn');
-
-    const categories = listDirectories(learnRoot).map((categoryDir) => {
-        const categorySlug = assertSlug(path.basename(categoryDir), categoryDir);
+    const categories = listDirectories('learn').map((categoryDir) => {
+        const categorySlug = assertSlug(baseName(categoryDir), categoryDir);
         const indexPath = listMarkdownFiles(categoryDir).find(file => fileSlug(file) === 'index');
         if (!indexPath) {
             throw new Error(`Learn category "${categorySlug}" is missing an index.md hub page`);
@@ -196,9 +189,7 @@ function loadLearnCategories(): LearnCategory[] {
 }
 
 function loadBlogPosts(): BlogPost[] {
-    const blogRoot = path.join(CONTENT_ROOT, 'blog');
-
-    return listMarkdownFiles(blogRoot)
+    return listMarkdownFiles('blog')
         .map((file) => ({
             file,
             slug: assertSlug(fileSlug(file), file),

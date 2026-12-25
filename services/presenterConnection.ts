@@ -3,8 +3,11 @@ import {
     CLIENT_PING_MS,
     HOST_ONLY_EVENTS,
     MAX_MESSAGES_PER_POST,
+    MAX_POST_BYTES,
     SERVER_PING_MS,
     SHARED_EVENTS,
+    SOCKET_REFUSED,
+    SOCKET_REPORT_BYTES,
     type ClientMessage,
     type Presence,
     type PresenterRole,
@@ -15,6 +18,9 @@ import {
  * The live connection of a participant in a presentation. It listens over one request that stays
  * open, sends over short ones, and connects again by itself when the network comes back. The
  * server decides who may send what, and says for each message whether the host sent it.
+ *
+ * The Cloudflare edition uses one WebSocket for both directions: a stream there does not tell the
+ * server when a browser has left. Nothing else differs.
  */
 
 export type { PresenterRole };
@@ -52,6 +58,7 @@ const NEWEST_ONLY_EVENTS: ReadonlySet<string> = new Set([
 const SEND_WITHIN_MS = 15_000;
 const SEND_RETRY_MS = 600;
 const SILENCE_MS = SERVER_PING_MS * 2.5;
+const ANSWER_WITHIN_MS = 15_000;
 const RETRY_DELAYS_MS = [300, 1000, 2000, 4000, 8000];
 
 interface Waiting {
@@ -65,6 +72,8 @@ interface PresenterConnectionOptions {
     role: PresenterRole;
     /** The key of the host, or what a viewer got when joining. */
     token: string;
+    /** Decided when the app is built, by where it will run. */
+    overSocket?: boolean;
 }
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -74,6 +83,7 @@ export class PresenterConnection {
     readonly token: string;
 
     private readonly url: string;
+    private readonly overSocket: boolean;
     private readonly session = Array.from(crypto.getRandomValues(new Uint8Array(12)), (byte) => byte.toString(16).padStart(2, '0')).join('');
     private readonly eventHandlers = new Map<string, EventHandler>();
     private presenceHandler: () => void = () => {};
@@ -87,11 +97,16 @@ export class PresenterConnection {
     private isSending = false;
     private pingTimer: ReturnType<typeof setInterval> | null = null;
     private request: AbortController | null = null;
+    private socket: WebSocket | null = null;
+    private lastId = 0;
+    /** Who waits to hear what became of the messages with an id. */
+    private readonly answers = new Map<number, (status: number) => void>();
     private skipDelay: () => void = () => {};
     private closed = false;
 
-    constructor({ code, role, token }: PresenterConnectionOptions) {
+    constructor({ code, role, token, overSocket = process.env.NEXT_PUBLIC_PRESENTER_SOCKET === '1' }: PresenterConnectionOptions) {
         this.url = getPresentationUrl(code);
+        this.overSocket = overSocket;
         this.role = role;
         this.token = token;
     }
@@ -124,9 +139,9 @@ export class PresenterConnection {
     }
 
     /** Sends an event. Viewers can only send what their role allows. */
-    send(event: string, payload: unknown, { onlyToHost = false } = {}): Promise<SendResult> {
+    send(event: string, payload: unknown, { onlyToHost = false, onlyTo }: { onlyToHost?: boolean; onlyTo?: string } = {}): Promise<SendResult> {
         if (this.role === 'viewer' && !SHARED_EVENTS.has(event) && !HOST_ONLY_EVENTS.has(event)) return Promise.resolve('error');
-        return this.enqueue({ event, payload, ...(onlyToHost ? { onlyToHost } : {}) });
+        return this.enqueue({ event, payload, ...(onlyToHost ? { onlyToHost } : {}), ...(onlyTo ? { onlyTo } : {}) });
     }
 
     /** Shows this participant to the others, now and after every reconnection. */
@@ -177,7 +192,7 @@ export class PresenterConnection {
 
     private async keepConnected(): Promise<void> {
         for (let attempt = 0; !this.closed; attempt += 1) {
-            const wasConnected = await this.listen();
+            const wasConnected = await (this.overSocket ? this.listenOnSocket() : this.listen());
             if (this.closed) return;
             if (wasConnected) attempt = 0;
             this.connection = null;
@@ -201,9 +216,7 @@ export class PresenterConnection {
                 signal: request.signal,
             });
             if (!response.ok || !response.body) {
-                if (response.status === 403) this.finish('DENIED');
-                else if (response.status === 404) this.finish('UNKNOWN');
-                else if (response.status === 410) this.finish('CLOSED');
+                this.finishIfRefused(response.status);
                 return false;
             }
 
@@ -238,6 +251,82 @@ export class PresenterConnection {
         }
     }
 
+    /** The same over a WebSocket. */
+    private listenOnSocket(): Promise<boolean> {
+        const request = new AbortController();
+        this.request = request;
+        const address = new URL(this.url, window.location.href);
+        address.protocol = address.protocol === 'https:' ? 'wss:' : 'ws:';
+        const socket = new WebSocket(address);
+        socket.binaryType = 'arraybuffer';
+        this.socket = socket;
+        const decoder = new TextDecoder();
+        let wasConnected = false;
+        let got = 0;
+        let reported = 0;
+
+        return new Promise((resolve) => {
+            let silence = setTimeout(() => request.abort(), SILENCE_MS);
+            const end = () => {
+                clearTimeout(silence);
+                if (this.socket === socket) this.socket = null;
+                this.answers.forEach((answer) => answer(0));
+                socket.close();
+                resolve(wasConnected);
+            };
+            // The socket itself can take long to notice that the network is gone.
+            request.signal.addEventListener('abort', end);
+            // Not in the address, since addresses end up in logs.
+            socket.onopen = () => socket.send(JSON.stringify({ token: this.token, session: this.session }));
+            socket.onmessage = ({ data }: MessageEvent<ArrayBuffer>) => {
+                if (this.closed || request.signal.aborted) return;
+                clearTimeout(silence);
+                silence = setTimeout(() => request.abort(), SILENCE_MS);
+                got += data.byteLength;
+                if (got - reported >= SOCKET_REPORT_BYTES) {
+                    reported = got;
+                    socket.send(JSON.stringify({ got }));
+                }
+                const text = decoder.decode(data);
+                if (!text.trim()) return;
+                wasConnected = true;
+                this.receive(JSON.parse(text) as ServerMessage);
+            };
+            socket.onclose = ({ code }) => {
+                if (request.signal.aborted) return;
+                this.finishIfRefused(code - SOCKET_REFUSED);
+                end();
+            };
+        });
+    }
+
+    private postOnSocket(messages: ClientMessage[]): Promise<void> {
+        const { socket } = this;
+        this.lastId += 1;
+        const id = this.lastId;
+        return new Promise((resolve, reject) => {
+            const answer = (status: number) => {
+                clearTimeout(timer);
+                this.answers.delete(id);
+                if (status === 200) resolve();
+                else reject(new PresentationError(status, 'The message was not sent.'));
+            };
+            const timer = setTimeout(() => answer(0), ANSWER_WITHIN_MS);
+            this.answers.set(id, answer);
+            if (socket?.readyState !== WebSocket.OPEN) return answer(0);
+            const text = JSON.stringify({ id, messages });
+            // The server would close the connection, and it would all start over again.
+            if (text.length > MAX_POST_BYTES[this.role]) return answer(413);
+            socket.send(text);
+        });
+    }
+
+    private finishIfRefused(status: number): void {
+        if (status === 403) this.finish('DENIED');
+        else if (status === 404) this.finish('UNKNOWN');
+        else if (status === 410) this.finish('CLOSED');
+    }
+
     private receive(message: ServerMessage): void {
         switch (message.t) {
             case 'hello':
@@ -261,7 +350,15 @@ export class PresenterConnection {
                 return;
             }
             case 'event':
-                this.eventHandlers.get(message.event)?.(message.payload, message.fromHost);
+                // One bad message must not cost the connection.
+                try {
+                    this.eventHandlers.get(message.event)?.(message.payload, message.fromHost);
+                } catch (error) {
+                    console.warn(`[Presentation] Could not use "${message.event}":`, error);
+                }
+                return;
+            case 'done':
+                this.answers.get(message.id)?.(message.status);
                 return;
             case 'end':
                 this.finish(message.reason === 'password' ? 'DENIED' : message.reason === 'replaced' ? 'REPLACED' : 'CLOSED');
@@ -315,7 +412,8 @@ export class PresenterConnection {
         const { connection } = this;
         if (!connection) return 'retry';
         try {
-            await postToPresentation(this.url, { messages }, { 'X-Connection': connection });
+            if (this.overSocket) await this.postOnSocket(messages);
+            else await postToPresentation(this.url, { messages }, { 'X-Connection': connection });
             return 'ok';
         } catch (error) {
             const status = error instanceof PresentationError ? error.status : 0;

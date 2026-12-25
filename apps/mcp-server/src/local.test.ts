@@ -53,6 +53,25 @@ describe('ScenarioStore', () => {
         expect(results.map((result) => result.status).sort()).toEqual(['fulfilled', 'rejected']);
     });
 
+    it('never replaces a file it did not know about', async () => {
+        await store.list();
+        await writeFile(path.join(directory, 'exercise.JSON'), '{"mine":true}');
+        const other = new ScenarioStore(directory);
+        const results = await Promise.all([store.create('Exercise 1', { by: 1 }), other.create('Exercise 1!', { by: 2 })]);
+        expect(new Set(await readdir(directory))).toEqual(new Set(['.ihl-index.json', 'exercise.JSON', 'exercise-1.json', 'exercise-1-2.json']));
+        expect(results).toHaveLength(2);
+        expect(JSON.parse(await readFile(path.join(directory, 'exercise.JSON'), 'utf8'))).toEqual({ mine: true });
+        expect((await store.list()).map((slot) => slot.slotName)).toContain('exercise');
+    });
+
+    it('goes on when the index is damaged', async () => {
+        await store.create('Bridge', {});
+        for (const index of ['null', '[]', '{"a":null,"b":{"file":3}}', 'x']) {
+            await writeFile(path.join(directory, '.ihl-index.json'), index);
+            expect((await store.list()).map((slot) => slot.slotName)).toEqual(['bridge']);
+        }
+    });
+
     it('never leaves the folder, whatever the name or index says', async () => {
         await store.create('../../escape', {});
         expect(await readdir(directory)).toContain('escape.json');

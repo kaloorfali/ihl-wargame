@@ -23,8 +23,38 @@ const post = async (path, body, headers = {}) => {
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Listens, and resolves with the connection once the server has said hello. */
-const listen = (code, token, session, onEvent) => new Promise((resolve, reject) => {
+/** The same over the WebSocket that the app uses on Cloudflare. */
+const listenOnSocket = (code, token, session, onEvent) => new Promise((resolve, reject) => {
+    const socket = new WebSocket(`${address.replace(/^http/, 'ws')}/api/presentations/${code}`);
+    socket.binaryType = 'arraybuffer';
+    const answers = new Map();
+    let got = 0;
+    let reported = 0;
+    socket.onopen = () => socket.send(JSON.stringify({ token, session }));
+    socket.onclose = ({ code: reason }) => reject(new Error(`${reason} when connecting`));
+    socket.onmessage = ({ data }) => {
+        got += data.byteLength;
+        if (got - reported >= 32 * 1024) {
+            reported = got;
+            socket.send(JSON.stringify({ got }));
+        }
+        const text = Buffer.from(data).toString();
+        if (!text.trim()) return;
+        const message = JSON.parse(text);
+        if (message.t === 'event') onEvent(message);
+        else if (message.t === 'done') answers.get(message.id)?.(message.status);
+        else if (message.t === 'hello') {
+            resolve((messages) => new Promise((sent, failed) => {
+                const id = answers.size + 1;
+                answers.set(id, (status) => (status === 200 ? sent() : failed(new Error(`${status} when sending`))));
+                socket.send(JSON.stringify({ id, messages }));
+            }));
+        }
+    };
+});
+
+/** Listens, and resolves with a way to send once the server has said hello. */
+const listenOnStream = (code, token, session, onEvent) => new Promise((resolve, reject) => {
     void (async () => {
         const response = await fetch(`${address}/api/presentations/${code}`, {
             headers: { Authorization: `Bearer ${token}`, 'X-Session': session },
@@ -38,7 +68,7 @@ const listen = (code, token, session, onEvent) => new Promise((resolve, reject) 
             for (const line of lines) {
                 if (!line.trim()) continue;
                 const message = JSON.parse(line);
-                if (message.t === 'hello') resolve(message.connection);
+                if (message.t === 'hello') resolve((messages) => post(`/${code}`, { messages }, { 'X-Connection': message.connection }));
                 else if (message.t === 'event') onEvent(message);
             }
         }
@@ -46,9 +76,12 @@ const listen = (code, token, session, onEvent) => new Promise((resolve, reject) 
 });
 
 const { code, hostKey } = await post('', {});
+const { status, body } = await fetch(`${address}/api/presentations/${code}`);
+await body?.cancel();
+const listen = status === 426 ? listenOnSocket : listenOnStream;
 let votes = 0;
 const host = await listen(code, hostKey, 'probe-host', ({ event }) => { if (event === 'poll_vote') votes += 1; });
-const sendAsHost = (event, payload) => post(`/${code}`, { messages: [{ event, payload }] }, { 'X-Connection': host });
+const sendAsHost = (event, payload) => host([{ event, payload }]);
 
 const delays = [];
 let statesSeen = 0;
@@ -77,9 +110,9 @@ await Promise.all([
         }
     })(),
     // Everybody answers a poll within the same few seconds.
-    ...viewers.map(async (connection) => {
+    ...viewers.map(async (send) => {
         await wait(5000 + Math.random() * 3000);
-        await post(`/${code}`, { messages: [{ event: 'poll_vote', payload: { optionId: 'a' } }] }, { 'X-Connection': connection });
+        await send([{ event: 'poll_vote', payload: { optionId: 'a' } }]);
     }),
 ]);
 await wait(1000);

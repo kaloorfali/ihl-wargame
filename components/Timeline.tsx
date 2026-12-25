@@ -1778,7 +1778,7 @@ const Timeline: React.FC<TimelineProps> = ({
                             className={`relative flex-none group transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 rounded-xl ${
                                 isActive
                                     ? 'w-52 h-24'
-                                    : 'w-40 h-16 opacity-60 hover:opacity-90'
+                                    : 'w-48 h-16 opacity-60 hover:opacity-90'
                             } ${readOnly ? 'cursor-default' : 'cursor-pointer'}`}
                         >
                             {hasDropIndicator && (
@@ -1851,7 +1851,7 @@ const Timeline: React.FC<TimelineProps> = ({
                                         </div>
                                     )}
 
-                                    <div className={`flex items-center gap-2 text-[9px] font-mono select-none ${textMuted}`}>
+                                    <div className={`flex items-center gap-1.5 whitespace-nowrap overflow-hidden text-[9px] font-mono select-none ${textMuted}`}>
                                         <span>{unitCount} Units</span>
                                         <span>&middot;</span>
                                         <span>{formatSlideTimeLabel(slide)}</span>

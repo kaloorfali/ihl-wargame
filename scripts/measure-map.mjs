@@ -30,7 +30,6 @@ if (!process.env.LIVE_MAP) {
             : route.abort()
     ));
 }
-await page.addInitScript(() => localStorage.setItem('ihl-guest-mode', 'true'));
 
 const openedAt = Date.now();
 await page.goto(`${baseUrl}/sandbox`);

@@ -8,8 +8,11 @@
  * is rendered in the map attribution control.
  *
  * Usage:
- *   node scripts/fetch-maritime-zones.mjs            # all layers
- *   node scripts/fetch-maritime-zones.mjs eez_12nm   # single layer
+ *   npm run data:maritime                 # all layers
+ *   npm run data:maritime -- eez_12nm     # single layer
+ *
+ * It needs mapshaper, which is large and used for nothing else. The npm command
+ * installs it for the occasion, without adding it to package.json.
  *
  * Re-run only when Marine Regions publishes a new version; outputs are
  * committed so builds never depend on the VLIZ server.

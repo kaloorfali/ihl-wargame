@@ -1,12 +1,9 @@
 /**
  * Error reporting for production.
  *
- * Errors are always logged to the console. They are also sent to Google
- * Analytics and Sentry when those are configured. Sentry is downloaded only if
- * NEXT_PUBLIC_SENTRY_DSN is set, so it costs nothing otherwise.
+ * Errors are always logged to the console, and are also sent to Google
+ * Analytics when that is configured.
  */
-
-import type * as SentryModule from '@sentry/nextjs';
 
 export type ErrorSeverity = 'fatal' | 'error' | 'warning' | 'info';
 
@@ -17,25 +14,6 @@ export interface ErrorContext {
 }
 
 type Gtag = (...args: unknown[]) => void;
-
-let sentryPromise: Promise<typeof SentryModule> | null = null;
-
-const loadSentry = (): Promise<typeof SentryModule> | null => {
-    const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
-    if (!dsn || typeof window === 'undefined') return null;
-
-    sentryPromise ??= import('@sentry/nextjs').then((sentry) => {
-        sentry.init({
-            dsn,
-            environment: process.env.NODE_ENV,
-            tracesSampleRate: 0,
-            // Unhandled errors are reported by initErrorTracking below.
-            integrations: (defaults) => defaults.filter((integration) => integration.name !== 'GlobalHandlers'),
-        });
-        return sentry;
-    });
-    return sentryPromise;
-};
 
 export function trackError(error: unknown, context: ErrorContext = {}, severity: ErrorSeverity = 'error'): void {
     const message = error instanceof Error ? error.message : String(error);
@@ -48,12 +26,6 @@ export function trackError(error: unknown, context: ErrorContext = {}, severity:
         error_component: context.component,
         error_action: context.action,
     });
-
-    void loadSentry()?.then((sentry) => sentry.captureException(error, {
-        level: severity,
-        tags: { component: context.component, action: context.action },
-        extra: context.extra,
-    })).catch(() => undefined);
 }
 
 /** Harmless browser noise that says nothing about the app. */

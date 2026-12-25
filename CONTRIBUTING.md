@@ -47,4 +47,5 @@ Give a source for every statement of law, preferably the treaty article or the I
 | `services/scenario/` | Scenario file format, validation and commands |
 | `apps/mcp-server/` | The MCP server that lets AI agents work with scenarios |
 | `services/presenterRelay/`, `app/api/presentations/` | The live connection in presenter mode |
+| `cloudflare/`, `vite.config.ts` | The same app on Cloudflare |
 | `e2e/` | Browser tests |

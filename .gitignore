@@ -12,6 +12,8 @@ lerna-debug.log*
 
 node_modules
 .next
+.cloudflare
+.vinext
 out
 dist
 **/dist/

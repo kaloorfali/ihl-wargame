@@ -43,7 +43,7 @@ With nginx, add `proxy_buffering off;` and `proxy_read_timeout 1h;`.
 
 Presentations are kept in the memory of the server. That means:
 
-- Run **one** copy of the app. Services that start many short-lived copies, such as serverless hosting, cannot run presenter mode. Everything else works there.
+- Run **one** copy of the app. Services that start many short-lived copies, such as serverless hosting, cannot run presenter mode. Cloudflare can, with [its own build](cloudflare.md).
 - After a restart, the browser of the presenter opens the presentation again under the same code, and the viewers come back by themselves.
 - A presentation ends when the presenter ends it, or has been away for 30 minutes.
 

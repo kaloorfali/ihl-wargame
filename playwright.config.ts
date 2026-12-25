@@ -32,8 +32,6 @@ export default defineConfig({
         reuseExistingServer: !process.env.CI,
         timeout: 240_000,
         env: {
-            NEXT_PUBLIC_SENTRY_DSN: '',
-            SENTRY_DSN: '',
             NEXT_PUBLIC_GA_MEASUREMENT_ID: '',
         },
     },

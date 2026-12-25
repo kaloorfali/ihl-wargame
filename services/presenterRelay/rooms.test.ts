@@ -1,6 +1,7 @@
 // @vitest-environment node
+import { createHash } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ServerMessage } from './protocol';
+import { MAX_POST_BYTES, type ServerMessage } from './protocol';
 import { PresenterRooms, ROOM_LIMITS } from './rooms';
 
 const ADDRESS = '192.0.2.1';
@@ -24,7 +25,7 @@ async function connect(code: string, token: string, session = Math.random().toSt
             rest = lines.pop()!;
             messages.push(...lines.filter((line) => line.trim()).map((line) => JSON.parse(line) as ServerMessage));
         }
-    })();
+    })().catch(() => { ended = true; });
     const read = async () => {
         for (let turn = 0; turn < 50; turn += 1) await Promise.resolve();
         return messages.splice(0);
@@ -175,6 +176,111 @@ describe('PresenterRooms', () => {
         expect(rooms.join(code, null, ADDRESS).token).toBeTruthy();
         rooms.tidy(start + 60 * 60_000);
         expect(() => rooms.join(code, null, ADDRESS)).toThrow('No presentation');
+    });
+
+    it('takes in nothing that cannot be passed on', async () => {
+        const { code, join } = await present();
+        const anna = await join();
+        let nested: unknown = 'x';
+        for (let depth = 0; depth < 20_000; depth += 1) nested = [nested];
+        expect(() => rooms.receive(code, anna.connection, [{ presence: { odUserId: 'a', x: nested } }])).toThrow(RangeError);
+        expect((await join()).people).toEqual({});
+    });
+
+    it('limits how much one viewer can send, but not the host', async () => {
+        const { code, host, join } = await present();
+        const anna = await join();
+        const large = event('viewer_chat_add', 'x'.repeat(ROOM_LIMITS.viewerByteBurst * 0.6));
+        rooms.receive(code, anna.connection, [large]);
+        await host.read();
+        expect(() => rooms.receive(code, anna.connection, [large])).toThrow('Slow down');
+        expect(await host.read()).toEqual([]);
+        rooms.receive(code, host.connection, [large, large]);
+    });
+
+    it('sends what is for one person to that person only', async () => {
+        const { code, host, join } = await present();
+        const [anna, bo] = [await join(), await join()];
+        rooms.receive(code, anna.connection, [{ presence: { odUserId: 'anna' } }]);
+        await anna.read();
+        await bo.read();
+        rooms.receive(code, host.connection, [{ ...event('annotation_answer_add', 'yes'), onlyTo: 'anna' }]);
+        expect(await anna.read()).toHaveLength(1);
+        expect(await bo.read()).toEqual([]);
+        // Only the host can do this.
+        rooms.receive(code, bo.connection, [{ ...event('viewer_chat_add', 'hi'), onlyTo: 'anna' }]);
+        expect(await host.read()).toHaveLength(2);
+    });
+
+    it('keeps the phases when a later state leaves them out', async () => {
+        const { code, host } = await present();
+        const send = (payload: unknown) => rooms.receive(code, host.connection, [event('state_sync', payload)]);
+        send({ n: 1, slides: ['a'], scenarioTimeline: 't' });
+        send({ n: 2, slides: ['a', 'b'] });
+        rooms.receive(code, host.connection, [event('delta_sync', 'gone')]);
+        send({ n: 3 });
+        send({ n: 4 });
+        const readKept = async (count: number) => {
+            const reader = rooms.connect(code, rooms.join(code, null, ADDRESS).token, 'late-viewer').getReader();
+            let text = '';
+            for (let chunk = 0; chunk < count + 2; chunk += 1) text += new TextDecoder().decode((await reader.read()).value);
+            return text.trim().split('\n').slice(1).map((line) => JSON.parse(line).payload.n);
+        };
+        expect(await readKept(3)).toEqual([1, 2, 4]);
+        send({ n: 5, slides: ['c'], scenarioTimeline: 'u' });
+        expect(await readKept(1)).toEqual([5]);
+    });
+
+    it('does not keep settings that are too large', async () => {
+        const { code, host } = await present();
+        rooms.receive(code, host.connection, [event('settings_sync', 'x'.repeat(ROOM_LIMITS.maxKeptSettingsBytes))]);
+        const reader = rooms.connect(code, rooms.join(code, null, ADDRESS).token, 'late-viewer').getReader();
+        await reader.read();
+        await reader.read();
+        const nothing = Symbol('nothing');
+        expect(await Promise.race([reader.read(), new Promise((resolve) => setTimeout(() => resolve(nothing), 20))])).toBe(nothing);
+    });
+
+    it('throws away what waits for a viewer who does not read', async () => {
+        const { code, hostKey, host } = await present();
+        const stalled = rooms.connect(code, rooms.join(code, null, ADDRESS).token, 'stalled-viewer');
+        const large = event('camera_sync', 'x'.repeat(MAX_POST_BYTES.host));
+        rooms.receive(code, host.connection, [large, large, large, large]);
+        await expect(stalled.getReader().read()).rejects.toThrow('too slow');
+
+        // Someone who has to leave can read why, but not for ever.
+        vi.useFakeTimers();
+        const [reads, waits] = ['viewer-one', 'viewer-two'].map((session) => rooms.connect(code, rooms.join(code, null, ADDRESS).token, session));
+        rooms.close(code, hostKey);
+        let text = '';
+        const reader = reads.getReader();
+        for (let result = await reader.read(); !result.done; result = await reader.read()) text += new TextDecoder().decode(result.value);
+        expect(text).toContain('"reason":"closed"');
+        vi.advanceTimersByTime(60_000);
+        await expect(waits.getReader().read()).rejects.toThrow('too slow');
+    });
+
+    it('remembers a limited number of ended presentations', () => {
+        const { code, hostKey } = rooms.open({ address: ADDRESS });
+        rooms.close(code, hostKey);
+        expect(() => rooms.join(code, null, ADDRESS)).toThrow('has ended');
+        for (let key = 0; key < ROOM_LIMITS.maxClosedCodes; key += 1) {
+            const invented = key.toString(16).padStart(32, '0');
+            rooms.close(createHash('sha256').update(`presentation ${invented}`).digest('hex').slice(0, 24), invented);
+        }
+        expect(() => rooms.join(code, null, ADDRESS)).toThrow('No presentation');
+    });
+
+    it('limits how many presentations one address can have at once', () => {
+        vi.useFakeTimers();
+        const open = () => rooms.open({ address: ADDRESS });
+        for (let room = 0; room < ROOM_LIMITS.maxRoomsPerAddress; room += 1) {
+            if (room === ROOM_LIMITS.newRoomsPerAddress) vi.advanceTimersByTime(11 * 60_000);
+            open();
+        }
+        vi.advanceTimersByTime(11 * 60_000);
+        expect(open).toThrow('Too many presentations at once');
+        expect(rooms.open({ address: '192.0.2.2' }).code).toBeTruthy();
     });
 
     it('limits how many presentations one address can open', () => {
