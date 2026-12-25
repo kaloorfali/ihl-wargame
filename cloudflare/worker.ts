@@ -5,7 +5,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import app from 'vinext/server/fetch-handler';
 import { act, answer, handle, readJson } from '../app/api/presentations/_shared';
-import { SERVER_PING_MS } from '../services/presenterRelay/protocol';
 import { getCodeOf, newSecret, RelayError } from '../services/presenterRelay/rooms';
 import { normalizePresenterChannelCode } from '../utils/presenterChannelCode';
 import { getClientAddress } from '../utils/requestRateLimit';
@@ -16,7 +15,6 @@ const ROOT = '/api/presentations';
 /** One presentation. */
 export class PresentationRoom extends DurableObject {
     private readonly room = new SocketRoom();
-    private timer: ReturnType<typeof setInterval> | null = null;
 
     async fetch(request: Request): Promise<Response> {
         return handle(request, async () => {
@@ -34,7 +32,6 @@ export class PresentationRoom extends DurableObject {
     }
 
     private openSocket(code: string): Response {
-        this.timer ??= setInterval(() => this.room.rooms.tidy(), SERVER_PING_MS);
         const { 0: browser, 1: server } = new WebSocketPair();
         server.accept();
         const { hear, leave } = this.room.accept(code, server);
