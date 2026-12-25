@@ -27,8 +27,8 @@ interface ToastContextType {
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
-// Default duration in milliseconds
-const DEFAULT_DURATION = 3000;
+// In milliseconds. What went wrong takes longer to read, and must not be missed.
+const DEFAULT_DURATION: Record<ToastType, number> = { success: 3000, info: 3000, warning: 10_000, error: 10_000 };
 
 let toastIdCounter = 0;
 
@@ -42,7 +42,7 @@ export const ToastProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     const addToast = useCallback(
         (toast: Omit<Toast, 'id'>) => {
             const id = `toast-${++toastIdCounter}`;
-            const duration = toast.duration ?? DEFAULT_DURATION;
+            const duration = toast.duration ?? DEFAULT_DURATION[toast.type];
 
             setToasts((prev) => [...prev, { ...toast, id }]);
 
