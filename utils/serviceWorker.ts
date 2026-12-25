@@ -124,13 +124,3 @@ export function sendMessageToServiceWorker(message: Record<string, unknown>): vo
 
     navigator.serviceWorker.controller?.postMessage(message);
 }
-
-/**
- * Notify service worker of auth state change
- */
-export function notifyAuthStateChange(isAuthenticated: boolean): void {
-    sendMessageToServiceWorker({
-        type: 'AUTH_STATE_CHANGED',
-        isAuthenticated,
-    });
-}

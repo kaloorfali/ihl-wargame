@@ -644,21 +644,6 @@ export interface ScenarioViewSettings {
     bottomPanelOpen: boolean; // Timeline visibility
 }
 
-export type CloudSaveStatus = 'idle' | 'saving' | 'saved' | 'error';
-
-export interface CloudSaveSlotSummary {
-    id: string;
-    slotName: string;
-    createdAt: string;
-    updatedAt: string;
-    lastLoadedAt: string | null;
-}
-
-export interface CloudSaveSlot extends CloudSaveSlotSummary {
-    ownerId: string;
-    payload: Record<string, unknown>;
-}
-
 export interface McpEditLogEntry {
     id: string;
     timestamp: string;
@@ -716,89 +701,6 @@ export interface BoundingBox {
 }
 
 export type AudienceAIAdvisorMode = 'MIRROR' | 'INTERACTIVE';
-
-export type AIControlPermissionMode =
-    | 'PREVIEW_FIRST'
-    | 'ASK_FOR_RISKY_ACTIONS'
-    | 'AUTO_APPLY_TRUSTED'
-    | 'OBSERVE_ONLY';
-
-export type AITeacherPersona =
-    | 'FRIENDLY_INSTRUCTOR'
-    | 'STRICT_LEGAL_INSTRUCTOR'
-    | 'OPPOSING_FORCE_REVIEWER'
-    | 'CIVILIAN_PROTECTION_OBSERVER'
-    | 'ADVERSARIAL_EXAMINER';
-
-export type LearnerAIAccessMode =
-    | 'HIDDEN'
-    | 'FRIENDLY_HELP'
-    | 'SOCRATIC_HINTS'
-    | 'ADVERSARIAL_CHALLENGE'
-    | 'FULL_ACCESS';
-
-export type AIActivityKind = 'ANALYSIS' | 'SCENARIO_EDIT' | 'LIVE_SESSION' | 'LEARNING' | 'MESSAGE' | 'SYSTEM';
-export type AIActivitySource = 'IN_APP_AI' | 'MCP' | 'PRESENTER' | 'LEARNER' | 'SYSTEM';
-export type AIActivityStatus = 'REQUESTED' | 'PREVIEWED' | 'APPLIED' | 'BLOCKED' | 'FAILED' | 'COMPLETED';
-export type AIActivityVisibility = 'INSTRUCTOR_ONLY' | 'LEARNER_SUMMARY' | 'BOTH';
-
-export interface AIControlSettings {
-    permissionMode: AIControlPermissionMode;
-    teacherPersona: AITeacherPersona;
-    learnerAccessMode: LearnerAIAccessMode;
-    showLearnerActivityLog: boolean;
-}
-
-export interface AIActivityLogEntry {
-    id: string;
-    timestamp: string;
-    kind: AIActivityKind;
-    source: AIActivitySource;
-    status: AIActivityStatus;
-    visibility: AIActivityVisibility;
-    summary: string;
-    detail?: string;
-    toolName?: string;
-    mode?: 'CHAT' | 'CREATE' | 'LEARN';
-    persona?: AITeacherPersona;
-    permissionMode?: AIControlPermissionMode;
-    requestId?: string;
-    clientId?: string;
-    clientName?: string;
-    slotId?: string;
-    slotName?: string;
-    phaseId?: string;
-    phaseIndex?: number;
-    affectedItemIds?: string[];
-    input?: unknown;
-    output?: unknown;
-}
-
-export type AILiveSessionActionType =
-    | 'SET_CAMERA'
-    | 'SET_DISPLAY_SETTINGS'
-    | 'SELECT_ITEM'
-    | 'SET_TOOL_MODE'
-    | 'SET_PANEL_VISIBILITY'
-    | 'SET_ADVISOR'
-    | 'SET_PHASE'
-    | 'SET_PRESENTATION_MODE'
-    | 'START_POLL'
-    | 'CLOSE_POLL';
-
-export interface AILiveSessionAction {
-    id: string;
-    type: AILiveSessionActionType;
-    summary?: string;
-    requestedAt: string;
-    slotId?: string;
-    slotName?: string;
-    phaseId?: string;
-    clientId?: string;
-    clientName?: string;
-    requestId?: string;
-    payload: Record<string, unknown>;
-}
 
 export interface LearnCardOption {
     id: string;
@@ -905,12 +807,6 @@ export interface StateDelta {
     id: string;
     data?: Partial<MapUnit | MapArrow | MapZone | MapAnnotation | MapRuler | MapDrawing | MapOverlay | MapBuildingClassification>;
     timestamp: number;
-}
-
-export interface SyncState {
-    version: number;
-    lastFullSync: number;
-    deltas: StateDelta[];
 }
 
 // Feature 6: Viewer Annotations
@@ -1169,8 +1065,6 @@ export interface PresenterSettings {
     cursorSettings: CursorSettings;
     locationSettings: LocationSettings;
     viewerPermissions: ViewerPermissions;
-    aiControlSettings: AIControlSettings;
-    aiActivityLog: AIActivityLogEntry[];
     // Poll management
     polls: Poll[];
     activePollId: string | null;
@@ -1194,12 +1088,5 @@ export interface ExtendedPresenterState {
     viewerAnnotations?: ViewerAnnotation[];
     chatMessages?: ChatMessage[];
     activePoll?: Poll;
-    syncState?: SyncState;
     participantCursors?: ParticipantCursor[];
-}
-
-export interface PresenterCheckpoint {
-    checkpointVersion: number;
-    statePayload: ExtendedPresenterState;
-    createdAt: string;
 }

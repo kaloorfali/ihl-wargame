@@ -16,8 +16,6 @@ const readOrigin = (value) => {
 };
 const siteOrigin = readOrigin(process.env.NEXT_PUBLIC_APP_URL);
 const siteHost = siteOrigin ? new URL(siteOrigin).host : undefined;
-const supabaseOrigin = readOrigin(process.env.NEXT_PUBLIC_SUPABASE_URL);
-const mcpOrigin = readOrigin(process.env.NEXT_PUBLIC_MCP_URL);
 // Upgrading http to https would break a plain local install.
 const servedOverHttps = siteOrigin?.startsWith('https://') ?? false;
 const joinSources = (...sources) => sources.filter(Boolean).join(' ');
@@ -48,7 +46,6 @@ const nextConfig = {
     // This enables modular imports to reduce bundle size
     optimizePackageImports: [
       'lucide-react',        // Icon library - only import used icons
-      '@supabase/supabase-js',
       'maplibre-gl',
       'react-markdown',
       'zod',                 // Validation library
@@ -98,17 +95,13 @@ const nextConfig = {
       joinSources(...scriptSrc),
       // Styles: self + inline (Tailwind/React) + Google Fonts
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      // Images: self + data URIs + blob + map tiles + Supabase storage
-      joinSources("img-src 'self' data: blob:", mapTileOriginList, supabaseOrigin, 'https://*.supabase.co'),
+      // Images: self + data URIs + blob + map tiles
+      joinSources("img-src 'self' data: blob:", mapTileOriginList),
       // Media: self only
       "media-src 'self'",
-      // Connect: self + Supabase + MCP health check + map tiles + Google Analytics + Sentry
+      // Connect: self + map tiles + Google Analytics + Sentry
       joinSources(
         "connect-src 'self'",
-        mcpOrigin,
-        supabaseOrigin,
-        supabaseOrigin?.replace(/^http/, 'ws'),
-        'https://*.supabase.co wss://*.supabase.co',
         mapTileOriginList,
         'https://overpass-api.de https://nominatim.openstreetmap.org',
         'https://*.google-analytics.com https://analytics.google.com',
@@ -183,16 +176,6 @@ const nextConfig = {
     };
 
     return config;
-  },
-
-  // Image optimization domains
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**.supabase.co',
-      },
-    ],
   },
 
   // Canonical host: www serves identical content, which keeps Google from

@@ -1,6 +1,5 @@
 import {
     callMcpTool,
-    checkMcpRateLimit,
     getMcpPrompt,
     listMcpResources,
     listMcpTools,
@@ -36,30 +35,22 @@ interface JsonRpcFailure {
 
 type JsonRpcResponse = JsonRpcSuccess | JsonRpcFailure;
 
-export type McpRequestContext = McpToolContext;
-
 const PROTOCOL_VERSION = '2025-06-18';
 
 const SERVER_INSTRUCTIONS = [
     'IHL Wargame is a training sandbox for teaching International Humanitarian Law. Keep every scenario and analysis educational and fictional.',
-    'A scenario ("cloud save") contains phases. Each phase holds units, arrows, zones, decision points, injects and rules of engagement.',
-    'Start with list_cloud_saves, then get_scenario_summary. For a new scenario, use create_cloud_save followed by generate_complex_scenario.',
+    'A scenario contains phases. Each phase holds units, arrows, zones, decision points, injects and rules of engagement.',
+    'Start with list_scenarios, then get_scenario_summary. For a new scenario, use create_scenario followed by generate_complex_scenario.',
     'Put everything of one kind in a single add_units, add_arrows, add_zones or add_decision_points call. undo_last_mcp_edit reverts what was added last. Run scenario_quality_check when done.',
     'Frame legal reasoning around distinction, proportionality, precautions and protected status, and state assumptions and uncertainty.',
 ].join('\n');
 
-export async function handleMcpJsonRpc(
-    context: McpRequestContext,
-    body: unknown,
-): Promise<{ status: number; body?: unknown }> {
+/** Answers one message. A notification gets no answer. */
+export async function handleMcpJsonRpc(context: McpToolContext, body: unknown): Promise<JsonRpcResponse | null> {
     // The protocol has no batches, and one could hold any number of calls.
-    if (Array.isArray(body)) {
-        return { status: 400, body: rpcError(null, -32600, 'Batches are not supported. Send one message at a time.') };
-    }
-    await checkMcpRateLimit(context);
-
-    const response = await handleSingleRpc(context, body);
-    return response ? { status: 200, body: response } : { status: 202 };
+    return Array.isArray(body)
+        ? rpcError(null, -32600, 'Batches are not supported. Send one message at a time.')
+        : handleSingleRpc(context, body);
 }
 
 async function handleSingleRpc(context: McpToolContext, raw: unknown): Promise<JsonRpcResponse | null> {
@@ -114,7 +105,7 @@ async function dispatchRpcMethod(
         case 'ping':
             return {};
         case 'tools/list':
-            return { tools: listMcpTools(context) };
+            return { tools: listMcpTools() };
         case 'tools/call': {
             const input = parseToolCallParams(params);
             return callMcpTool(context, input.name, input.arguments ?? {});

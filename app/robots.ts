@@ -3,7 +3,7 @@ import { SITE_ORIGIN } from '@/config/site';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: ['/view', '/auth'] },
+    rules: { userAgent: '*', allow: '/', disallow: '/view' },
     sitemap: `${SITE_ORIGIN}/sitemap.xml`,
   };
 }

@@ -1,8 +1,7 @@
 /**
  * Presenter Settings Persistence Utilities
  *
- * Handles saving and loading presenter settings to localStorage (guests)
- * and optionally to cloud storage (logged-in users).
+ * Handles saving and loading presenter settings to localStorage.
  */
 
 import type {
@@ -17,8 +16,6 @@ import type {
     LivePresenceVisibility,
     LocationSettings,
     ViewerPermissions,
-    AIActivityLogEntry,
-    AIControlSettings,
 } from '../types';
 import { DEFAULT_PRESENTER_SETTINGS } from '../constants';
 import { safeLocalStorage } from './browserGuards';
@@ -232,60 +229,6 @@ function deserializeViewerPermissions(data: unknown): ViewerPermissions {
     };
 }
 
-function deserializeAIControlSettings(data: unknown): AIControlSettings {
-    const settings = data as Partial<AIControlSettings> | null | undefined;
-    const defaults = DEFAULT_PRESENTER_SETTINGS.aiControlSettings;
-    if (!settings) return defaults;
-
-    const permissionMode = settings.permissionMode;
-    const teacherPersona = settings.teacherPersona;
-    const learnerAccessMode = settings.learnerAccessMode;
-
-    return {
-        permissionMode: permissionMode === 'PREVIEW_FIRST'
-            || permissionMode === 'ASK_FOR_RISKY_ACTIONS'
-            || permissionMode === 'AUTO_APPLY_TRUSTED'
-            || permissionMode === 'OBSERVE_ONLY'
-            ? permissionMode
-            : defaults.permissionMode,
-        teacherPersona: teacherPersona === 'FRIENDLY_INSTRUCTOR'
-            || teacherPersona === 'STRICT_LEGAL_INSTRUCTOR'
-            || teacherPersona === 'OPPOSING_FORCE_REVIEWER'
-            || teacherPersona === 'CIVILIAN_PROTECTION_OBSERVER'
-            || teacherPersona === 'ADVERSARIAL_EXAMINER'
-            ? teacherPersona
-            : defaults.teacherPersona,
-        learnerAccessMode: learnerAccessMode === 'HIDDEN'
-            || learnerAccessMode === 'FRIENDLY_HELP'
-            || learnerAccessMode === 'SOCRATIC_HINTS'
-            || learnerAccessMode === 'ADVERSARIAL_CHALLENGE'
-            || learnerAccessMode === 'FULL_ACCESS'
-            ? learnerAccessMode
-            : defaults.learnerAccessMode,
-        showLearnerActivityLog: settings.showLearnerActivityLog ?? defaults.showLearnerActivityLog,
-    };
-}
-
-function deserializeAIActivityLog(data: unknown): AIActivityLogEntry[] {
-    if (!Array.isArray(data)) return [];
-    // Retention: AI activity entries expire after 24 hours, so drop stale
-    // entries when restoring persisted settings.
-    const expiryCutoff = Date.now() - 24 * 60 * 60 * 1000;
-    return data
-        .filter((entry): entry is AIActivityLogEntry => Boolean(
-            entry
-            && typeof entry === 'object'
-            && typeof (entry as Partial<AIActivityLogEntry>).id === 'string'
-            && typeof (entry as Partial<AIActivityLogEntry>).timestamp === 'string'
-            && typeof (entry as Partial<AIActivityLogEntry>).summary === 'string'
-        ))
-        .filter((entry) => {
-            const time = Date.parse(entry.timestamp);
-            return Number.isFinite(time) && time >= expiryCutoff;
-        })
-        .slice(0, 200);
-}
-
 /**
  * Deserialize and validate PresenterSettings from unknown data
  * Returns defaults for any missing or invalid fields
@@ -304,8 +247,6 @@ export function deserializePresenterSettings(data: unknown): PresenterSettings {
         cursorSettings: deserializeCursorSettings(settings.cursorSettings),
         locationSettings: deserializeLocationSettings(settings.locationSettings),
         viewerPermissions: deserializeViewerPermissions(settings.viewerPermissions),
-        aiControlSettings: deserializeAIControlSettings(settings.aiControlSettings),
-        aiActivityLog: deserializeAIActivityLog(settings.aiActivityLog),
         // Poll management
         polls: Array.isArray(settings.polls) ? settings.polls : [],
         activePollId: typeof settings.activePollId === 'string' ? settings.activePollId : null,
@@ -347,81 +288,38 @@ export function loadPresenterSettingsFromLocal(): PresenterSettings | null {
 // Channel Code Persistence
 // =============================================================================
 
-// Storage key for channel persistence (separate from settings)
 const CHANNEL_STORAGE_KEY = 'ihl_presenter_channel';
-const CHANNEL_EXPIRY_DAYS = 7;
+const CHANNEL_EXPIRY_MS = 7 * 24 * 60 * 60 * 1000;
 
-/**
- * Persisted channel data structure
- */
-interface PersistedChannel {
+/** A presentation started in this browser, so that it can go on after a reload. */
+export interface SavedChannel {
     channelCode: string;
-    userId: string;
-    createdAt: string;
-    expiresAt: string;
+    /** Proves to the server that this browser is the presenter's. */
+    hostKey: string;
+    password: string | null;
 }
 
-/**
- * Save channel code to localStorage with 7-day expiry
- */
-export function saveChannelToLocal(channelCode: string, userId: string): void {
-    const normalizedChannelCode = normalizePresenterChannelCode(channelCode);
-    if (!normalizedChannelCode) return;
-
-    const expiresAt = new Date();
-    expiresAt.setDate(expiresAt.getDate() + CHANNEL_EXPIRY_DAYS);
-
-    const data: PersistedChannel = {
-        channelCode: normalizedChannelCode,
-        userId,
-        createdAt: new Date().toISOString(),
-        expiresAt: expiresAt.toISOString(),
-    };
-    safeLocalStorage.setJSON(CHANNEL_STORAGE_KEY, data);
+export function saveChannelToLocal(channel: SavedChannel): void {
+    safeLocalStorage.setJSON(CHANNEL_STORAGE_KEY, { ...channel, expiresAt: Date.now() + CHANNEL_EXPIRY_MS });
 }
 
-/**
- * Load channel code from localStorage
- * Returns null if no channel exists, user doesn't match, or channel is expired
- */
-export function loadChannelFromLocal(userId: string): string | null {
-    const data = safeLocalStorage.getJSON<PersistedChannel | null>(CHANNEL_STORAGE_KEY, null);
-    if (!data) return null;
-
-    // Check user match
-    if (data.userId !== userId) return null;
-
-    // Check expiry
-    if (new Date(data.expiresAt) < new Date()) {
+export function loadChannelFromLocal(): SavedChannel | null {
+    const saved = safeLocalStorage.getJSON<Partial<SavedChannel> & { expiresAt?: number } | null>(CHANNEL_STORAGE_KEY, null);
+    if (!saved) return null;
+    const channelCode = normalizePresenterChannelCode(saved.channelCode);
+    if (!channelCode || typeof saved.hostKey !== 'string' || !(Number(saved.expiresAt) > Date.now())) {
         clearChannelFromLocal();
         return null;
     }
-
-    const normalizedChannelCode = normalizePresenterChannelCode(data.channelCode);
-    if (!normalizedChannelCode) {
-        clearChannelFromLocal();
-        return null;
-    }
-
-    return normalizedChannelCode;
+    return { channelCode, hostKey: saved.hostKey, password: saved.password ?? null };
 }
 
-/**
- * Clear channel code from localStorage
- */
 export function clearChannelFromLocal(): void {
     safeLocalStorage.removeItem(CHANNEL_STORAGE_KEY);
 }
 
-/**
- * Update channel expiry to extend by another 7 days (activity tracking)
- */
+/** Keeps the presentation for another week. */
 export function updateChannelExpiry(): void {
-    const data = safeLocalStorage.getJSON<PersistedChannel | null>(CHANNEL_STORAGE_KEY, null);
-    if (!data) return;
-
-    const expiresAt = new Date();
-    expiresAt.setDate(expiresAt.getDate() + CHANNEL_EXPIRY_DAYS);
-    data.expiresAt = expiresAt.toISOString();
-    safeLocalStorage.setJSON(CHANNEL_STORAGE_KEY, data);
+    const saved = loadChannelFromLocal();
+    if (saved) saveChannelToLocal(saved);
 }

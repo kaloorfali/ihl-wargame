@@ -4,15 +4,6 @@ import TopBar from './TopBar';
 import { IMAGE_FILE_ACCEPT } from '../utils/fileUtils';
 import { MOBILE_BREAKPOINT } from '../utils/panelVisibility';
 
-vi.mock('../contexts/AuthContext', () => ({
-    useAuth: () => ({
-        user: { id: 'user-1', email: 'user@example.com' },
-        profile: { display_name: 'Tester' },
-        signOut: vi.fn(),
-        loading: false,
-    }),
-}));
-
 function renderTopBar(overrides: Partial<React.ComponentProps<typeof TopBar>> = {}) {
     return render(
         <TopBar
@@ -81,18 +72,6 @@ function setViewportWidth(width: number) {
 describe('TopBar', () => {
     beforeEach(() => {
         setViewportWidth(MOBILE_BREAKPOINT + 180);
-    });
-
-    it('exposes cloud saves from the compact/mobile menu', () => {
-        const onOpenCloudSaves = vi.fn();
-
-        setViewportWidth(MOBILE_BREAKPOINT - 1);
-        renderTopBar({ onOpenCloudSaves });
-
-        fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
-        fireEvent.click(screen.getByRole('menuitem', { name: 'Cloud Saves...' }));
-
-        expect(onOpenCloudSaves).toHaveBeenCalledTimes(1);
     });
 
     it('opens the compact menu as a scrollable modal', () => {
@@ -304,39 +283,22 @@ describe('TopBar', () => {
         expect(screen.queryByRole('menuitem', { name: 'New Scenario' })).not.toBeInTheDocument();
     });
 
-    it('shows the save status chip in the desktop bar', () => {
-        renderTopBar({
-            activeProjectName: 'Atlas',
-            saveStatus: 'saving',
-        });
+    it('says where the scenario is kept, and when that failed', () => {
+        const { unmount } = renderTopBar({ saveStatus: 'saved', lastSavedAt: new Date() });
+        expect(screen.getByRole('status', { name: /^Scenario storage status: Saved / })).toBeInTheDocument();
+        unmount();
 
-        expect(
-            screen.getByRole('button', { name: 'Scenario storage status: Saving' })
-        ).toBeInTheDocument();
-        expect(screen.queryByText('Atlas')).not.toBeInTheDocument();
+        renderTopBar({ saveStatus: 'error' });
+        expect(screen.getByRole('status', { name: 'Scenario storage status: Not saved' })).toBeInTheDocument();
     });
 
-    it('shows an active cloud project as saved in the cloud', () => {
-        renderTopBar({
-            activeProjectName: 'Atlas',
-            saveStatus: 'idle',
-            lastSavedAt: null,
-        });
-
-        expect(
-            screen.getByRole('button', { name: 'Scenario storage status: Saved in the cloud as Atlas' })
-        ).toBeInTheDocument();
-        expect(screen.getByText('Cloud saved')).toBeInTheDocument();
-    });
-
-    it('uses viewer identity in audience view even when authenticated', () => {
+    it('shows the name of the viewer in audience view', () => {
         renderTopBar({
             isAudienceView: true,
             viewerName: 'Observer',
         });
 
         expect(screen.getByRole('button', { name: 'Viewer profile: Observer' })).toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: /Account menu for/i })).not.toBeInTheDocument();
     });
 
     it('locks audience display settings when the presenter disables viewer changes', () => {

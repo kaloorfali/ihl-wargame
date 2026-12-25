@@ -53,7 +53,7 @@ function normalizeSlideLike(slide: unknown, index: number): unknown {
     if (normalizedState) {
         return {
             ...slide,
-            id: typeof slide.id === 'string' ? slide.id : `cloud-save-legacy-slide-${index + 1}`,
+            id: typeof slide.id === 'string' ? slide.id : `legacy-slide-${index + 1}`,
             state: normalizedState,
         };
     }
@@ -61,7 +61,7 @@ function normalizeSlideLike(slide: unknown, index: number): unknown {
     const slideAsState = normalizeLegacyState(slide);
     if (slideAsState) {
         return {
-            id: `cloud-save-legacy-slide-${index + 1}`,
+            id: `legacy-slide-${index + 1}`,
             state: slideAsState,
         };
     }
@@ -74,10 +74,10 @@ function buildScenarioFromLegacyState(
     state: Record<string, unknown>,
 ): Record<string, unknown> {
     return {
-        scenarioName: typeof container.scenarioName === 'string' ? container.scenarioName : 'Cloud Save',
+        scenarioName: typeof container.scenarioName === 'string' ? container.scenarioName : 'Scenario',
         version: typeof container.version === 'string' ? container.version : '2.0',
         slides: [{
-            id: 'cloud-save-legacy-slide',
+            id: 'legacy-slide',
             state,
         }],
         settings: isRecord(container.settings) ? container.settings : {},
@@ -116,7 +116,7 @@ function normalizeLegacyScenarioShape(candidate: unknown): unknown {
     return candidate;
 }
 
-export function normalizeCloudSlotPayload(payload: unknown): unknown {
+export function normalizeScenarioPayload(payload: unknown): unknown {
     const seen = new Set<unknown>();
     const unwrapKeys = [
         'payload',
@@ -201,6 +201,6 @@ export function normalizeCloudSlotPayload(payload: unknown): unknown {
     return unwrap(payload, 0);
 }
 
-export function parseCloudScenarioPayload(payload: unknown): CurrentScenarioFile {
-    return parseAndMigrateScenario(JSON.stringify(normalizeCloudSlotPayload(payload)));
+export function parseScenarioPayload(payload: unknown): CurrentScenarioFile {
+    return parseAndMigrateScenario(JSON.stringify(normalizeScenarioPayload(payload)));
 }

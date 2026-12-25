@@ -13,6 +13,7 @@ import {
     normalizeTempShapes,
     toAudiencePoll,
     toAudienceState,
+    withoutOpenPolls,
 } from './presenterEventValidation';
 
 const baseState: ScenarioState = {
@@ -269,11 +270,10 @@ describe('what viewers are sent', () => {
         expect(sent.viewerAnnotations).toEqual([]);
     });
 
-    it('leaves open polls out of checkpoints', () => {
-        const sent = toAudienceState(state, { isCheckpoint: true });
-        expect(sent.presenterSettings).toMatchObject({ activePollId: null });
-        expect(sent.presenterSettings?.polls.map((poll) => poll.id)).toEqual(['done']);
-        expect(sent.activePoll).toBeUndefined();
+    it('can leave out polls that were open a while ago', () => {
+        const settings = withoutOpenPolls(toAudienceState(state).presenterSettings!);
+        expect(settings.activePollId).toBeNull();
+        expect(settings.polls.map((poll) => poll.id)).toEqual(['done']);
     });
 });
 

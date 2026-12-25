@@ -78,10 +78,8 @@ describe('AdvisorPanel', () => {
         expect(onPushPoll).toHaveBeenCalledWith(expect.objectContaining({ question: 'Engage or hold?', status: 'draft' }));
     });
 
-    it('shows MCP edits in the activity log and lets the user change agent permissions', () => {
-        const onAIControlSettingsChange = vi.fn();
+    it('shows what agents have changed', () => {
         render(<AdvisorPanel {...buildProps({
-            onAIControlSettingsChange,
             mcpEditLog: [{
                 id: 'edit-1',
                 timestamp: new Date().toISOString(),
@@ -93,12 +91,6 @@ describe('AdvisorPanel', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Open AI activity log' }));
         expect(screen.getByText('Deployed one unit')).toBeInTheDocument();
-        fireEvent.change(screen.getByLabelText('Permission'), { target: { value: 'OBSERVE_ONLY' } });
-        expect(onAIControlSettingsChange).toHaveBeenCalledWith(expect.objectContaining({ permissionMode: 'OBSERVE_ONLY' }));
-        // These had no effect on anything.
-        expect(screen.queryByLabelText('Persona')).not.toBeInTheDocument();
-        expect(screen.queryByLabelText('Learner AI')).not.toBeInTheDocument();
-        expect(screen.queryByRole('switch')).not.toBeInTheDocument();
     });
 
     it('mirrors the presenter session to viewers without letting them answer', async () => {

@@ -610,8 +610,7 @@ import type {
     ChatSettings,
     CursorSettings,
     LocationSettings,
-    ViewerPermissions,
-    AIControlSettings
+    ViewerPermissions
 } from './types';
 
 export const DEFAULT_VIEW_SETTINGS: PresenterViewSettings = {
@@ -722,12 +721,8 @@ export const DEFAULT_VIEWER_PERMISSIONS: ViewerPermissions = {
     canChangeView: false,
 };
 
-export const DEFAULT_AI_CONTROL_SETTINGS: AIControlSettings = {
-    permissionMode: 'PREVIEW_FIRST',
-    teacherPersona: 'FRIENDLY_INSTRUCTOR',
-    learnerAccessMode: 'SOCRATIC_HINTS',
-    showLearnerActivityLog: true,
-};
+/** The presenter in chat, answers and the list of those present. */
+export const PRESENTER_ID = 'presenter';
 
 export const DEFAULT_PRESENTER_SETTINGS: PresenterSettings = {
     viewSettings: DEFAULT_VIEW_SETTINGS,
@@ -739,8 +734,6 @@ export const DEFAULT_PRESENTER_SETTINGS: PresenterSettings = {
     cursorSettings: DEFAULT_CURSOR_SETTINGS,
     locationSettings: DEFAULT_LOCATION_SETTINGS,
     viewerPermissions: DEFAULT_VIEWER_PERMISSIONS,
-    aiControlSettings: DEFAULT_AI_CONTROL_SETTINGS,
-    aiActivityLog: [],
     // Poll management
     polls: [],
     activePollId: null,

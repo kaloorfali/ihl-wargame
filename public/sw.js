@@ -1,20 +1,14 @@
 /**
  * Service Worker for IHL Presenter Offline Support
  *
- * SECURITY: Only caches static assets, not navigation routes.
- * Navigation routes may contain authenticated content that should
- * not persist in cache after logout.
- *
- * Caches: manifest, icons, favicon
- * Does NOT cache: /, /view, /auth/* (navigation routes with auth state)
+ * Only static files are kept: manifest, icons, scripts and styles. Pages are always
+ * fetched, so that a new version of the app shows up at once.
  */
 
 // Cache version - increment to invalidate old caches
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const CACHE_NAME = `ihl-presenter-${CACHE_VERSION}`;
 
-// Only cache truly static assets that don't contain auth state
-// DO NOT cache navigation routes (/, /view) as they may contain authenticated content
 const STATIC_ASSETS = [
     '/manifest.json',
     '/favicon.ico',
@@ -89,30 +83,13 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // SECURITY: Never cache navigation requests (may contain auth state)
+    // Pages are never cached
     if (request.mode === 'navigate') {
         return;
     }
 
-    // Skip Supabase API calls (realtime, auth, database)
-    if (url.hostname.includes('supabase')) {
-        return;
-    }
-
-    // Skip WebSocket connections
-    if (url.protocol === 'ws:' || url.protocol === 'wss:') {
-        return;
-    }
-
-    // Skip AI API calls
-    if (url.hostname.includes('googleapis') ||
-        url.hostname.includes('openai') ||
-        url.hostname.includes('anthropic')) {
-        return;
-    }
-
-    // Skip API routes
-    if (url.pathname.startsWith('/api/')) {
+    // The API, map tiles and other sites are left alone
+    if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) {
         return;
     }
 
@@ -168,22 +145,5 @@ self.addEventListener('fetch', (event) => {
 self.addEventListener('message', (event) => {
     if (event.data && event.data.type === 'SKIP_WAITING') {
         self.skipWaiting();
-    }
-
-    // Auth-aware cache clear: clear cache on logout
-    if (event.data && event.data.type === 'CLEAR_CACHE') {
-        caches.delete(CACHE_NAME).then(() => {
-            console.log('[SW] Cache cleared');
-        });
-    }
-
-    // Allow client to request cache invalidation on auth state change
-    if (event.data && event.data.type === 'AUTH_STATE_CHANGED') {
-        // If user logged out, clear cache to prevent stale data
-        if (!event.data.isAuthenticated) {
-            caches.delete(CACHE_NAME).then(() => {
-                console.log('[SW] Cache cleared due to logout');
-            });
-        }
     }
 });

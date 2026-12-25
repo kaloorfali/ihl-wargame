@@ -1,5 +1,4 @@
 import { MutableRefObject, useCallback, useState } from 'react';
-import { isSupabaseConfigured } from '../lib/supabase';
 
 interface ToastInput {
     message: string;
@@ -7,13 +6,12 @@ interface ToastInput {
 }
 
 interface UsePresenterModeControllerOptions {
-    userId?: string;
     isLivePresentation: boolean;
     presenterChannelCode: string | null;
     presenterConnected: boolean;
     createChannel: () => Promise<string>;
     reconnectToChannel: (code: string) => Promise<boolean>;
-    loadPersistedChannelCode: (userId: string) => string | null;
+    loadPersistedChannelCode: () => string | null;
     setPresenterEnabled: (enabled: boolean) => void;
     setIsPresenterModalOpen: (isOpen: boolean) => void;
     setPresentationMode: (mode: 'configuring' | 'live' | null) => void;
@@ -23,7 +21,6 @@ interface UsePresenterModeControllerOptions {
 }
 
 export function usePresenterModeController({
-    userId,
     isLivePresentation,
     presenterChannelCode,
     presenterConnected,
@@ -40,24 +37,10 @@ export function usePresenterModeController({
     const [isStartingPresentation, setIsStartingPresentation] = useState(false);
 
     const handleStartPresentation = useCallback(() => {
-        if (!userId) {
-            addToast({
-                message: isSupabaseConfigured
-                    ? 'Sign in to present. Your viewers do not need an account.'
-                    : 'Presenter mode is off: this installation has no database. See docs/self-hosting.md.',
-                type: 'info',
-            });
-            return;
-        }
         setPresenterEnabled(true);
         setPresentationMode(isLivePresentation ? 'live' : 'configuring');
         setIsPresenterModalOpen(true);
-    }, [addToast, isLivePresentation, setPresenterEnabled, setPresentationMode, setIsPresenterModalOpen, userId]);
-
-    const getPersistedChannelCode = useCallback((): string | null => {
-        if (!userId) return null;
-        return loadPersistedChannelCode(userId);
-    }, [userId, loadPersistedChannelCode]);
+    }, [isLivePresentation, setPresenterEnabled, setPresentationMode, setIsPresenterModalOpen]);
 
     const handleReconnectToChannel = useCallback(async (code: string) => {
         setIsStartingPresentation(true);
@@ -77,22 +60,17 @@ export function usePresenterModeController({
     }, [reconnectToChannel, addToast]);
 
     const handleGenerateChannelCode = useCallback(async () => {
-        if (!userId) {
-            addToast({ message: 'Please log in to generate a channel code.', type: 'error' });
-            return;
-        }
-
         setIsStartingPresentation(true);
         try {
             await createChannel();
             addToast({ message: 'Channel code generated', type: 'success' });
         } catch (err) {
             console.error('Failed to generate channel code:', err);
-            addToast({ message: 'Failed to generate channel code. Please make sure you are logged in.', type: 'error' });
+            addToast({ message: err instanceof Error ? err.message : 'Failed to generate channel code.', type: 'error' });
         } finally {
             setIsStartingPresentation(false);
         }
-    }, [createChannel, userId, addToast]);
+    }, [createChannel, addToast]);
 
     const handleStartPresentationFromModal = useCallback(async () => {
         setPresenterEnabled(true);
@@ -121,7 +99,7 @@ export function usePresenterModeController({
     return {
         isStartingPresentation,
         handleStartPresentation,
-        getPersistedChannelCode,
+        getPersistedChannelCode: loadPersistedChannelCode,
         handleReconnectToChannel,
         handleGenerateChannelCode,
         handleStartPresentationFromModal,

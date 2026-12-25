@@ -1,27 +1,24 @@
 
 import React, { useEffect, useCallback, useMemo, lazy, Suspense, useRef, useState } from 'react';
 import MapBoard, { MapBoardRef } from './components/MapBoard';
-import { normalizeMaritimeZoneKeys, type MaritimeZoneKey } from './components/map/maritimeZones';
+import type { MaritimeZoneKey } from './components/map/maritimeZones';
 import TopBar from './components/TopBar';
 import MapErrorBoundary from './components/MapErrorBoundary';
 import AIErrorBoundary from './components/AIErrorBoundary';
-import { useAuth } from './contexts/AuthContext';
 import { Loader2 } from 'lucide-react';
 import SandboxPanels from './components/app/SandboxPanels';
 import PresenterOverlay from './components/app/PresenterOverlay';
 
 // Lazy load heavy optional components
 const SettingsModal = lazy(() => import('./components/SettingsModal'));
-const ProfileModal = lazy(() => import('./components/ProfileModal'));
 const PresenterShareModal = lazy(() => import('./components/PresenterShareModal'));
 const ConfirmModal = lazy(() => import('./components/ConfirmModal'));
 const KeyboardShortcutsModal = lazy(() => import('./components/KeyboardShortcutsModal'));
 const AdvisorPanel = lazy(() => import('./components/AdvisorPanel'));
-const CloudSaveSlotsModal = lazy(() => import('./components/CloudSaveSlotsModal'));
 const StartupModal = lazy(() => import('./components/StartupModal'));
 const ExportScenarioModal = lazy(() => import('./components/ExportScenarioModal'));
 
-import { ToolMode, Slide, PresenterSettings, Poll, PollVote, PointerState, ChatMessage, UnitDefinition, FactionDefinition, ViewerAnnotation, AnnotationAnswer, Position, BoundingBox, MapUnit, ViewerEdit, AIAdvisorMirrorState, MapTheme, ScenarioTimeline, AddMapImageOptions, McpEditLogEntry, AIActivityLogEntry, AIControlSettings, AILiveSessionAction, ScenarioMapItemType, CameraState } from './types';
+import { ToolMode, Slide, PresenterSettings, Poll, PollVote, PointerState, ChatMessage, UnitDefinition, FactionDefinition, ViewerAnnotation, AnnotationAnswer, Position, BoundingBox, MapUnit, ViewerEdit, AIAdvisorMirrorState, MapTheme, ScenarioTimeline, AddMapImageOptions, McpEditLogEntry, CameraState } from './types';
 import { TouchDragData } from './hooks/useTouchDrag';
 import { AlertTriangle } from 'lucide-react';
 import { useIHLSearcher } from './hooks/useIHLSearcher';
@@ -45,10 +42,10 @@ import { generateId } from './utils/id';
 import { getResultsForAudience, isValidVote } from './utils/pollResults';
 import { assignTeamMembers } from './utils/teamAssignment';
 import { downloadJsonText, downloadScenarioCompressed, readScenarioFile, isScenarioFile } from './utils/fileUtils';
-import { DEFAULT_FACTIONS, DEFAULT_PRESENTER_SETTINGS, DEFAULT_UNIT_DEFINITIONS, migrateLegacyUnitDefinitions, migrateLegacyFactionDefinitions } from './constants';
+import { DEFAULT_FACTIONS, DEFAULT_PRESENTER_SETTINGS, PRESENTER_ID, DEFAULT_UNIT_DEFINITIONS, migrateLegacyUnitDefinitions, migrateLegacyFactionDefinitions } from './constants';
 import { createOwnershipFields } from './utils/ownership';
 import { computeStateDiff, estimateDeltaSize, estimateStateSize } from './utils/stateDiff';
-import { safeConfirm, safeLocalStorage, safeLocation } from './utils/browserGuards';
+import { safeLocalStorage } from './utils/browserGuards';
 import { getSmartGridPosition, snapUnitsToGrid } from './utils/mapUtils';
 import {
     countScenarioElements,
@@ -58,13 +55,13 @@ import {
 import { applyViewerEditsToState } from './utils/viewerEditSync';
 import { handleAppKeyboardShortcut } from './utils/appKeyboardShortcuts';
 import { readStoredPanelVisibility, resolvePanelVisibility } from './utils/panelVisibility';
-import { SCENARIO_MAP_ITEM_TYPES, setSingleSelection } from './utils/selection';
+import { setSingleSelection } from './utils/selection';
 import { findKnownFactionUnitDefinition, resolveKnownFactionId } from './utils/toolGuards';
 import { getDefaultBaseLayerForEngine, isBaseLayerCompatibleWithEngine } from './utils/mapEngineLayers';
-import { MAP_ENGINE_IDS, type MapEngineId } from './services/map/contracts';
+import type { MapEngineId } from './services/map/contracts';
 import { normalizeScenarioTimeline } from './services/timeline';
 import { deserializePresenterSettings } from './utils/presenterSettingsUtils';
-import { buildScenarioExportPayload, ScenarioExportOptions } from './services/scenario/exportOptions';
+import { buildScenarioExportPayload, isCompleteExport, ScenarioExportOptions } from './services/scenario/exportOptions';
 import { INITIAL_MAP_VIEW } from './config/map.config';
 import { applyDocumentDisplayAccessibility } from './utils/documentAccessibility';
 import { getCameraForState } from './utils/scenarioCamera';
@@ -74,33 +71,16 @@ const NEW_SCENARIO_CAMERA: CameraState = {
     zoom: INITIAL_MAP_VIEW.zoom,
 };
 
-const MCP_MAP_THEMES: readonly MapTheme[] = [
-    'DARK',
-    'LIGHT',
-    'OSM',
-    'GRAY',
-    'OPEN_TOPO',
-    'SATELLITE',
-    'TERRAIN',
-    'POSITRON',
-    'BRIGHT',
-    'LIBERTY',
-    'LIBERTY_3D',
-];
-
 const App: React.FC = () => {
-    // --- Auth Context (always called) ---
-    const { user, profile, isGuest } = useAuth();
-    const [localViewerId] = useState(() => {
+    // Marks who has made what, for when viewers may edit too.
+    const [ownerId] = useState(() => {
         const stored = safeLocalStorage.getItem('ihl-viewer-id');
         if (stored) return stored;
         const newId = `viewer-${generateId()}`;
         safeLocalStorage.setItem('ihl-viewer-id', newId);
         return newId;
     });
-    const effectiveViewerId = user?.id || localViewerId;
 
-    // Track if startup modal should be shown (for logged-in users)
     const [showStartupModal, setShowStartupModal] = useState(true);
     const [isExportModalOpen, setIsExportModalOpen] = useState(false);
     const [advisorEnabled, setAdvisorEnabled] = useState(false);
@@ -165,7 +145,7 @@ const App: React.FC = () => {
         showMapLabels, setShowMapLabels,
         showUnitLabels, setShowUnitLabels,
         showStatus, setShowStatus,
-        symbolStandard, setSymbolStandard,
+        symbolStandard,
         colorMode, setColorMode,
         uiTheme, setUiTheme,
         mapTheme, setMapTheme,
@@ -315,7 +295,6 @@ const App: React.FC = () => {
         isSettingsOpen,
         tempShapes, setTempShapes,
         viewportBounds, setViewportBounds,
-        aiCameraView, setAiCameraView,
         viewMode, setViewMode,
         dataProvider,
         toggleLeft,
@@ -323,9 +302,6 @@ const App: React.FC = () => {
         toggleBottom,
         openSettings,
         closeSettings,
-        isProfileOpen,
-        openProfile,
-        closeProfile,
     } = useUIContext();
 
     const panelsReserveMapSpace = !isMobileViewport;
@@ -367,7 +343,7 @@ const App: React.FC = () => {
         });
     }, [protectedSitesError, addToast]);
 
-    // --- Presenter Channel (Supabase Realtime) ---
+    // --- Presenter Channel ---
     const [isPresenterModalOpen, setIsPresenterModalOpen] = useState(false);
     const [presentationMode, setPresentationMode] = useState<'configuring' | 'live' | null>(null);
 
@@ -644,8 +620,6 @@ const App: React.FC = () => {
     const presenterViewerCount = presenterParticipants.filter(participant => !participant.isHost).length;
 
     useEffect(() => {
-        if (!effectiveViewerId) return;
-
         const hasMissingOwnership = (items: { createdByViewerId?: string; createdByViewerName?: string; isPresenterCreated?: boolean; createdAt?: number }[] | undefined) =>
             (items || []).some(item => !item.createdByViewerId && !item.createdByViewerName && !item.isPresenterCreated && !item.createdAt);
 
@@ -665,7 +639,7 @@ const App: React.FC = () => {
         amendSlides(prev => {
             const ownership = createOwnershipFields({
                 isPresenter: isPresenting,
-                viewerId: effectiveViewerId,
+                viewerId: ownerId,
                 viewerName: undefined,
             });
 
@@ -720,7 +694,7 @@ const App: React.FC = () => {
                 };
             });
         });
-    }, [effectiveViewerId, isPresenting, amendSlides, slides]);
+    }, [ownerId, isPresenting, amendSlides, slides]);
 
     // Derived presentation mode based on explicit presenter intent (live only when started)
     const effectivePresentationMode = useMemo<'configuring' | 'live' | null>(() => {
@@ -919,7 +893,6 @@ const App: React.FC = () => {
     // Global keyboard shortcuts for help modal (?) and tool selection
     useEffect(() => {
         const hasBlockingOverlayOpen = isSettingsOpen
-            || isProfileOpen
             || isPresenterModalOpen
             || Boolean(confirmModal)
             || showStartupModal
@@ -945,7 +918,6 @@ const App: React.FC = () => {
         closePanels,
         confirmModal,
         isPresenterModalOpen,
-        isProfileOpen,
         isSettingsOpen,
         isShortcutsModalOpen,
         leftOpen,
@@ -1055,8 +1027,7 @@ const App: React.FC = () => {
         if (isPresenting && presenterConnected && isLivePresentation && presenterSettings.viewSettings.syncViewerCamera) {
             broadcastCamera(nextCamera);
         }
-        setAiCameraView(undefined);
-    }, [isPresenting, presenterConnected, isLivePresentation, presenterSettings.viewSettings.syncViewerCamera, broadcastCamera, setAiCameraView]);
+    }, [isPresenting, presenterConnected, isLivePresentation, presenterSettings.viewSettings.syncViewerCamera, broadcastCamera]);
 
     // Get current map view for Timeline "Set Coordinates" feature
     const getCurrentMapView = useCallback(() => mapViewRef.current, []);
@@ -1182,7 +1153,6 @@ const App: React.FC = () => {
         handleGenerateChannelCode,
         handleStartPresentationFromModal,
     } = usePresenterModeController({
-        userId: user?.id,
         isLivePresentation,
         presenterChannelCode,
         presenterConnected,
@@ -1200,7 +1170,7 @@ const App: React.FC = () => {
     // End presentation handler - permanently closes the channel
     const handleEndPresentation = useCallback(async () => {
         try {
-            // Permanently close the channel (notifies viewers and marks as closed in DB)
+            // Permanently close the channel (notifies viewers)
             await closeChannelPermanently();
             setPresentationMode(null);
             presentationModeRef.current = null;
@@ -1365,8 +1335,8 @@ const App: React.FC = () => {
         // For marks, place immediately
         const annotation: ViewerAnnotation = {
             id: `annotation-${Date.now()}`,
-            viewerId: user?.id || 'presenter',
-            viewerName: user?.email?.split('@')[0] || 'Presenter',
+            viewerId: PRESENTER_ID,
+            viewerName: 'Presenter',
             position,
             type: presenterAnnotationMode,
             timestamp: Date.now(),
@@ -1376,7 +1346,7 @@ const App: React.FC = () => {
         setPresenterAnnotations(prev => [...prev, annotation]);
         sendAnnotation(annotation);
         setPresenterAnnotationMode(null);
-    }, [presenterAnnotationMode, user, sendAnnotation]);
+    }, [presenterAnnotationMode, sendAnnotation]);
 
     // Handle presenter question submit
     const handlePresenterQuestionSubmit = useCallback(() => {
@@ -1384,8 +1354,8 @@ const App: React.FC = () => {
 
         const annotation: ViewerAnnotation = {
             id: `annotation-${Date.now()}`,
-            viewerId: user?.id || 'presenter',
-            viewerName: user?.email?.split('@')[0] || 'Presenter',
+            viewerId: PRESENTER_ID,
+            viewerName: 'Presenter',
             position: presenterPendingQuestionPos,
             type: 'question',
             message: presenterQuestionMessage.trim() || undefined,
@@ -1397,7 +1367,7 @@ const App: React.FC = () => {
         sendAnnotation(annotation);
         setPresenterPendingQuestionPos(null);
         setPresenterQuestionMessage('');
-    }, [presenterPendingQuestionPos, presenterQuestionMessage, user, sendAnnotation]);
+    }, [presenterPendingQuestionPos, presenterQuestionMessage, sendAnnotation]);
 
     // Handle presenter question cancel
     const handlePresenterQuestionCancel = useCallback(() => {
@@ -1416,8 +1386,8 @@ const App: React.FC = () => {
         const answer: AnnotationAnswer = {
             id: `answer-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
             annotationId,
-            viewerId: user?.id || 'presenter',
-            viewerName: user?.email?.split('@')[0] || 'Presenter',
+            viewerId: PRESENTER_ID,
+            viewerName: 'Presenter',
             message,
             timestamp: Date.now(),
             isPresenter: true,
@@ -1432,7 +1402,7 @@ const App: React.FC = () => {
 
         // Broadcast to viewers
         sendAnswer(annotationId, answer);
-    }, [user, sendAnswer]);
+    }, [sendAnswer]);
 
     // Handle presenter removing an answer
     const handlePresenterAnswerRemove = useCallback((annotationId: string, answerId: string) => {
@@ -1448,371 +1418,6 @@ const App: React.FC = () => {
         setAdvisorEnabled(true);
         setAdvisorOpenRequestId(prev => prev + 1);
     }, []);
-
-    const appendAIActivityLog = useCallback((entryInput: Omit<AIActivityLogEntry, 'id' | 'timestamp'> & Partial<Pick<AIActivityLogEntry, 'id' | 'timestamp'>>) => {
-        const entry: AIActivityLogEntry = {
-            id: entryInput.id ?? `ai-log-${generateId()}`,
-            timestamp: entryInput.timestamp ?? new Date().toISOString(),
-            ...entryInput,
-        };
-        // Retention: AI activity entries expire after 24 hours.
-        const expiryCutoff = Date.now() - 24 * 60 * 60 * 1000;
-        updatePresenterSettings(current => ({
-            ...current,
-            aiActivityLog: [entry, ...(current.aiActivityLog ?? [])]
-                .filter((item) => {
-                    const time = Date.parse(item.timestamp);
-                    return Number.isFinite(time) && time >= expiryCutoff;
-                })
-                .slice(0, 200),
-        }));
-    }, [updatePresenterSettings]);
-
-    const handleUpdateAIControlSettings = useCallback((settings: AIControlSettings) => {
-        updatePresenterSettings(current => ({ ...current, aiControlSettings: settings }));
-        appendAIActivityLog({
-            kind: 'SYSTEM',
-            source: 'PRESENTER',
-            status: 'COMPLETED',
-            visibility: 'BOTH',
-            summary: 'Updated AI control settings',
-            permissionMode: settings.permissionMode,
-            output: settings,
-        });
-    }, [appendAIActivityLog, updatePresenterSettings]);
-
-    const handleClearAIActivityLog = useCallback(() => {
-        updatePresenterSettings(current => ({ ...current, aiActivityLog: [] }));
-        // Clear must empty the whole visible feed, including MCP edit entries.
-        setMcpEditLog([]);
-    }, [updatePresenterSettings]);
-
-    const handleMcpLiveSessionAction = useCallback((action: AILiveSessionAction) => {
-        const payload = action.payload && typeof action.payload === 'object' ? action.payload : {};
-        const controlSettings = presenterSettingsForViewerEditsRef.current.aiControlSettings;
-        const actionLabel = action.summary || action.type.replace(/_/g, ' ').toLowerCase();
-        const logAction = (
-            status: AIActivityLogEntry['status'],
-            summary: string,
-            detail?: string,
-            output?: unknown,
-        ) => appendAIActivityLog({
-            kind: 'LIVE_SESSION',
-            source: 'MCP',
-            status,
-            visibility: 'BOTH',
-            summary,
-            detail,
-            clientId: action.clientId,
-            clientName: action.clientName,
-            requestId: action.requestId ?? action.id,
-            slotId: action.slotId,
-            slotName: action.slotName,
-            phaseId: action.phaseId,
-            input: action,
-            output,
-        });
-
-        if (controlSettings.permissionMode === 'OBSERVE_ONLY') {
-            logAction('BLOCKED', `Blocked MCP live action: ${actionLabel}`, 'Observe Only is active.');
-            addToast({ message: 'MCP live action blocked by Observe Only mode.', type: 'warning' });
-            return;
-        }
-
-        const riskyAction = action.type === 'SET_PRESENTATION_MODE'
-            || action.type === 'START_POLL'
-            || action.type === 'CLOSE_POLL';
-        const requiresPreview = controlSettings.permissionMode === 'PREVIEW_FIRST'
-            || (controlSettings.permissionMode === 'ASK_FOR_RISKY_ACTIONS' && riskyAction);
-        if (requiresPreview && !safeConfirm(`MCP agent wants to ${actionLabel}. Apply this live session action?`)) {
-            logAction('BLOCKED', `Declined MCP live action: ${actionLabel}`);
-            return;
-        }
-
-        const readNumber = (value: unknown): number | null => {
-            if (typeof value === 'number' && Number.isFinite(value)) return value;
-            if (typeof value === 'string' && value.trim()) {
-                const parsed = Number(value);
-                return Number.isFinite(parsed) ? parsed : null;
-            }
-            return null;
-        };
-        const readString = (value: unknown): string | null => (
-            typeof value === 'string' && value.trim() ? value : null
-        );
-        const readBoolean = (value: unknown): boolean | null => (
-            typeof value === 'boolean' ? value : null
-        );
-        const readRecord = (value: unknown): Record<string, unknown> | null => (
-            value && typeof value === 'object' && !Array.isArray(value)
-                ? value as Record<string, unknown>
-                : null
-        );
-        const isMapThemeValue = (value: string): value is MapTheme => (
-            MCP_MAP_THEMES.includes(value as MapTheme)
-        );
-        const isMapEngineValue = (value: string): value is MapEngineId => (
-            (MAP_ENGINE_IDS as readonly string[]).includes(value)
-        );
-
-        try {
-            if (action.type === 'SET_CAMERA') {
-                const lat = readNumber(payload.lat);
-                const lng = readNumber(payload.lng);
-                const currentCamera = mapViewRef.current;
-                const zoom = readNumber(payload.zoom) ?? currentCamera?.zoom ?? NEW_SCENARIO_CAMERA.zoom;
-                if (lat == null || lng == null) throw new Error('SET_CAMERA requires lat and lng.');
-                const center = { lat, lng };
-                const nextCamera: CameraState = { center, zoom };
-                const bearing = readNumber(payload.bearing) ?? currentCamera?.bearing;
-                const pitch = readNumber(payload.pitch) ?? currentCamera?.pitch;
-                if (typeof bearing === 'number') nextCamera.bearing = bearing;
-                if (typeof pitch === 'number') nextCamera.pitch = pitch;
-                setAiCameraView(nextCamera);
-                handleCameraMove(center, zoom, nextCamera);
-                mapBoardRef.current?.setView(center, zoom, nextCamera);
-                logAction('APPLIED', `Applied MCP live action: ${actionLabel}`, undefined, nextCamera);
-                return;
-            }
-
-            if (action.type === 'SET_DISPLAY_SETTINGS') {
-                const settingsPayload = readRecord(payload.settings) ?? payload;
-                const viewPayload = readRecord(payload.viewSettings) ?? payload;
-
-                const mapEngineValue = readString(settingsPayload.mapEngine);
-                if (mapEngineValue && isMapEngineValue(mapEngineValue)) handleSetMapEngine(mapEngineValue);
-                const mapThemeValue = readString(settingsPayload.mapTheme);
-                if (mapThemeValue && isMapThemeValue(mapThemeValue)) handleSetMapTheme(mapThemeValue);
-
-                const terrainEnabled = readBoolean(settingsPayload.mapTerrainEnabled);
-                if (terrainEnabled !== null) setMapTerrainEnabled(terrainEnabled);
-                const buildingsEnabled = readBoolean(settingsPayload.mapBuildingsEnabled);
-                if (buildingsEnabled !== null) setMapBuildingsEnabled(buildingsEnabled);
-                const globeEnabled = readBoolean(settingsPayload.mapGlobeEnabled);
-                if (globeEnabled !== null) setMapGlobeEnabled(globeEnabled);
-                const skyEnabled = readBoolean(settingsPayload.mapSkyEnabled);
-                if (skyEnabled !== null) setMapSkyEnabled(skyEnabled);
-                if (Array.isArray(settingsPayload.mapMaritimeZones)) {
-                    setMapMaritimeZones(normalizeMaritimeZoneKeys(settingsPayload.mapMaritimeZones));
-                }
-                const mapLabels = readBoolean(settingsPayload.showMapLabels);
-                if (mapLabels !== null) setShowMapLabels(mapLabels);
-                const labels = readBoolean(settingsPayload.showLabels);
-                if (labels !== null) setShowLabels(labels);
-                const unitLabels = readBoolean(settingsPayload.showUnitLabels);
-                if (unitLabels !== null) setShowUnitLabels(unitLabels);
-                const status = readBoolean(settingsPayload.showStatus);
-                if (status !== null) setShowStatus(status);
-
-                const symbolSizeValue = readNumber(settingsPayload.symbolSize);
-                if (symbolSizeValue !== null) setSymbolSize(Math.round(symbolSizeValue));
-                const arrowThicknessValue = readNumber(settingsPayload.arrowThickness);
-                if (arrowThicknessValue !== null) setArrowThickness(Math.round(arrowThicknessValue));
-                const gridSizeValue = readNumber(settingsPayload.gridSize);
-                if (gridSizeValue !== null) setGridSize(Math.round(gridSizeValue));
-                const uiScaleValue = readNumber(settingsPayload.uiScale);
-                if (uiScaleValue !== null) setUiScale(Math.round(uiScaleValue));
-
-                const terrainProviderValue = readString(settingsPayload.mapTerrainDemProvider);
-                if (terrainProviderValue === 'MAPTERHORN' || terrainProviderValue === 'AWS_MAPZEN') {
-                    setMapTerrainDemProvider(terrainProviderValue);
-                }
-                const gridTypeValue = readString(settingsPayload.gridType);
-                if (gridTypeValue === 'RECT' || gridTypeValue === 'HEX') setGridType(gridTypeValue);
-                const gridAnchorValue = readString(settingsPayload.gridSnapAnchor);
-                if (gridAnchorValue === 'JUNCTION' || gridAnchorValue === 'CENTER') setGridSnapAnchor(gridAnchorValue);
-                const symbolStandardValue = readString(settingsPayload.symbolStandard);
-                if (symbolStandardValue === 'APP-6' || symbolStandardValue === 'MIL-STD-2525') {
-                    setSymbolStandard(symbolStandardValue);
-                }
-                const colorModeValue = readString(settingsPayload.colorMode);
-                if (colorModeValue === 'STANDARD' || colorModeValue === 'PROTANOPIA' || colorModeValue === 'DEUTERANOPIA' || colorModeValue === 'TRITANOPIA' || colorModeValue === 'HIGH_CONTRAST') {
-                    setColorMode(colorModeValue);
-                }
-                const uiThemeValue = readString(settingsPayload.uiTheme);
-                if (uiThemeValue === 'DARK' || uiThemeValue === 'LIGHT') setUiTheme(uiThemeValue);
-                const zoneShapeValue = readString(settingsPayload.selectedZoneShape);
-                if (zoneShapeValue === 'CIRCLE' || zoneShapeValue === 'RECTANGLE' || zoneShapeValue === 'TRIANGLE') {
-                    setSelectedZoneShape(zoneShapeValue);
-                }
-                const zoneColorValue = readString(settingsPayload.selectedZoneColor);
-                if (zoneColorValue) setSelectedZoneColor(zoneColorValue);
-                const zoneLabelValue = readString(settingsPayload.selectedZoneLabel);
-                if (zoneLabelValue !== null) setSelectedZoneLabel(zoneLabelValue);
-                const penColorValue = readString(settingsPayload.selectedPenColor);
-                if (penColorValue) setSelectedPenColor(penColorValue);
-                const markPersistenceValue = readString(settingsPayload.markPersistence);
-                if (markPersistenceValue === 'TEMPORARY' || markPersistenceValue === 'PERMANENT') {
-                    setMarkPersistence(markPersistenceValue);
-                }
-                const arrowColorValue = readString(settingsPayload.selectedArrowColor);
-                if (arrowColorValue !== null) setSelectedArrowColor(arrowColorValue);
-                const arrowLabelValue = readString(settingsPayload.selectedArrowLabel);
-                if (arrowLabelValue !== null) setSelectedArrowLabel(arrowLabelValue);
-
-                applyPanelVisibility(prev => ({
-                    leftOpen: typeof viewPayload.leftPanelOpen === 'boolean' ? viewPayload.leftPanelOpen : prev.leftOpen,
-                    rightOpen: typeof viewPayload.rightPanelOpen === 'boolean' ? viewPayload.rightPanelOpen : prev.rightOpen,
-                    bottomOpen: typeof viewPayload.bottomPanelOpen === 'boolean' ? viewPayload.bottomPanelOpen : prev.bottomOpen,
-                }));
-                logAction('APPLIED', `Applied MCP live action: ${actionLabel}`, undefined, {
-                    settings: settingsPayload,
-                    viewSettings: viewPayload,
-                });
-                return;
-            }
-
-            if (action.type === 'SELECT_ITEM') {
-                const rawType = typeof payload.itemType === 'string'
-                    ? payload.itemType
-                    : typeof payload.type === 'string'
-                        ? payload.type
-                        : '';
-                const itemType = rawType.toUpperCase() as ScenarioMapItemType;
-                const ids = Array.isArray(payload.ids)
-                    ? payload.ids.filter((id): id is string => typeof id === 'string')
-                    : typeof payload.id === 'string'
-                        ? [payload.id]
-                        : [];
-                if (!SCENARIO_MAP_ITEM_TYPES.includes(itemType) || ids.length === 0) {
-                    throw new Error('SELECT_ITEM requires a valid itemType and at least one id.');
-                }
-                setSelection(setSingleSelection(itemType, ids));
-                setToolMode(ToolMode.SELECT);
-                logAction('APPLIED', `Applied MCP live action: ${actionLabel}`, undefined, { itemType, ids });
-                return;
-            }
-
-            if (action.type === 'SET_TOOL_MODE') {
-                const nextToolMode = typeof payload.toolMode === 'string' ? payload.toolMode : payload.mode;
-                if (typeof nextToolMode !== 'string' || !Object.values(ToolMode).includes(nextToolMode as ToolMode)) {
-                    throw new Error('SET_TOOL_MODE requires a valid toolMode.');
-                }
-                setToolMode(nextToolMode as ToolMode);
-                logAction('APPLIED', `Applied MCP live action: ${actionLabel}`, undefined, { toolMode: nextToolMode });
-                return;
-            }
-
-            if (action.type === 'SET_PANEL_VISIBILITY') {
-                applyPanelVisibility(prev => ({
-                    leftOpen: typeof payload.leftOpen === 'boolean' ? payload.leftOpen : prev.leftOpen,
-                    rightOpen: typeof payload.rightOpen === 'boolean' ? payload.rightOpen : prev.rightOpen,
-                    bottomOpen: typeof payload.bottomOpen === 'boolean' ? payload.bottomOpen : prev.bottomOpen,
-                }));
-                logAction('APPLIED', `Applied MCP live action: ${actionLabel}`);
-                return;
-            }
-
-            if (action.type === 'SET_ADVISOR') {
-                const shouldOpen = payload.open !== false;
-                setAdvisorEnabled(shouldOpen);
-                if (shouldOpen) {
-                    setAdvisorOpenRequestId(prev => prev + 1);
-                }
-                logAction('APPLIED', `Applied MCP live action: ${actionLabel}`, undefined, { open: shouldOpen });
-                return;
-            }
-
-            if (action.type === 'SET_PHASE') {
-                const phaseIndexFromPayload = readNumber(payload.phaseIndex);
-                const phaseId = typeof payload.phaseId === 'string' ? payload.phaseId : undefined;
-                const nextIndex = phaseId
-                    ? slides.findIndex(slide => slide.id === phaseId)
-                    : phaseIndexFromPayload;
-                if (nextIndex == null || nextIndex < 0 || nextIndex >= slides.length) {
-                    throw new Error('SET_PHASE requires a valid phaseId or phaseIndex.');
-                }
-                setCurrentSlideIndex(nextIndex);
-                logAction('APPLIED', `Applied MCP live action: ${actionLabel}`, undefined, { phaseIndex: nextIndex });
-                return;
-            }
-
-            if (action.type === 'SET_PRESENTATION_MODE') {
-                const nextMode = payload.mode;
-                if (nextMode === 'live') {
-                    if (!presenterChannelCode || !presenterConnected) {
-                        throw new Error('Generate and connect a presenter channel before switching to live mode.');
-                    }
-                    void handleStartPresentationFromModal();
-                } else if (nextMode === 'configuring') {
-                    setPresenterEnabled(true);
-                    setPresentationMode('configuring');
-                    presentationModeRef.current = 'configuring';
-                    setIsPresenterModalOpen(true);
-                } else if (nextMode === null || nextMode === 'off') {
-                    setPresentationMode(null);
-                    presentationModeRef.current = null;
-                    setPresenterEnabled(false);
-                    setIsPresenterModalOpen(false);
-                } else {
-                    throw new Error('SET_PRESENTATION_MODE requires mode live, configuring, or off.');
-                }
-                logAction('APPLIED', `Applied MCP live action: ${actionLabel}`, undefined, { mode: nextMode });
-                return;
-            }
-
-            if (action.type === 'START_POLL') {
-                if (typeof payload.pollId !== 'string') throw new Error('START_POLL requires pollId.');
-                handleActivatePoll(payload.pollId);
-                logAction('APPLIED', `Applied MCP live action: ${actionLabel}`, undefined, { pollId: payload.pollId });
-                return;
-            }
-
-            if (action.type === 'CLOSE_POLL') {
-                handleActivatePoll(null);
-                logAction('APPLIED', `Applied MCP live action: ${actionLabel}`);
-                return;
-            }
-        } catch (error) {
-            const message = error instanceof Error ? error.message : 'MCP live action failed.';
-            logAction('FAILED', `Failed MCP live action: ${actionLabel}`, message);
-            addToast({ message, type: 'error' });
-        }
-    }, [
-        addToast,
-        appendAIActivityLog,
-        applyPanelVisibility,
-        handleActivatePoll,
-        handleCameraMove,
-        handleSetMapEngine,
-        handleSetMapTheme,
-        handleStartPresentationFromModal,
-        presenterChannelCode,
-        presenterConnected,
-        presenterSettingsForViewerEditsRef,
-        presentationModeRef,
-        setAiCameraView,
-        setCurrentSlideIndex,
-        setArrowThickness,
-        setColorMode,
-        setGridSize,
-        setGridSnapAnchor,
-        setGridType,
-        setMapBuildingsEnabled,
-        setMapGlobeEnabled,
-        setMapMaritimeZones,
-        setMapSkyEnabled,
-        setMapTerrainDemProvider,
-        setMapTerrainEnabled,
-        setMarkPersistence,
-        setSelectedArrowColor,
-        setSelectedArrowLabel,
-        setSelectedPenColor,
-        setSelectedZoneColor,
-        setSelectedZoneLabel,
-        setSelectedZoneShape,
-        setSelection,
-        setShowLabels,
-        setShowMapLabels,
-        setShowStatus,
-        setShowUnitLabels,
-        setSymbolSize,
-        setSymbolStandard,
-        setToolMode,
-        setUiScale,
-        setUiTheme,
-        slides,
-    ]);
 
     useEffect(() => () => {
         if (boundsDebounceRef.current) {
@@ -2002,7 +1607,7 @@ const App: React.FC = () => {
         setSelection,
     ]);
 
-    const handleUnreadableGuestCopy = useCallback((text: string, markAsDownloaded: () => void) => {
+    const handleUnreadableCopy = useCallback((text: string, markAsDownloaded: () => void) => {
         setConfirmModal({
             title: 'Your last session could not be opened',
             message: 'The scenario saved on this device is damaged. It is still here. Download it as a file to keep it, or to have someone look at it.',
@@ -2016,51 +1621,16 @@ const App: React.FC = () => {
         });
     }, []);
 
-    const handleGuestScenarioFound = useCallback((guestScenarioName: string, open: () => void) => {
-        setConfirmModal({
-            title: 'Continue your guest scenario?',
-            message: `You made "${guestScenarioName}" on this device before you signed in. Open it now? You can then save it to the cloud. Otherwise it stays on this device.`,
-            confirmLabel: 'Open It',
-            cancelLabel: 'Leave It',
-            onConfirm: () => {
-                open();
-                setShowStartupModal(false);
-                setConfirmModal(null);
-            },
-        });
-    }, []);
-
     const {
         scenarioPayload,
         saveStatus,
         lastSavedAt,
-        openCloudSaves: handleOpenCloudSaves,
-        isCloudSavesModalOpen,
-        setIsCloudSavesModalOpen,
-        cloudSaveSlots,
-        hasRequestedCloudSaveSlots,
-        isCloudSaveSlotsLoading,
-        cloudSaveSlotsError,
-        refreshCloudSaveSlots,
-        activeCloudSaveSlotId,
-        activeProjectName,
-        clearActiveProject,
-        createCloudSaveFromCurrent,
-        saveCurrentToCloudSlot,
-        loadFromCloudSlot,
-        renameCloudSaveById,
-        deleteCloudSaveById,
-        cloudActionType,
-        cloudActionSlotId,
-        hasUnsavedCloudChanges,
-        triggerCloudSave,
+        restoredScenarioName,
         saveOnThisDevice,
+        hasUnsavedWork,
+        markAsInFile,
     } = useScenarioPersistence({
-        userId: user?.id,
-        isGuest,
-        isStartupSelectionPending: showStartupModal,
         scenarioName,
-        setScenarioName,
         slides: slidesToSave,
         scenarioTimeline: timelineToSave,
         unitDefinitions,
@@ -2073,135 +1643,44 @@ const App: React.FC = () => {
         presenterSettings,
         addToast,
         applyScenarioData,
-        onMcpLiveSessionAction: handleMcpLiveSessionAction,
-        onUnreadableGuestCopy: handleUnreadableGuestCopy,
-        onGuestScenarioFound: handleGuestScenarioFound,
+        onUnreadableCopy: handleUnreadableCopy,
     });
 
-    useEffect(() => {
-        if (!showStartupModal || !user || hasRequestedCloudSaveSlots || isCloudSaveSlotsLoading) return;
-        void refreshCloudSaveSlots();
-    }, [
-        showStartupModal,
-        user,
-        hasRequestedCloudSaveSlots,
-        isCloudSaveSlotsLoading,
-        refreshCloudSaveSlots,
-    ]);
-
-    // Manual save: Ctrl+S / Cmd+S and explicit Save button/menu.
-    const handleManualSaveNow = useCallback(async () => {
-        if (!user) {
-            if (!isGuest) {
-                addToast({ message: 'Sign in to save to cloud.', type: 'info' });
-            } else if (saveOnThisDevice()) {
-                addToast({ message: 'Saved on this device.', type: 'success' });
-            } else {
-                addToast({ message: 'Could not save on this device. Export the scenario to a file to keep it.', type: 'error' });
-            }
-            return;
-        }
-        if (activeCloudSaveSlotId) {
-            // Save to active project
-            const result = await triggerCloudSave();
-            if (result.ok) {
-                addToast({ message: `Saved to "${result.slot?.slotName ?? 'the cloud'}".`, type: 'success' });
-            } else if (result.reason === 'in_progress') {
-                addToast({ message: 'Still saving. Your latest changes are saved right after.', type: 'info' });
-            } else if (result.reason === 'disabled' || result.reason === 'slot_selection_required') {
-                addToast({ message: result.message ?? 'The scenario was not saved.', type: 'warning' });
-            }
-            // Any other error has already been shown by the save itself.
-        } else {
-            // No active project - open cloud saves modal to create one
-            void handleOpenCloudSaves();
-            addToast({ message: 'Save your scenario to create a project.', type: 'info' });
-        }
-    }, [user, isGuest, activeCloudSaveSlotId, triggerCloudSave, saveOnThisDevice, handleOpenCloudSaves, addToast]);
+    // Ctrl+S / Cmd+S and the Save menu item. It also happens by itself after each change.
+    const handleManualSaveNow = useCallback(() => {
+        addToast(saveOnThisDevice()
+            ? { message: 'Saved on this device.', type: 'success' }
+            : { message: 'Could not save on this device. Export the scenario to a file to keep it.', type: 'error' });
+    }, [saveOnThisDevice, addToast]);
 
     useEffect(() => {
         const handleCtrlS = (e: KeyboardEvent) => {
             if ((e.ctrlKey || e.metaKey) && e.key === 's') {
                 e.preventDefault();
-                void handleManualSaveNow();
+                handleManualSaveNow();
             }
         };
         window.addEventListener('keydown', handleCtrlS);
         return () => window.removeEventListener('keydown', handleCtrlS);
     }, [handleManualSaveNow]);
 
-    // Beforeunload warning for unsaved changes
-    useEffect(() => {
-        const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-            if (hasUnsavedCloudChanges && (user || activeCloudSaveSlotId)) {
-                e.preventDefault();
-                e.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
-                return e.returnValue;
-            }
-        };
-        window.addEventListener('beforeunload', handleBeforeUnload);
-        return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-    }, [hasUnsavedCloudChanges, user, activeCloudSaveSlotId]);
-
-    const handleLoadCloudSlotCore = useCallback(async (slotId: string) => {
-        const loaded = await loadFromCloudSlot(slotId);
-        if (loaded) {
-            setShowStartupModal(false);
-        }
-    }, [loadFromCloudSlot]);
-
-    const handleLoadCloudSlotWithConfirm = useCallback((slotId: string) => {
-        const slot = cloudSaveSlots.find((candidate) => candidate.id === slotId);
-        const slotName = slot?.slotName || 'Selected Slot';
-
-        if (!hasUnsavedCloudChanges) {
-            void handleLoadCloudSlotCore(slotId);
+    /** There is room for one scenario, so opening another one replaces it. */
+    const confirmReplacingScenario = useCallback((confirmLabel: string, proceed: () => void) => {
+        if (!hasUnsavedWork()) {
+            proceed();
             return;
         }
-
         setConfirmModal({
-            title: 'Replace Current Scenario?',
-            message: `Load "${slotName}" from cloud? Unsaved local changes will be replaced.`,
+            title: 'Replace the Current Scenario?',
+            message: 'It has changes that are not in a file. Cancel and choose Export Scenario first if you want to keep them.',
             variant: 'danger',
-            confirmLabel: 'Load Slot',
+            confirmLabel,
             onConfirm: () => {
                 setConfirmModal(null);
-                void handleLoadCloudSlotCore(slotId);
+                proceed();
             },
         });
-    }, [cloudSaveSlots, hasUnsavedCloudChanges, handleLoadCloudSlotCore]);
-
-    const handleDeleteCloudSlotWithConfirm = useCallback((slotId: string) => {
-        const slot = cloudSaveSlots.find((candidate) => candidate.id === slotId);
-        const slotName = slot?.slotName || 'Selected Slot';
-
-        setConfirmModal({
-            title: 'Delete Cloud Save Slot?',
-            message: `Delete "${slotName}"? This cannot be undone.`,
-            variant: 'danger',
-            confirmLabel: 'Delete Slot',
-            onConfirm: () => {
-                setConfirmModal(null);
-                void deleteCloudSaveById(slotId);
-            },
-        });
-    }, [cloudSaveSlots, deleteCloudSaveById]);
-
-    const handleSaveToCloudSlotWithConfirm = useCallback((slotId: string) => {
-        const slot = cloudSaveSlots.find((candidate) => candidate.id === slotId);
-        const slotName = slot?.slotName || 'Selected Slot';
-
-        setConfirmModal({
-            title: 'Overwrite Cloud Save?',
-            message: `Save current scenario to "${slotName}"? This will overwrite that project.`,
-            variant: 'danger',
-            confirmLabel: 'Save Here',
-            onConfirm: () => {
-                setConfirmModal(null);
-                void saveCurrentToCloudSlot(slotId);
-            },
-        });
-    }, [cloudSaveSlots, saveCurrentToCloudSlot]);
+    }, [hasUnsavedWork]);
 
     const handleExportScenario = useCallback(async (exportOptions: ScenarioExportOptions) => {
         const scenarioData = {
@@ -2211,12 +1690,14 @@ const App: React.FC = () => {
         const filename = scenarioName.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '_export';
         try {
             await downloadScenarioCompressed(scenarioData, filename);
+            // A file with parts left out does not replace the scenario here.
+            if (isCompleteExport(exportOptions)) markAsInFile();
             setIsExportModalOpen(false);
             addToast({ message: 'Scenario exported successfully', type: 'success' });
         } catch (err) {
             addToast({ message: err instanceof Error ? err.message : 'Failed to export scenario', type: 'error' });
         }
-    }, [scenarioName, scenarioPayload, addToast]);
+    }, [scenarioName, scenarioPayload, addToast, markAsInFile]);
 
     const handleImportScenarioCore = useCallback(async (file: File) => {
         // Validate file extension
@@ -2230,7 +1711,7 @@ const App: React.FC = () => {
             const rawData = await readScenarioFile(file);
             const { data, repair } = openScenario(JSON.stringify(rawData));
             applyScenarioData(data, 'imported');
-            clearActiveProject(); // Imported scenarios are untitled
+            markAsInFile();
             setShowStartupModal(false);
             const repairMessage = describeScenarioRepair(repair);
             addToast(repairMessage
@@ -2239,35 +1720,19 @@ const App: React.FC = () => {
         } catch (err) {
             addToast({ message: err instanceof Error ? err.message : 'Failed to import scenario. Invalid file format.', type: 'error' });
         }
-    }, [applyScenarioData, clearActiveProject, addToast]);
+    }, [applyScenarioData, markAsInFile, addToast]);
 
-    const handleImportScenario = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleImportScenario = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (!file) return;
 
-        if (!hasUnsavedCloudChanges) {
-            await handleImportScenarioCore(file);
-            return;
-        }
-
-        setConfirmModal({
-            title: 'Unsaved Changes',
-            message: 'You have unsaved changes. Discard them and import a scenario?',
-            variant: 'danger',
-            confirmLabel: 'Discard & Import',
-            onConfirm: () => {
-                setConfirmModal(null);
-                void handleImportScenarioCore(file);
-            },
-        });
-    }, [hasUnsavedCloudChanges, handleImportScenarioCore]);
+        confirmReplacingScenario('Discard & Import', () => { void handleImportScenarioCore(file); });
+    }, [confirmReplacingScenario, handleImportScenarioCore]);
 
     const handleNewScenarioCore = useCallback(() => {
         resetScenario();
-        clearActiveProject();
         setSelection(null);
         setTempShapes([]);
-        setAiCameraView(undefined);
         setMapTerrainEnabled(false);
         setMapBuildingsEnabled(false);
         setMapGlobeEnabled(false);
@@ -2278,11 +1743,9 @@ const App: React.FC = () => {
         setShowStartupModal(false);
     }, [
         resetScenario,
-        clearActiveProject,
         setSelection,
         setToolMode,
         setTempShapes,
-        setAiCameraView,
         setMapTerrainEnabled,
         setMapBuildingsEnabled,
         setMapGlobeEnabled,
@@ -2290,21 +1753,8 @@ const App: React.FC = () => {
     ]);
 
     const handleNewScenario = useCallback(() => {
-        if (!hasUnsavedCloudChanges) {
-            handleNewScenarioCore();
-            return;
-        }
-        setConfirmModal({
-            title: 'Unsaved Changes',
-            message: 'You have unsaved changes. Discard them and start a new scenario?',
-            variant: 'danger',
-            confirmLabel: 'Discard & New',
-            onConfirm: () => {
-                setConfirmModal(null);
-                handleNewScenarioCore();
-            },
-        });
-    }, [hasUnsavedCloudChanges, handleNewScenarioCore]);
+        confirmReplacingScenario('Discard & New', handleNewScenarioCore);
+    }, [confirmReplacingScenario, handleNewScenarioCore]);
 
     const handleResetMap = useCallback(() => {
         handleStateUpdate({
@@ -2680,9 +2130,6 @@ const App: React.FC = () => {
                 onSetMapGlobeEnabled={setMapGlobeEnabled}
                 mapSkyEnabled={mapSkyEnabled}
                 onSetMapSkyEnabled={setMapSkyEnabled}
-                onOpenLogin={() => safeLocation.navigate('/auth?next=%2Fsandbox')}
-                onOpenCloudSaves={handleOpenCloudSaves}
-                onOpenProfile={openProfile}
                 onStartPresentation={handleStartPresentation}
                 isPresenting={isPresenting && isLivePresentation}
                 isWaiting={Boolean(presenterChannelCode) && !isLivePresentation}
@@ -2694,8 +2141,6 @@ const App: React.FC = () => {
                 canRedo={canRedo}
                 saveStatus={saveStatus}
                 lastSavedAt={lastSavedAt}
-                activeProjectName={activeProjectName}
-                hasUnsavedCloudChanges={hasUnsavedCloudChanges}
                 onSave={handleManualSaveNow}
                 displaySettingsProps={displaySettingsProps}
             />
@@ -2720,16 +2165,6 @@ const App: React.FC = () => {
                         uiScale={uiScale} setUiScale={setUiScale}
                         mapTerrainDemProvider={mapTerrainDemProvider}
                         setMapTerrainDemProvider={setMapTerrainDemProvider}
-                    />
-                )}
-            </Suspense>
-
-            <Suspense fallback={null}>
-                {isProfileOpen && (
-                    <ProfileModal
-                        isOpen={isProfileOpen}
-                        onClose={closeProfile}
-                        uiTheme={uiTheme}
                     />
                 )}
             </Suspense>
@@ -2794,49 +2229,16 @@ const App: React.FC = () => {
                 )}
             </Suspense>
 
-            {/* Startup Modal - shown on app load for logged-in users */}
+            {/* Shown until a choice is made */}
             <Suspense fallback={null}>
                 {showStartupModal && (
                     <StartupModal
                         isOpen={showStartupModal}
                         uiTheme={uiTheme}
-                        isLoggedIn={Boolean(user)}
-                        slots={cloudSaveSlots}
-                        isLoading={isCloudSaveSlotsLoading}
-                        error={cloudSaveSlotsError}
-                        activeSlotId={activeCloudSaveSlotId}
-                        actionType={cloudActionType}
-                        actionSlotId={cloudActionSlotId}
-                        onRefresh={() => { void refreshCloudSaveSlots({ showErrorToast: true }); }}
+                        savedScenarioName={restoredScenarioName}
+                        onContinue={() => setShowStartupModal(false)}
                         onNewScenario={handleNewScenario}
                         onImportScenario={handleImportScenario}
-                        onLoadSlot={handleLoadCloudSlotWithConfirm}
-                        onRenameSlot={(slotId, slotName) => { void renameCloudSaveById(slotId, slotName); }}
-                        onDeleteSlot={handleDeleteCloudSlotWithConfirm}
-                    />
-                )}
-            </Suspense>
-
-            <Suspense fallback={null}>
-                {isCloudSavesModalOpen && (
-                    <CloudSaveSlotsModal
-                        isOpen={isCloudSavesModalOpen}
-                        uiTheme={uiTheme}
-                        defaultSlotName={scenarioName}
-                        slots={cloudSaveSlots}
-                        hasLoadedSlots={hasRequestedCloudSaveSlots}
-                        isLoading={isCloudSaveSlotsLoading}
-                        error={cloudSaveSlotsError}
-                        activeSlotId={activeCloudSaveSlotId}
-                        actionType={cloudActionType}
-                        actionSlotId={cloudActionSlotId}
-                        onRefresh={() => { void refreshCloudSaveSlots({ showErrorToast: true }); }}
-                        onClose={() => setIsCloudSavesModalOpen(false)}
-                        onCreateSlot={(slotName) => { void createCloudSaveFromCurrent(slotName); }}
-                        onSaveToSlot={handleSaveToCloudSlotWithConfirm}
-                        onLoadSlot={handleLoadCloudSlotWithConfirm}
-                        onRenameSlot={(slotId, slotName) => { void renameCloudSaveById(slotId, slotName); }}
-                        onDeleteSlot={handleDeleteCloudSlotWithConfirm}
                     />
                 )}
             </Suspense>
@@ -2924,7 +2326,6 @@ const App: React.FC = () => {
                             showLegend={!isPresenting || presenterSettings.viewSettings.showLegend}
 
                             onCameraMove={handleCameraMove}
-                            forcedView={aiCameraView}
                             tempShapes={tempShapes}
                             onUpdateTempShapes={handleUpdateTempShapes}
                             onPointerMove={handlePointerMove}
@@ -2943,8 +2344,8 @@ const App: React.FC = () => {
 
                             // Presenter view: show viewer annotations
                             viewerAnnotations={isPresenting ? presenterAnnotations : []}
-                            viewerId={effectiveViewerId}
-                            viewerName={profile?.display_name || user?.email?.split('@')[0] || 'Viewer'}
+                            viewerId={isPresenting ? PRESENTER_ID : ownerId}
+                            viewerName="Presenter"
                             onAnnotationRemove={isPresenting ? handlePresenterAnnotationRemove : undefined}
                             onAnnotationAnswer={isPresenting ? handlePresenterAnswerSubmit : undefined}
                             onAnnotationAnswerRemove={isPresenting ? handlePresenterAnswerRemove : undefined}
@@ -2958,7 +2359,7 @@ const App: React.FC = () => {
                             cursorSettings={presenterSettings.cursorSettings}
                             participantLocations={isPresenting ? participantLocations : []}
                             locationSettings={presenterSettings.locationSettings}
-                            myUserId={effectiveViewerId}
+                            myUserId={PRESENTER_ID}
                         />
                     </MapErrorBoundary>
                 </div>
@@ -2992,11 +2393,8 @@ const App: React.FC = () => {
                                 onMirrorStateChange={handleAdvisorMirrorStateChange}
                                 defaultOpen={advisorOpenRequestId > 0}
                                 openRequestId={advisorOpenRequestId}
-                                aiControlSettings={presenterSettings.aiControlSettings}
-                                activityLog={presenterSettings.aiActivityLog}
                                 mcpEditLog={mcpEditLog}
-                                onAIControlSettingsChange={handleUpdateAIControlSettings}
-                                onClearActivityLog={handleClearAIActivityLog}
+                                onClearActivityLog={() => setMcpEditLog([])}
                                 onPushPoll={isPresenting && presenterConnected ? handlePushLearnPoll : undefined}
                             />
                         </Suspense>
@@ -3052,8 +2450,8 @@ const App: React.FC = () => {
                     sendChatMessage={sendChatMessage}
                     removeChatMessage={removeChatMessage}
                     clearChat={clearChat}
-                    userId={user?.id || 'presenter'}
-                    viewerName={user?.email?.split('@')[0] || 'Presenter'}
+                    userId={PRESENTER_ID}
+                    viewerName="Presenter"
                     presenterPendingQuestionPos={presenterPendingQuestionPos}
                     presenterQuestionMessage={presenterQuestionMessage}
                     setPresenterQuestionMessage={setPresenterQuestionMessage}

@@ -72,15 +72,14 @@ describe('presenterSettingsUtils', () => {
         });
     });
 
-    it('persists presenter channel codes in the DB-compatible lowercase format', () => {
-        saveChannelToLocal(VALID_CHANNEL_CODE.toUpperCase(), 'user-1');
-
-        expect(loadChannelFromLocal('user-1')).toBe(VALID_CHANNEL_CODE);
+    it('remembers the presentation of this browser, with its key', () => {
+        saveChannelToLocal({ channelCode: VALID_CHANNEL_CODE.toUpperCase(), hostKey: 'key', password: null });
+        expect(loadChannelFromLocal()).toEqual({ channelCode: VALID_CHANNEL_CODE, hostKey: 'key', password: null });
     });
 
-    it('does not load malformed persisted channel codes', () => {
-        saveChannelToLocal('alpha1', 'user-1');
-
-        expect(loadChannelFromLocal('user-1')).toBeNull();
+    it('forgets a presentation that cannot be opened again', () => {
+        saveChannelToLocal({ channelCode: 'alpha1', hostKey: 'key', password: null });
+        expect(loadChannelFromLocal()).toBeNull();
+        expect(window.localStorage.removeItem).toHaveBeenCalled();
     });
 });

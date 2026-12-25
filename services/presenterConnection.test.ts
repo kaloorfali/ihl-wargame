@@ -1,168 +1,149 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { SupabaseClient } from '@supabase/supabase-js';
-import { isPresenterToken, PresenterConnection, withoutPresenterMark, type PresenterRole } from './presenterConnection';
+// @vitest-environment jsdom
+import { NextRequest } from 'next/server';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { GET, POST } from '../app/api/presentations/[code]/route';
+import { POST as OPEN } from '../app/api/presentations/route';
+import { PresenterConnection } from './presenterConnection';
+import { closePresentation, joinPresentation, openPresentation, setPresentationPassword } from './presenterRelay/client';
+import { getPresenterRooms } from './presenterRelay/rooms';
 
-const TOKEN = 'ab'.repeat(16);
+// The browser side against the real routes, without a network between them.
+let isNetworkDown = false;
+let answers: number[] = [];
+const connections: PresenterConnection[] = [];
 
-function createFakeClient() {
-    const channels = new Map<string, FakeChannel>();
-    class FakeChannel {
-        broadcastEndpointURL = 'http://db.test/realtime/v1/api/broadcast';
-        sent: unknown[] = [];
-        tracked: unknown[] = [];
-        present: Record<string, unknown[]> = {};
-        report: (status: string, error?: Error) => void = () => {};
-        receive: (message: { event: string; payload: unknown }) => void = () => {};
-        constructor(readonly config: unknown) {}
-        on(type: string, _filter: unknown, handler: never) {
-            if (type === 'broadcast') this.receive = handler;
-            return this;
-        }
-        subscribe(callback: never) { this.report = callback; return this; }
-        async send(message: unknown) { this.sent.push(message); return 'ok'; }
-        async track(presence: unknown) { this.tracked.push(presence); }
-        presenceState() { return this.present; }
-    }
-    const removeChannel = vi.fn(async () => 'ok');
-    const client = {
-        realtime: { setAuth: vi.fn(async () => {}), apiKey: 'anon', accessTokenValue: null },
-        channel: (topic: string, options: unknown) => {
-            const channel = new FakeChannel(options);
-            channels.set(topic.split(':')[2], channel);
-            return channel;
-        },
-        removeChannel,
-    } as unknown as SupabaseClient;
-    return { client, channels, removeChannel };
-}
-
-async function connect(role: PresenterRole) {
-    const fake = createFakeClient();
-    const connection = new PresenterConnection({ client: fake.client, role, token: TOKEN, presenceKey: 'me' });
-    const statuses: string[] = [];
-    const heard: [string, unknown, boolean][] = [];
-    for (const event of ['state_sync', 'viewer_chat_add', 'viewer_edit', 'poll_vote', 'poll_start']) {
-        connection.on(event, (payload, fromHost) => heard.push([event, payload, fromHost]));
-    }
-    await connection.open((status) => statuses.push(status));
-    const reportAll = (status: string, error?: Error) => fake.channels.forEach((channel) => channel.report(status, error));
-    return { ...fake, connection, statuses, heard, reportAll };
-}
+beforeEach(() => {
+    isNetworkDown = false;
+    answers = [];
+    vi.stubGlobal('fetch', async (url: string, init: RequestInit = {}) => {
+        if (isNetworkDown) throw new TypeError('Failed to fetch');
+        const { signal, ...rest } = init;
+        if (rest.method === 'POST' && answers.length > 0) return new Response('{}', { status: answers.shift() });
+        const request = new NextRequest(`http://localhost${url}`, rest as ConstructorParameters<typeof NextRequest>[1]);
+        const code = url.split('/')[3];
+        if (!code) return OPEN(request);
+        const context = { params: Promise.resolve({ code }) };
+        const response = await (rest.method === 'POST' ? POST(request, context) : GET(request, context));
+        if (rest.method === 'POST' || !response.body) return response;
+        const reader = response.body.getReader();
+        const aborted = new Promise<never>((_, reject) => {
+            signal?.addEventListener('abort', () => { void reader.cancel(); reject(new Error('aborted')); });
+        });
+        aborted.catch(() => undefined);
+        const body = { getReader: () => ({ read: () => Promise.race([reader.read(), aborted]) }) };
+        return { ok: response.ok, status: response.status, body } as unknown as Response;
+    });
+});
 
 afterEach(() => {
+    connections.splice(0).forEach((connection) => connection.close());
     vi.unstubAllGlobals();
-    vi.useRealTimers();
 });
+
+function connect(role: 'host' | 'viewer', code: string, token: string) {
+    const connection = new PresenterConnection({ code, role, token });
+    connections.push(connection);
+    const statuses: string[] = [];
+    const heard: [string, unknown, boolean][] = [];
+    for (const event of ['state_sync', 'viewer_chat_add', 'poll_vote', 'cursor_sync']) {
+        connection.on(event, (payload, fromHost) => heard.push([event, payload, fromHost]));
+    }
+    connection.open((status) => statuses.push(status));
+    return { connection, statuses, heard };
+}
+
+async function start(password?: string) {
+    const opened = await openPresentation({ password });
+    const host = connect('host', opened.code, opened.hostKey);
+    const viewer = connect('viewer', opened.code, (await joinPresentation(opened.code, password ?? null)).token);
+    await vi.waitFor(() => expect([host.statuses, viewer.statuses]).toEqual([['SUBSCRIBED'], ['SUBSCRIBED']]));
+    return { ...opened, host, viewer };
+}
 
 describe('PresenterConnection', () => {
-    it('opens private topics, and gives the inbox to the host alone', async () => {
-        const host = await connect('host');
-        const viewer = await connect('viewer');
-        expect([...host.channels.keys()]).toEqual(['live', 'room', 'inbox']);
-        expect([...viewer.channels.keys()]).toEqual(['live', 'room']);
-        expect(viewer.channels.get('live')!.config).toMatchObject({ config: { private: true } });
+    it('carries events both ways, and says who the host is', async () => {
+        const { host, viewer } = await start();
+        await host.connection.track({ odUserId: 'h' });
+        await viewer.connection.track({ odUserId: 'v' });
+        await vi.waitFor(() => expect(host.connection.presences()).toHaveLength(2));
+        expect(viewer.connection.hasHost()).toBe(true);
+
+        expect(await host.connection.send('state_sync', { n: 1 })).toBe('ok');
+        expect(await viewer.connection.send('poll_vote', { id: 'a' })).toBe('ok');
+        await vi.waitFor(() => expect(viewer.heard).toEqual([['state_sync', { n: 1 }, true]]));
+        await vi.waitFor(() => expect(host.heard).toEqual([['poll_vote', { id: 'a' }, false]]));
+        expect(await viewer.connection.send('state_sync', {})).toBe('error');
     });
 
-    it('is connected when every topic is, and reports a lost connection once', async () => {
-        const { channels, statuses, reportAll, connection } = await connect('viewer');
-        channels.get('live')!.report('SUBSCRIBED');
-        expect(statuses).toEqual([]);
-        channels.get('room')!.report('SUBSCRIBED');
-        await connection.track({ odUserId: 'me' });
-        reportAll('CHANNEL_ERROR');
-        reportAll('CHANNEL_ERROR');
-        reportAll('SUBSCRIBED');
-        expect(statuses).toEqual(['SUBSCRIBED', 'CHANNEL_ERROR', 'SUBSCRIBED']);
-        expect(channels.get('room')!.tracked).toHaveLength(2);
-        expect(channels.get('live')!.tracked).toHaveLength(0);
+    it('tells the others when someone leaves', async () => {
+        const { host, viewer } = await start();
+        const onLeave = vi.fn();
+        host.connection.onLeave(onLeave);
+        await viewer.connection.track({ odUserId: 'v' });
+        await vi.waitFor(() => expect(host.connection.presences()).toHaveLength(1));
+        viewer.connection.close();
+        await vi.waitFor(() => expect(onLeave).toHaveBeenCalledWith({ odUserId: 'v', isHost: false }));
+        expect(await viewer.connection.send('request_sync', {})).toBe('error');
     });
 
-    it('says so when the token no longer opens the topics', async () => {
-        const { channels, statuses } = await connect('viewer');
-        channels.get('live')!.report('CHANNEL_ERROR', new Error('Unauthorized: You do not have permissions to read'));
-        expect(statuses).toEqual(['DENIED']);
+    it('comes back by itself, shows itself again and sends what waited', async () => {
+        const { host, viewer } = await start();
+        await viewer.connection.track({ odUserId: 'v' });
+        isNetworkDown = true;
+        getPresenterRooms().disconnectAll();
+        await vi.waitFor(() => expect(viewer.statuses.at(-1)).toBe('LOST'));
+        const vote = viewer.connection.send('poll_vote', { id: 'waiting' });
+        isNetworkDown = false;
+        expect(await vote).toBe('ok');
+        expect(viewer.statuses.at(-1)).toBe('SUBSCRIBED');
+        await vi.waitFor(() => expect(host.connection.presences()).toHaveLength(1));
+    }, 15_000);
+
+    it('tries again when the server is busy, and gives up when it is refused', async () => {
+        const { viewer } = await start();
+        answers = [429, 503];
+        expect(await viewer.connection.send('poll_vote', {})).toBe('ok');
+        answers = [413];
+        expect(await viewer.connection.send('poll_vote', {})).toBe('error');
     });
 
-    it('does not let a viewer act as the host', async () => {
-        const { channels, heard } = await connect('viewer');
-        channels.get('room')!.receive({ event: 'state_sync', payload: {} });
-        channels.get('room')!.receive({ event: 'poll_start', payload: {} });
-        channels.get('room')!.receive({ event: 'viewer_edit', payload: {} });
-        channels.get('room')!.receive({ event: 'viewer_chat_add', payload: { id: 'm', isPresenter: true } });
-        channels.get('live')!.receive({ event: 'viewer_chat_add', payload: { id: 'n', isPresenter: true } });
-        expect(heard).toEqual([
-            ['viewer_chat_add', { id: 'm', isPresenter: false }, false],
-            ['viewer_chat_add', { id: 'n', isPresenter: true }, true],
-        ]);
+    it('leaves out an older position that still waits', async () => {
+        const { host, viewer } = await start();
+        const sent = [1, 2, 3].map((n) => viewer.connection.send('cursor_sync', n));
+        expect(await Promise.all(sent)).toEqual(['ok', 'ok', 'ok']);
+        await vi.waitFor(() => expect(host.heard).toEqual([['cursor_sync', 3, false]]));
     });
 
-    it('sends as the host on "live" and as a viewer in the room, but never what only a host may send', async () => {
-        const host = await connect('host');
-        const viewer = await connect('viewer');
-        expect(await host.connection.send('state_sync', 1)).toBe('ok');
-        expect(host.channels.get('live')!.sent).toHaveLength(1);
-        expect(await viewer.connection.send('viewer_edit', 1)).toBe('ok');
-        expect(await viewer.connection.send('state_sync', 1)).toBe('error');
-        expect(viewer.channels.get('room')!.sent).toHaveLength(1);
-        expect(viewer.channels.get('live')!.sent).toHaveLength(0);
+    it('says why it was cut off', async () => {
+        const { code, hostKey, viewer } = await start('bridge');
+        await setPresentationPassword(code, hostKey, 'river');
+        await vi.waitFor(() => expect(viewer.statuses.at(-1)).toBe('DENIED'));
+        await expect(joinPresentation(code, 'bridge')).rejects.toMatchObject({ status: 401 });
+
+        const other = connect('viewer', code, (await joinPresentation(code, 'river')).token);
+        await vi.waitFor(() => expect(other.statuses).toEqual(['SUBSCRIBED']));
+        const newTab = connect('host', code, hostKey);
+        await vi.waitFor(() => expect(newTab.statuses).toEqual(['SUBSCRIBED']));
+        await closePresentation(code, hostKey);
+        await vi.waitFor(() => expect(other.statuses.at(-1)).toBe('CLOSED'));
+
+        const late = connect('viewer', code, 'x');
+        await vi.waitFor(() => expect(late.statuses).toEqual(['CLOSED']));
+        const lost = connect('viewer', 'ab'.repeat(12), 'x');
+        await vi.waitFor(() => expect(lost.statuses).toEqual(['UNKNOWN']));
     });
 
-    it('sends votes and private messages to the inbox, never to the room', async () => {
-        const fetchMock = vi.fn(async (...sent: [string, RequestInit]) => sent && new Response(null, { status: 202 }));
-        vi.stubGlobal('fetch', fetchMock);
-        const { connection, channels } = await connect('viewer');
-        expect(await connection.send('poll_vote', { id: 'v' })).toBe('ok');
-        expect(await connection.send('viewer_chat_add', { id: 'm' }, { onlyToHost: true })).toBe('ok');
-        expect(channels.get('room')!.sent).toHaveLength(0);
-        expect(JSON.parse(fetchMock.mock.calls[0][1].body as string)).toEqual({
-            messages: [{ topic: `presenter:${TOKEN}:inbox`, event: 'poll_vote', payload: { id: 'v' }, private: true }],
-        });
-    });
-
-    it('tries a vote again when the server is busy, and gives up when it is refused', async () => {
-        vi.useFakeTimers();
-        const answers = [429, 503, 202, 400];
-        const fetchMock = vi.fn(async () => new Response(null, { status: answers.shift()! }));
-        vi.stubGlobal('fetch', fetchMock);
-        const { connection } = await connect('viewer');
-        const first = connection.send('poll_vote', {});
-        await vi.runAllTimersAsync();
-        expect(await first).toBe('ok');
-        expect(await connection.send('poll_vote', {})).toBe('error');
-        expect(fetchMock).toHaveBeenCalledTimes(4);
-    });
-
-    it('takes the word of the topic for who is host', async () => {
-        const { connection, channels } = await connect('viewer');
-        channels.get('room')!.present = { a: [{ odUserId: 'a', isHost: true }] };
-        expect(connection.hasHost()).toBe(false);
-        expect(connection.presences()).toEqual([{ odUserId: 'a', isHost: false }]);
-        channels.get('live')!.present = { h: [{ odUserId: 'h' }] };
-        expect(connection.hasHost()).toBe(true);
-    });
-
-    it('is silent after closing', async () => {
-        const { connection, channels, heard, statuses, removeChannel, reportAll } = await connect('viewer');
-        await connection.close();
-        channels.get('live')!.receive({ event: 'state_sync', payload: {} });
-        reportAll('CLOSED');
-        expect(heard).toEqual([]);
-        expect(statuses).toEqual([]);
-        expect(removeChannel).toHaveBeenCalledTimes(2);
-        expect(await connection.send('request_sync', {})).toBe('error');
-    });
-});
-
-describe('helpers', () => {
-    it('takes the mark of the presenter from nested answers too', () => {
-        expect(withoutPresenterMark({ isPresenter: true, answers: [{ isPresenter: true }], answer: { isPresenter: true } }))
-            .toEqual({ isPresenter: false, answers: [{ isPresenter: false }], answer: { isPresenter: false } });
-        expect(withoutPresenterMark('id')).toBe('id');
-    });
-
-    it('knows a token', () => {
-        expect(isPresenterToken(TOKEN)).toBe(true);
-        expect(isPresenterToken('ABCD-1234')).toBe(false);
-        expect(isPresenterToken(null)).toBe(false);
+    it('refuses other sites, and messages that make no sense', async () => {
+        const { code } = await openPresentation();
+        const post = (body: string, headers: Record<string, string> = {}) => POST(
+            new NextRequest(`http://localhost/api/presentations/${code}`, { method: 'POST', body, headers }),
+            { params: Promise.resolve({ code }) },
+        );
+        expect((await post('{"action":"join"}')).status).toBe(200);
+        expect((await post('{"action":"join"}', { origin: 'https://other.example' })).status).toBe(403);
+        expect((await post('not json')).status).toBe(400);
+        expect((await post('{"action":"fly"}')).status).toBe(400);
+        expect((await post(JSON.stringify({ action: 'x'.repeat(5000) }))).status).toBe(413);
+        expect((await post('{"messages":[]}', { 'x-connection': 'unknown' })).status).toBe(409);
     });
 });

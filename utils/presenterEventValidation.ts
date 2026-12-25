@@ -470,20 +470,22 @@ export function toAudienceSettings(settings: PresenterSettings, now: number = Da
  */
 export function toAudienceState(
     payload: ExtendedPresenterState,
-    { isCheckpoint = false, now = Date.now() }: { isCheckpoint?: boolean; now?: number } = {}
+    { now = Date.now() }: { now?: number } = {}
 ): ExtendedPresenterState {
-    const settings = payload.presenterSettings ? toAudienceSettings(payload.presenterSettings, now) : undefined;
     const isForAudience = (item: { visible: string }) => item.visible !== 'presenter';
 
     return {
         ...payload,
-        presenterSettings: settings && isCheckpoint
-            ? { ...settings, activePollId: null, polls: settings.polls.filter((poll) => poll.status === 'closed') }
-            : settings,
-        activePoll: payload.activePoll && !isCheckpoint ? toAudiencePoll(payload.activePoll, now) : undefined,
+        presenterSettings: payload.presenterSettings ? toAudienceSettings(payload.presenterSettings, now) : undefined,
+        activePoll: payload.activePoll ? toAudiencePoll(payload.activePoll, now) : undefined,
         chatMessages: payload.chatMessages?.filter(isForAudience),
         viewerAnnotations: payload.viewerAnnotations?.filter(isForAudience),
     };
+}
+
+/** For settings of a while ago: a poll that was open then has moved on, and nobody can vote in it. */
+export function withoutOpenPolls(settings: PresenterSettings): PresenterSettings {
+    return { ...settings, activePollId: null, polls: settings.polls.filter((poll) => poll.status === 'closed') };
 }
 
 /** Lines the presenter is drawing or measuring right now. Null when the payload is no list. */
@@ -743,7 +745,6 @@ export function normalizeParticipantPresence(value: unknown) {
         isHost: value.isHost === true,
         teamId: cleanOptionalId(value.teamId),
         teamColor: typeof value.teamColor === 'string' ? sanitizeColor(value.teamColor, '#6b7280') : undefined,
-        _phxRef: typeof value.phx_ref === 'string' ? value.phx_ref : undefined,
     };
 }
 
@@ -865,7 +866,6 @@ export function normalizePresenterStatePayload(value: unknown): ExtendedPresente
                 .filter((message): message is ChatMessage => message !== null)
             : undefined,
         activePoll: value.activePoll ? normalizePollPayload(value.activePoll) || undefined : undefined,
-        syncState: isRecord(value.syncState) ? value.syncState as unknown as ExtendedPresenterState['syncState'] : undefined,
         participantCursors: Array.isArray(value.participantCursors)
             ? value.participantCursors
                 .slice(-PRESENTER_EVENT_LIMITS.maxCursorBatch)

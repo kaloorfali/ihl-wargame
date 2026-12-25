@@ -1,20 +1,17 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { DEFAULT_FACTIONS, DEFAULT_UNIT_DEFINITIONS, INITIAL_STATE } from '../../../constants';
 import { createCurrentScenarioFile, CurrentScenarioFile } from '../../../services/scenario/schema';
 import type { ScenarioState, Slide } from '../../../types';
-import { CloudConflictError } from './cloud';
-import { McpToolContext, callMcpTool, filterMcpToolsForScopes, MCP_TOOL_DEFINITIONS } from './scenarioTools';
+import { ScenarioConflictError, type ScenarioStore } from './scenarioStore';
+import { McpToolContext, callMcpTool, MCP_TOOL_DEFINITIONS } from './scenarioTools';
 
-const OWNER_ID = '00000000-0000-4000-8000-000000000000';
 const SLOT_ID = '11111111-1111-4111-8111-111111111111';
 
 interface FakeSlot {
     id: string;
-    ownerId: string;
     slotName: string;
     createdAt: string;
     updatedAt: string;
-    lastLoadedAt: string | null;
     payload: Record<string, unknown>;
 }
 
@@ -58,38 +55,36 @@ function createScenario(input: { slides?: Slide[] } = {}): CurrentScenarioFile {
     });
 }
 
-class FakeRepository {
+class FakeStore {
     public slot: FakeSlot;
     public deletedSlot: FakeSlot | null = null;
 
     constructor(payload: CurrentScenarioFile = createScenario()) {
         this.slot = {
             id: SLOT_ID,
-            ownerId: OWNER_ID,
             slotName: 'Codex MCP Slot',
             createdAt: '2026-05-08T10:00:00.000Z',
             updatedAt: '2026-05-08T10:00:00.000Z',
-            lastLoadedAt: null,
             payload: cloneJson(payload) as unknown as Record<string, unknown>,
         };
     }
 
-    async listSlots() {
+    async list() {
         return this.deletedSlot ? [] : [this.summary()];
     }
 
-    async getSlot(_ownerId: string, slotId: string) {
+    async get(slotId: string) {
         return !this.deletedSlot && slotId === this.slot.id ? this.slot : null;
     }
 
-    async resolveSlot(_ownerId: string, input: { slotId?: string; slotName?: string }) {
-        if (this.deletedSlot) throw new Error('Cloud save slot not found.');
-        if (input.slotId && input.slotId !== this.slot.id) throw new Error('Cloud save slot not found.');
-        if (input.slotName && input.slotName !== this.slot.slotName) throw new Error('Cloud save slot not found.');
+    async find(input: { slotId?: string; slotName?: string }) {
+        if (this.deletedSlot) throw new Error('Scenario not found.');
+        if (input.slotId && input.slotId !== this.slot.id) throw new Error('Scenario not found.');
+        if (input.slotName && input.slotName !== this.slot.slotName) throw new Error('Scenario not found.');
         return this.slot;
     }
 
-    async createSlot(_ownerId: string, slotName: string, payload: Record<string, unknown>) {
+    async create(slotName: string, payload: Record<string, unknown>) {
         this.slot = {
             ...this.slot,
             slotName,
@@ -99,21 +94,21 @@ class FakeRepository {
         return this.summary();
     }
 
-    async renameSlot(_ownerId: string, _slotId: string, slotName: string, expectedUpdatedAt?: string) {
-        if (expectedUpdatedAt && expectedUpdatedAt !== this.slot.updatedAt) throw new CloudConflictError();
+    async rename(_slotId: string, slotName: string, expectedUpdatedAt?: string) {
+        if (expectedUpdatedAt && expectedUpdatedAt !== this.slot.updatedAt) throw new ScenarioConflictError();
         this.slot.slotName = slotName;
         this.slot.updatedAt = '2026-05-08T10:01:00.000Z';
         return this.summary();
     }
 
-    async deleteSlot(_ownerId: string, _slotId: string, expectedUpdatedAt?: string) {
-        if (expectedUpdatedAt && expectedUpdatedAt !== this.slot.updatedAt) throw new CloudConflictError();
+    async delete(_slotId: string, expectedUpdatedAt?: string) {
+        if (expectedUpdatedAt && expectedUpdatedAt !== this.slot.updatedAt) throw new ScenarioConflictError();
         this.deletedSlot = this.slot;
         return this.summary();
     }
 
-    async updateSlotGuarded(input: { payload: Record<string, unknown>; expectedUpdatedAt: string; updatedAt?: string }) {
-        if (input.expectedUpdatedAt !== this.slot.updatedAt) throw new CloudConflictError();
+    async update(input: { payload: Record<string, unknown>; expectedUpdatedAt: string; updatedAt?: string }) {
+        if (input.expectedUpdatedAt !== this.slot.updatedAt) throw new ScenarioConflictError();
         this.slot.payload = cloneJson(input.payload);
         this.slot.updatedAt = input.updatedAt ?? '2026-05-08T10:01:00.000Z';
         return this.summary();
@@ -125,37 +120,12 @@ class FakeRepository {
             slotName: this.slot.slotName,
             createdAt: this.slot.createdAt,
             updatedAt: this.slot.updatedAt,
-            lastLoadedAt: this.slot.lastLoadedAt,
         };
     }
 }
 
-function createContext(repository = new FakeRepository(), channelStatus = 'SUBSCRIBED', channels: unknown[] = []): McpToolContext {
-    const supabase = {
-        channel: (name: string, options: unknown) => ({
-            subscribe: (callback: (status: string) => void) => {
-                channels.push({ name, options });
-                callback(channelStatus);
-            },
-            send: async () => 'ok',
-        }),
-        removeChannel: async () => undefined,
-    };
-
-    return {
-        config: {
-            appOrigin: 'https://wargame.example.org',
-        },
-        supabase: supabase as never,
-        repository: repository as never,
-        session: {
-            clientId: 'client-1',
-            clientName: 'Test Client',
-            userId: OWNER_ID,
-            scopes: ['scenario:read', 'scenario:write', 'cloud:create', 'cloud:rename', 'cloud:delete'],
-        },
-        requestId: 'request-1',
-    };
+function createContext(store = new FakeStore()): McpToolContext {
+    return { store: store as unknown as ScenarioStore, clientName: 'Test Client' };
 }
 
 describe('MCP scenario tools', () => {
@@ -178,30 +148,17 @@ describe('MCP scenario tools', () => {
         expect(propertiesFor('manage_mission_binder').action.enum).toContain('SUMMARIZE');
     });
 
-    it('filters listed tools according to granted OAuth scopes', () => {
-        const readOnlyTools = filterMcpToolsForScopes(MCP_TOOL_DEFINITIONS, ['scenario:read']);
-        const readOnlyNames = readOnlyTools.map((tool) => tool.name);
-
-        expect(readOnlyNames).toContain('read_phase');
-        expect(readOnlyNames).toContain('export_cloud_save');
-        expect(readOnlyNames).toContain('query_map_features_in_area');
-        expect(readOnlyNames).toContain('scenario_consistency_check');
-        expect(readOnlyNames).toContain('scenario_quality_check');
-        expect(readOnlyNames).not.toContain('deploy_unit');
-        expect(readOnlyNames).not.toContain('create_cloud_save');
-    });
-
     it('rejects stale expectedUpdatedAt values before mutating a slot', async () => {
-        const repository = new FakeRepository();
-        const result = await callMcpTool(createContext(repository), 'update_environment', {
+        const store = new FakeStore();
+        const result = await callMcpTool(createContext(store), 'update_environment', {
             slotId: SLOT_ID,
             expectedUpdatedAt: '2026-05-08T09:59:00.000Z',
             weather: 'SNOW',
         });
 
         expect(result.isError).toBe(true);
-        expect(result.content[0]?.text).toContain('changed by another client');
-        expect((repository.slot.payload.slides as TestSlidePayload[])[0].state.environment.weather).toBe('CLEAR');
+        expect(result.content[0]?.text).toContain('changed by something else');
+        expect((store.slot.payload.slides as TestSlidePayload[])[0].state.environment.weather).toBe('CLEAR');
     });
 
     it('rejects nested phase.state payloads for generate_complex_scenario', async () => {
@@ -215,7 +172,7 @@ describe('MCP scenario tools', () => {
     });
 
     it('reports scenario quality problems and blocks ground units in no-ground zones', async () => {
-        const repository = new FakeRepository(createScenario({
+        const store = new FakeStore(createScenario({
             slides: [{
                 id: 'phase-1',
                 name: 'Coastal Phase',
@@ -244,7 +201,7 @@ describe('MCP scenario tools', () => {
             }],
         }));
 
-        const check = await callMcpTool(createContext(repository), 'scenario_quality_check', {
+        const check = await callMcpTool(createContext(store), 'scenario_quality_check', {
             slotId: SLOT_ID,
             qualityModel: {
                 noGroundUnitZones: [{
@@ -261,7 +218,7 @@ describe('MCP scenario tools', () => {
         expect((check.structuredContent as { ok: boolean }).ok).toBe(false);
         expect(JSON.stringify((check.structuredContent as { issues: unknown[] }).issues)).toContain('GROUND_UNIT_IN_NO_GROUND_ZONE');
 
-        const replacement = await callMcpTool(createContext(repository), 'generate_complex_scenario', {
+        const replacement = await callMcpTool(createContext(store), 'generate_complex_scenario', {
             slotId: SLOT_ID,
             title: 'Blocked Scenario',
             qualityModel: {
@@ -295,8 +252,8 @@ describe('MCP scenario tools', () => {
     });
 
     it('marks MCP-authored building classifications with MCP provenance', async () => {
-        const repository = new FakeRepository();
-        const result = await callMcpTool(createContext(repository), 'classify_building', {
+        const store = new FakeStore();
+        const result = await callMcpTool(createContext(store), 'classify_building', {
             slotId: SLOT_ID,
             lat: 59.3293,
             lng: 18.0686,
@@ -305,7 +262,7 @@ describe('MCP scenario tools', () => {
         });
 
         expect(result.isError).toBeUndefined();
-        const buildings = (repository.slot.payload.slides as TestSlidePayload[])[0].state.buildingClassifications;
+        const buildings = (store.slot.payload.slides as TestSlidePayload[])[0].state.buildingClassifications;
         expect(buildings[0]).toMatchObject({ label: 'Hospital', source: 'MCP', legalStatus: 'PROTECTED_MEDICAL' });
     });
 
@@ -323,7 +280,7 @@ describe('MCP scenario tools', () => {
         expect(result.structuredContent as Record<string, unknown>).not.toHaveProperty('factions');
     });
 
-    it('matches cloud save search queries across multiple scenario fields', async () => {
+    it('matches search queries across multiple scenario fields', async () => {
         const result = await callMcpTool(createContext(), 'search', {
             query: 'Codex MCP Probe Urban IHL',
         });
@@ -333,8 +290,8 @@ describe('MCP scenario tools', () => {
     });
 
     it('records reversible item edits and can undo the latest MCP edit', async () => {
-        const repository = new FakeRepository();
-        const context = createContext(repository);
+        const store = new FakeStore();
+        const context = createContext(store);
         const deploy = await callMcpTool(context, 'deploy_unit', {
             slotId: SLOT_ID,
             faction: 'BLUE',
@@ -343,19 +300,19 @@ describe('MCP scenario tools', () => {
             lng: 18.0686,
         });
         expect(deploy.isError).toBeUndefined();
-        expect((repository.slot.payload.slides as TestSlidePayload[])[0].state.units).toHaveLength(1);
+        expect((store.slot.payload.slides as TestSlidePayload[])[0].state.units).toHaveLength(1);
 
         const undo = await callMcpTool(context, 'undo_last_mcp_edit', {
             slotId: SLOT_ID,
         });
 
         expect(undo.isError).toBeUndefined();
-        expect((repository.slot.payload.slides as TestSlidePayload[])[0].state.units).toHaveLength(0);
+        expect((store.slot.payload.slides as TestSlidePayload[])[0].state.units).toHaveLength(0);
     });
 
     it('adds, updates, and deletes non-unit map items through first-class MCP tools', async () => {
-        const repository = new FakeRepository();
-        const context = createContext(repository);
+        const store = new FakeStore();
+        const context = createContext(store);
 
         const addAnnotation = await callMcpTool(context, 'add_annotations', {
             slotId: SLOT_ID,
@@ -408,7 +365,7 @@ describe('MCP scenario tools', () => {
         });
         expect(update.isError).toBeUndefined();
 
-        const phaseState = (repository.slot.payload.slides as Array<{ state: ScenarioState }>)[0].state;
+        const phaseState = (store.slot.payload.slides as Array<{ state: ScenarioState }>)[0].state;
         expect(phaseState.annotations[0]).toMatchObject({ id: annotationId, text: 'Updated civilian assembly area' });
         expect(phaseState.rulers).toHaveLength(1);
         expect(phaseState.drawings).toHaveLength(1);
@@ -421,12 +378,12 @@ describe('MCP scenario tools', () => {
             itemIds: [annotationId],
         });
         expect(deleteResult.isError).toBeUndefined();
-        expect((repository.slot.payload.slides as Array<{ state: ScenarioState }>)[0].state.annotations).toHaveLength(0);
+        expect((store.slot.payload.slides as Array<{ state: ScenarioState }>)[0].state.annotations).toHaveLength(0);
     });
 
     it('updates persisted display settings and persists camera tilt', async () => {
-        const repository = new FakeRepository();
-        const context = createContext(repository);
+        const store = new FakeStore();
+        const context = createContext(store);
 
         const display = await callMcpTool(context, 'update_display_settings', {
             slotId: SLOT_ID,
@@ -445,7 +402,7 @@ describe('MCP scenario tools', () => {
             },
         });
         expect(display.isError).toBeUndefined();
-        expect(repository.slot.payload.settings).toMatchObject({
+        expect(store.slot.payload.settings).toMatchObject({
             mapTheme: 'SATELLITE',
             mapEngine: 'maplibre-3d',
             mapTerrainEnabled: true,
@@ -453,7 +410,7 @@ describe('MCP scenario tools', () => {
             mapBuildingsEnabled: true,
             mapGlobeEnabled: true,
         });
-        expect(repository.slot.payload.viewSettings).toMatchObject({
+        expect(store.slot.payload.viewSettings).toMatchObject({
             leftPanelOpen: false,
             rightPanelOpen: false,
             bottomPanelOpen: true,
@@ -468,7 +425,7 @@ describe('MCP scenario tools', () => {
             pitch: 62,
         });
         expect(camera.isError).toBeUndefined();
-        expect((repository.slot.payload.slides as Array<{ camera: Record<string, unknown> }>)[0].camera).toMatchObject({
+        expect((store.slot.payload.slides as Array<{ camera: Record<string, unknown> }>)[0].camera).toMatchObject({
             center: { lat: 59.3293, lng: 18.0686 },
             zoom: 15,
             bearing: 35,
@@ -477,8 +434,8 @@ describe('MCP scenario tools', () => {
     });
 
     it('manages advanced unit templates and categories in faction unit libraries', async () => {
-        const repository = new FakeRepository();
-        const context = createContext(repository);
+        const store = new FakeStore();
+        const context = createContext(store);
 
         const categoryResult = await callMcpTool(context, 'manage_unit_category', {
             slotId: SLOT_ID,
@@ -518,7 +475,7 @@ describe('MCP scenario tools', () => {
         });
         expect(unitResult.isError).toBeUndefined();
 
-        const blueFaction = (repository.slot.payload.factions as Array<{
+        const blueFaction = (store.slot.payload.factions as Array<{
             id: string;
             unitLibrary: { categories: Array<Record<string, unknown>>; units: Array<Record<string, unknown>> };
         }>).find((faction) => faction.id === 'BLUE');
@@ -539,8 +496,8 @@ describe('MCP scenario tools', () => {
     });
 
     it('creates faction-linked buildings with information and explicit geometry', async () => {
-        const repository = new FakeRepository();
-        const result = await callMcpTool(createContext(repository), 'create_building', {
+        const store = new FakeStore();
+        const result = await callMcpTool(createContext(store), 'create_building', {
             slotId: SLOT_ID,
             lat: 59.3293,
             lng: 18.0686,
@@ -556,7 +513,7 @@ describe('MCP scenario tools', () => {
         });
 
         expect(result.isError).toBeUndefined();
-        const buildings = (repository.slot.payload.slides as TestSlidePayload[])[0].state.buildingClassifications;
+        const buildings = (store.slot.payload.slides as TestSlidePayload[])[0].state.buildingClassifications;
         expect(buildings[0]).toMatchObject({
             label: 'Blue Command Post',
             factionId: 'BLUE',
@@ -571,8 +528,8 @@ describe('MCP scenario tools', () => {
     });
 
     it('classifies existing map buildings, suggests factual status updates, and updates building metadata', async () => {
-        const repository = new FakeRepository();
-        const context = createContext(repository);
+        const store = new FakeStore();
+        const context = createContext(store);
 
         const existing = await callMcpTool(context, 'classify_existing_map_building', {
             slotId: SLOT_ID,
@@ -632,7 +589,7 @@ describe('MCP scenario tools', () => {
         });
         expect(batch.isError).toBeUndefined();
 
-        const buildings = (repository.slot.payload.slides as TestSlidePayload[])[0].state.buildingClassifications;
+        const buildings = (store.slot.payload.slides as TestSlidePayload[])[0].state.buildingClassifications;
         expect(buildings).toHaveLength(2);
         expect(buildings[0]).toMatchObject({
             id: buildingId,
@@ -653,8 +610,8 @@ describe('MCP scenario tools', () => {
     });
 
     it('imports faction unit generator libraries in one operation', async () => {
-        const repository = new FakeRepository();
-        const result = await callMcpTool(createContext(repository), 'manage_unit_library_import', {
+        const store = new FakeStore();
+        const result = await callMcpTool(createContext(store), 'manage_unit_library_import', {
             slotId: SLOT_ID,
             factionId: 'RED',
             mode: 'REPLACE',
@@ -681,7 +638,7 @@ describe('MCP scenario tools', () => {
         });
 
         expect(result.isError).toBeUndefined();
-        const redFaction = (repository.slot.payload.factions as Array<{
+        const redFaction = (store.slot.payload.factions as Array<{
             id: string;
             unitLibrary: { categories: Array<Record<string, unknown>>; units: Array<Record<string, unknown>> };
         }>).find((faction) => faction.id === 'RED');
@@ -694,8 +651,8 @@ describe('MCP scenario tools', () => {
     });
 
     it('manages battlefield settings, objectives, and route plans', async () => {
-        const repository = new FakeRepository();
-        const context = createContext(repository);
+        const store = new FakeStore();
+        const context = createContext(store);
 
         const settings = await callMcpTool(context, 'manage_battlefield_settings', {
             slotId: SLOT_ID,
@@ -750,7 +707,7 @@ describe('MCP scenario tools', () => {
         });
         expect(route.isError).toBeUndefined();
 
-        const state = (repository.slot.payload.slides as Array<{ state: ScenarioState }>)[0].state;
+        const state = (store.slot.payload.slides as Array<{ state: ScenarioState }>)[0].state;
         expect(state.environment).toMatchObject({
             weather: 'FOG',
             windSpeed: 12,
@@ -777,8 +734,8 @@ describe('MCP scenario tools', () => {
     });
 
     it('imports, queries, exports, reviews, and checks GeoJSON-backed map layers', async () => {
-        const repository = new FakeRepository();
-        const context = createContext(repository);
+        const store = new FakeStore();
+        const context = createContext(store);
 
         const imported = await callMcpTool(context, 'import_geojson_layer', {
             slotId: SLOT_ID,
@@ -859,8 +816,8 @@ describe('MCP scenario tools', () => {
     });
 
     it('manages mission binder metadata, bulk transforms map items, and recalculates routes', async () => {
-        const repository = new FakeRepository();
-        const context = createContext(repository);
+        const store = new FakeStore();
+        const context = createContext(store);
 
         const route = await callMcpTool(context, 'create_route_plan', {
             slotId: SLOT_ID,
@@ -925,7 +882,7 @@ describe('MCP scenario tools', () => {
         });
         expect(tagged.isError).toBeUndefined();
 
-        const state = (repository.slot.payload.slides as Array<{ state: ScenarioState }>)[0].state;
+        const state = (store.slot.payload.slides as Array<{ state: ScenarioState }>)[0].state;
         expect(state.units[0].position.lng).toBeGreaterThan(18.0686);
         expect(state.arrows[0]).toMatchObject({ routeSnapMode: 'FREE', routeStatus: 'READY' });
         expect(state.missionBinder?.[0]).toMatchObject({
@@ -937,8 +894,8 @@ describe('MCP scenario tools', () => {
     });
 
     it('manages presenter polls, teams, and viewer permissions in persisted presenter settings', async () => {
-        const repository = new FakeRepository();
-        const context = createContext(repository);
+        const store = new FakeStore();
+        const context = createContext(store);
 
         const pollResult = await callMcpTool(context, 'upsert_poll', {
             slotId: SLOT_ID,
@@ -1003,7 +960,7 @@ describe('MCP scenario tools', () => {
         });
         expect(sessionResult.isError).toBeUndefined();
 
-        const presenterSettings = repository.slot.payload.presenterSettings as Record<string, unknown>;
+        const presenterSettings = store.slot.payload.presenterSettings as Record<string, unknown>;
         expect(presenterSettings.activePollId).toBe((pollResult.structuredContent as { poll: { id: string } }).poll.id);
         expect((presenterSettings.polls as unknown[])).toHaveLength(2);
         expect(presenterSettings.viewerPermissions).toMatchObject({ canMeasure: true, canAddAnnotations: true });
@@ -1014,8 +971,8 @@ describe('MCP scenario tools', () => {
         });
     });
 
-    it('exports cloud saves with selective export options without mutating the slot', async () => {
-        const repository = new FakeRepository(createScenario({
+    it('exports scenarios with selective export options without changing the scenario', async () => {
+        const store = new FakeStore(createScenario({
             slides: [{
                 id: 'phase-1',
                 name: 'Export Phase',
@@ -1026,7 +983,7 @@ describe('MCP scenario tools', () => {
             }],
         }));
 
-        const result = await callMcpTool(createContext(repository), 'export_cloud_save', {
+        const result = await callMcpTool(createContext(store), 'export_scenario', {
             slotId: SLOT_ID,
             options: {
                 includeMapState: false,
@@ -1037,10 +994,10 @@ describe('MCP scenario tools', () => {
         expect(result.isError).toBeUndefined();
         const payload = (result.structuredContent as { payload: CurrentScenarioFile }).payload;
         expect(payload.slides[0].state.units).toHaveLength(0);
-        expect((repository.slot.payload.slides as TestSlidePayload[])[0].state.units).toHaveLength(1);
+        expect((store.slot.payload.slides as TestSlidePayload[])[0].state.units).toHaveLength(1);
     });
 
-    it('rejects malformed raw commands and live-session payloads before dispatching them', async () => {
+    it('rejects malformed raw commands before dispatching them', async () => {
         const badCommand = await callMcpTool(createContext(), 'apply_scenario_commands', {
             slotId: SLOT_ID,
             commands: [{
@@ -1051,20 +1008,10 @@ describe('MCP scenario tools', () => {
         });
         expect(badCommand.isError).toBe(true);
         expect(badCommand.content[0]?.text).toContain('commandId');
-
-        const badLiveAction = await callMcpTool(createContext(), 'send_live_session_action', {
-            slotId: SLOT_ID,
-            action: {
-                type: 'SET_CAMERA',
-                payload: { zoom: 12 },
-            },
-        });
-        expect(badLiveAction.isError).toBe(true);
-        expect(badLiveAction.content[0]?.text).toContain('lat');
     });
 
     it('duplicates linked units and arrows without pointing copied arrows back to the source phase', async () => {
-        const repository = new FakeRepository(createScenario({
+        const store = new FakeStore(createScenario({
             slides: [
                 {
                     id: 'phase-source',
@@ -1093,7 +1040,7 @@ describe('MCP scenario tools', () => {
             ],
         }));
 
-        const result = await callMcpTool(createContext(repository), 'duplicate_phase_items', {
+        const result = await callMcpTool(createContext(store), 'duplicate_phase_items', {
             slotId: SLOT_ID,
             fromPhaseIndex: 0,
             toPhaseIndex: 1,
@@ -1101,7 +1048,7 @@ describe('MCP scenario tools', () => {
         });
 
         expect(result.isError).toBeUndefined();
-        const targetState = (repository.slot.payload.slides as TestSlidePayload[])[1].state;
+        const targetState = (store.slot.payload.slides as TestSlidePayload[])[1].state;
         expect(targetState.units).toHaveLength(2);
         expect(targetState.arrows).toHaveLength(1);
         expect(targetState.units.map((unit) => unit.id)).not.toContain('unit-source-1');
@@ -1109,34 +1056,18 @@ describe('MCP scenario tools', () => {
         expect(targetState.arrows[0].targetUnitId).toBe(targetState.units[1].id);
     });
 
-    it('deletes cloud saves through the MCP repository surface', async () => {
-        const repository = new FakeRepository();
-        const result = await callMcpTool(createContext(repository), 'delete_cloud_save', {
+    it('deletes scenarios', async () => {
+        const store = new FakeStore();
+        const result = await callMcpTool(createContext(store), 'delete_scenario', {
             slotId: SLOT_ID,
         });
 
         expect(result.isError).toBeUndefined();
-        expect(repository.deletedSlot?.id).toBe(SLOT_ID);
-    });
-
-    it('sends live actions on a private channel, and says so when they could not be sent', async () => {
-        const action = { slotId: SLOT_ID, action: { type: 'CLOSE_POLL', payload: {} } };
-        const channels: unknown[] = [];
-        const sent = await callMcpTool(createContext(undefined, 'SUBSCRIBED', channels), 'send_live_session_action', action);
-        expect(sent.isError).toBeUndefined();
-        expect(channels).toEqual([{
-            name: `mcp-cloud:${OWNER_ID}:${SLOT_ID}`,
-            options: { config: expect.objectContaining({ private: true }) },
-        }]);
-
-        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-        const failed = await callMcpTool(createContext(undefined, 'CHANNEL_ERROR'), 'send_live_session_action', action);
-        warn.mockRestore();
-        expect(failed.isError).toBe(true);
+        expect(store.deletedSlot?.id).toBe(SLOT_ID);
     });
 
     const suggestFor = async (label: string, notes?: string) => {
-        const context = createContext(new FakeRepository(createScenario({
+        const context = createContext(new FakeStore(createScenario({
             slides: [{
                 id: 'phase-1',
                 name: 'Names',

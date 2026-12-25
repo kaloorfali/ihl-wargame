@@ -18,7 +18,6 @@ export interface ErrorContext {
 
 type Gtag = (...args: unknown[]) => void;
 
-let currentUserId: string | null = null;
 let sentryPromise: Promise<typeof SentryModule> | null = null;
 
 const loadSentry = (): Promise<typeof SentryModule> | null => {
@@ -38,12 +37,6 @@ const loadSentry = (): Promise<typeof SentryModule> | null => {
     return sentryPromise;
 };
 
-/** Connects later errors to an account id. Names and e-mail addresses are never sent. */
-export function setUser(user: { id: string } | null): void {
-    currentUserId = user?.id ?? null;
-    void loadSentry()?.then((sentry) => sentry.setUser(user ? { id: user.id } : null)).catch(() => undefined);
-}
-
 export function trackError(error: unknown, context: ErrorContext = {}, severity: ErrorSeverity = 'error'): void {
     const message = error instanceof Error ? error.message : String(error);
     console.error(`[${severity.toUpperCase()}]`, message, context);
@@ -54,7 +47,6 @@ export function trackError(error: unknown, context: ErrorContext = {}, severity:
         fatal: severity === 'fatal',
         error_component: context.component,
         error_action: context.action,
-        user_id: currentUserId ?? undefined,
     });
 
     void loadSentry()?.then((sentry) => sentry.captureException(error, {

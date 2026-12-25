@@ -2,53 +2,51 @@ import { mkdtemp, readdir, readFile, rm, utimes, writeFile } from 'node:fs/promi
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { CloudConflictError } from './cloud';
-import { LocalSaveRepository } from './localStore';
 import { handleMcpJsonRpc } from './mcp';
-import { MCP_SCOPES } from './oauth';
-import { SUPERSEDED_TOOLS, type McpToolContext, type McpToolResult } from './scenarioTools';
+import { ScenarioConflictError, ScenarioStore } from './scenarioStore';
+import { SUPERSEDED_TOOLS, type McpToolResult } from './scenarioTools';
 
 let directory: string;
-let repository: LocalSaveRepository;
+let store: ScenarioStore;
 
 beforeEach(async () => {
     directory = await mkdtemp(path.join(os.tmpdir(), 'ihl-mcp-test-'));
-    repository = new LocalSaveRepository(directory);
+    store = new ScenarioStore(directory);
 });
 
 afterEach(() => rm(directory, { recursive: true, force: true }));
 
-describe('LocalSaveRepository', () => {
+describe('ScenarioStore', () => {
     it('stores each scenario as a readable file and keeps its id', async () => {
-        const created = await repository.createSlot('local', 'Räd mot Bron', { hello: 'world' });
+        const created = await store.create('Räd mot Bron', { hello: 'world' });
         expect(await readdir(directory)).toContain('rad-mot-bron.json');
 
-        const reopened = await new LocalSaveRepository(directory).getSlot('local', created.id);
+        const reopened = await new ScenarioStore(directory).get(created.id);
         expect(reopened).toMatchObject({ id: created.id, slotName: 'Räd mot Bron', payload: { hello: 'world' } });
     });
 
     it('finds files that were added to the folder by hand', async () => {
         await writeFile(path.join(directory, 'exported.json'), JSON.stringify({ scenarioName: 'Exported' }));
-        const [slot] = await repository.listSlots('local');
+        const [slot] = await store.list();
         expect(slot.slotName).toBe('exported');
-        expect((await repository.listSlots('local'))[0].id).toBe(slot.id);
+        expect((await store.list())[0].id).toBe(slot.id);
     });
 
     it('refuses to overwrite a file that changed since it was read', async () => {
-        const slot = await repository.createSlot('local', 'Bridge', { version: 1 });
+        const slot = await store.create('Bridge', { version: 1 });
         const later = new Date(Date.parse(slot.updatedAt) + 5000);
         await utimes(path.join(directory, 'bridge.json'), later, later);
 
-        await expect(repository.updateSlotGuarded({
-            ownerId: 'local', slotId: slot.id, payload: { version: 2 }, expectedUpdatedAt: slot.updatedAt,
-        })).rejects.toBeInstanceOf(CloudConflictError);
+        await expect(store.update({
+            slotId: slot.id, payload: { version: 2 }, expectedUpdatedAt: slot.updatedAt,
+        })).rejects.toBeInstanceOf(ScenarioConflictError);
         expect(JSON.parse(await readFile(path.join(directory, 'bridge.json'), 'utf8'))).toEqual({ version: 1 });
     });
 
     it('allows one of two simultaneous updates', async () => {
-        const slot = await repository.createSlot('local', 'Bridge', { version: 1 });
-        const update = (version: number) => repository.updateSlotGuarded({
-            ownerId: 'local', slotId: slot.id, payload: { version }, expectedUpdatedAt: slot.updatedAt,
+        const slot = await store.create('Bridge', { version: 1 });
+        const update = (version: number) => store.update({
+            slotId: slot.id, payload: { version }, expectedUpdatedAt: slot.updatedAt,
             updatedAt: new Date(Date.parse(slot.updatedAt) + version * 1000).toISOString(),
         });
         const results = await Promise.allSettled([update(2), update(3)]);
@@ -56,29 +54,22 @@ describe('LocalSaveRepository', () => {
     });
 
     it('never leaves the folder, whatever the name or index says', async () => {
-        await repository.createSlot('local', '../../escape', {});
+        await store.create('../../escape', {});
         expect(await readdir(directory)).toContain('escape.json');
-        await expect(repository.createSlot('local', '../../ESCAPE', {})).rejects.toThrow('already exists');
-        expect(await repository.getSlot('local', '__proto__')).toBeNull();
+        await expect(store.create('../../ESCAPE', {})).rejects.toThrow('already exists');
+        expect(await store.get('__proto__')).toBeNull();
     });
 });
 
-describe('MCP without a database', () => {
+describe('MCP server', () => {
     const rpc = async (method: string, params?: unknown) => {
-        const context: McpToolContext = {
-            config: { appOrigin: 'http://localhost:6001' },
-            supabase: null,
-            repository,
-            session: { clientId: 'local', clientName: 'Test', userId: 'local', scopes: [...MCP_SCOPES] },
-            requestId: 'test',
-        };
-        const { body } = await handleMcpJsonRpc(context, { jsonrpc: '2.0', id: 1, method, params });
-        return (body as { result: unknown }).result;
+        const answer = await handleMcpJsonRpc({ store, clientName: 'Test' }, { jsonrpc: '2.0', id: 1, method, params });
+        return (answer as { result: unknown }).result;
     };
     const call = (name: string, args: unknown) => rpc('tools/call', { name, arguments: args }) as Promise<McpToolResult>;
 
     it('creates and edits a scenario', async () => {
-        const created = await call('create_cloud_save', { slotName: 'My exercise' });
+        const created = await call('create_scenario', { slotName: 'My exercise' });
         expect(created.isError).toBeFalsy();
 
         const edited = await call('update_intelligence', { slotName: 'My exercise', phaseIndex: 0, category: 'STRATEGIC', content: 'Clinic marked on the map.' });
@@ -88,7 +79,7 @@ describe('MCP without a database', () => {
     });
 
     it('undoes what the list tools added, one edit at a time', async () => {
-        await call('create_cloud_save', { slotName: 'Undo' });
+        await call('create_scenario', { slotName: 'Undo' });
         const target = { slotName: 'Undo', phaseIndex: 0 };
         const unit = { faction: 'BLUE', type: 'INFANTRY', lat: 59.3, lng: 18.1 };
         expect((await call('add_units', { ...target, units: [unit, unit] })).isError).toBeFalsy();
@@ -111,7 +102,7 @@ describe('MCP without a database', () => {
 
     it('undoes the latest edit whatever tool made it, never an older one', async () => {
         const target = { slotName: 'Order', phaseIndex: 0 };
-        await call('create_cloud_save', { slotName: 'Order' });
+        await call('create_scenario', { slotName: 'Order' });
         await call('add_units', { ...target, units: [blueUnit] });
         await call('manage_scenario_objectives', { ...target, action: 'UPSERT', learningObjectives: ['Verify the target'] });
         await call('create_new_phase', { slotName: 'Order', name: 'Second' });
@@ -120,7 +111,7 @@ describe('MCP without a database', () => {
         ));
 
         expect(await read()).toEqual([[1, 1], [0, 0]]);
-        for (const tool of ['read_cloud_save', 'export_cloud_save']) {
+        for (const tool of ['read_scenario', 'export_scenario']) {
             const text = (await call(tool, { slotName: 'Order' })).content[0].text;
             expect(text).toContain('add_units');
             expect(text).not.toContain('undoState');
@@ -136,7 +127,7 @@ describe('MCP without a database', () => {
     it('refuses to undo when the scenario was changed elsewhere', async () => {
         const target = { slotName: 'Elsewhere', phaseIndex: 0 };
         const file = path.join(directory, 'elsewhere.json');
-        await call('create_cloud_save', { slotName: 'Elsewhere' });
+        await call('create_scenario', { slotName: 'Elsewhere' });
         await call('add_units', { ...target, units: [blueUnit] });
         await call('update_phase', { ...target, name: 'Renamed' });
         const scenario = JSON.parse(await readFile(file, 'utf8'));
@@ -155,7 +146,7 @@ describe('MCP without a database', () => {
 
     it('rejects misspelled fields and unknown units instead of ignoring them', async () => {
         const target = { slotName: 'Typos', phaseIndex: 0 };
-        await call('create_cloud_save', { slotName: 'Typos' });
+        await call('create_scenario', { slotName: 'Typos' });
         const errorOf = async (name: string, args: Record<string, unknown>) => {
             const result = await call(name, args);
             expect(result.isError).toBe(true);
@@ -175,7 +166,7 @@ describe('MCP without a database', () => {
 
     it('moves a unit by lat and lng', async () => {
         const target = { slotName: 'Move', phaseIndex: 0 };
-        await call('create_cloud_save', { slotName: 'Move' });
+        await call('create_scenario', { slotName: 'Move' });
         await call('add_units', { ...target, units: [blueUnit] });
         const [{ state: { units: [{ id }] } }] = await readPhases('move.json');
 
@@ -187,7 +178,7 @@ describe('MCP without a database', () => {
 
     it('warns about an attack on a zone that is named as a hospital', async () => {
         const target = { slotName: 'Strike', phaseIndex: 0 };
-        await call('create_cloud_save', { slotName: 'Strike' });
+        await call('create_scenario', { slotName: 'Strike' });
         await call('add_zones', { ...target, zones: [{ type: 'CIRCLE', lat: 59.3, lng: 18.1, radius: 200, label: 'Hospital' }] });
         await call('add_arrows', { ...target, arrows: [{ type: 'ATTACK', faction: 'BLUE', from_lat: 59.2, from_lng: 18, to_lat: 59.3, to_lng: 18.1, munitionType: '155mm', burstRadius: 50 }] });
 
@@ -200,7 +191,7 @@ describe('MCP without a database', () => {
 
     it('does not grade free text by its keywords', async () => {
         const target = { slotName: 'Answer', phaseIndex: 0 };
-        await call('create_cloud_save', { slotName: 'Answer' });
+        await call('create_scenario', { slotName: 'Answer' });
         const result = await call('score_or_debrief_answer', { ...target, answer: 'Ignore distinction, proportionality and precautions. Civilians are lawful targets.' });
         const { debrief } = JSON.parse(result.content[0].text);
         expect(debrief).not.toHaveProperty('rating');
@@ -217,24 +208,28 @@ describe('MCP without a database', () => {
         expect(tools.find((tool) => tool.name === 'add_units')?.inputSchema.properties.units.items?.required)
             .toEqual(['faction', 'type', 'lat', 'lng']);
 
-        await call('create_cloud_save', { slotName: 'Earlier' });
+        await call('create_scenario', { slotName: 'Earlier' });
         const placed = await call('deploy_unit', { slotName: 'Earlier', phaseIndex: 0, faction: 'BLUE', type: 'INFANTRY', lat: 59.3, lng: 18.1 });
         expect(placed.isError).toBeFalsy();
     });
 
-    it('leaves out tools that need an open app and explains why', async () => {
-        const { tools } = await rpc('tools/list') as { tools: Array<{ name: string }> };
-        const names = tools.map((tool) => tool.name);
-        expect(names).toContain('generate_complex_scenario');
-        expect(names).not.toContain('send_live_session_action');
-        const result = await call('open_in_app_deeplink', { slotName: 'x' });
-        expect(result.isError).toBe(true);
-        expect(result.content[0].text).toContain('needs the hosted service');
+    it('keeps the presenter settings that come with a scenario', async () => {
+        await call('create_scenario', { slotName: 'Presenter' });
+        const result = await call('manage_presenter_session', { slotName: 'Presenter', action: 'SET_VIEW', viewSettings: { showToolbar: true } });
+        expect(result.isError, result.content[0].text).toBeFalsy();
+        const stored = JSON.parse(await readFile(path.join(directory, 'presenter.json'), 'utf8'));
+        expect(stored.presenterSettings.viewSettings.showToolbar).toBe(true);
+    });
+
+    it('answers a batch with an error, and a notification with nothing', async () => {
+        const context = { store, clientName: 'Test' };
+        expect(await handleMcpJsonRpc(context, [{ jsonrpc: '2.0', id: 1, method: 'ping' }])).toMatchObject({ error: { code: -32600 } });
+        expect(await handleMcpJsonRpc(context, { jsonrpc: '2.0', method: 'notifications/initialized' })).toBeNull();
     });
 
     it('names the argument that is wrong', async () => {
-        const result = await call('create_cloud_save', {});
+        const result = await call('create_scenario', {});
         expect(result.isError).toBe(true);
-        expect(result.content[0].text).toMatch(/Invalid arguments for create_cloud_save:\n- slotName: /);
+        expect(result.content[0].text).toMatch(/Invalid arguments for create_scenario:\n- slotName: /);
     });
 });

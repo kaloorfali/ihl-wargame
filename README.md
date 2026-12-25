@@ -14,7 +14,7 @@ It runs in the browser. AI agents can build and review scenarios through the inc
 - **Set the frame**: phases on a timeline, rules of engagement, weather, visibility, civilian presence and documents.
 - **See what is protected**: hospitals, schools and religious sites are fetched from OpenStreetMap, and attacks close to them give a warning.
 - **Learn**: decision points and events in a scenario become question cards with feedback.
-- **Teach a group**: share the map live with a code, use pointers, polls, quizzes, teams and chat. Requires Supabase.
+- **Teach a group**: share the map live with a code, use pointers, polls, quizzes, teams and chat. Nobody needs an account.
 - **Connect your AI**: Claude, ChatGPT or another MCP client can create, change and quality-check scenarios. The app contains no AI of its own and needs no AI key.
 
 ## Run it on your computer
@@ -26,13 +26,13 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:6001/sandbox> and continue as a guest. Scenarios are saved in the browser and can be exported as files. No account, database or key is needed.
+Open <http://localhost:6001/sandbox>. The scenario you work on is kept in the browser, and you save others as files. No account, database or key is needed.
 
 To see what an exercise can look like, import [examples/mortars-beside-a-hospital.json](examples/mortars-beside-a-hospital.json) and open **AI** > **Learn**.
 
 ## Let an AI agent build scenarios
 
-The MCP server runs locally without an account and keeps scenarios as ordinary files in a folder. After `npm install`, build it once:
+The MCP server runs on your computer without an account, and keeps scenarios as ordinary files in a folder. After `npm install`, build it once:
 
 ```bash
 npm run mcp:build
@@ -64,7 +64,7 @@ More in the [MCP guide](apps/mcp-server/README.md).
 
 ## Host it for others
 
-Accounts, cloud saves, presenter mode and the hosted MCP server need [Supabase](https://supabase.com/). See the [hosting guide](docs/self-hosting.md).
+To present to people on other computers, the app must run where they can reach it. It is one container without a database. See the [hosting guide](docs/self-hosting.md).
 
 ## Develop
 

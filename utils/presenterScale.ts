@@ -100,14 +100,6 @@ export function getAdaptiveSyncRequestCoalesceMs(viewerCount: number): number {
     return 40;
 }
 
-export function getAdaptiveCheckpointIntervalMs(viewerCount: number): number {
-    if (viewerCount >= 100) return 60000;
-    if (viewerCount >= 50) return 45000;
-    if (viewerCount >= 25) return 40000;
-    if (viewerCount >= 10) return 35000;
-    return 30000;
-}
-
 export function shouldUseDeltaSync({
     hasPreviousState,
     deltaCount,

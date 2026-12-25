@@ -22,7 +22,6 @@ logs
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
-supabase/.temp
 public/cesium
 Screenshots
 Screnshots 2

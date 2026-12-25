@@ -49,9 +49,6 @@ tsconfig.tsbuildinfo
 /Screenshots/
 /Screnshots 2/
 
-# Supabase CLI temp files (contains connection strings)
-supabase/.temp/
-
 # Playwright artifacts
 playwright-report/
 test-results/

@@ -46,7 +46,6 @@ import TeamSelector from './TeamSelector';
 import ToastContainer from './Toast';
 import AudienceLocationPrompt from './AudienceLocationPrompt';
 import { useToast } from '../contexts/ToastContext';
-import { useAuth } from '../contexts/AuthContext';
 import Toolbar from './Toolbar';
 import Timeline from './Timeline';
 import TimelineCollapsedSummary from './TimelineCollapsedSummary';
@@ -101,9 +100,6 @@ export function withOwnPrivateItems<T extends { id: string; viewerId: string; vi
 }
 
 const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
-    // Auth context - for logged-in users
-    const { profile } = useAuth();
-
     // Synced state from presenter
     const [state, setState] = useState<ScenarioState>(INITIAL_STATE);
     const [unitDefinitions, setUnitDefinitions] = useState<UnitDefinition[]>(DEFAULT_UNIT_DEFINITIONS);
@@ -490,31 +486,10 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
         setShowChat(false);
     };
 
-    // Check if first-time user (no stored name and no profile)
-    const storedName = safeLocalStorage.getItem('ihl-viewer-name');
-    const hasStoredName = !!storedName;
-    const hasProfileName = !!profile?.display_name;
-
-    const [viewerName, setViewerName] = useState(() => {
-        // Use stored name if available
-        if (storedName) return storedName;
-        // Use profile name if logged in
-        if (profile?.display_name) return profile.display_name;
-        // Empty - will require user to enter name
-        return '';
-    });
-
-    // Track if we need to show the name entry prompt
-    const [needsNameEntry, setNeedsNameEntry] = useState(!hasStoredName && !hasProfileName);
+    // A viewer gives a name the first time. This browser remembers it.
+    const [viewerName, setViewerName] = useState(() => safeLocalStorage.getItem('ihl-viewer-name') ?? '');
+    const [needsNameEntry, setNeedsNameEntry] = useState(!viewerName);
     const [nameInput, setNameInput] = useState('');
-
-    // Dismiss name entry prompt if profile loads with a display name
-    useEffect(() => {
-        if (profile?.display_name && needsNameEntry) {
-            setNeedsNameEntry(false);
-            setViewerName(profile.display_name);
-        }
-    }, [profile?.display_name, needsNameEntry]);
 
     // Profile modal state
     const [showProfileModal, setShowProfileModal] = useState(false);
@@ -757,11 +732,7 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
         onChatClear: useCallback(() => {
             setChatMessages([]);
         }, []),
-        // Handle presenter pausing/ending - go back to waiting screen
-        onPresentationPaused: useCallback(() => {
-            setReceivedInitialSync(false);
-        }, []),
-        // Handle channel permanently closed (grace period expired or host ended)
+        // Handle channel permanently closed (the host ended it, or was away for too long)
         onChannelClosed: useCallback(() => {
             setReceivedInitialSync(false);
             setConnectionStatus('error');
@@ -819,17 +790,6 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
     useEffect(() => {
         initOfflineCache();
     }, []);
-
-    // Update viewer name when profile loads (for logged-in users)
-    // Only update after channel is connected to avoid race condition
-    useEffect(() => {
-        if (connected && profile?.display_name) {
-            // Use profile display name for logged-in users
-            setViewerName(profile.display_name);
-            // Also update presence in the channel
-            updateDisplayName(profile.display_name);
-        }
-    }, [connected, profile?.display_name, updateDisplayName]);
 
     // Load cached state on mount
     useEffect(() => {
@@ -1558,31 +1518,23 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
         switch (connectionStatus) {
             case 'connecting':
                 return (
-                    <div className="absolute top-6 left-6 z-[1000] bg-yellow-500 text-black p-3 rounded-xl shadow-[0_0_20px_rgba(234,179,8,0.4)] pointer-events-none border border-yellow-400/50 flex flex-col items-center justify-center gap-1 min-w-[80px] aspect-square transition-all">
-                        <Loader2 className="w-6 h-6 animate-spin" />
-                        <div className="flex flex-col items-center leading-none mt-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider">Connecting</span>
-                        </div>
+                    <div role="status" className="absolute top-4 left-4 z-[1000] flex items-center gap-2 rounded-lg bg-yellow-500 px-3 py-2 text-xs font-semibold text-black shadow-lg pointer-events-none">
+                        <Loader2 className="h-4 w-4 animate-spin" /> Connecting...
                     </div>
                 );
             case 'error':
             case 'disconnected':
                 return (
-                    <div
-                        className="absolute top-6 left-6 z-[1000] bg-red-500 text-white p-3 rounded-xl shadow-[0_0_20px_rgba(239,68,68,0.4)] border border-red-400/50 flex flex-col items-center justify-center gap-1 min-w-[80px] aspect-square transition-all cursor-pointer hover:bg-red-600"
+                    <button
+                        type="button"
+                        className="absolute top-4 left-4 z-[1000] flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-lg bg-red-600 px-3 py-2 text-left text-xs font-semibold text-white shadow-lg hover:bg-red-700"
                         onClick={handleReconnect}
                         title="Click to reconnect"
                     >
-                        <WifiOff className="w-6 h-6" />
-                        <div className="flex flex-col items-center leading-none mt-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider">
-                                {error || 'Disconnected'}
-                            </span>
-                            <span className="text-[9px] flex items-center gap-1 opacity-75">
-                                <RefreshCw className="w-3 h-3" /> Tap to retry
-                            </span>
-                        </div>
-                    </div>
+                        <WifiOff className="h-4 w-4 shrink-0" />
+                        <span role="status">{error || 'Disconnected'}</span>
+                        <RefreshCw className="h-3.5 w-3.5 shrink-0" aria-label="Try now" />
+                    </button>
                 );
             case 'password_required':
                 return null; // Full-screen password prompt shown instead
@@ -2105,13 +2057,10 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
                     onSetMapGlobeEnabled={setMapGlobeEnabled}
                     mapSkyEnabled={mapSkyEnabled}
                     onSetMapSkyEnabled={setMapSkyEnabled}
-                    onOpenProfile={noop}
                     onStartPresentation={noop}
                     isPresenting={false}
                     isAudienceView={true}
                     viewerName={viewerName}
-                    activeProjectName={null}
-                    hasUnsavedCloudChanges={false}
                     canOpenSettings={canChangeAudienceView}
                     displaySettingsProps={{
                         showGrid,

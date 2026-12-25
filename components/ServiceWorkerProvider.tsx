@@ -9,16 +9,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { registerServiceWorker, notifyAuthStateChange } from '../utils/serviceWorker';
-import { initErrorTracking, setUser as setTrackingUser } from '../utils/errorTracking';
-import { useAuth } from '../contexts/AuthContext';
+import { registerServiceWorker } from '../utils/serviceWorker';
+import { initErrorTracking } from '../utils/errorTracking';
 
 interface ServiceWorkerProviderProps {
     children: React.ReactNode;
 }
 
 export const ServiceWorkerProvider: React.FC<ServiceWorkerProviderProps> = ({ children }) => {
-    const { user } = useAuth();
     const [updateAvailable, setUpdateAvailable] = useState(false);
 
     useEffect(() => {
@@ -35,12 +33,6 @@ export const ServiceWorkerProvider: React.FC<ServiceWorkerProviderProps> = ({ ch
             },
         });
     }, []);
-
-    // Notify service worker and error tracking of auth changes
-    useEffect(() => {
-        notifyAuthStateChange(!!user);
-        setTrackingUser(user);
-    }, [user]);
 
     // The children keep their place in the tree when the banner appears.
     // Moving them would restart the app and lose unsaved work.

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { normalizePresenterChannelCode } from './presenterChannelCode';
 
 describe('presenterChannelCode', () => {
-    it('normalizes current 24-character Supabase channel codes to lowercase', () => {
+    it('normalizes current 24-character codes to lowercase', () => {
         expect(normalizePresenterChannelCode(' E4394462BA92548CE537D608 ')).toBe('e4394462ba92548ce537d608');
     });
 
