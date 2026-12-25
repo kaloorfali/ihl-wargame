@@ -1,4 +1,4 @@
-import { MutableRefObject, useCallback, useState } from 'react';
+import { MutableRefObject, useCallback, useEffect, useState } from 'react';
 
 interface ToastInput {
     message: string;
@@ -35,6 +35,8 @@ export function usePresenterModeController({
     addToast,
 }: UsePresenterModeControllerOptions) {
     const [isStartingPresentation, setIsStartingPresentation] = useState(false);
+    /** The code that shall go live as soon as the connection is there. */
+    const [startWhenConnected, setStartWhenConnected] = useState<string | null>(null);
 
     const handleStartPresentation = useCallback(() => {
         setPresenterEnabled(true);
@@ -72,32 +74,32 @@ export function usePresenterModeController({
         }
     }, [createChannel, addToast]);
 
+    const goLive = useCallback(() => {
+        setPresentationMode('live');
+        presentationModeRef.current = 'live';
+        broadcastFullPresenterState();
+    }, [setPresentationMode, presentationModeRef, broadcastFullPresenterState]);
+
     const handleStartPresentationFromModal = useCallback(async () => {
         setPresenterEnabled(true);
         if (!presenterChannelCode) {
             addToast({ message: 'Please generate a channel code first.', type: 'error' });
             return;
         }
-        if (!presenterConnected) {
-            addToast({ message: 'Still connecting to the channel. Please try again in a moment.', type: 'error' });
-            return;
-        }
+        if (presenterConnected) goLive();
+        else setStartWhenConnected(presenterChannelCode);
+    }, [presenterChannelCode, presenterConnected, setPresenterEnabled, addToast, goLive]);
 
-        setPresentationMode('live');
-        presentationModeRef.current = 'live';
-        broadcastFullPresenterState();
-    }, [
-        presenterChannelCode,
-        presenterConnected,
-        setPresenterEnabled,
-        addToast,
-        setPresentationMode,
-        presentationModeRef,
-        broadcastFullPresenterState,
-    ]);
+    useEffect(() => {
+        if (!startWhenConnected) return;
+        const isSameChannel = startWhenConnected === presenterChannelCode;
+        if (isSameChannel && !presenterConnected) return;
+        setStartWhenConnected(null);
+        if (isSameChannel) goLive();
+    }, [startWhenConnected, presenterChannelCode, presenterConnected, goLive]);
 
     return {
-        isStartingPresentation,
+        isStartingPresentation: isStartingPresentation || startWhenConnected !== null,
         handleStartPresentation,
         getPersistedChannelCode: loadPersistedChannelCode,
         handleReconnectToChannel,

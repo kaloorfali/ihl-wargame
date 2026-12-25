@@ -222,6 +222,18 @@ test.describe('getting in and staying in', () => {
         await expect(viewer.locator('.maplibregl-canvas')).toBeVisible();
     });
 
+    test('starts by itself when the connection is slow', async ({ page, browser }) => {
+        await page.route('**/api/presentations/*', async (route) => {
+            if (route.request().method() === 'GET') await new Promise((resolve) => setTimeout(resolve, 5_000));
+            await route.continue();
+        });
+        const host = await startPresentation(page);
+        await expect(host.dialog.getByText('Starting...')).toBeVisible();
+        await expect(host.dialog.getByRole('button', { name: 'End Presentation' })).toBeVisible({ timeout: 20_000 });
+        await joinPresentation(browser, host.link, 'Ann');
+        expect(host.errors).toEqual([]);
+    });
+
     test('catches up after a lost connection and after the presenter reloads', async ({ page, browser }) => {
         const host = await startPresentation(page);
         await host.closeSettings();
