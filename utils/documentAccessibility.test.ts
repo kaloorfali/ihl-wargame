@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
     applyDocumentDisplayAccessibility,
     COLOR_MODE_ATTRIBUTE,
-    getDocumentColorModeClassName,
 } from './documentAccessibility';
 
 describe('applyDocumentDisplayAccessibility', () => {
@@ -21,8 +20,8 @@ describe('applyDocumentDisplayAccessibility', () => {
         expect(document.body).toHaveAttribute(COLOR_MODE_ATTRIBUTE, 'TRITANOPIA');
         expect(document.documentElement).toHaveClass('light-theme');
         expect(document.body).toHaveClass('light-theme');
-        expect(document.documentElement).toHaveClass(getDocumentColorModeClassName('TRITANOPIA'));
-        expect(document.body).toHaveClass(getDocumentColorModeClassName('TRITANOPIA'));
+        expect(document.documentElement).toHaveClass('ihl-color-mode-tritanopia');
+        expect(document.body).toHaveClass('ihl-color-mode-tritanopia');
 
         cleanup();
 
@@ -30,8 +29,8 @@ describe('applyDocumentDisplayAccessibility', () => {
         expect(document.body).not.toHaveAttribute(COLOR_MODE_ATTRIBUTE);
         expect(document.documentElement).not.toHaveClass('light-theme');
         expect(document.body).not.toHaveClass('light-theme');
-        expect(document.documentElement).not.toHaveClass(getDocumentColorModeClassName('TRITANOPIA'));
-        expect(document.body).not.toHaveClass(getDocumentColorModeClassName('TRITANOPIA'));
+        expect(document.documentElement).not.toHaveClass('ihl-color-mode-tritanopia');
+        expect(document.body).not.toHaveClass('ihl-color-mode-tritanopia');
     });
 
     it('replaces the previous color mode class when settings change', () => {
@@ -39,8 +38,8 @@ describe('applyDocumentDisplayAccessibility', () => {
         cleanupStandard();
         applyDocumentDisplayAccessibility('DARK', 'HIGH_CONTRAST');
 
-        expect(document.body).not.toHaveClass(getDocumentColorModeClassName('STANDARD'));
-        expect(document.body).toHaveClass(getDocumentColorModeClassName('HIGH_CONTRAST'));
+        expect(document.body).not.toHaveClass('ihl-color-mode-standard');
+        expect(document.body).toHaveClass('ihl-color-mode-high-contrast');
         expect(document.body).toHaveAttribute(COLOR_MODE_ATTRIBUTE, 'HIGH_CONTRAST');
     });
 });

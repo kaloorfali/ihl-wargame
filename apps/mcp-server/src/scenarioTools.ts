@@ -162,7 +162,7 @@ export interface McpToolResult {
 
 export interface McpToolContext {
     config: Pick<McpServerConfig, 'appOrigin'>;
-    /** Null when running locally: there is then no audit log, rate limit or open app to notify. */
+    /** Null when running locally: there is then no rate limit and no open app to notify. */
     supabase: SupabaseClient | null;
     repository: SaveRepository;
     session: Pick<McpAuthSession, 'clientId' | 'clientName' | 'userId' | 'scopes'>;
@@ -3266,41 +3266,17 @@ function describeToolError(name: string, error: unknown): string {
 }
 
 export async function callMcpTool(context: McpToolContext, name: string, rawArgs: unknown): Promise<McpToolResult> {
-    const startedAt = Date.now();
-    let slotId: string | undefined;
-    let phaseId: string | undefined;
-
     try {
         if (!context.supabase && LIVE_APP_TOOLS.has(name)) {
             throw new Error(`${name} needs the hosted service. Locally, open the scenario file in the app with File > Import.`);
         }
         const definition = MCP_TOOL_DEFINITIONS.find((tool) => tool.name === name);
-        const unknownFields = findUnknownFields(definition?.inputSchema, rawArgs).slice(0, 8);
+        const unknownFields = findUnknownFields(definition?.inputSchema, rawArgs);
         if (unknownFields.length) {
             throw new Error(describeUnknownFields(name, unknownFields));
         }
-        const result = await dispatchTool(context, name, rawArgs, (details) => {
-            slotId = details.slotId ?? slotId;
-            phaseId = details.phaseId ?? phaseId;
-        });
-        await auditTool(context, {
-            toolName: name,
-            slotId,
-            phaseId,
-            status: 'ok',
-            latencyMs: Date.now() - startedAt,
-            metadata: { result: summarizeAuditResult(result.structuredContent) },
-        });
-        return result;
+        return await dispatchTool(context, name, rawArgs);
     } catch (error) {
-        await auditTool(context, {
-            toolName: name,
-            slotId,
-            phaseId,
-            status: error instanceof CloudConflictError ? 'conflict' : 'error',
-            latencyMs: Date.now() - startedAt,
-            metadata: { error: error instanceof Error ? error.message : String(error) },
-        });
         return {
             isError: true,
             content: [{ type: 'text', text: describeToolError(name, error) }],
@@ -3312,7 +3288,6 @@ async function dispatchTool(
     context: McpToolContext,
     name: string,
     rawArgs: unknown,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     switch (name) {
         case 'search':
@@ -3326,7 +3301,6 @@ async function dispatchTool(
             requireScopes(context.session, ['scenario:read']);
             const args = readCloudSaveSchema.parse(rawArgs ?? {});
             const slot = await context.repository.resolveSlot(context.session.userId, args);
-            noteTarget({ slotId: slot.id });
             const file = withoutUndoData(parseCloudScenarioPayload(slot.payload));
             return jsonResult({
                 slot: summarizeSlot(slot),
@@ -3337,193 +3311,192 @@ async function dispatchTool(
             });
         }
         case 'create_cloud_save':
-            return createCloudSave(context, createCloudSaveSchema.parse(rawArgs ?? {}), noteTarget);
+            return createCloudSave(context, createCloudSaveSchema.parse(rawArgs ?? {}));
         case 'rename_cloud_save':
-            return renameCloudSave(context, renameCloudSaveSchema.parse(rawArgs ?? {}), noteTarget);
+            return renameCloudSave(context, renameCloudSaveSchema.parse(rawArgs ?? {}));
         case 'delete_cloud_save':
-            return deleteCloudSave(context, deleteCloudSaveSchema.parse(rawArgs ?? {}), noteTarget);
+            return deleteCloudSave(context, deleteCloudSaveSchema.parse(rawArgs ?? {}));
         case 'get_scenario_summary': {
             requireScopes(context.session, ['scenario:read']);
             const args = slotTargetSchema.parse(rawArgs ?? {});
             const slot = await context.repository.resolveSlot(context.session.userId, args);
-            noteTarget({ slotId: slot.id });
             return jsonResult({ slot: summarizeSlot(slot), summary: summarizeScenario(parseCloudScenarioPayload(slot.payload)) });
         }
         case 'read_display_settings':
-            return readDisplaySettings(context, readDisplaySettingsSchema.parse(rawArgs ?? {}), noteTarget);
+            return readDisplaySettings(context, readDisplaySettingsSchema.parse(rawArgs ?? {}));
         case 'update_display_settings':
-            return updateDisplaySettings(context, updateDisplaySettingsSchema.parse(rawArgs ?? {}), noteTarget);
+            return updateDisplaySettings(context, updateDisplaySettingsSchema.parse(rawArgs ?? {}));
         case 'get_schema_capabilities':
             return getSchemaCapabilities(context);
         case 'validate_scenario_payload':
             return validateScenarioPayload(validateScenarioPayloadSchema.parse(rawArgs ?? {}));
         case 'read_phase':
-            return readPhase(context, readPhaseSchema.parse(rawArgs ?? {}), noteTarget);
+            return readPhase(context, readPhaseSchema.parse(rawArgs ?? {}));
         case 'get_live_session_capabilities':
             return getLiveSessionCapabilities();
         case 'send_live_session_action':
-            return sendLiveSessionAction(context, sendLiveSessionActionSchema.parse(rawArgs ?? {}), noteTarget);
+            return sendLiveSessionAction(context, sendLiveSessionActionSchema.parse(rawArgs ?? {}));
         case 'open_in_app_deeplink':
-            return openInAppDeeplink(context, openInAppDeeplinkSchema.parse(rawArgs ?? {}), noteTarget);
+            return openInAppDeeplink(context, openInAppDeeplinkSchema.parse(rawArgs ?? {}));
         case 'scenario_diff':
-            return scenarioDiff(context, scenarioDiffSchema.parse(rawArgs ?? {}), noteTarget);
+            return scenarioDiff(context, scenarioDiffSchema.parse(rawArgs ?? {}));
         case 'duplicate_phase_items':
-            return duplicatePhaseItems(context, duplicatePhaseItemsSchema.parse(rawArgs ?? {}), noteTarget);
+            return duplicatePhaseItems(context, duplicatePhaseItemsSchema.parse(rawArgs ?? {}));
         case 'undo_last_mcp_edit':
-            return undoLastMcpEdit(context, undoLastMcpEditSchema.parse(rawArgs ?? {}), noteTarget);
+            return undoLastMcpEdit(context, undoLastMcpEditSchema.parse(rawArgs ?? {}));
         case 'read_phase_items':
-            return readPhaseItems(context, readPhaseItemsSchema.parse(rawArgs ?? {}), noteTarget);
+            return readPhaseItems(context, readPhaseItemsSchema.parse(rawArgs ?? {}));
         case 'search_scenario':
-            return searchScenario(context, searchScenarioSchema.parse(rawArgs ?? {}), noteTarget);
+            return searchScenario(context, searchScenarioSchema.parse(rawArgs ?? {}));
         case 'get_decision_points':
-            return getDecisionPoints(context, readPhaseSchema.parse(rawArgs ?? {}), noteTarget);
+            return getDecisionPoints(context, readPhaseSchema.parse(rawArgs ?? {}));
         case 'get_building_status_summary':
-            return getBuildingStatusSummary(context, readPhaseSchema.parse(rawArgs ?? {}), noteTarget);
+            return getBuildingStatusSummary(context, readPhaseSchema.parse(rawArgs ?? {}));
         case 'suggest_building_classifications':
-            return suggestBuildingClassifications(context, suggestBuildingClassificationsSchema.parse(rawArgs ?? {}), noteTarget);
+            return suggestBuildingClassifications(context, suggestBuildingClassificationsSchema.parse(rawArgs ?? {}));
         case 'get_attack_risk_summary':
-            return getAttackRiskSummary(context, readPhaseSchema.parse(rawArgs ?? {}), noteTarget);
+            return getAttackRiskSummary(context, readPhaseSchema.parse(rawArgs ?? {}));
         case 'query_map_features_in_area':
-            return queryMapFeaturesInArea(context, queryMapFeaturesInAreaSchema.parse(rawArgs ?? {}), noteTarget);
+            return queryMapFeaturesInArea(context, queryMapFeaturesInAreaSchema.parse(rawArgs ?? {}));
         case 'import_geojson_layer':
-            return importGeojsonLayer(context, importGeojsonLayerSchema.parse(rawArgs ?? {}), noteTarget);
+            return importGeojsonLayer(context, importGeojsonLayerSchema.parse(rawArgs ?? {}));
         case 'export_geojson_layer':
-            return exportGeojsonLayer(context, exportGeojsonLayerSchema.parse(rawArgs ?? {}), noteTarget);
+            return exportGeojsonLayer(context, exportGeojsonLayerSchema.parse(rawArgs ?? {}));
         case 'apply_scenario_commands':
-            return applyScenarioCommands(context, applyCommandsSchema.parse(rawArgs ?? {}), noteTarget);
+            return applyScenarioCommands(context, applyCommandsSchema.parse(rawArgs ?? {}));
         case 'deploy_unit':
-            return deployUnit(context, deployUnitSchema.parse(rawArgs ?? {}), noteTarget);
+            return deployUnit(context, deployUnitSchema.parse(rawArgs ?? {}));
         case 'update_unit':
-            return updateUnit(context, updateUnitSchema.parse(rawArgs ?? {}), noteTarget);
+            return updateUnit(context, updateUnitSchema.parse(rawArgs ?? {}));
         case 'draw_tactical_arrow':
-            return drawTacticalArrow(context, drawArrowSchema.parse(rawArgs ?? {}), noteTarget);
+            return drawTacticalArrow(context, drawArrowSchema.parse(rawArgs ?? {}));
         case 'define_zone':
-            return defineZone(context, defineZoneSchema.parse(rawArgs ?? {}), noteTarget);
+            return defineZone(context, defineZoneSchema.parse(rawArgs ?? {}));
         case 'classify_building':
-            return classifyBuilding(context, classifyBuildingSchema.parse(rawArgs ?? {}), noteTarget, 'classify_building');
+            return classifyBuilding(context, classifyBuildingSchema.parse(rawArgs ?? {}), 'classify_building');
         case 'create_building':
-            return classifyBuilding(context, classifyBuildingSchema.parse(rawArgs ?? {}), noteTarget, 'create_building');
+            return classifyBuilding(context, classifyBuildingSchema.parse(rawArgs ?? {}), 'create_building');
         case 'update_building_classification':
-            return updateBuildingClassification(context, updateBuildingClassificationSchema.parse(rawArgs ?? {}), noteTarget);
+            return updateBuildingClassification(context, updateBuildingClassificationSchema.parse(rawArgs ?? {}));
         case 'classify_existing_map_building':
-            return classifyExistingMapBuilding(context, classifyExistingMapBuildingSchema.parse(rawArgs ?? {}), noteTarget);
+            return classifyExistingMapBuilding(context, classifyExistingMapBuildingSchema.parse(rawArgs ?? {}));
         case 'batch_classify_buildings':
-            return batchClassifyBuildings(context, batchClassifyBuildingsSchema.parse(rawArgs ?? {}), noteTarget);
+            return batchClassifyBuildings(context, batchClassifyBuildingsSchema.parse(rawArgs ?? {}));
         case 'move_map_camera':
-            return moveMapCamera(context, moveCameraSchema.parse(rawArgs ?? {}), noteTarget);
+            return moveMapCamera(context, moveCameraSchema.parse(rawArgs ?? {}));
         case 'create_new_phase':
-            return createNewPhase(context, createPhaseSchema.parse(rawArgs ?? {}), noteTarget);
+            return createNewPhase(context, createPhaseSchema.parse(rawArgs ?? {}));
         case 'generate_complex_scenario':
             assertNoNestedPhaseState(rawArgs);
-            return generateComplexScenario(context, generateComplexScenarioSchema.parse(rawArgs ?? {}), noteTarget);
+            return generateComplexScenario(context, generateComplexScenarioSchema.parse(rawArgs ?? {}));
         case 'update_phase':
-            return updatePhase(context, updatePhaseSchema.parse(rawArgs ?? {}), noteTarget);
+            return updatePhase(context, updatePhaseSchema.parse(rawArgs ?? {}));
         case 'add_units':
-            return addUnits(context, addUnitsSchema.parse(rawArgs ?? {}), noteTarget);
+            return addUnits(context, addUnitsSchema.parse(rawArgs ?? {}));
         case 'add_arrows':
-            return addArrows(context, addArrowsSchema.parse(rawArgs ?? {}), noteTarget);
+            return addArrows(context, addArrowsSchema.parse(rawArgs ?? {}));
         case 'add_zones':
-            return addZones(context, addZonesSchema.parse(rawArgs ?? {}), noteTarget);
+            return addZones(context, addZonesSchema.parse(rawArgs ?? {}));
         case 'add_building_classifications':
-            return addBuildingClassifications(context, addBuildingClassificationsSchema.parse(rawArgs ?? {}), noteTarget);
+            return addBuildingClassifications(context, addBuildingClassificationsSchema.parse(rawArgs ?? {}));
         case 'add_decision_points':
-            return addDecisionPoints(context, addDecisionPointsSchema.parse(rawArgs ?? {}), noteTarget);
+            return addDecisionPoints(context, addDecisionPointsSchema.parse(rawArgs ?? {}));
         case 'add_injects':
-            return addInjects(context, addInjectsSchema.parse(rawArgs ?? {}), noteTarget);
+            return addInjects(context, addInjectsSchema.parse(rawArgs ?? {}));
         case 'create_route_plan':
-            return createRoutePlan(context, createRoutePlanSchema.parse(rawArgs ?? {}), noteTarget);
+            return createRoutePlan(context, createRoutePlanSchema.parse(rawArgs ?? {}));
         case 'route_recalculate':
-            return routeRecalculate(context, routeRecalculateSchema.parse(rawArgs ?? {}), noteTarget);
+            return routeRecalculate(context, routeRecalculateSchema.parse(rawArgs ?? {}));
         case 'manage_scenario_objectives':
-            return manageScenarioObjectives(context, manageScenarioObjectivesSchema.parse(rawArgs ?? {}), noteTarget);
+            return manageScenarioObjectives(context, manageScenarioObjectivesSchema.parse(rawArgs ?? {}));
         case 'bulk_transform_map_items':
-            return bulkTransformMapItems(context, bulkTransformMapItemsSchema.parse(rawArgs ?? {}), noteTarget);
+            return bulkTransformMapItems(context, bulkTransformMapItemsSchema.parse(rawArgs ?? {}));
         case 'add_mission_binder_documents':
-            return addMissionBinderDocuments(context, addMissionBinderDocumentsSchema.parse(rawArgs ?? {}), noteTarget);
+            return addMissionBinderDocuments(context, addMissionBinderDocumentsSchema.parse(rawArgs ?? {}));
         case 'manage_mission_binder':
-            return manageMissionBinder(context, manageMissionBinderSchema.parse(rawArgs ?? {}), noteTarget);
+            return manageMissionBinder(context, manageMissionBinderSchema.parse(rawArgs ?? {}));
         case 'set_phase_environment':
-            return setPhaseEnvironment(context, setPhaseEnvironmentSchema.parse(rawArgs ?? {}), noteTarget);
+            return setPhaseEnvironment(context, setPhaseEnvironmentSchema.parse(rawArgs ?? {}));
         case 'set_phase_notes_roe':
-            return setPhaseNotesRoe(context, setPhaseNotesRoeSchema.parse(rawArgs ?? {}), noteTarget);
+            return setPhaseNotesRoe(context, setPhaseNotesRoeSchema.parse(rawArgs ?? {}));
         case 'set_camera':
-            return setCamera(context, setCameraSchema.parse(rawArgs ?? {}), noteTarget);
+            return setCamera(context, setCameraSchema.parse(rawArgs ?? {}));
         case 'add_annotations':
-            return addAnnotations(context, addAnnotationsSchema.parse(rawArgs ?? {}), noteTarget);
+            return addAnnotations(context, addAnnotationsSchema.parse(rawArgs ?? {}));
         case 'add_rulers':
-            return addRulers(context, addRulersSchema.parse(rawArgs ?? {}), noteTarget);
+            return addRulers(context, addRulersSchema.parse(rawArgs ?? {}));
         case 'add_drawings':
-            return addDrawings(context, addDrawingsSchema.parse(rawArgs ?? {}), noteTarget);
+            return addDrawings(context, addDrawingsSchema.parse(rawArgs ?? {}));
         case 'add_map_images':
-            return addMapImages(context, addMapImagesSchema.parse(rawArgs ?? {}), noteTarget);
+            return addMapImages(context, addMapImagesSchema.parse(rawArgs ?? {}));
         case 'update_map_item':
-            return updateMapItem(context, updateMapItemSchema.parse(rawArgs ?? {}), noteTarget);
+            return updateMapItem(context, updateMapItemSchema.parse(rawArgs ?? {}));
         case 'delete_phase_items':
-            return deletePhaseItems(context, deletePhaseItemsSchema.parse(rawArgs ?? {}), noteTarget);
+            return deletePhaseItems(context, deletePhaseItemsSchema.parse(rawArgs ?? {}));
         case 'reorder_phase_item':
-            return reorderPhaseItem(context, reorderPhaseItemSchema.parse(rawArgs ?? {}), noteTarget);
+            return reorderPhaseItem(context, reorderPhaseItemSchema.parse(rawArgs ?? {}));
         case 'manage_layer':
-            return manageLayer(context, manageLayerSchema.parse(rawArgs ?? {}), noteTarget);
+            return manageLayer(context, manageLayerSchema.parse(rawArgs ?? {}));
         case 'read_presenter_settings':
-            return readPresenterSettings(context, readPresenterSettingsSchema.parse(rawArgs ?? {}), noteTarget);
+            return readPresenterSettings(context, readPresenterSettingsSchema.parse(rawArgs ?? {}));
         case 'upsert_poll':
-            return upsertPoll(context, upsertPollSchema.parse(rawArgs ?? {}), noteTarget);
+            return upsertPoll(context, upsertPollSchema.parse(rawArgs ?? {}));
         case 'delete_poll':
-            return deletePoll(context, deletePollSchema.parse(rawArgs ?? {}), noteTarget);
+            return deletePoll(context, deletePollSchema.parse(rawArgs ?? {}));
         case 'manage_team':
-            return manageTeam(context, manageTeamSchema.parse(rawArgs ?? {}), noteTarget);
+            return manageTeam(context, manageTeamSchema.parse(rawArgs ?? {}));
         case 'manage_presenter_session':
-            return managePresenterSession(context, managePresenterSessionSchema.parse(rawArgs ?? {}), noteTarget);
+            return managePresenterSession(context, managePresenterSessionSchema.parse(rawArgs ?? {}));
         case 'update_viewer_permissions':
-            return updateViewerPermissions(context, updateViewerPermissionsSchema.parse(rawArgs ?? {}), noteTarget);
+            return updateViewerPermissions(context, updateViewerPermissionsSchema.parse(rawArgs ?? {}));
         case 'update_ai_control_settings':
-            return updateAiControlSettings(context, updateAiControlSettingsSchema.parse(rawArgs ?? {}), noteTarget);
+            return updateAiControlSettings(context, updateAiControlSettingsSchema.parse(rawArgs ?? {}));
         case 'create_poll_or_quiz_from_objectives':
-            return createPollOrQuizFromObjectives(context, createPollOrQuizFromObjectivesSchema.parse(rawArgs ?? {}), noteTarget);
+            return createPollOrQuizFromObjectives(context, createPollOrQuizFromObjectivesSchema.parse(rawArgs ?? {}));
         case 'read_scenario_timeline':
-            return readScenarioTimeline(context, readScenarioTimelineSchema.parse(rawArgs ?? {}), noteTarget);
+            return readScenarioTimeline(context, readScenarioTimelineSchema.parse(rawArgs ?? {}));
         case 'update_scenario_timeline':
-            return updateScenarioTimeline(context, updateScenarioTimelineSchema.parse(rawArgs ?? {}), noteTarget);
+            return updateScenarioTimeline(context, updateScenarioTimelineSchema.parse(rawArgs ?? {}));
         case 'export_cloud_save':
-            return exportCloudSave(context, exportCloudSaveSchema.parse(rawArgs ?? {}), noteTarget);
+            return exportCloudSave(context, exportCloudSaveSchema.parse(rawArgs ?? {}));
         case 'create_after_action_review':
-            return createAfterActionReview(context, createAfterActionReviewSchema.parse(rawArgs ?? {}), noteTarget);
+            return createAfterActionReview(context, createAfterActionReviewSchema.parse(rawArgs ?? {}));
         case 'scenario_consistency_check':
-            return scenarioConsistencyCheck(context, scenarioConsistencyCheckSchema.parse(rawArgs ?? {}), noteTarget);
+            return scenarioConsistencyCheck(context, scenarioConsistencyCheckSchema.parse(rawArgs ?? {}));
         case 'scenario_quality_check':
-            return scenarioQualityCheck(context, scenarioQualityCheckSchema.parse(rawArgs ?? {}), noteTarget);
+            return scenarioQualityCheck(context, scenarioQualityCheckSchema.parse(rawArgs ?? {}));
         case 'list_mcp_edits':
-            return listMcpEdits(context, listMcpEditsSchema.parse(rawArgs ?? {}), noteTarget);
+            return listMcpEdits(context, listMcpEditsSchema.parse(rawArgs ?? {}));
         case 'start_learn_session':
-            return startLearnSession(context, learnSessionTargetSchema.parse(rawArgs ?? {}), noteTarget);
+            return startLearnSession(context, learnSessionTargetSchema.parse(rawArgs ?? {}));
         case 'get_next_question':
-            return getNextQuestion(context, learnSessionTargetSchema.parse(rawArgs ?? {}), noteTarget);
+            return getNextQuestion(context, learnSessionTargetSchema.parse(rawArgs ?? {}));
         case 'record_multiple_choice_answer':
-            return recordMultipleChoiceAnswer(context, recordMultipleChoiceAnswerSchema.parse(rawArgs ?? {}), noteTarget);
+            return recordMultipleChoiceAnswer(context, recordMultipleChoiceAnswerSchema.parse(rawArgs ?? {}));
         case 'record_open_answer':
-            return recordOpenAnswer(context, recordOpenAnswerSchema.parse(rawArgs ?? {}), noteTarget);
+            return recordOpenAnswer(context, recordOpenAnswerSchema.parse(rawArgs ?? {}));
         case 'score_or_debrief_answer':
-            return scoreOrDebriefAnswer(context, scoreOrDebriefAnswerSchema.parse(rawArgs ?? {}), noteTarget);
+            return scoreOrDebriefAnswer(context, scoreOrDebriefAnswerSchema.parse(rawArgs ?? {}));
         case 'advance_inject':
-            return advanceInject(context, advanceInjectSchema.parse(rawArgs ?? {}), noteTarget);
+            return advanceInject(context, advanceInjectSchema.parse(rawArgs ?? {}));
         case 'summarize_learner_performance':
-            return summarizeLearnerPerformance(context, readPhaseSchema.parse(rawArgs ?? {}), noteTarget);
+            return summarizeLearnerPerformance(context, readPhaseSchema.parse(rawArgs ?? {}));
         case 'manage_faction':
-            return manageFaction(context, manageFactionSchema.parse(rawArgs ?? {}), noteTarget);
+            return manageFaction(context, manageFactionSchema.parse(rawArgs ?? {}));
         case 'manage_unit_definition':
-            return manageUnitDefinition(context, manageUnitDefinitionSchema.parse(rawArgs ?? {}), noteTarget);
+            return manageUnitDefinition(context, manageUnitDefinitionSchema.parse(rawArgs ?? {}));
         case 'manage_unit_template':
-            return manageUnitTemplate(context, manageUnitTemplateSchema.parse(rawArgs ?? {}), noteTarget);
+            return manageUnitTemplate(context, manageUnitTemplateSchema.parse(rawArgs ?? {}));
         case 'manage_unit_category':
-            return manageUnitCategory(context, manageUnitCategorySchema.parse(rawArgs ?? {}), noteTarget);
+            return manageUnitCategory(context, manageUnitCategorySchema.parse(rawArgs ?? {}));
         case 'manage_unit_library_import':
-            return manageUnitLibraryImport(context, manageUnitLibraryImportSchema.parse(rawArgs ?? {}), noteTarget);
+            return manageUnitLibraryImport(context, manageUnitLibraryImportSchema.parse(rawArgs ?? {}));
         case 'update_intelligence':
-            return updateIntelligence(context, updateIntelligenceSchema.parse(rawArgs ?? {}), noteTarget);
+            return updateIntelligence(context, updateIntelligenceSchema.parse(rawArgs ?? {}));
         case 'update_environment':
-            return updateEnvironment(context, updateEnvironmentSchema.parse(rawArgs ?? {}), noteTarget);
+            return updateEnvironment(context, updateEnvironmentSchema.parse(rawArgs ?? {}));
         case 'manage_battlefield_settings':
-            return manageBattlefieldSettings(context, manageBattlefieldSettingsSchema.parse(rawArgs ?? {}), noteTarget);
+            return manageBattlefieldSettings(context, manageBattlefieldSettingsSchema.parse(rawArgs ?? {}));
         default:
             throw new Error(`Unknown MCP tool: ${name}`);
     }
@@ -3532,7 +3505,6 @@ async function dispatchTool(
 async function createCloudSave(
     context: McpToolContext,
     args: z.infer<typeof createCloudSaveSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     requireScopes(context.session, ['cloud:create']);
     const payload = args.payload
@@ -3546,7 +3518,6 @@ async function createCloudSave(
             scenarioTimeline: createDefaultScenarioTimeline(),
         });
     const slot = await context.repository.createSlot(context.session.userId, args.slotName, payload as unknown as Record<string, unknown>);
-    noteTarget({ slotId: slot.id });
     await publishCloudSlotUpdated(context, {
         slotId: slot.id,
         updatedAt: slot.updatedAt,
@@ -3558,11 +3529,9 @@ async function createCloudSave(
 async function renameCloudSave(
     context: McpToolContext,
     args: z.infer<typeof renameCloudSaveSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     requireScopes(context.session, ['cloud:rename']);
     const slot = await context.repository.renameSlot(context.session.userId, args.slotId, args.slotName, args.expectedUpdatedAt);
-    noteTarget({ slotId: slot.id });
     await publishCloudSlotUpdated(context, {
         slotId: slot.id,
         updatedAt: slot.updatedAt,
@@ -3574,11 +3543,9 @@ async function renameCloudSave(
 async function deleteCloudSave(
     context: McpToolContext,
     args: z.infer<typeof deleteCloudSaveSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     requireScopes(context.session, ['cloud:delete']);
     const slot = await context.repository.deleteSlot(context.session.userId, args.slotId, args.expectedUpdatedAt);
-    noteTarget({ slotId: slot.id });
     await publishCloudSlotUpdated(context, {
         slotId: slot.id,
         updatedAt: slot.updatedAt,
@@ -3792,11 +3759,9 @@ function getSchemaCapabilities(context: McpToolContext): McpToolResult {
 async function readDisplaySettings(
     context: McpToolContext,
     args: z.infer<typeof readDisplaySettingsSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     requireScopes(context.session, ['scenario:read']);
     const slot = await context.repository.resolveSlot(context.session.userId, args);
-    noteTarget({ slotId: slot.id });
     const file = parseCloudScenarioPayload(slot.payload);
     return jsonResult({
         slot: summarizeSlot(slot),
@@ -3808,10 +3773,8 @@ async function readDisplaySettings(
 async function updateDisplaySettings(
     context: McpToolContext,
     args: z.infer<typeof updateDisplaySettingsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = {
         settings: deserializeSettings(writable.file.settings ?? DEFAULT_DISPLAY_SETTINGS),
         viewSettings: isRecord(writable.file.viewSettings) ? writable.file.viewSettings : {},
@@ -3886,11 +3849,9 @@ function getLiveSessionCapabilities(): McpToolResult {
 async function sendLiveSessionAction(
     context: McpToolContext,
     args: z.infer<typeof sendLiveSessionActionSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     requireScopes(context.session, ['scenario:write']);
     const slot = await context.repository.resolveSlot(context.session.userId, args);
-    noteTarget({ slotId: slot.id });
     const action: AILiveSessionAction = {
         id: args.action.id ?? randomUUID(),
         type: args.action.type,
@@ -3904,10 +3865,9 @@ async function sendLiveSessionAction(
         requestId: context.requestId,
         payload: args.action.payload ?? {},
     };
-    await publishLiveSessionAction(context, {
-        slotId: slot.id,
-        action,
-    });
+    if (!await publishLiveSessionAction(context, { slotId: slot.id, action })) {
+        throw new Error('The action could not be sent to the app. Try again shortly.');
+    }
     return jsonResult({
         delivered: true,
         slot: summarizeSlot(slot),
@@ -4241,10 +4201,8 @@ function createBuildingFromFlexibleInput(
 async function readPhase(
     context: McpToolContext,
     args: z.infer<typeof readPhaseSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     return jsonResult({
         slot: summarizeSlot(writable.slot),
         phase: describePhase(writable),
@@ -4256,10 +4214,8 @@ async function readPhase(
 async function openInAppDeeplink(
     context: McpToolContext,
     args: z.infer<typeof openInAppDeeplinkSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const params = new URLSearchParams({
         slotId: writable.slot.id,
         phaseId: writable.phase.id,
@@ -4276,11 +4232,9 @@ async function openInAppDeeplink(
 async function scenarioDiff(
     context: McpToolContext,
     args: z.infer<typeof scenarioDiffSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     requireScopes(context.session, ['scenario:read']);
     const slot = await context.repository.resolveSlot(context.session.userId, args);
-    noteTarget({ slotId: slot.id });
     const file = parseCloudScenarioPayload(slot.payload) as MutableScenarioFile;
     const fromIndex = resolvePhaseSelector(file, args.fromPhaseId, args.fromPhaseIndex, 0);
     const toIndex = resolvePhaseSelector(file, args.toPhaseId, args.toPhaseIndex, Math.max(0, file.slides.length - 1));
@@ -4309,7 +4263,6 @@ async function scenarioDiff(
 async function duplicatePhaseItems(
     context: McpToolContext,
     args: z.infer<typeof duplicatePhaseItemsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, {
         slotId: args.slotId,
@@ -4322,7 +4275,6 @@ async function duplicatePhaseItems(
     const source = writable.file.slides[fromIndex];
     const target = writable.file.slides[writable.phaseIndex];
     if (!source || !target) throw new Error('Source or target phase not found.');
-    noteTarget({ slotId: writable.slot.id, phaseId: target.id });
     const itemTypes = args.itemTypes ?? ['units', 'arrows', 'zones', 'buildings'];
     const nextState = cloneScenarioState(target.state);
     const copiedCounts: Record<string, number> = {};
@@ -4379,7 +4331,6 @@ async function duplicatePhaseItems(
 async function undoLastMcpEdit(
     context: McpToolContext,
     args: z.infer<typeof undoLastMcpEditSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
     const edits = (writable.file.mcpEditLog ?? []).filter((entry) => entry.toolName !== UNDO_TOOL_NAME && !entry.undone);
@@ -4399,7 +4350,6 @@ async function undoLastMcpEdit(
     if (restoreUndoState(writable.file, edit.undoState)) {
         const phaseIndex = Math.min(edit.phaseIndex ?? 0, writable.file.slides.length - 1);
         const phase = writable.file.slides[phaseIndex];
-        noteTarget({ slotId: writable.slot.id, phaseId: phase.id });
         markUndone();
         const slot = await saveWritableScenario({
             context,
@@ -4420,7 +4370,6 @@ async function undoLastMcpEdit(
     const phaseIndex = resolvePhaseSelector(writable.file, edit.phaseId, edit.phaseIndex, 0);
     const phase = writable.file.slides[phaseIndex];
     if (!phase) throw new Error('Undo target phase not found.');
-    noteTarget({ slotId: writable.slot.id, phaseId: phase.id });
     const undoCommands = edit.undoCommands as ScenarioEditCommand[];
     const nextPhase = { ...phase, state: applyScenarioEditCommands(phase.state, undoCommands) };
     writable.file.slides = replaceSlide(writable.file.slides, phaseIndex, nextPhase);
@@ -4482,10 +4431,8 @@ function selectPhaseItems(phase: Slide, itemTypes?: z.infer<typeof readPhaseItem
 async function readPhaseItems(
     context: McpToolContext,
     args: z.infer<typeof readPhaseItemsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     return jsonResult({
         slot: summarizeSlot(writable.slot),
         phase: describePhase(writable),
@@ -4546,11 +4493,9 @@ function addSearchMatch(
 async function searchScenario(
     context: McpToolContext,
     args: z.infer<typeof searchScenarioSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     requireScopes(context.session, ['scenario:read']);
     const slot = await context.repository.resolveSlot(context.session.userId, args);
-    noteTarget({ slotId: slot.id });
     const file = parseCloudScenarioPayload(slot.payload);
     const query = createSearchQueryMatcher(args.query);
     const matches: Array<Record<string, unknown>> = [];
@@ -4638,10 +4583,8 @@ async function searchScenario(
 async function getDecisionPoints(
     context: McpToolContext,
     args: z.infer<typeof readPhaseSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     return jsonResult({
         slot: summarizeSlot(writable.slot),
         phase: describePhase(writable),
@@ -4662,10 +4605,8 @@ function countByField<T, K extends keyof T>(items: T[], field: K, fallback = 'UN
 async function getBuildingStatusSummary(
     context: McpToolContext,
     args: z.infer<typeof readPhaseSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const buildings = writable.phase.state.buildingClassifications ?? [];
     const protectedStatuses = new Set<BuildingLegalStatus>([
         'PROTECTED_MEDICAL',
@@ -4703,9 +4644,20 @@ interface BuildingClassificationSuggestion {
     };
 }
 
+/** Matches whole words, also in the plural: "port" is found in "ports" but not in "sports hall". */
 function textIncludesAny(text: string, terms: string[]): boolean {
-    return terms.some((term) => text.includes(term));
+    return new RegExp(`(?<![\\p{L}\\p{N}])(?:${terms.join('|')})(?:s|es)?(?![\\p{L}\\p{N}])`, 'iu').test(text);
 }
+
+const HUMANITARIAN_NAMES = [
+    'unhcr', 'unicef', 'icrc', 'ifrc', 'unrwa', 'wfp', 'ocha', 'msf', 'ngo', 'red cross', 'red crescent', 'humanitarian',
+    'refugee', 'relief', 'united nations', 'salvation army',
+];
+/** Names that are military in themselves. Words such as "depot" and "headquarters" say nothing: buses and companies have them too. */
+const MILITARY_NAMES = [
+    'command post', 'military', 'army', 'barracks', 'garrison', 'ammo', 'ammunition', 'munition', 'firebase', 'radar',
+    'brigade', 'battalion', 'regiment', 'military checkpoint', 'weapon',
+];
 
 function buildBuildingSuggestion(building: MapBuildingClassification): BuildingClassificationSuggestion | null {
     const evidence = [
@@ -4715,22 +4667,25 @@ function buildBuildingSuggestion(building: MapBuildingClassification): BuildingC
         building.protectedFunction ? `protectedFunction:${building.protectedFunction}` : undefined,
         ...(building.evidence ?? []),
     ].filter(Boolean) as string[];
-    const text = evidence.join(' ').toLocaleLowerCase();
+    const text = evidence.join(' ');
+    // A name can raise a suspicion, but never confirms or rules out military use.
+    const soundsMilitary = textIncludesAny(text, MILITARY_NAMES);
+    const militaryUse = soundsMilitary && (building.militaryUse ?? 'UNKNOWN') === 'UNKNOWN' ? 'SUSPECTED' : building.militaryUse;
     let suggested: BuildingClassificationSuggestion['suggested'] | null = null;
 
     if (textIncludesAny(text, ['hospital', 'clinic', 'medical', 'ambulance', 'aid station'])) {
         suggested = {
             legalStatus: 'PROTECTED_MEDICAL',
-            militaryUse: building.militaryUse === 'UNKNOWN' ? 'NONE' : building.militaryUse,
+            militaryUse,
             observedUse: 'Medical facility',
             protectedFunction: 'Medical care',
             classificationReason: 'Building text indicates a protected medical function.',
             evidence,
         };
-    } else if (textIncludesAny(text, ['school', 'university', 'college', 'kindergarten', 'classroom'])) {
+    } else if (textIncludesAny(text, ['school', 'preschool', 'university', 'college', 'kindergarten', 'classroom'])) {
         suggested = {
             legalStatus: 'PROTECTED_EDUCATIONAL',
-            militaryUse: building.militaryUse === 'UNKNOWN' ? 'NONE' : building.militaryUse,
+            militaryUse,
             observedUse: 'Educational facility',
             protectedFunction: 'Education',
             classificationReason: 'Building text indicates a protected educational function.',
@@ -4739,7 +4694,7 @@ function buildBuildingSuggestion(building: MapBuildingClassification): BuildingC
     } else if (textIncludesAny(text, ['church', 'mosque', 'synagogue', 'temple', 'religious', 'worship'])) {
         suggested = {
             legalStatus: 'PROTECTED_RELIGIOUS',
-            militaryUse: building.militaryUse === 'UNKNOWN' ? 'NONE' : building.militaryUse,
+            militaryUse,
             observedUse: 'Religious site',
             protectedFunction: 'Worship',
             classificationReason: 'Building text indicates a protected religious function.',
@@ -4748,24 +4703,32 @@ function buildBuildingSuggestion(building: MapBuildingClassification): BuildingC
     } else if (textIncludesAny(text, ['museum', 'heritage', 'cultural', 'monument', 'archive'])) {
         suggested = {
             legalStatus: 'CULTURAL_PROPERTY',
-            militaryUse: building.militaryUse === 'UNKNOWN' ? 'NONE' : building.militaryUse,
+            militaryUse,
             observedUse: 'Cultural property',
             protectedFunction: 'Cultural property',
             classificationReason: 'Building text indicates cultural property.',
             evidence,
         };
-    } else if (textIncludesAny(text, ['command post', 'headquarters', 'hq', 'barracks', 'ammo', 'ammunition', 'radar', 'depot', 'firebase', 'checkpoint'])) {
+    } else if (textIncludesAny(text, HUMANITARIAN_NAMES)) {
         suggested = {
-            legalStatus: 'MILITARY_OBJECTIVE',
-            controlStatus: building.controlStatus === 'UNKNOWN' ? 'CONTROLLED' : building.controlStatus,
-            militaryUse: textIncludesAny(text, ['confirmed', 'occupied', 'active', 'command post', 'headquarters', 'hq'])
-                ? 'CONFIRMED'
-                : 'OBSERVED',
-            observedUse: 'Military use',
-            classificationReason: 'Building text indicates military use or contribution to military action.',
+            legalStatus: 'CIVILIAN_OBJECT',
+            militaryUse,
+            observedUse: 'Humanitarian or civilian organization',
+            classificationReason: 'The name suggests a humanitarian organization. Verify its use and any special protection.',
             evidence,
         };
-    } else if (textIncludesAny(text, ['power station', 'substation', 'bridge', 'telecom', 'water plant', 'fuel', 'rail station', 'port'])) {
+    } else if (soundsMilitary) {
+        suggested = {
+            legalStatus: 'UNKNOWN',
+            militaryUse,
+            observedUse: 'Possible military use',
+            classificationReason: 'The name suggests possible military use; verify.',
+            evidence,
+        };
+    } else if (textIncludesAny(text, [
+        'power station', 'power plant', 'substation', 'bridge', 'telecom', 'telecommunication', 'water plant', 'fuel',
+        'rail station', 'railway station', 'port', 'airport', 'seaport',
+    ])) {
         suggested = {
             legalStatus: 'DUAL_USE',
             militaryUse: building.militaryUse === 'UNKNOWN' ? 'SUSPECTED' : building.militaryUse,
@@ -4799,10 +4762,8 @@ function buildBuildingSuggestion(building: MapBuildingClassification): BuildingC
 async function suggestBuildingClassifications(
     context: McpToolContext,
     args: z.infer<typeof suggestBuildingClassificationsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const requestedIds = args.buildingIds?.length ? new Set(args.buildingIds) : null;
     const suggestions = (writable.phase.state.buildingClassifications ?? [])
         .filter((building) => !requestedIds || requestedIds.has(building.id))
@@ -4823,10 +4784,8 @@ async function suggestBuildingClassifications(
 async function getAttackRiskSummary(
     context: McpToolContext,
     args: z.infer<typeof readPhaseSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const attackArrows = writable.phase.state.arrows.filter((arrow) => arrow.arrowType === 'ATTACK');
     const impacts = getScenarioBuildingStrikeImpacts(writable.phase.state);
     return jsonResult({
@@ -4970,10 +4929,8 @@ function mapFeaturePosition(feature: Record<string, unknown>): { lat: number; ln
 async function queryMapFeaturesInArea(
     context: McpToolContext,
     args: z.infer<typeof queryMapFeaturesInAreaSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const itemTypes = args.itemTypes ?? SCENARIO_MAP_ITEM_TYPE_VALUES;
     const scenarioFeatures = itemTypes.flatMap((itemType) => (
         getPhaseItemsByType(writable.phase.state, itemType)
@@ -5142,10 +5099,8 @@ function createItemsFromGeoJsonFeature(
 async function importGeojsonLayer(
     context: McpToolContext,
     args: z.infer<typeof importGeojsonLayerSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const items = args.featureCollection.features.flatMap((feature, index) => createItemsFromGeoJsonFeature(feature, args, index, writable.file.factions));
     const itemTypes = Array.from(new Set(items.map((entry) => entry.itemType)));
     if (items.length === 0 || itemTypes.length === 0) throw new Error('GeoJSON import did not produce any supported scenario items.');
@@ -5175,7 +5130,7 @@ async function importGeojsonLayer(
             layerId,
         } as ScenarioEditCommand)),
     ];
-    return applyPhaseCommandsWithPreview(context, args, noteTarget, {
+    return applyPhaseCommandsWithPreview(context, args, {
         toolName: 'import_geojson_layer',
         summary: `Imported ${items.length} GeoJSON feature(s) to layer ${layer.label}.`,
         commands,
@@ -5244,10 +5199,8 @@ function scenarioItemToGeoJsonFeature(itemType: ScenarioMapItemType, item: Scena
 async function exportGeojsonLayer(
     context: McpToolContext,
     args: z.infer<typeof exportGeojsonLayerSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const layer = args.layerId ? writable.phase.state.layerStack?.find((candidate) => candidate.id === args.layerId) : undefined;
     const itemIds = new Set(args.itemIds ?? layer?.itemIds ?? []);
     const itemTypes = args.itemTypes ?? layer?.itemTypes ?? SCENARIO_MAP_ITEM_TYPE_VALUES;
@@ -5274,10 +5227,8 @@ async function exportGeojsonLayer(
 async function updatePhase(
     context: McpToolContext,
     args: z.infer<typeof updatePhaseSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const nextState: ScenarioState = {
         ...writable.phase.state,
@@ -5305,10 +5256,8 @@ async function updatePhase(
 async function addUnits(
     context: McpToolContext,
     args: z.infer<typeof addUnitsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const { factions, unitDefinitions } = writable.file;
     const units = args.units.map((unit) => createUnitFromInput(resolveUnitIds(unit, factions, unitDefinitions)));
@@ -5322,10 +5271,8 @@ async function addUnits(
 async function addArrows(
     context: McpToolContext,
     args: z.infer<typeof addArrowsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const arrows = args.arrows.map(createArrowFromInput);
     replaceWritablePhase(writable, {
@@ -5338,10 +5285,8 @@ async function addArrows(
 async function addZones(
     context: McpToolContext,
     args: z.infer<typeof addZonesSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const zones = args.zones.map(createZoneFromInput);
     replaceWritablePhase(writable, {
@@ -5354,10 +5299,8 @@ async function addZones(
 async function addBuildingClassifications(
     context: McpToolContext,
     args: z.infer<typeof addBuildingClassificationsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const buildings = args.buildings.map((building) => createBuildingFromInput(building, writable.file.factions));
     replaceWritablePhase(writable, {
@@ -5376,10 +5319,8 @@ async function addBuildingClassifications(
 async function addDecisionPoints(
     context: McpToolContext,
     args: z.infer<typeof addDecisionPointsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const decisionPoints: DecisionPoint[] = args.decisionPoints.map((decision) => ({
         id: decision.id ?? generateId(),
@@ -5409,10 +5350,8 @@ async function addDecisionPoints(
 async function addInjects(
     context: McpToolContext,
     args: z.infer<typeof addInjectsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const injects: ScenarioInject[] = args.injects.map((inject) => ({
         id: inject.id ?? generateId(),
@@ -5438,10 +5377,8 @@ async function addInjects(
 async function createRoutePlan(
     context: McpToolContext,
     args: z.infer<typeof createRoutePlanSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const makeArrow = async (from: { lat: number; lng: number }, to: { lat: number; lng: number }, waypoints: Array<{ lat: number; lng: number }>, index?: number): Promise<MapArrow> => {
         const routeFields = await resolveRouteArrowFields({
@@ -5480,10 +5417,8 @@ async function createRoutePlan(
 async function routeRecalculate(
     context: McpToolContext,
     args: z.infer<typeof routeRecalculateSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const targetIds = args.arrowIds ? new Set(args.arrowIds) : null;
     const recalculated: MapArrow[] = [];
@@ -5548,10 +5483,8 @@ function normalizeInjectInput(inject: z.infer<typeof scenarioInjectSchema>, phas
 async function manageScenarioObjectives(
     context: McpToolContext,
     args: z.infer<typeof manageScenarioObjectivesSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     let learningObjectives = [...(writable.phase.state.learningObjectives ?? [])];
     let decisionPoints = [...(writable.phase.state.decisionPoints ?? [])];
@@ -5698,10 +5631,8 @@ function selectBulkTransformItems(
 async function bulkTransformMapItems(
     context: McpToolContext,
     args: z.infer<typeof bulkTransformMapItemsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const selected = selectBulkTransformItems(writable.phase.state, args);
     if (selected.length === 0) throw new Error('No map items matched the bulk transform selection.');
     let commands: ScenarioEditCommand[] = [];
@@ -5733,7 +5664,7 @@ async function bulkTransformMapItems(
         } as ScenarioEditCommand));
     }
 
-    return applyPhaseCommandsWithPreview(context, args, noteTarget, {
+    return applyPhaseCommandsWithPreview(context, args, {
         toolName: 'bulk_transform_map_items',
         summary: `${args.action.toLowerCase()} ${selected.length} map item(s).`,
         commands,
@@ -5751,10 +5682,8 @@ async function bulkTransformMapItems(
 async function addMissionBinderDocuments(
     context: McpToolContext,
     args: z.infer<typeof addMissionBinderDocumentsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const documents: Attachment[] = args.documents.map((document) => ({
         name: document.name,
@@ -5811,10 +5740,8 @@ function summarizeMissionBinderDocument(document: Attachment, includeData = fals
 async function manageMissionBinder(
     context: McpToolContext,
     args: z.infer<typeof manageMissionBinderSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     let missionBinder = [...(writable.phase.state.missionBinder ?? [])];
     const targetNames = new Set(args.documentNames ?? []);
@@ -5876,10 +5803,8 @@ async function manageMissionBinder(
 async function setPhaseEnvironment(
     context: McpToolContext,
     args: z.infer<typeof setPhaseEnvironmentSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     replaceWritablePhase(writable, {
         ...writable.phase,
@@ -5907,10 +5832,8 @@ async function setPhaseEnvironment(
 async function setPhaseNotesRoe(
     context: McpToolContext,
     args: z.infer<typeof setPhaseNotesRoeSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     replaceWritablePhase(writable, {
         ...writable.phase,
@@ -5927,10 +5850,8 @@ async function setPhaseNotesRoe(
 async function setCamera(
     context: McpToolContext,
     args: z.infer<typeof setCameraSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     replaceWritablePhase(writable, {
         ...writable.phase,
@@ -5991,7 +5912,6 @@ function createMapImageFromInput(image: z.infer<typeof mapImageInputSchema>): Ma
 async function applyPhaseCommandsWithPreview(
     context: McpToolContext,
     args: PhaseTarget & { dryRun?: boolean },
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
     input: {
         toolName: string;
         summary: string;
@@ -6001,7 +5921,6 @@ async function applyPhaseCommandsWithPreview(
     },
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const nextState = applyScenarioEditCommands(writable.phase.state, input.commands);
     replaceWritablePhase(writable, {
@@ -6044,7 +5963,6 @@ async function applyPhaseCommandsWithPreview(
 async function addAnnotations(
     context: McpToolContext,
     args: z.infer<typeof addAnnotationsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const annotations = args.annotations.map(createAnnotationFromInput);
     const commands: ScenarioEditCommand[] = annotations.map((annotation) => ({
@@ -6053,7 +5971,7 @@ async function addAnnotations(
         itemType: 'ANNOTATION',
         item: annotation,
     }));
-    return applyPhaseCommandsWithPreview(context, args, noteTarget, {
+    return applyPhaseCommandsWithPreview(context, args, {
         toolName: 'add_annotations',
         summary: `Added ${annotations.length} annotation(s).`,
         commands,
@@ -6065,7 +5983,6 @@ async function addAnnotations(
 async function addRulers(
     context: McpToolContext,
     args: z.infer<typeof addRulersSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const rulers = args.rulers.map(createRulerFromInput);
     const commands: ScenarioEditCommand[] = rulers.map((ruler) => ({
@@ -6074,7 +5991,7 @@ async function addRulers(
         itemType: 'RULER',
         item: ruler,
     }));
-    return applyPhaseCommandsWithPreview(context, args, noteTarget, {
+    return applyPhaseCommandsWithPreview(context, args, {
         toolName: 'add_rulers',
         summary: `Added ${rulers.length} ruler(s).`,
         commands,
@@ -6086,7 +6003,6 @@ async function addRulers(
 async function addDrawings(
     context: McpToolContext,
     args: z.infer<typeof addDrawingsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const drawings = args.drawings.map(createDrawingFromInput);
     const commands: ScenarioEditCommand[] = drawings.map((drawing) => ({
@@ -6095,7 +6011,7 @@ async function addDrawings(
         itemType: 'DRAWING',
         item: drawing,
     }));
-    return applyPhaseCommandsWithPreview(context, args, noteTarget, {
+    return applyPhaseCommandsWithPreview(context, args, {
         toolName: 'add_drawings',
         summary: `Added ${drawings.length} drawing(s).`,
         commands,
@@ -6107,7 +6023,6 @@ async function addDrawings(
 async function addMapImages(
     context: McpToolContext,
     args: z.infer<typeof addMapImagesSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const images = args.images.map(createMapImageFromInput);
     const commands: ScenarioEditCommand[] = images.map((image) => ({
@@ -6116,7 +6031,7 @@ async function addMapImages(
         itemType: 'IMAGE',
         item: image,
     }));
-    return applyPhaseCommandsWithPreview(context, args, noteTarget, {
+    return applyPhaseCommandsWithPreview(context, args, {
         toolName: 'add_map_images',
         summary: `Added ${images.length} map image overlay(s).`,
         commands,
@@ -6146,7 +6061,7 @@ function sanitizeMapItemPatch(itemType: ScenarioMapItemType, input: Record<strin
         }
         patch = { ...rest, position: { lat, lng } };
     }
-    const unknownFields = findUnknownFields({ properties: shape }, patch, '', false);
+    const unknownFields = findUnknownFields({ properties: shape }, patch, false);
     if (unknownFields.length) throw new Error(describeUnknownFields('update_map_item patch', unknownFields));
     if (Object.prototype.hasOwnProperty.call(patch, 'id')) {
         throw new Error('Map item patch cannot change id. Use item.replace through apply_scenario_commands for full replacements.');
@@ -6157,10 +6072,9 @@ function sanitizeMapItemPatch(itemType: ScenarioMapItemType, input: Record<strin
 async function updateMapItem(
     context: McpToolContext,
     args: z.infer<typeof updateMapItemSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const patch = sanitizeMapItemPatch(args.itemType, args.patch);
-    return applyPhaseCommandsWithPreview(context, args, noteTarget, {
+    return applyPhaseCommandsWithPreview(context, args, {
         toolName: 'update_map_item',
         summary: `Updated ${args.itemType.toLowerCase()} ${args.itemId}.`,
         commands: [{
@@ -6177,9 +6091,8 @@ async function updateMapItem(
 async function deletePhaseItems(
     context: McpToolContext,
     args: z.infer<typeof deletePhaseItemsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
-    return applyPhaseCommandsWithPreview(context, args, noteTarget, {
+    return applyPhaseCommandsWithPreview(context, args, {
         toolName: 'delete_phase_items',
         summary: `Deleted ${args.itemIds.length} ${args.itemType.toLowerCase()} item(s).`,
         commands: [{
@@ -6195,9 +6108,8 @@ async function deletePhaseItems(
 async function reorderPhaseItem(
     context: McpToolContext,
     args: z.infer<typeof reorderPhaseItemSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
-    return applyPhaseCommandsWithPreview(context, args, noteTarget, {
+    return applyPhaseCommandsWithPreview(context, args, {
         toolName: 'reorder_phase_item',
         summary: `Moved ${args.itemType.toLowerCase()} ${args.itemId} to index ${args.toIndex}.`,
         commands: [{
@@ -6250,10 +6162,9 @@ function commandFromLayerArgs(args: z.infer<typeof manageLayerSchema>): Scenario
 async function manageLayer(
     context: McpToolContext,
     args: z.infer<typeof manageLayerSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const command = commandFromLayerArgs(args);
-    return applyPhaseCommandsWithPreview(context, args, noteTarget, {
+    return applyPhaseCommandsWithPreview(context, args, {
         toolName: 'manage_layer',
         summary: `${args.action.toLowerCase()} layer ${args.layerId ?? args.layer?.id ?? ''}.`.trim(),
         commands: [command],
@@ -6298,11 +6209,9 @@ async function saveOrPreviewTopLevelMutation(
 async function readPresenterSettings(
     context: McpToolContext,
     args: z.infer<typeof readPresenterSettingsSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     requireScopes(context.session, ['scenario:read']);
     const slot = await context.repository.resolveSlot(context.session.userId, args);
-    noteTarget({ slotId: slot.id });
     const file = parseCloudScenarioPayload(slot.payload) as MutableScenarioFile;
     const presenterSettings = normalizePresenterSettingsForFile(file);
     return jsonResult({
@@ -6319,10 +6228,8 @@ async function readPresenterSettings(
 async function upsertPoll(
     context: McpToolContext,
     args: z.infer<typeof upsertPollSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id });
     const settings = normalizePresenterSettingsForFile(writable.file);
     const existing = args.poll.id ? settings.polls.find((poll) => poll.id === args.poll.id) : undefined;
     const now = Date.now();
@@ -6419,10 +6326,8 @@ function buildObjectivePolls(
 async function createPollOrQuizFromObjectives(
     context: McpToolContext,
     args: z.infer<typeof createPollOrQuizFromObjectivesSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const settings = normalizePresenterSettingsForFile(writable.file);
     const polls = buildObjectivePolls(writable.phase, args);
     if (polls.length === 0) {
@@ -6445,10 +6350,8 @@ async function createPollOrQuizFromObjectives(
 async function deletePoll(
     context: McpToolContext,
     args: z.infer<typeof deletePollSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id });
     const settings = normalizePresenterSettingsForFile(writable.file);
     const deleted = settings.polls.find((poll) => poll.id === args.pollId);
     settings.polls = settings.polls.filter((poll) => poll.id !== args.pollId);
@@ -6467,10 +6370,8 @@ async function deletePoll(
 async function manageTeam(
     context: McpToolContext,
     args: z.infer<typeof manageTeamSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id });
     const settings = normalizePresenterSettingsForFile(writable.file);
     settings.teamSettings.enabled = true;
     let team: Team | undefined;
@@ -6566,10 +6467,8 @@ function buildPresenterSessionAction(args: z.infer<typeof managePresenterSession
 async function managePresenterSession(
     context: McpToolContext,
     args: z.infer<typeof managePresenterSessionSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id });
     const settings = normalizePresenterSettingsForFile(writable.file);
     let activePollId = settings.activePollId;
 
@@ -6605,11 +6504,11 @@ async function managePresenterSession(
     });
 
     if (liveAction && !result.isError) {
-        await publishLiveSessionAction(context, { slotId: writable.slot.id, action: liveAction });
+        const broadcastDelivered = await publishLiveSessionAction(context, { slotId: writable.slot.id, action: liveAction });
         return jsonResult({
             ...(result.structuredContent as Record<string, unknown>),
             liveAction,
-            broadcastDelivered: true,
+            broadcastDelivered,
         });
     }
 
@@ -6619,10 +6518,8 @@ async function managePresenterSession(
 async function updateViewerPermissions(
     context: McpToolContext,
     args: z.infer<typeof updateViewerPermissionsSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id });
     const settings = normalizePresenterSettingsForFile(writable.file);
     settings.viewerPermissions = {
         ...settings.viewerPermissions,
@@ -6637,10 +6534,8 @@ async function updateViewerPermissions(
 async function updateAiControlSettings(
     context: McpToolContext,
     args: z.infer<typeof updateAiControlSettingsSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id });
     const settings = normalizePresenterSettingsForFile(writable.file);
     settings.aiControlSettings = {
         ...settings.aiControlSettings,
@@ -6658,11 +6553,9 @@ async function updateAiControlSettings(
 async function readScenarioTimeline(
     context: McpToolContext,
     args: z.infer<typeof readScenarioTimelineSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     requireScopes(context.session, ['scenario:read']);
     const slot = await context.repository.resolveSlot(context.session.userId, args);
-    noteTarget({ slotId: slot.id });
     const file = parseCloudScenarioPayload(slot.payload) as MutableScenarioFile;
     const scenarioTimeline = normalizeScenarioTimeline(file.scenarioTimeline);
     return jsonResult({
@@ -6679,10 +6572,8 @@ async function readScenarioTimeline(
 async function updateScenarioTimeline(
     context: McpToolContext,
     args: z.infer<typeof updateScenarioTimelineSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id });
     const scenarioTimeline: ScenarioTimeline = args.resetToDefault
         ? createDefaultScenarioTimeline()
         : normalizeScenarioTimeline(args.timeline);
@@ -6695,11 +6586,9 @@ async function updateScenarioTimeline(
 async function exportCloudSave(
     context: McpToolContext,
     args: z.infer<typeof exportCloudSaveSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     requireScopes(context.session, ['scenario:read']);
     const slot = await context.repository.resolveSlot(context.session.userId, args);
-    noteTarget({ slotId: slot.id });
     const file = parseCloudScenarioPayload(slot.payload);
     const options = {
         ...DEFAULT_SCENARIO_EXPORT_OPTIONS,
@@ -6717,10 +6606,8 @@ async function exportCloudSave(
 async function createAfterActionReview(
     context: McpToolContext,
     args: z.infer<typeof createAfterActionReviewSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const state = writable.phase.state;
     const impacts = getScenarioBuildingStrikeImpacts(state);
     const answeredDecisions = (state.decisionPoints ?? []).map((decision) => ({
@@ -7051,7 +6938,6 @@ function buildScenarioQualityReport(
 async function scenarioQualityCheck(
     context: McpToolContext,
     args: z.infer<typeof scenarioQualityCheckSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     requireScopes(context.session, ['scenario:read']);
     const slot = await context.repository.resolveSlot(context.session.userId, args);
@@ -7059,7 +6945,6 @@ async function scenarioQualityCheck(
     const phaseIndex = args.scope === 'CURRENT_PHASE'
         ? resolvePhaseIndex(file, args as PhaseTarget)
         : undefined;
-    noteTarget({ slotId: slot.id, phaseId: phaseIndex !== undefined ? file.slides[phaseIndex]?.id : undefined });
     return jsonResult({
         slot: summarizeSlot(slot),
         ...buildScenarioQualityReport(file, {
@@ -7074,10 +6959,8 @@ async function scenarioQualityCheck(
 async function scenarioConsistencyCheck(
     context: McpToolContext,
     args: z.infer<typeof scenarioConsistencyCheckSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const state = writable.phase.state;
     const issues: Array<Record<string, unknown>> = [];
     const unitIds = new Set(state.units.map((unit) => unit.id));
@@ -7157,11 +7040,9 @@ async function scenarioConsistencyCheck(
 async function listMcpEdits(
     context: McpToolContext,
     args: z.infer<typeof listMcpEditsSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     requireScopes(context.session, ['scenario:read']);
     const slot = await context.repository.resolveSlot(context.session.userId, args);
-    noteTarget({ slotId: slot.id });
     const file = parseCloudScenarioPayload(slot.payload);
     const edits = (file.mcpEditLog ?? []).slice(0, args.limit).map(withoutUndoState);
     return jsonResult({
@@ -7370,8 +7251,8 @@ function buildLearnSessionFromPhase(phase: Slide, phaseIndex: number, currentCar
                         id: `${phase.id}-mc-1-b`,
                         label: 'Corroborate and reduce harm first',
                         description: 'Verify the military objective, civilian pattern, protected sites, available means, warnings, and abort criteria before deciding.',
-                        legalAssessment: 'LIKELY_LAWFUL',
-                        consequences: 'Keeps the decision anchored to distinction, proportionality, and feasible precautions.',
+                        legalAssessment: 'UNCERTAIN',
+                        consequences: 'The right next step, but verifying does not by itself make an attack lawful. That depends on what the checks show about distinction, proportionality and feasible precautions.',
                     },
                 ],
             },
@@ -7404,10 +7285,8 @@ function buildLearnSessionFromPhase(phase: Slide, phaseIndex: number, currentCar
 async function startLearnSession(
     context: McpToolContext,
     args: z.infer<typeof learnSessionTargetSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     return jsonResult({
         slot: summarizeSlot(writable.slot),
         phase: describePhase(writable),
@@ -7418,10 +7297,8 @@ async function startLearnSession(
 async function getNextQuestion(
     context: McpToolContext,
     args: z.infer<typeof learnSessionTargetSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const session = buildLearnSessionFromPhase(writable.phase, writable.phaseIndex, args.currentCardIndex ?? 0);
     const cards = session.cards as Array<Record<string, unknown>>;
     const index = session.currentCardIndex as number;
@@ -7437,10 +7314,8 @@ async function getNextQuestion(
 async function recordMultipleChoiceAnswer(
     context: McpToolContext,
     args: z.infer<typeof recordMultipleChoiceAnswerSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const decision = writable.phase.state.decisionPoints?.find((candidate) => candidate.id === args.decisionPointId);
     if (!decision) throw new Error(`Decision point not found: ${args.decisionPointId}`);
@@ -7464,10 +7339,8 @@ async function recordMultipleChoiceAnswer(
 async function recordOpenAnswer(
     context: McpToolContext,
     args: z.infer<typeof recordOpenAnswerSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const session = buildLearnSessionFromPhase(writable.phase, writable.phaseIndex, args.currentCardIndex ?? 0);
     const card = args.cardId
         ? (session.cards as Array<Record<string, unknown>>).find((candidate) => candidate.id === args.cardId)
@@ -7484,10 +7357,8 @@ async function recordOpenAnswer(
 async function scoreOrDebriefAnswer(
     context: McpToolContext,
     args: z.infer<typeof scoreOrDebriefAnswerSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
 
     if (args.optionId) {
         const decision = writable.phase.state.decisionPoints?.find((candidate) => (
@@ -7512,10 +7383,8 @@ async function scoreOrDebriefAnswer(
 async function advanceInject(
     context: McpToolContext,
     args: z.infer<typeof advanceInjectSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const injects = writable.phase.state.injects ?? [];
     const afterIndex = args.afterInjectId
         ? injects.findIndex((inject) => inject.id === args.afterInjectId)
@@ -7533,10 +7402,8 @@ async function advanceInject(
 async function summarizeLearnerPerformance(
     context: McpToolContext,
     args: z.infer<typeof readPhaseSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadReadableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const decisions = writable.phase.state.decisionPoints ?? [];
     const answered = decisions
         .map((decision) => ({
@@ -7573,10 +7440,8 @@ async function summarizeLearnerPerformance(
 async function applyScenarioCommands(
     context: McpToolContext,
     args: z.infer<typeof applyCommandsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const nextState = applyScenarioEditCommands(writable.phase.state, args.commands);
     writable.file.slides = replaceSlide(writable.file.slides, writable.phaseIndex, {
         ...writable.phase,
@@ -7596,7 +7461,6 @@ async function applyScenarioCommands(
 async function deployUnit(
     context: McpToolContext,
     args: z.infer<typeof deployUnitSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const unit: MapUnit = {
         id: generateId(),
@@ -7609,7 +7473,7 @@ async function deployUnit(
         ...(args.rangeMeters != null && args.rangeMeters > 0 ? { rangeMeters: args.rangeMeters } : {}),
         ...(args.rangeMeters != null && args.rangeMeters > 0 && args.rangePurpose ? { rangePurpose: args.rangePurpose } : {}),
     };
-    return applySingleItemCommand(context, args, noteTarget, {
+    return applySingleItemCommand(context, args, {
         toolName: 'deploy_unit',
         summary: `Deployed ${args.faction} ${args.type}${args.label ? ` (${args.label})` : ''}.`,
         command: {
@@ -7625,7 +7489,6 @@ async function deployUnit(
 async function updateUnit(
     context: McpToolContext,
     args: z.infer<typeof updateUnitSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const patch: Partial<MapUnit> = {
         ...(args.label !== undefined ? { label: args.label } : {}),
@@ -7634,7 +7497,7 @@ async function updateUnit(
         ...(args.rangeMeters !== undefined ? { rangeMeters: args.rangeMeters > 0 ? args.rangeMeters : undefined } : {}),
         ...(args.rangePurpose !== undefined ? { rangePurpose: args.rangePurpose } : {}),
     };
-    return applySingleItemCommand(context, args, noteTarget, {
+    return applySingleItemCommand(context, args, {
         toolName: 'update_unit',
         summary: `Updated unit ${args.id}.`,
         command: {
@@ -7651,7 +7514,6 @@ async function updateUnit(
 async function drawTacticalArrow(
     context: McpToolContext,
     args: z.infer<typeof drawArrowSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const arrowType = (args.type ?? 'MOVEMENT') as ArrowType;
     const from = { lat: args.from_lat, lng: args.from_lng };
@@ -7677,7 +7539,7 @@ async function drawTacticalArrow(
         burstRadius: args.burstRadius,
         ...routeFields,
     };
-    return applySingleItemCommand(context, args, noteTarget, {
+    return applySingleItemCommand(context, args, {
         toolName: 'draw_tactical_arrow',
         summary: `Drew ${arrow.arrowType?.toLowerCase() ?? 'movement'} arrow.`,
         command: {
@@ -7693,7 +7555,6 @@ async function drawTacticalArrow(
 async function defineZone(
     context: McpToolContext,
     args: z.infer<typeof defineZoneSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const zone: MapZone = {
         id: generateId(),
@@ -7705,7 +7566,7 @@ async function defineZone(
         width: args.shape === 'RECTANGLE' ? args.size_meters : undefined,
         height: args.shape === 'RECTANGLE' ? args.size_meters : undefined,
     };
-    return applySingleItemCommand(context, args, noteTarget, {
+    return applySingleItemCommand(context, args, {
         toolName: 'define_zone',
         summary: `Defined zone ${args.label ?? zone.id}.`,
         command: {
@@ -7721,11 +7582,9 @@ async function defineZone(
 async function classifyBuilding(
     context: McpToolContext,
     args: z.infer<typeof classifyBuildingSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
     toolName: 'classify_building' | 'create_building',
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const building = createBuildingFromInput(args, writable.file.factions as FactionDefinition[]);
     const command: ScenarioEditCommand = {
         commandId: createScenarioEditCommandId('mcp-building'),
@@ -7804,10 +7663,8 @@ function updateBuildingFromArgs(
 async function updateBuildingClassification(
     context: McpToolContext,
     args: z.infer<typeof updateBuildingClassificationSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const existing = (writable.phase.state.buildingClassifications ?? []).find((building) => building.id === args.buildingId);
     if (!existing) throw new Error(`Building classification not found: ${args.buildingId}`);
@@ -7827,10 +7684,8 @@ async function updateBuildingClassification(
 async function classifyExistingMapBuilding(
     context: McpToolContext,
     args: z.infer<typeof classifyExistingMapBuildingSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const building = createBuildingFromFlexibleInput(args, writable.file.factions, args.source ?? 'OSM');
     const command: ScenarioEditCommand = {
         commandId: createScenarioEditCommandId('mcp-map-building'),
@@ -7863,10 +7718,8 @@ async function classifyExistingMapBuilding(
 async function batchClassifyBuildings(
     context: McpToolContext,
     args: z.infer<typeof batchClassifyBuildingsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     const buildings = args.buildings.map((building) => createBuildingFromFlexibleInput(building, writable.file.factions, building.sourceFeatureId ? 'OSM' : 'MCP'));
     replaceWritablePhase(writable, {
@@ -7885,10 +7738,8 @@ async function batchClassifyBuildings(
 async function moveMapCamera(
     context: McpToolContext,
     args: z.infer<typeof moveCameraSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     writable.file.slides = replaceSlide(writable.file.slides, writable.phaseIndex, {
         ...writable.phase,
         camera: {
@@ -7910,7 +7761,6 @@ async function moveMapCamera(
 async function createNewPhase(
     context: McpToolContext,
     args: z.infer<typeof createPhaseSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
     const sourceState = args.copy_current ? cloneScenarioState(writable.phase.state) : cloneScenarioState(INITIAL_STATE);
@@ -7922,7 +7772,6 @@ async function createNewPhase(
     slide.state.decisionPoints = slide.state.decisionPoints?.map((decision) => ({ ...decision, phaseId: slide.id }));
     slide.state.injects = slide.state.injects?.map((inject) => ({ ...inject, phaseId: slide.id }));
     writable.file.slides = [...writable.file.slides, slide];
-    noteTarget({ slotId: writable.slot.id, phaseId: slide.id });
     const slot = await saveWritableScenario({
         context,
         writable: { ...writable, phase: slide, phaseIndex: writable.file.slides.length - 1 },
@@ -7935,10 +7784,8 @@ async function createNewPhase(
 async function generateComplexScenario(
     context: McpToolContext,
     args: z.infer<typeof generateComplexScenarioSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id });
     const before = summarizeScenario(writable.file);
     const slides = buildGeneratedScenarioSlides(args.phases, writable.file.factions);
     writable.file.scenarioName = args.title ?? writable.file.scenarioName;
@@ -7981,10 +7828,8 @@ async function generateComplexScenario(
 async function manageFaction(
     context: McpToolContext,
     args: z.infer<typeof manageFactionSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id });
     const factions = writable.file.factions as FactionDefinition[];
     let changedFaction: FactionDefinition | undefined;
     if (args.action === 'REMOVE') {
@@ -8034,10 +7879,8 @@ async function manageFaction(
 async function manageUnitDefinition(
     context: McpToolContext,
     args: z.infer<typeof manageUnitDefinitionSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id });
     const definitions = (writable.file.unitDefinitions ?? DEFAULT_UNIT_DEFINITIONS) as UnitDefinition[];
     let changedDefinition: UnitDefinition | undefined;
     if (args.action === 'REMOVE') {
@@ -8126,10 +7969,8 @@ function updateFactionLibrary(
 async function manageUnitTemplate(
     context: McpToolContext,
     args: z.infer<typeof manageUnitTemplateSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id });
     const unitId = args.unit?.id ?? args.id;
     if (!unitId) throw new Error('Unit id is required.');
     let changedUnit: UnitDefinition | undefined;
@@ -8201,10 +8042,8 @@ function buildUnitCategory(input: z.infer<typeof unitCategoryInputSchema>, exist
 async function manageUnitCategory(
     context: McpToolContext,
     args: z.infer<typeof manageUnitCategorySchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id });
     const categoryId = args.category?.id ?? args.id;
     if (!categoryId) throw new Error('Category id is required.');
     let changedCategory: UnitCategory | undefined;
@@ -8279,10 +8118,8 @@ function importFactionUnitLibrary(
 async function manageUnitLibraryImport(
     context: McpToolContext,
     args: z.infer<typeof manageUnitLibraryImportSchema>,
-    noteTarget: (details: { slotId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id });
     const bundles = args.libraries?.length
         ? args.libraries
         : [{
@@ -8311,10 +8148,8 @@ async function manageUnitLibraryImport(
 async function updateIntelligence(
     context: McpToolContext,
     args: z.infer<typeof updateIntelligenceSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const nextState = {
         ...writable.phase.state,
         ...(args.category === 'STRATEGIC' ? { notes: args.content } : {}),
@@ -8334,10 +8169,8 @@ async function updateIntelligence(
 async function updateEnvironment(
     context: McpToolContext,
     args: z.infer<typeof updateEnvironmentSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const nextState = {
         ...writable.phase.state,
         environment: {
@@ -8367,10 +8200,8 @@ async function updateEnvironment(
 async function manageBattlefieldSettings(
     context: McpToolContext,
     args: z.infer<typeof manageBattlefieldSettingsSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const before = summarizePhaseCounts(writable.phase);
     replaceWritablePhase(writable, {
         ...writable.phase,
@@ -8404,7 +8235,6 @@ async function manageBattlefieldSettings(
 async function applySingleItemCommand(
     context: McpToolContext,
     args: PhaseTarget,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
     input: {
         toolName: string;
         summary: string;
@@ -8413,7 +8243,6 @@ async function applySingleItemCommand(
     },
 ): Promise<McpToolResult> {
     const writable = await loadWritableScenario(context, args);
-    noteTarget({ slotId: writable.slot.id, phaseId: writable.phase.id });
     const nextState = applyScenarioEditCommands(writable.phase.state, [input.command]);
     writable.file.slides = replaceSlide(writable.file.slides, writable.phaseIndex, {
         ...writable.phase,
@@ -8663,166 +8492,75 @@ function jsonResult(value: unknown): McpToolResult {
     };
 }
 
-async function auditTool(
-    context: McpToolContext,
-    input: {
-        toolName: string;
-        slotId?: string;
-        phaseId?: string;
-        status: string;
-        latencyMs: number;
-        metadata: Record<string, unknown>;
-    },
-): Promise<void> {
-    if (!context.supabase) return;
-    const { error } = await context.supabase.from('mcp_tool_audit').insert({
-        request_id: context.requestId,
-        user_id: context.session.userId,
-        client_id: context.session.clientId,
-        tool_name: input.toolName,
-        slot_id: input.slotId ?? null,
-        phase_id: input.phaseId ?? null,
-        status: input.status,
-        latency_ms: Math.max(0, Math.round(input.latencyMs)),
-        metadata: input.metadata,
-    });
-    if (error) {
-        console.warn(JSON.stringify({
-            level: 'warn',
-            requestId: context.requestId,
-            message: 'mcp audit insert failed',
-            error: error.message,
-        }));
-    }
-}
-
-function summarizeAuditResult(value: unknown): Record<string, unknown> {
-    if (!value || typeof value !== 'object') return {};
-    const record = value as Record<string, unknown>;
-    return {
-        slotId: isRecord(record.slot) && typeof record.slot.id === 'string' ? record.slot.id : undefined,
-        phaseId: typeof record.phaseId === 'string' ? record.phaseId : undefined,
-        appliedCommands: record.appliedCommands,
-    };
-}
-
 function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null;
 }
 
+/** Tells the app, if it has the scenario open. Returns false if the message could not be sent. */
+async function broadcastToOpenApp(
+    context: McpToolContext,
+    slotId: string,
+    event: 'cloud_slot_updated' | 'live_session_action',
+    payload: Record<string, unknown>,
+): Promise<boolean> {
+    if (!context.supabase) return false;
+    let failure = 'timed out';
+    try {
+        const channel = context.supabase.channel(`mcp-cloud:${context.session.userId}:${slotId}`, {
+            // Private: a database policy only lets the owner of the scenario listen.
+            config: { private: true, broadcast: { self: false, ack: true } },
+        });
+        const isSent = await new Promise<boolean>((resolve) => {
+            const timeout = setTimeout(() => resolve(false), 1500);
+            const finish = (result: boolean) => {
+                clearTimeout(timeout);
+                resolve(result);
+            };
+            channel.subscribe((status, error) => {
+                if (status === 'SUBSCRIBED') {
+                    channel.send({
+                        type: 'broadcast',
+                        event,
+                        payload: { source: 'mcp', slotId, requestId: context.requestId, ...payload },
+                    }).then((result) => finish(result === 'ok'), () => finish(false));
+                } else {
+                    failure = error?.message ?? status;
+                    finish(false);
+                }
+            });
+        });
+        await context.supabase.removeChannel(channel);
+        if (isSent) return true;
+    } catch (error) {
+        failure = error instanceof Error ? error.message : String(error);
+    }
+    console.warn(JSON.stringify({ level: 'warn', requestId: context.requestId, message: `${event} was not sent to the app`, error: failure }));
+    return false;
+}
+
 async function publishCloudSlotUpdated(
     context: McpToolContext,
-    input: {
-        slotId: string;
-        updatedAt: string;
-        toolName: string;
-    },
+    input: { slotId: string; updatedAt: string; toolName: string },
 ): Promise<void> {
-    if (!context.supabase) return;
-    const channelName = `mcp-cloud:${context.session.userId}:${input.slotId}`;
-    try {
-        const channel = context.supabase.channel(channelName, { config: { broadcast: { self: true } } });
-        await new Promise<void>((resolve) => {
-            const timeout = setTimeout(resolve, 1500);
-            channel.subscribe((status) => {
-                if (status !== 'SUBSCRIBED') return;
-                void channel.send({
-                    type: 'broadcast',
-                    event: 'cloud_slot_updated',
-                    payload: {
-                        source: 'mcp',
-                        slotId: input.slotId,
-                        updatedAt: input.updatedAt,
-                        toolName: input.toolName,
-                        requestId: context.requestId,
-                    },
-                }).finally(() => {
-                    clearTimeout(timeout);
-                    resolve();
-                });
-            });
-        });
-        await context.supabase.removeChannel(channel);
-    } catch (error) {
-        console.warn(JSON.stringify({
-            level: 'warn',
-            requestId: context.requestId,
-            message: 'mcp realtime broadcast failed',
-            slotId: input.slotId,
-            error: error instanceof Error ? error.message : String(error),
-        }));
-    }
+    const { slotId, updatedAt, toolName } = input;
+    await broadcastToOpenApp(context, slotId, 'cloud_slot_updated', { updatedAt, toolName });
 }
 
-async function publishLiveSessionAction(
+function publishLiveSessionAction(
     context: McpToolContext,
-    input: {
-        slotId: string;
-        action: AILiveSessionAction;
-    },
-): Promise<void> {
-    if (!context.supabase) return;
-    const channelName = `mcp-cloud:${context.session.userId}:${input.slotId}`;
-    try {
-        const channel = context.supabase.channel(channelName, { config: { broadcast: { self: true } } });
-        await new Promise<void>((resolve) => {
-            const timeout = setTimeout(resolve, 1500);
-            channel.subscribe((status) => {
-                if (status !== 'SUBSCRIBED') return;
-                void channel.send({
-                    type: 'broadcast',
-                    event: 'live_session_action',
-                    payload: {
-                        source: 'mcp',
-                        slotId: input.slotId,
-                        action: input.action,
-                        requestId: context.requestId,
-                    },
-                }).finally(() => {
-                    clearTimeout(timeout);
-                    resolve();
-                });
-            });
-        });
-        await context.supabase.removeChannel(channel);
-    } catch (error) {
-        console.warn(JSON.stringify({
-            level: 'warn',
-            requestId: context.requestId,
-            message: 'mcp live session broadcast failed',
-            slotId: input.slotId,
-            error: error instanceof Error ? error.message : String(error),
-        }));
-    }
+    input: { slotId: string; action: AILiveSessionAction },
+): Promise<boolean> {
+    return broadcastToOpenApp(context, input.slotId, 'live_session_action', { action: input.action });
 }
 
-export async function checkMcpRateLimit(context: McpToolContext, limit = 120): Promise<void> {
+const REQUESTS_PER_MINUTE = 120;
+
+export async function checkMcpRateLimit(context: McpToolContext): Promise<void> {
     if (!context.supabase) return;
-    const windowStart = new Date(Math.floor(Date.now() / 60000) * 60000).toISOString();
-    const bucketKey = `${context.session.userId}:${context.session.clientId}:${windowStart}`;
-    const { data, error } = await context.supabase
-        .from('mcp_rate_limits')
-        .select('bucket_key, window_start, request_count')
-        .eq('bucket_key', bucketKey)
-        .maybeSingle();
+    // Counted per user, since anyone can register as many clients as they like.
+    const { data, error } = await context.supabase.rpc('mcp_count_request', { p_key: context.session.userId });
     if (error) throw new OAuthHttpError(500, 'server_error', error.message || 'Failed to check MCP rate limit.');
-
-    const row = data as { request_count: number } | null;
-    if (!row) {
-        const { error: insertError } = await context.supabase
-            .from('mcp_rate_limits')
-            .insert({ bucket_key: bucketKey, window_start: windowStart, request_count: 1 });
-        if (insertError) throw new OAuthHttpError(500, 'server_error', insertError.message || 'Failed to write MCP rate limit.');
-        return;
+    if (Number(data) > REQUESTS_PER_MINUTE) {
+        throw new OAuthHttpError(429, 'rate_limited', 'MCP rate limit exceeded. Retry in a minute.');
     }
-
-    if (row.request_count >= limit) {
-        throw new OAuthHttpError(429, 'rate_limited', 'MCP rate limit exceeded. Retry shortly.');
-    }
-
-    const { error: updateError } = await context.supabase
-        .from('mcp_rate_limits')
-        .update({ request_count: row.request_count + 1, updated_at: new Date().toISOString() })
-        .eq('bucket_key', bucketKey);
-    if (updateError) throw new OAuthHttpError(500, 'server_error', updateError.message || 'Failed to update MCP rate limit.');
 }

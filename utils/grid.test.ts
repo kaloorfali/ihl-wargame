@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { getSmartGridPosition, snapToHex, snapToRect, snapUnitsToGrid } from './grid';
-import { projectWebMercator, unprojectWebMercator } from './spatial';
+import { getGridBand, getSmartGridPosition, snapToHex, snapToRect, snapUnitsToGrid } from './grid';
+import { haversineDistance, projectWebMercator, unprojectWebMercator } from './spatial';
 import type { MapUnit, Position } from '../types';
 
 const project = (position: Position) => (
@@ -15,8 +15,9 @@ const expectProjectedCloseTo = (
     expectedY: number,
 ) => {
     const point = project(actual);
-    expect(point.x).toBeCloseTo(expectedX, 6);
-    expect(point.y).toBeCloseTo(expectedY, 6);
+    // Just north of the equator a metre on the projected map is a metre on the ground, almost.
+    expect(Math.abs(point.x - expectedX)).toBeLessThan(0.1);
+    expect(Math.abs(point.y - expectedY)).toBeLessThan(0.1);
 };
 
 const createUnit = (id: string, position: Position): MapUnit => ({
@@ -90,5 +91,36 @@ describe('grid snapping', () => {
         expect(result.changed).toBe(false);
         expect(result.units).toBe(units);
         expect(result.units[0]).toBe(units[0]);
+    });
+
+    it.each([[0.5, 18], [33.3, 44.4], [59.6, 18.1], [-51.7, -57.9], [69.6, 18.9]])(
+        'has cells of the chosen size in metres at latitude %s',
+        (lat, lng) => {
+            const here = snapToRect(lat, lng, 1000, 'JUNCTION');
+            const { cellSize } = getGridBand(lat, 1000);
+            const point = project(here);
+            const east = unproject(point.x + cellSize, point.y);
+            const north = unproject(point.x, point.y + cellSize);
+
+            expect(snapToRect(east.lat, east.lng, 1000, 'JUNCTION').lng).toBeCloseTo(east.lng, 9);
+            expect(Math.abs(haversineDistance(here, east) - 1000)).toBeLessThan(30);
+            expect(Math.abs(haversineDistance(here, north) - 1000)).toBeLessThan(30);
+        },
+    );
+
+    it.each(['RECT', 'HEX'] as const)('does not move a snapped position again (%s), nor off the map', (gridType) => {
+        for (const anchor of ['JUNCTION', 'CENTER'] as const) {
+            for (const size of [100, 7_000, 90_000]) {
+                for (const lat of [-60.001, -0.0001, 0, 0.9999, 59.9995, 60, 74.99]) {
+                    for (const lng of [-179.9999, 18.05]) {
+                        const once = getSmartGridPosition({ lat, lng }, [], gridType, size, anchor);
+                        const twice = getSmartGridPosition(once, [], gridType, size, anchor);
+                        expect(Math.abs(once.lng)).toBeLessThanOrEqual(180);
+                        expect(haversineDistance(once, { lat, lng })).toBeLessThan(size * 2);
+                        if (lng > 0) expect(haversineDistance(once, twice)).toBeLessThan(0.01);
+                    }
+                }
+            }
+        }
     });
 });

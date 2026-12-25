@@ -52,18 +52,11 @@ export async function handleMcpJsonRpc(
     context: McpRequestContext,
     body: unknown,
 ): Promise<{ status: number; body?: unknown }> {
-    await checkMcpRateLimit(context);
-
+    // The protocol has no batches, and one could hold any number of calls.
     if (Array.isArray(body)) {
-        if (body.length === 0) {
-            return { status: 400, body: rpcError(null, -32600, 'Batch request must not be empty.') };
-        }
-        const responses = (await Promise.all(body.map((item) => handleSingleRpc(context, item))))
-            .filter((response): response is JsonRpcResponse => response !== null);
-        return responses.length > 0
-            ? { status: 200, body: responses }
-            : { status: 202 };
+        return { status: 400, body: rpcError(null, -32600, 'Batches are not supported. Send one message at a time.') };
     }
+    await checkMcpRateLimit(context);
 
     const response = await handleSingleRpc(context, body);
     return response ? { status: 200, body: response } : { status: 202 };

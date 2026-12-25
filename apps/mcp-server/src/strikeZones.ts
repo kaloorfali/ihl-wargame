@@ -11,7 +11,8 @@ export interface StrikeZoneImpact {
     labelSuggestsProtection: boolean;
 }
 
-const PROTECTED_LABEL = /hospital|medic|clinic|ambulance|red (cross|crescent)|school|universit|kindergarten|mosque|church|temple|synagogue|religious|shrine|cultur|museum|heritage|refuge|idp|shelter|humanitarian|protected|civilian|no[- ]?(strike|fire)|dam\b|nuclear/i;
+/** Whole words, so that "Amsterdam" is not a dam and "Churchill" not a church. */
+const PROTECTED_LABEL = /\b(hospitals?|medic(s|al)?|clinics?|ambulances?|red (cross|crescent)|(pre)?schools?|universit(y|ies)|kindergartens?|mosques?|church(es)?|temples?|synagogues?|religious|shrines?|cultur(e|al)|museums?|heritage|refuges?|refugees?|idps?|shelters?|humanitarian|protected|civilians?|no[- ]?(strike|fire)|dams?|nuclear)\b/i;
 
 const METERS_PER_DEGREE = 111_320;
 

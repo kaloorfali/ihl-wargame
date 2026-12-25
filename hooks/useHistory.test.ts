@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { StrictMode } from 'react';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useHistory, useUndoRedoShortcuts } from './useHistory';
@@ -27,6 +28,18 @@ describe('useHistory (debounced)', () => {
 
         expect(result.current.state).toBe('start');
         expect(result.current.canUndo).toBe(false);
+    });
+
+    it('keeps the state before a change when React calls updaters twice', () => {
+        const { result } = renderHook(() => useHistory('start', { debounceMs: 300 }), { wrapper: StrictMode });
+
+        act(() => {
+            result.current.setState('a');
+            result.current.setState('ab');
+        });
+        act(() => result.current.undo());
+
+        expect(result.current.state).toBe('start');
     });
 
     it('creates separate undo steps for changes spaced past the debounce window', () => {

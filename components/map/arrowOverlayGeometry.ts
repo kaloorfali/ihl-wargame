@@ -1,13 +1,5 @@
 export type ScreenPoint = { x: number; y: number };
 
-interface TrimArrowScreenPointsOptions {
-    sourceAttached: boolean;
-    targetAttached: boolean;
-    symbolSize: number;
-    strokeWidth: number;
-    padding?: number;
-}
-
 export const buildArrowHeadPoints = (
     tip: ScreenPoint,
     angle: number,
@@ -63,43 +55,6 @@ export const buildChevronPoints = (
 
         return `${leftX},${leftY} ${tipX},${tipY} ${rightX},${rightY}`;
     });
-};
-
-export const getTrimmedArrowScreenPoints = (
-    startPoint: ScreenPoint,
-    endPoint: ScreenPoint,
-    options: TrimArrowScreenPointsOptions,
-): { startPoint: ScreenPoint; endPoint: ScreenPoint } => {
-    const dx = endPoint.x - startPoint.x;
-    const dy = endPoint.y - startPoint.y;
-    const length = Math.hypot(dx, dy);
-
-    if (length === 0) {
-        return { startPoint, endPoint };
-    }
-
-    const padding = options.padding ?? 5;
-    const trimAmount = (options.symbolSize / 2) + padding + options.strokeWidth;
-    const trimStart = options.sourceAttached ? trimAmount : 0;
-    const trimEnd = options.targetAttached ? trimAmount : 0;
-
-    if (length <= trimStart + trimEnd + 1) {
-        return { startPoint, endPoint };
-    }
-
-    const unitX = dx / length;
-    const unitY = dy / length;
-
-    return {
-        startPoint: {
-            x: startPoint.x + unitX * trimStart,
-            y: startPoint.y + unitY * trimStart,
-        },
-        endPoint: {
-            x: endPoint.x - unitX * trimEnd,
-            y: endPoint.y - unitY * trimEnd,
-        },
-    };
 };
 
 export const trimPolylineStart = (

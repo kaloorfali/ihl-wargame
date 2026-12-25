@@ -51,12 +51,10 @@ export const metadata: Metadata = {
     siteName: 'IHL Wargame',
     title: 'IHL Wargame - Tactical Sandbox for International Humanitarian Law',
     description:
-      'Interactive sandbox for teaching IHL through tactical simulation. Used by universities, law schools, military training programs, and NGOs.',
+      'Interactive sandbox for teaching IHL through tactical simulation.',
     images: [
       {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
+        url: '/screenshots/sandbox.png',
         alt: 'IHL Wargame - Tactical Sandbox',
       },
     ],
@@ -66,7 +64,7 @@ export const metadata: Metadata = {
     title: 'IHL Wargame - Tactical Sandbox for International Humanitarian Law',
     description:
       'Interactive sandbox for teaching IHL through tactical simulation.',
-    images: ['/og-image.png'],
+    images: ['/screenshots/sandbox.png'],
   },
   manifest: '/manifest.json',
   icons: {

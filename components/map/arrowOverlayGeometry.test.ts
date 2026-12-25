@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
     buildArrowHeadPoints,
     buildChevronPoints,
-    getTrimmedArrowScreenPoints,
     trimPolylineEnd,
 } from './arrowOverlayGeometry';
 
@@ -32,40 +31,6 @@ describe('arrowOverlayGeometry', () => {
         const largeChevrons = buildChevronPoints({ x: 0, y: 0 }, { x: 180, y: 0 }, 40);
 
         expect(largeChevrons.length).toBeLessThan(smallChevrons.length);
-    });
-
-    it('trims linked arrow endpoints away from unit symbols', () => {
-        const trimmed = getTrimmedArrowScreenPoints(
-            { x: 0, y: 0 },
-            { x: 100, y: 0 },
-            {
-                sourceAttached: true,
-                targetAttached: true,
-                symbolSize: 40,
-                strokeWidth: 5,
-            },
-        );
-
-        expect(trimmed.startPoint.x).toBe(30);
-        expect(trimmed.endPoint.x).toBe(70);
-    });
-
-    it('does not invert very short linked arrows while trimming', () => {
-        const trimmed = getTrimmedArrowScreenPoints(
-            { x: 0, y: 0 },
-            { x: 40, y: 0 },
-            {
-                sourceAttached: true,
-                targetAttached: true,
-                symbolSize: 40,
-                strokeWidth: 5,
-            },
-        );
-
-        expect(trimmed).toEqual({
-            startPoint: { x: 0, y: 0 },
-            endPoint: { x: 40, y: 0 },
-        });
     });
 
     it('builds a movement arrow head with the tip at the requested endpoint', () => {

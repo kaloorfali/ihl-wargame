@@ -469,14 +469,6 @@ export const generateSymbol = (sidc: string, options: SymbolOptions = {}): Gener
 };
 
 /**
- * Generate a military symbol and return as SVG string
- */
-export const generateSymbolSVG = (sidc: string, options: SymbolOptions = {}): string => {
-    const symbol = generateSymbol(sidc, options);
-    return symbol.asSVG();
-};
-
-/**
  * Generate a military symbol and return as data URL (for use in img src or CSS)
  */
 export const generateSymbolDataUrl = (sidc: string, options: SymbolOptions = {}): string => {
@@ -484,40 +476,9 @@ export const generateSymbolDataUrl = (sidc: string, options: SymbolOptions = {})
     return symbol.toDataURL();
 };
 
-/**
- * Get the symbol's anchor point (center)
- */
-export const getSymbolAnchor = (sidc: string, options: SymbolOptions = {}): { x: number; y: number } => {
-    const symbol = generateSymbol(sidc, options);
-    return symbol.getAnchor();
-};
-
-/**
- * Get the symbol's bounding box size
- */
-export const getSymbolSize = (sidc: string, options: SymbolOptions = {}): { width: number; height: number } => {
-    const symbol = generateSymbol(sidc, options);
-    return symbol.getSize();
-};
-
 export const getSymbolMetadata = (sidc: string, options: SymbolOptions = {}): unknown => {
     const symbol = generateSymbol(sidc, options) as unknown as GeneratedSymbol;
     return symbol.getMetadata?.();
-};
-
-export const getSymbolColors = (sidc: string, options: SymbolOptions = {}): unknown => {
-    const symbol = generateSymbol(sidc, options) as unknown as GeneratedSymbol;
-    return symbol.getColors?.();
-};
-
-export const getSymbolOptions = (sidc: string, options: SymbolOptions = {}): unknown => {
-    const symbol = generateSymbol(sidc, options) as unknown as GeneratedSymbol;
-    return symbol.getOptions?.();
-};
-
-export const getSymbolStyle = (sidc: string, options: SymbolOptions = {}): unknown => {
-    const symbol = generateSymbol(sidc, options) as unknown as GeneratedSymbol;
-    return symbol.getStyle?.();
 };
 
 export const getMilsymbolVersion = (): string | undefined => {

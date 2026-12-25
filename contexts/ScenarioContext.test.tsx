@@ -901,4 +901,105 @@ describe('ScenarioContext routed movement recording', () => {
         expect(entry?.pathMode).toBe('ROUTED');
         expect(entry?.routePoints).toEqual([POS_A, ROAD_WAYPOINT, POS_B]);
     });
+
+    it('cannot undo into the scenario that was open before', () => {
+        const { result } = renderHook(() => useScenarioContext(), { wrapper });
+
+        act(() => result.current.handleUpdateNotes('from the first scenario'));
+        expect(result.current.canUndo).toBe(true);
+        act(() => result.current.handleReplaceSlides([{ id: 'opened', state: { ...INITIAL_STATE } }]));
+
+        expect(result.current.canUndo).toBe(false);
+    });
+
+    it('amends the phases without a step to undo', () => {
+        const { result } = renderHook(() => useScenarioContext(), { wrapper });
+
+        act(() => result.current.amendSlides(slides => slides.map(slide => ({ ...slide, name: 'Amended' }))));
+
+        expect(result.current.slides[0].name).toBe('Amended');
+        expect(result.current.canUndo).toBe(false);
+    });
+});
+
+describe('ScenarioContext edits in time mode', () => {
+    const START = Date.UTC(2026, 0, 1, 12, 0);
+    const LATER = START + 60_000;
+    const attack: MapArrow = {
+        id: 'a-1', from: { lat: 0, lng: 0 }, to: { lat: 1, lng: 1 }, color: '#f00', arrowType: 'ATTACK', burstRadius: 50,
+    };
+    const zone = { id: 'z-1', type: 'CIRCLE' as const, position: { lat: 1, lng: 1 }, radius: 100, color: '#0f0' };
+
+    const openInTimeMode = () => {
+        const { result } = renderHook(() => useScenarioContext(), { wrapper });
+        act(() => {
+            result.current.handleReplaceSlides([{
+                id: 'phase-1',
+                state: {
+                    ...INITIAL_STATE,
+                    units: [{ id: 'u-1', faction: 'BLUE', type: 'INFANTRY', position: { lat: 1, lng: 2 } }],
+                    arrows: [attack],
+                },
+                timing: { startsAt: START },
+            }]);
+            result.current.setScenarioTimeline(timeline => ({
+                ...timeline,
+                clock: { ...timeline.clock, mode: 'EVENT_TIMELINE', startTime: START, currentTime: LATER },
+            }));
+        });
+        return result;
+    };
+
+    it('records new items and changed properties of every kind', () => {
+        const result = openInTimeMode();
+        act(() => result.current.handleStateUpdate({
+            ...result.current.currentState,
+            arrows: [{ ...attack, burstRadius: 10 }],
+            zones: [zone],
+        }));
+        act(() => { result.current.recordCurrentStateAtTime(); });
+
+        expect(result.current.hasTimelineDraft).toBe(false);
+        expect(result.current.currentState.arrows[0].burstRadius).toBe(10);
+        expect(result.current.currentState.zones).toEqual([expect.objectContaining({ id: 'z-1' })]);
+    });
+
+    it('records that something without a recording was removed', () => {
+        const result = openInTimeMode();
+        act(() => result.current.handleStateUpdate({ ...result.current.currentState, units: [], arrows: [] }));
+        act(() => { result.current.recordCurrentStateAtTime(); });
+        expect(result.current.currentState.units).toEqual([]);
+        expect(result.current.currentState.arrows).toEqual([]);
+
+        act(() => result.current.setScenarioTime(START));
+        expect(result.current.currentState.units).toHaveLength(1);
+        expect(result.current.currentState.arrows).toHaveLength(1);
+    });
+
+    it('has unrecorded edits in what is saved', () => {
+        const result = openInTimeMode();
+        expect(result.current.slidesToSave).toBe(result.current.slides);
+
+        act(() => result.current.handleStateUpdate({
+            ...result.current.currentState,
+            units: [{ ...result.current.currentState.units[0], position: { lat: 5, lng: 6 } }],
+            zones: [zone],
+        }));
+
+        expect(result.current.hasTimelineDraft).toBe(true);
+        expect(result.current.slides[0].state.zones).toEqual([]);
+        expect(result.current.slidesToSave[0].state.zones).toHaveLength(1);
+        expect(result.current.timelineToSave.unitTracks['u-1'].at(-1)?.position).toEqual({ lat: 5, lng: 6 });
+    });
+
+    it('keeps a text written while map edits are unrecorded', () => {
+        const result = openInTimeMode();
+        act(() => result.current.handleStateUpdate({ ...result.current.currentState, zones: [zone] }));
+        act(() => result.current.handleUpdateROE('Hold fire'));
+        expect(result.current.currentState.roe).toBe('Hold fire');
+
+        act(() => { result.current.recordCurrentStateAtTime(); });
+        expect(result.current.slides[0].state.roe).toBe('Hold fire');
+        expect(result.current.slides[0].state.zones).toHaveLength(1);
+    });
 });

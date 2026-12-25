@@ -147,12 +147,13 @@ body:not(.light-theme) optgroup {
   bottom: calc(var(--map-inset-bottom, 0px) + var(--safe-bottom, 0px) + 1.25rem);
 }
 
-/* Above the scale on phones, where there is no room beside it. */
-@media (max-width: 767px) {
+/* At the top on phones and tablets, where there is no room beside the scale. */
+@media (max-width: 1099px) {
   .maplibregl-ctrl-bottom-right {
-    left: 1rem;
-    bottom: calc(var(--map-inset-bottom, 0px) + var(--safe-bottom, 0px) + 6rem);
-    max-width: 60vw;
+    left: calc(var(--safe-left, 0px) + 0.5rem);
+    top: 0.5rem;
+    bottom: auto;
+    max-width: calc(100vw - 6rem);
   }
 }
 

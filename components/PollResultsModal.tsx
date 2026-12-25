@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { X, ChevronLeft, ChevronRight, Trophy, Check, X as XIcon, Users, BarChart3 } from 'lucide-react';
 import type { Poll, PollVote, Team, QuizSessionResults, LeaderboardEntry, QuestionResult } from '../types';
+import { getPollScores, isCorrectVote, type PollScore } from '../utils/pollResults';
 
 interface PollResultsModalProps {
     isOpen: boolean;
@@ -23,42 +24,19 @@ const PollResultsModal: React.FC<PollResultsModalProps> = ({
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
     // Calculate results
-    const results: QuizSessionResults = useMemo(() => {
-        const participantScores: Record<string, { viewerId: string; viewerName: string; teamId?: string; teamColor?: string; correct: number; total: number }> = {};
-
+    const results: QuizSessionResults & { teamScores: PollScore[] } = useMemo(() => {
         const perQuestionResults: QuestionResult[] = polls.map(poll => {
             const votes = pollVotes[poll.id] || [];
             const correctOptionIds = poll.options.filter(o => o.isCorrect).map(o => o.id);
 
             const responses = votes.map(vote => {
-                // Check if answer is correct (for quizzes)
-                const isCorrect = poll.type === 'quiz'
-                    ? correctOptionIds.length > 0 && correctOptionIds.every(id => vote.selectedOptions.includes(id)) && vote.selectedOptions.every(id => correctOptionIds.includes(id))
-                    : false;
-
-                // Track participant scores
-                if (!participantScores[vote.viewerId]) {
-                    participantScores[vote.viewerId] = {
-                        viewerId: vote.viewerId,
-                        viewerName: vote.viewerName,
-                        teamId: vote.teamId,
-                        teamColor: teams.find(t => t.id === vote.teamId)?.color,
-                        correct: 0,
-                        total: 0,
-                    };
-                }
-                participantScores[vote.viewerId].total++;
-                if (isCorrect) {
-                    participantScores[vote.viewerId].correct++;
-                }
-
                 return {
                     viewerId: vote.viewerId,
                     viewerName: vote.viewerName,
                     teamId: vote.teamId,
                     teamColor: teams.find(t => t.id === vote.teamId)?.color,
                     selectedOptions: vote.selectedOptions,
-                    isCorrect,
+                    isCorrect: isCorrectVote(poll, vote),
                 };
             });
 
@@ -73,23 +51,21 @@ const PollResultsModal: React.FC<PollResultsModalProps> = ({
             };
         });
 
-        // Create leaderboard
-        const leaderboard: LeaderboardEntry[] = Object.values(participantScores)
-            .map(p => ({
-                viewerId: p.viewerId,
-                viewerName: p.viewerName,
-                teamId: p.teamId,
-                teamColor: p.teamColor,
-                correctCount: p.correct,
-                totalAnswered: p.total,
-                score: p.total > 0 ? Math.round((p.correct / p.total) * 100) : 0,
-            }))
-            .sort((a, b) => b.score - a.score || b.correctCount - a.correctCount);
+        const scores = getPollScores(polls, pollVotes, teams);
+        const leaderboard: LeaderboardEntry[] = scores.viewers.map(score => ({
+            viewerId: score.id,
+            viewerName: score.name,
+            teamColor: score.color,
+            correctCount: score.correct,
+            totalAnswered: score.total,
+            score: score.percent,
+        }));
 
         return {
             totalQuestions: polls.length,
-            totalParticipants: Object.keys(participantScores).length,
+            totalParticipants: new Set(Object.values(pollVotes).flat().map(vote => vote.viewerId)).size,
             leaderboard,
+            teamScores: scores.teams,
             perQuestionResults,
         };
     }, [polls, pollVotes, teams]);
@@ -112,6 +88,7 @@ const PollResultsModal: React.FC<PollResultsModalProps> = ({
                         </div>
                         <button
                             onClick={onClose}
+                            aria-label="Close results"
                             className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
                         >
                             <X className="w-5 h-5" />
@@ -157,7 +134,9 @@ const PollResultsModal: React.FC<PollResultsModalProps> = ({
                                 {results.leaderboard.length === 0 ? (
                                     <div className="flex flex-col items-center py-4">
                                         <Users className="w-6 h-6 text-gray-500 mb-2" />
-                                        <p className="text-gray-500 text-sm">No responses yet</p>
+                                        <p className="text-gray-500 text-sm">
+                                            {results.totalParticipants > 0 ? 'Only quizzes give points. See the answers under Per Question.' : 'No responses yet'}
+                                        </p>
                                     </div>
                                 ) : (
                                     <div className="space-y-2">
@@ -202,6 +181,22 @@ const PollResultsModal: React.FC<PollResultsModalProps> = ({
                                 )}
                             </div>
 
+                            {results.teamScores.length > 0 && (
+                                <div>
+                                    <h3 className="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3">Teams</h3>
+                                    <ul className="space-y-2">
+                                        {results.teamScores.map(team => (
+                                            <li key={team.id} className="flex items-center gap-3 rounded-lg bg-white/5 p-3 text-sm text-white">
+                                                <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: team.color }} />
+                                                <span className="min-w-0 flex-1 truncate">{team.name}</span>
+                                                <span className="text-xs text-gray-500">{team.correct} / {team.total} correct</span>
+                                                <span className="font-bold">{team.percent}%</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+
                             {/* Quick Stats */}
                             <div className="grid grid-cols-1 gap-3 border-t border-white/10 pt-4 min-[420px]:grid-cols-3">
                                 <div className="bg-white/5 rounded-lg p-3 text-center">
@@ -214,7 +209,7 @@ const PollResultsModal: React.FC<PollResultsModalProps> = ({
                                 </div>
                                 <div className="bg-white/5 rounded-lg p-3 text-center">
                                     <div className="text-2xl font-bold text-white">
-                                        {results.totalParticipants > 0
+                                        {results.leaderboard.length > 0
                                             ? Math.round(results.leaderboard.reduce((acc, e) => acc + e.score, 0) / results.leaderboard.length)
                                             : 0}%
                                     </div>

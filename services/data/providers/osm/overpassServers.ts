@@ -7,6 +7,9 @@ export const OVERPASS_SERVERS = [
 /** The next server is asked when the one before has failed or has been silent this long. */
 export const OVERPASS_HEDGE_MS = 5_000;
 
+/** Answers larger than this are cut off. A dense city within the largest search is well below it. */
+export const MAX_OVERPASS_RESPONSE_BYTES = 16 * 1024 * 1024;
+
 export class OverpassError extends Error {
     constructor(message: string, readonly status: number) {
         super(message);
@@ -23,6 +26,39 @@ export function getOverpassRemarkError(body: unknown): string | null {
     return typeof remark === 'string' && /error|timed out|out of memory/i.test(remark) ? remark : null;
 }
 
+/** Reads the body and gives up as soon as it is larger than allowed, whatever its headers say. */
+async function readLimitedText(response: Response, maxBytes: number): Promise<string> {
+    const tooLarge = () => new OverpassError('Too many map objects in this area. Search a smaller area.', 413);
+    if (Number(response.headers.get('content-length')) > maxBytes) {
+        await response.body?.cancel();
+        throw tooLarge();
+    }
+    if (!response.body) return '';
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let received = 0;
+    let text = '';
+    for (;;) {
+        const { done, value } = await reader.read();
+        if (done) return text + decoder.decode();
+        received += value.byteLength;
+        if (received > maxBytes) {
+            await reader.cancel();
+            throw tooLarge();
+        }
+        text += decoder.decode(value, { stream: true });
+    }
+}
+
+function parseJson(text: string): unknown {
+    try {
+        return JSON.parse(text);
+    } catch {
+        return null;
+    }
+}
+
 async function askServer(server: string, query: string, signal: AbortSignal): Promise<{ elements: unknown[] }> {
     const response = await fetch(server, {
         method: 'POST',
@@ -37,7 +73,7 @@ async function askServer(server: string, query: string, signal: AbortSignal): Pr
     if (!response.ok) {
         throw new OverpassError(`Overpass API error: ${response.status}`, response.status);
     }
-    const body: unknown = await response.json().catch(() => null);
+    const body = parseJson(await readLimitedText(response, MAX_OVERPASS_RESPONSE_BYTES));
     if (!body || typeof body !== 'object' || !Array.isArray((body as { elements?: unknown }).elements)) {
         throw new OverpassError('Overpass did not answer with data.', 502);
     }
@@ -67,8 +103,8 @@ export async function queryOverpass(query: string, signal: AbortSignal): Promise
     } catch (error) {
         if (signal.aborted) throw signal.reason;
         const errors: unknown[] = error instanceof AggregateError ? error.errors : [error];
-        // A query that one server calls faulty is faulty everywhere.
-        throw errors.find((item) => item instanceof OverpassError && item.status === 400)
+        // A query that is faulty or asks for too much on one server does so everywhere.
+        throw errors.find((item) => item instanceof OverpassError && (item.status === 400 || item.status === 413))
             ?? new OverpassError('No Overpass server could answer.', 502);
     } finally {
         timers.forEach(clearTimeout);

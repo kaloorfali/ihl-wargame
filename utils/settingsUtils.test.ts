@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deserializeSettings, serializeSettings } from './settingsUtils';
+import { deserializeSettings } from './settingsUtils';
 
 describe('settingsUtils', () => {
     it('migrates legacy grid settings stored in kilometers', () => {
@@ -17,8 +17,8 @@ describe('settingsUtils', () => {
         expect(settings.gridSizeUnit).toBe('meters');
     });
 
-    it('serializes settings with explicit meter units', () => {
-        const settings = serializeSettings(deserializeSettings({ gridSize: 1.5, gridSizeUnit: 'kilometers' }));
+    it('stores grid sizes with explicit meter units', () => {
+        const settings = deserializeSettings({ gridSize: 1.5, gridSizeUnit: 'kilometers' });
 
         expect(settings.gridSize).toBe(1500);
         expect(settings.gridSizeUnit).toBe('meters');
@@ -49,8 +49,7 @@ describe('settingsUtils', () => {
         expect(deserializeSettings({ mapEngine: 'maplibre-3d' }).mapEngine).toBe('maplibre-3d');
         expect(deserializeSettings({ mapEngine: 'legacy-3d' }).mapEngine).toBe('maplibre-3d');
         expect(deserializeSettings({ mapEngine: 'not-a-real-engine' }).mapEngine).toBe('maplibre-3d');
-        expect(serializeSettings(deserializeSettings({ mapEngine: 'auto' })).mapEngine).toBe('maplibre-3d');
-        expect(serializeSettings(deserializeSettings({ mapEngine: 'maplibre' })).mapEngine).toBe('maplibre');
+        expect(deserializeSettings({ mapEngine: 'maplibre' }).mapEngine).toBe('maplibre');
     });
 
     it('preserves 3D layer visibility settings and defaults invalid values off', () => {
@@ -88,7 +87,6 @@ describe('settingsUtils', () => {
         expect(deserializeSettings({ mapTerrainDemProvider: 'MAPTERHORN' }).mapTerrainDemProvider).toBe('MAPTERHORN');
         expect(deserializeSettings({ mapTerrainDemProvider: 'AUTO' }).mapTerrainDemProvider).toBe('MAPTERHORN');
         expect(deserializeSettings({ mapTerrainDemProvider: 'bad-provider' }).mapTerrainDemProvider).toBe('MAPTERHORN');
-        expect(serializeSettings(deserializeSettings({ mapTerrainDemProvider: 'AWS_MAPZEN' })).mapTerrainDemProvider).toBe('AWS_MAPZEN');
     });
 
     it('clamps numeric display settings to UI-supported ranges', () => {
@@ -129,7 +127,6 @@ describe('settingsUtils', () => {
     it('persists map label visibility with labels on by default', () => {
         expect(deserializeSettings({}).showMapLabels).toBe(true);
         expect(deserializeSettings({ showMapLabels: false }).showMapLabels).toBe(false);
-        expect(serializeSettings(deserializeSettings({ showMapLabels: false })).showMapLabels).toBe(false);
     });
 
     it('migrates retired map themes to the default map theme', () => {

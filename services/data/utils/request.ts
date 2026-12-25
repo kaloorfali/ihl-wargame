@@ -2,7 +2,7 @@ import type { Position } from '@/types';
 
 const DEFAULT_FETCH_TIMEOUT_MS = 15000;
 const DEFAULT_RADIUS_METERS = 2000;
-const MAX_RADIUS_METERS = 50000;
+export const MAX_RADIUS_METERS = 50000;
 
 export interface DataRequestOptions {
     signal?: AbortSignal;

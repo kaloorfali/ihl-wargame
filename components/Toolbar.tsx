@@ -180,7 +180,7 @@ const Toolbar: React.FC<ToolbarProps> = (props) => {
     const dividerColor = themeColors.divider;
     const borderColor = themeColors.border;
     const inputBg = themeColors.inputBg;
-    const lowKeyHeaderButtonClass = `p-1 rounded hover:bg-white/10 transition-colors ${textMuted} ${themeColors.primaryHoverText}`;
+    const lowKeyHeaderButtonClass = `p-1 pointer-coarse:p-2.5 rounded hover:bg-white/10 transition-colors ${textMuted} ${themeColors.primaryHoverText}`;
     const sliderBg = uiTheme === 'LIGHT' ? 'bg-slate-200' : 'bg-gray-700';
     const normalizedLibraryQuery = libraryQuery.trim().toLowerCase();
     const selectedFactionColor = getFactionColor(selectedFaction, factions, colorMode, mapTheme);
@@ -196,7 +196,8 @@ const Toolbar: React.FC<ToolbarProps> = (props) => {
     const setAllowedToolMode = useCallback((mode: ToolMode) => {
         if (canUseTool(mode)) {
             setToolMode(mode);
-            onToolModeSelect?.(mode);
+            // The unit is chosen further down in the same menu.
+            if (mode !== ToolMode.PLACE_UNIT) onToolModeSelect?.(mode);
         }
     }, [canUseTool, onToolModeSelect, setToolMode]);
 
@@ -298,8 +299,9 @@ const Toolbar: React.FC<ToolbarProps> = (props) => {
         setSelectedUnitType(unitId);
         if (canUseTool(ToolMode.PLACE_UNIT)) {
             setToolMode(ToolMode.PLACE_UNIT);
+            onToolModeSelect?.(ToolMode.PLACE_UNIT);
         }
-    }, [canPlaceUnits, canUseTool, registerRecentUnit, setSelectedUnitType, setToolMode]);
+    }, [canPlaceUnits, canUseTool, onToolModeSelect, registerRecentUnit, setSelectedUnitType, setToolMode]);
 
     const handleDragStart = useCallback((e: React.DragEvent, typeId: string) => {
         if (!canPlaceUnits) {
@@ -1125,7 +1127,7 @@ const Toolbar: React.FC<ToolbarProps> = (props) => {
                             {/* Auto (faction) option */}
                             <button
                                 onClick={() => setSelectedArrowColor('')}
-                                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${selectedArrowColor === '' ? 'ring-2 ring-white scale-110 border-white/50' : 'border-white/20 hover:scale-110'}`}
+                                className={`w-5 h-5 pointer-coarse:w-7 pointer-coarse:h-7 rounded-full border-2 flex items-center justify-center ${selectedArrowColor === '' ? 'ring-2 ring-white scale-110 border-white/50' : 'border-white/20 hover:scale-110'}`}
                                 style={{ backgroundColor: selectedFactionColor }}
                                 title="Auto (faction color)"
                             >
@@ -1135,7 +1137,7 @@ const Toolbar: React.FC<ToolbarProps> = (props) => {
                                 <button
                                     key={c}
                                     onClick={() => setSelectedArrowColor(sanitizePaletteColor(c, ''))}
-                                    className={`w-5 h-5 rounded-full border border-white/10 ${selectedArrowColor === c ? 'ring-2 ring-white scale-110' : 'hover:scale-110'}`}
+                                    className={`w-5 h-5 pointer-coarse:w-7 pointer-coarse:h-7 rounded-full border border-white/10 ${selectedArrowColor === c ? 'ring-2 ring-white scale-110' : 'hover:scale-110'}`}
                                     style={{ backgroundColor: c }}
                                 />
                             ))}
@@ -1177,7 +1179,7 @@ const Toolbar: React.FC<ToolbarProps> = (props) => {
                                     role="radio"
                                     aria-checked={selectedZoneColor === c}
                                     aria-label={`Color ${c}`}
-                                    className={`w-5 h-5 rounded-full border border-white/10 ${selectedZoneColor === c ? 'ring-2 ring-white scale-110' : 'hover:scale-110'}`}
+                                    className={`w-5 h-5 pointer-coarse:w-7 pointer-coarse:h-7 rounded-full border border-white/10 ${selectedZoneColor === c ? 'ring-2 ring-white scale-110' : 'hover:scale-110'}`}
                                     style={{ backgroundColor: c }}
                                 />
                             ))}
@@ -1202,7 +1204,7 @@ const Toolbar: React.FC<ToolbarProps> = (props) => {
                                     role="radio"
                                     aria-checked={selectedPenColor === c}
                                     aria-label={`Color ${c}`}
-                                    className={`w-5 h-5 rounded-full border border-white/10 ${selectedPenColor === c ? 'ring-2 ring-white scale-110' : 'hover:scale-110'}`}
+                                    className={`w-5 h-5 pointer-coarse:w-7 pointer-coarse:h-7 rounded-full border border-white/10 ${selectedPenColor === c ? 'ring-2 ring-white scale-110' : 'hover:scale-110'}`}
                                     style={{ backgroundColor: c }}
                                 />
                             ))}
@@ -1256,9 +1258,9 @@ const Toolbar: React.FC<ToolbarProps> = (props) => {
                             maxLength={TOOL_NAME_MAX_LENGTH}
                             required
                         />
-                        <div className="flex gap-1 mb-2">
+                        <div className="flex flex-wrap gap-1 mb-2">
                              {ZONE_COLORS.map(c => (
-                                <button key={c} onClick={() => setFactionColorInput(sanitizePaletteColor(c, '#888888'))} className={`w-4 h-4 rounded-full border border-white/10 ${factionColorInput === c ? 'ring-2 ring-white scale-110' : ''}`} style={{ backgroundColor: c }} />
+                                <button key={c} onClick={() => setFactionColorInput(sanitizePaletteColor(c, '#888888'))} className={`w-4 h-4 pointer-coarse:w-7 pointer-coarse:h-7 rounded-full border border-white/10 ${factionColorInput === c ? 'ring-2 ring-white scale-110' : ''}`} style={{ backgroundColor: c }} />
                             ))}
                         </div>
                         <div className="mb-2">

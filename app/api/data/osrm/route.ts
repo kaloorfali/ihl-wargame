@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCorsHeaders, isOriginAllowed } from '../../../../utils/cors';
+import { createRateLimiter, getClientAddress } from '../../../../utils/requestRateLimit';
 import type { Position } from '../../../../types';
 
 export const runtime = 'nodejs';
@@ -12,6 +13,8 @@ const REQUEST_TIMEOUT_MS = 25_000;
 const CONTENT_LENGTH_PATTERN = /^\d+$/;
 
 const cache = new Map<string, { expiresAt: number; body: unknown }>();
+/** Only routes that are not in the cache count. A whole class may share one address. */
+const rateLimiter = createRateLimiter(120, 60_000);
 
 function getOsrmBaseUrl(): string {
   return (process.env.OSRM_ROUTE_BASE_URL || DEFAULT_OSRM_BASE_URL).replace(/\/+$/, '');
@@ -116,6 +119,13 @@ export async function POST(request: NextRequest) {
   }
   if (cached) {
     cache.delete(routeUrl);
+  }
+
+  const waitSeconds = rateLimiter.check(getClientAddress(request), now);
+  if (waitSeconds > 0) {
+    const response = jsonResponse(request, { error: 'Too many route searches. Wait a moment and try again.' }, 429);
+    response.headers.set('Retry-After', String(waitSeconds));
+    return response;
   }
 
   const controller = new AbortController();

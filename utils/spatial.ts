@@ -29,6 +29,24 @@ export const isLongitudeInRange = (lng: number): boolean =>
 export const isGeoPoint = (point: Position | null | undefined): point is Position =>
     !!point && isLatitudeInRange(point.lat) && isLongitudeInRange(point.lng);
 
+export const isSamePosition = (left: Position, right: Position): boolean => (
+    left.lat === right.lat && left.lng === right.lng
+);
+
+/** The same meridian between -180 and 180. A map can be panned past its edge and then counts on. */
+export const normalizeLongitude = (lng: number): number => (
+    lng >= -180 && lng <= 180 ? lng : ((((lng + 180) % 360) + 360) % 360) - 180
+);
+
+/** A point on the way between two others, the short way around the world. */
+export const interpolatePosition = (from: Position, to: Position, ratio: number): Position => ({
+    lat: from.lat + (to.lat - from.lat) * ratio,
+    lng: normalizeLongitude(from.lng + normalizeLongitude(to.lng - from.lng) * ratio),
+    ...(from.alt !== undefined || to.alt !== undefined
+        ? { alt: (from.alt ?? 0) + ((to.alt ?? 0) - (from.alt ?? 0)) * ratio }
+        : {}),
+});
+
 export const getSafeLongitudeScale = (lat: number): number => {
     const latitude = clampProjectionLatitude(lat);
     const scale = Math.cos(latitude * Math.PI / 180);
@@ -87,6 +105,19 @@ export const normalizeGeoBoundsTuple = (bounds: GeoBoundsTuple): GeoBoundsTuple 
     ];
 };
 
+/** Moves an image. It cannot lie across the edge of the map, so it stops there. */
+export const moveGeoBounds = (bounds: GeoBoundsTuple, deltaLat: number, deltaLng: number): GeoBoundsTuple => {
+    const [[south, west], [north, east]] = normalizeGeoBoundsTuple(bounds);
+    const halfHeight = Math.min((north - south) / 2, 90);
+    const halfWidth = Math.min((east - west) / 2, 180);
+    const lat = Math.max(-90 + halfHeight, Math.min(90 - halfHeight, (north + south) / 2 + deltaLat));
+    const lng = Math.max(-180 + halfWidth, Math.min(180 - halfWidth, normalizeLongitude((east + west) / 2 + deltaLng)));
+    return [
+        [lat - halfHeight, lng - halfWidth],
+        [lat + halfHeight, lng + halfWidth],
+    ];
+};
+
 export const getGeoBoundsCenter = (bounds: GeoBoundsTuple): Position => {
     const normalized = normalizeGeoBoundsTuple(bounds);
     return {
@@ -118,6 +149,12 @@ export const scaleGeoBoundsTuple = (
         ],
     ]);
 };
+
+/** Also when the box lies across the 180th meridian and its east or west is counted on past it. */
+export const isWithinBounds = ({ lat, lng }: Position, bounds: BoundingBox): boolean => (
+    lat >= bounds.south && lat <= bounds.north
+    && [lng, lng + 360, lng - 360].some((longitude) => longitude >= bounds.west && longitude <= bounds.east)
+);
 
 export const getBoundingBoxCenter = (bounds: BoundingBox): Position => ({
     lat: (bounds.north + bounds.south) / 2,

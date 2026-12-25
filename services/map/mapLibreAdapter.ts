@@ -1,6 +1,6 @@
 import type { LayerSpecification, Map as MapLibreMap, RasterDEMSourceSpecification, StyleSpecification } from 'maplibre-gl';
 import { BoundingBox, CameraState, GeoPoint, Position, TerrainDemProvider } from '../../types';
-import { haversineDistance } from '../../utils/spatial';
+import { haversineDistance, normalizeLongitude } from '../../utils/spatial';
 import { MapBuildingFeatureCandidate, MapBuildingHitQueryOptions, MapEngineAdapter, MapEngineId } from './contracts';
 
 export interface MapLibreBlankStyleOptions {
@@ -296,16 +296,22 @@ const getCandidateFootprints = (candidate: MapBuildingFeatureCandidate): Positio
     candidate.footprints?.length ? candidate.footprints : [candidate.footprint]
 );
 
-const projectFootprint = (map: MapLibreMap, footprint: Position[]): ScreenPoint[] => (
-    footprint
+/** The map repeats itself east and west. Gives the longitude on the copy nearest the middle of the view. */
+const toLongitudeInView = (lng: number, centerLng: number): number => (
+    lng + 360 * Math.round((centerLng - lng) / 360)
+);
+
+const projectFootprint = (map: MapLibreMap, footprint: Position[]): ScreenPoint[] => {
+    const centerLng = map.getCenter().lng;
+    return footprint
         .map((point) => {
-            const projected = map.project([point.lng, point.lat]);
+            const projected = map.project([toLongitudeInView(point.lng, centerLng), point.lat]);
             const x = Number(projected?.x);
             const y = Number(projected?.y);
             return Number.isFinite(x) && Number.isFinite(y) ? { x, y } : null;
         })
-        .filter((point): point is ScreenPoint => point !== null)
-);
+        .filter((point): point is ScreenPoint => point !== null);
+};
 
 const getScreenBounds = (points: ScreenPoint[]): ScreenBounds | null => {
     if (points.length === 0) {
@@ -631,11 +637,15 @@ export function createMapLibreMapEngineAdapter(
             };
         }
 
+        // Past the edge of the map MapLibre counts on beyond 180 degrees. The middle is kept
+        // on the map; east or west can still pass 180 when the edge is in view.
+        const middle = (bounds.getEast() + bounds.getWest()) / 2;
+        const shift = normalizeLongitude(middle) - middle;
         return {
             north: bounds.getNorth(),
             south: bounds.getSouth(),
-            east: bounds.getEast(),
-            west: bounds.getWest(),
+            east: bounds.getEast() + shift,
+            west: bounds.getWest() + shift,
         };
     };
 
@@ -774,7 +784,7 @@ export function createMapLibreMapEngineAdapter(
             const lngLat = map.unproject([localX, localY]);
             return {
                 lat: lngLat.lat,
-                lng: lngLat.lng,
+                lng: normalizeLongitude(lngLat.lng),
             };
         },
         worldToScreen(point: GeoPoint) {
@@ -795,8 +805,10 @@ export function createMapLibreMapEngineAdapter(
                 transform?: { isPointOnMapSurface?: (p: { x: number; y: number }) => boolean };
             }).transform;
 
+            const centerLng = map.getCenter().lng;
+
             return (point: GeoPoint) => {
-                const projected = map.project([point.lng, point.lat]);
+                const projected = map.project([toLongitudeInView(point.lng, centerLng), point.lat]);
                 if (typeof transform?.isPointOnMapSurface === 'function' && !transform.isPointOnMapSurface(projected)) {
                     return null;
                 }

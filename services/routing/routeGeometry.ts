@@ -1,4 +1,5 @@
 import type { MapArrow, Position, RouteResolutionStatus, RouteSnapMode } from '../../types';
+import { interpolatePosition } from '../../utils/spatial';
 
 const EARTH_RADIUS_METERS = 6_371_008.8;
 const POSITION_EPSILON = 0.0000001;
@@ -88,18 +89,6 @@ export const calculateRouteDistanceMeters = (points: readonly Position[]): numbe
     }
     return distance;
 };
-
-export const interpolatePosition = (
-    from: Position,
-    to: Position,
-    ratio: number,
-): Position => ({
-    lat: from.lat + (to.lat - from.lat) * ratio,
-    lng: from.lng + (to.lng - from.lng) * ratio,
-    ...(from.alt !== undefined || to.alt !== undefined
-        ? { alt: (from.alt ?? 0) + ((to.alt ?? 0) - (from.alt ?? 0)) * ratio }
-        : {}),
-});
 
 export const interpolateAlongRoute = (
     points: readonly Position[] | null | undefined,

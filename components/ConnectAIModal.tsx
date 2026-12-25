@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, Copy, ExternalLink, Loader, Plug, X } from 'lucide-react';
 import { firstNonEmptyConfigValue, getBrowserPublicRuntimeConfig } from '../lib/publicRuntimeConfig';
+import { isSupabaseConfigured } from '../lib/supabase';
 import { UiTheme } from '../types';
 import { createQrCodeDataUrl } from '../utils/localQrCode';
 import { safeClipboard } from '../utils/browserGuards';
@@ -53,6 +55,30 @@ interface ConnectAIModalProps {
     uiTheme: UiTheme;
 }
 
+/** Without accounts there are no cloud saves to connect to. The local server works with files instead. */
+const LocalServerGuide: React.FC<{ className: string; codeClassName: string }> = ({ className, codeClassName }) => (
+    <div className={`space-y-3 text-sm leading-relaxed ${className}`}>
+        <p>
+            This installation has no accounts. Your AI assistant can still build scenarios: the MCP server runs on
+            your own computer and keeps each scenario as a file in a folder.
+        </p>
+        <ol className="list-decimal space-y-3 pl-5">
+            <li>
+                Build the server in the project folder:
+                <code className={`mt-1 block break-all rounded-md border px-3 py-2 font-mono text-xs ${codeClassName}`}>npm run mcp:build</code>
+            </li>
+            <li>
+                Add it to your assistant, for example Claude Code:
+                <code className={`mt-1 block break-all rounded-md border px-3 py-2 font-mono text-xs ${codeClassName}`}>
+                    claude mcp add ihl-wargame -- node /full/path/to/apps/mcp-server/dist/local.js
+                </code>
+            </li>
+            <li>Ask for a scenario, and open the file here with Menu, Import Scenario.</li>
+        </ol>
+        <p>The README in <span className="font-mono text-xs">apps/mcp-server</span> covers other assistants.</p>
+    </div>
+);
+
 const ConnectAIModal: React.FC<ConnectAIModalProps> = ({ isOpen, onClose, uiTheme }) => {
     const [activeClient, setActiveClient] = useState<ClientId>('claude');
     const [copied, setCopied] = useState(false);
@@ -78,7 +104,7 @@ const ConnectAIModal: React.FC<ConnectAIModalProps> = ({ isOpen, onClose, uiThem
     }, [mcpUrl]);
 
     useEffect(() => {
-        if (isOpen) {
+        if (isOpen && isSupabaseConfigured) {
             void checkHealth();
         } else {
             setHealth('idle');
@@ -135,11 +161,10 @@ const ConnectAIModal: React.FC<ConnectAIModalProps> = ({ isOpen, onClose, uiThem
         offline: 'bg-red-500',
     };
 
-    return (
+    // Outside the panel that opens it, which lies below the menu bar.
+    return createPortal(
         <div
-            // pointer-events-auto: the advisor panel that hosts this modal has a
-            // pointer-events-none root, which would otherwise swallow every click.
-            className="pointer-events-auto fixed inset-0 z-[11000] flex items-stretch justify-center bg-black/60 px-2 pb-[calc(var(--safe-bottom)+0.5rem)] pt-[calc(var(--safe-top)+0.5rem)] backdrop-blur-sm sm:items-center sm:px-4 sm:py-6"
+            className="fixed inset-0 z-[11000] flex items-stretch justify-center bg-black/60 px-2 pb-[calc(var(--safe-bottom)+0.5rem)] pt-[calc(var(--safe-top)+0.5rem)] backdrop-blur-sm sm:items-center sm:px-4 sm:py-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="connect-ai-title"
@@ -166,10 +191,15 @@ const ConnectAIModal: React.FC<ConnectAIModalProps> = ({ isOpen, onClose, uiThem
                 </div>
 
                 <div className="flex-1 space-y-5 overflow-y-auto px-4 py-4 custom-scrollbar sm:px-5">
+                    {isSupabaseConfigured ? <>
                     <p className={`text-sm leading-relaxed ${muted}`}>
-                        Let Claude or ChatGPT edit your IHL cloud saves directly — deploy units,
-                        draw arrows, classify buildings, and generate full multi-phase scenarios.
-                        You stay signed in with your existing IHL Wargame account.
+                        Let Claude or ChatGPT work with your cloud saves: place units, draw arrows,
+                        classify buildings and build whole scenarios. You sign in with your IHL Wargame
+                        account, and can{' '}
+                        <a href={new URL('/connections', mcpUrl).href} target="_blank" rel="noopener noreferrer" className="underline">
+                            see and disconnect your AI clients
+                        </a>{' '}
+                        at any time.
                     </p>
 
                     <div className={`rounded-lg border p-4 ${cardBg}`}>
@@ -267,10 +297,11 @@ const ConnectAIModal: React.FC<ConnectAIModalProps> = ({ isOpen, onClose, uiThem
                             <span className={`text-[10px] text-center ${subtle}`}>Scan to copy URL</span>
                         </div>
                     </div>
+                    </> : <LocalServerGuide className={muted} codeClassName={codeBg} />}
                 </div>
 
                 <div className={`flex flex-col-reverse gap-2 border-t px-4 py-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between sm:px-5 ${headerBg}`}>
-                    <button
+                    {isSupabaseConfigured ? <button
                         type="button"
                         onClick={() => void checkHealth()}
                         disabled={health === 'checking'}
@@ -284,7 +315,7 @@ const ConnectAIModal: React.FC<ConnectAIModalProps> = ({ isOpen, onClose, uiThem
                             <Plug className="w-3.5 h-3.5" aria-hidden="true" />
                         )}
                         Test connection
-                    </button>
+                    </button> : <span />}
                     <button
                         type="button"
                         onClick={onClose}
@@ -294,7 +325,8 @@ const ConnectAIModal: React.FC<ConnectAIModalProps> = ({ isOpen, onClose, uiThem
                     </button>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 };
 

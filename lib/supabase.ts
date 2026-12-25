@@ -140,16 +140,9 @@ export const createSupabaseClient = (useLocalStorage?: boolean): SupabaseClient<
   );
 };
 
-if (typeof window !== 'undefined') {
-  if (!isSupabaseConfigured) {
-    // Production: log as error for visibility
-    const logLevel = process.env.NODE_ENV === 'production' ? console.error : console.warn;
-    logLevel(
-      '[Supabase] Environment variables not configured or invalid. ' +
-        'Set NEXT_PUBLIC_SUPABASE_URL (must be a valid Supabase URL) and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local. ' +
-        'Cloud features (save/load, sharing, auth) will be disabled.'
-    );
-  }
+if (typeof window !== 'undefined' && !isSupabaseConfigured) {
+  // Not an error: the app is meant to run without accounts too.
+  console.info('Running without accounts: cloud saves and presenter mode are off. See docs/self-hosting.md.');
 }
 
 // Create Supabase client

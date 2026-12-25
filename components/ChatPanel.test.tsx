@@ -209,4 +209,30 @@ describe('ChatPanel', () => {
         expect(dialog.style.height).toBe('430px');
         expect(dialog.style.willChange).toBe('');
     });
+
+    it('writes to everyone again when the chosen team has been removed', () => {
+        const onSendMessage = vi.fn();
+        const host = { isHost: true, viewerId: 'presenter', viewerName: 'Presenter', teamId: undefined, onSendMessage };
+        const props = {
+            isOpen: true, onClose: () => {}, messages, chatSettings, participants: [], ...host,
+        };
+        const { rerender } = render(<ChatPanel {...props} teams={teams} />);
+        fireEvent.click(screen.getByRole('button', { name: /Send to|Target|Everyone|All/i }));
+        fireEvent.click(screen.getByRole('menuitem', { name: /Bravo/ }));
+        rerender(<ChatPanel {...props} teams={teams.slice(0, 1)} />);
+        fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Hello' } });
+        fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Enter' });
+        expect(onSendMessage).toHaveBeenCalledTimes(1);
+        expect(onSendMessage.mock.calls[0]).not.toContain('bravo');
+    });
+
+    it('lets a viewer without a team write to the presenter alone', () => {
+        const onSendMessage = vi.fn();
+        renderChat({ teamId: undefined, teams: [], onSendMessage });
+        fireEvent.click(screen.getByRole('button', { name: 'Visibility: All' }));
+        fireEvent.click(screen.getByRole('menuitem', { name: 'Presenter Only' }));
+        fireEvent.change(screen.getByRole('textbox'), { target: { value: 'A private question' } });
+        fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Enter' });
+        expect(onSendMessage.mock.calls[0][0]).toMatchObject({ message: 'A private question', visible: 'presenter' });
+    });
 });

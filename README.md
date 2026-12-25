@@ -28,9 +28,11 @@ npm run dev
 
 Open <http://localhost:6001/sandbox> and continue as a guest. Scenarios are saved in the browser and can be exported as files. No account, database or key is needed.
 
+To see what an exercise can look like, import [examples/mortars-beside-a-hospital.json](examples/mortars-beside-a-hospital.json) and open **AI** > **Learn**.
+
 ## Let an AI agent build scenarios
 
-The MCP server runs locally without an account and keeps scenarios as ordinary files in a folder:
+The MCP server runs locally without an account and keeps scenarios as ordinary files in a folder. After `npm install`, build it once:
 
 ```bash
 npm run mcp:build

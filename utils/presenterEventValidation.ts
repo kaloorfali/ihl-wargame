@@ -16,11 +16,14 @@ import type {
     ScenarioState,
     Slide,
     StateDelta,
+    TempShape,
     ViewerAnnotation,
 } from '../types';
+import type { PollResultsForAudience } from './pollResults';
 import { sanitizeColor, sanitizeText } from './sanitize';
 import { deserializePresenterSettings } from './presenterSettingsUtils';
 import {
+    MapArrowRouteSchema,
     MapArrowSchema,
     MapAnnotationSchema,
     MapBuildingClassificationSchema,
@@ -57,6 +60,8 @@ export const PRESENTER_EVENT_LIMITS = {
     maxStatePayloadBytes: 2_000_000,
     maxRealtimePayloadBytes: 250_000,
     maxSlidesPerSync: 200,
+    maxTempShapes: 500,
+    maxTempShapePoints: 5_000,
 } as const;
 
 type RecordLike = Record<string, unknown>;
@@ -103,11 +108,12 @@ const DeltaUpdateSchemas: Record<StateDelta['target'], DeltaTargetSchema> = {
         sourceUnitId: z.string().optional(),
         targetUnitId: z.string().optional(),
         targetBuildingId: z.string().optional(),
-        burstRadius: z.number().positive().optional(),
+        burstRadius: z.number().nonnegative().optional(),
         strokeWidth: z.number().positive().optional(),
         munitionType: z.string().optional(),
         targetDescription: z.string().optional(),
         collateralEstimate: z.string().optional(),
+        ...MapArrowRouteSchema,
         ...DeltaOwnershipUpdateSchema,
     }),
     zone: z.object({
@@ -402,6 +408,106 @@ export function normalizePollPayload(value: unknown): Poll | null {
         startedAt: typeof value.startedAt === 'number' ? cleanTimestamp(value.startedAt) : undefined,
         closedAt: typeof value.closedAt === 'number' ? cleanTimestamp(value.closedAt) : undefined,
     };
+}
+
+const PollResultsSchema = z.object({
+    pollId: z.string().min(1).max(PRESENTER_EVENT_LIMITS.maxIdLength),
+    question: z.string().max(PRESENTER_EVENT_LIMITS.maxPollQuestionLength),
+    isFinal: z.boolean(),
+    totalVotes: z.number().int().nonnegative(),
+    options: z.array(z.object({
+        id: z.string(),
+        text: z.string().max(PRESENTER_EVENT_LIMITS.maxPollOptionLength),
+        votes: z.number().int().nonnegative(),
+        isCorrect: z.boolean().optional(),
+        names: z.array(z.string().max(PRESENTER_EVENT_LIMITS.maxNameLength)).max(200).optional(),
+    })).min(2).max(PRESENTER_EVENT_LIMITS.maxPollOptions),
+    teams: z.array(z.object({
+        id: z.string(),
+        name: z.string(),
+        color: z.string().transform((color) => sanitizeColor(color, '#6b7280')),
+        totalVotes: z.number().int().nonnegative(),
+        votes: z.record(z.string(), z.number().int().nonnegative()),
+    })).max(50).optional(),
+    leaderboard: z.array(z.object({
+        name: z.string(),
+        color: z.string().transform((color) => sanitizeColor(color, '#6b7280')).optional(),
+        correct: z.number().int().nonnegative(),
+        total: z.number().int().nonnegative(),
+    })).max(20).optional(),
+});
+
+export function normalizePollResults(value: unknown): PollResultsForAudience | null {
+    const result = PollResultsSchema.safeParse(value);
+    return result.success ? result.data : null;
+}
+
+/** A poll as it is sent to viewers: with the time that is left instead of the host's clock. */
+export type AudiencePoll = Poll & { remainingMs?: number };
+
+/** The right answers stay with the host until the poll is closed. */
+export function toAudiencePoll(poll: Poll, now: number = Date.now()): AudiencePoll {
+    return {
+        ...poll,
+        options: poll.status === 'closed' ? poll.options : poll.options.map(({ id, text }) => ({ id, text })),
+        remainingMs: poll.status === 'active' && poll.timeLimitSeconds && poll.startedAt
+            ? Math.max(0, poll.startedAt + poll.timeLimitSeconds * 1000 - now)
+            : undefined,
+    };
+}
+
+/** Settings as they are sent to viewers. Polls that have not been asked yet are left out. */
+export function toAudienceSettings(settings: PresenterSettings, now: number = Date.now()): PresenterSettings {
+    return {
+        ...settings,
+        polls: settings.polls.filter((poll) => poll.status !== 'draft').map((poll) => toAudiencePoll(poll, now)),
+    };
+}
+
+/**
+ * Strips what only the host may know from a state for viewers. A checkpoint may be read much
+ * later, when the time left is no longer true, so it has no open poll: the host sends that.
+ */
+export function toAudienceState(
+    payload: ExtendedPresenterState,
+    { isCheckpoint = false, now = Date.now() }: { isCheckpoint?: boolean; now?: number } = {}
+): ExtendedPresenterState {
+    const settings = payload.presenterSettings ? toAudienceSettings(payload.presenterSettings, now) : undefined;
+    const isForAudience = (item: { visible: string }) => item.visible !== 'presenter';
+
+    return {
+        ...payload,
+        presenterSettings: settings && isCheckpoint
+            ? { ...settings, activePollId: null, polls: settings.polls.filter((poll) => poll.status === 'closed') }
+            : settings,
+        activePoll: payload.activePoll && !isCheckpoint ? toAudiencePoll(payload.activePoll, now) : undefined,
+        chatMessages: payload.chatMessages?.filter(isForAudience),
+        viewerAnnotations: payload.viewerAnnotations?.filter(isForAudience),
+    };
+}
+
+/** Lines the presenter is drawing or measuring right now. Null when the payload is no list. */
+export function normalizeTempShapes(value: unknown): TempShape[] | null {
+    if (!Array.isArray(value)) return null;
+    return value
+        .slice(0, PRESENTER_EVENT_LIMITS.maxTempShapes)
+        .map((item): TempShape | null => {
+            if (!isRecord(item) || !Array.isArray(item.points)) return null;
+            const id = cleanId(item.id);
+            const type = item.type === 'FREEHAND' || item.type === 'MEASURE' ? item.type : null;
+            const points = item.points
+                .slice(0, PRESENTER_EVENT_LIMITS.maxTempShapePoints)
+                .map(normalizePosition)
+                .filter((point): point is NonNullable<typeof point> => point !== null);
+            if (!id || !type || points.length === 0) return null;
+            return {
+                id,
+                type,
+                points,
+                color: typeof item.color === 'string' ? sanitizeColor(item.color, '#ef4444') : undefined,
+            };
+        })
+        .filter((shape): shape is TempShape => shape !== null);
 }
 
 export function normalizePresenterSettingsPayload(value: unknown): PresenterSettings {
@@ -740,7 +846,7 @@ export function normalizePresenterStatePayload(value: unknown): ExtendedPresente
         slides,
         scenarioTimeline: value.scenarioTimeline ? normalizeScenarioTimeline(value.scenarioTimeline) : undefined,
         camera: normalizeCameraState(value.camera),
-        tempShapes: Array.isArray(value.tempShapes) ? value.tempShapes.slice(0, 500) as ExtendedPresenterState['tempShapes'] : undefined,
+        tempShapes: normalizeTempShapes(value.tempShapes) ?? undefined,
         settings: isRecord(value.settings) ? value.settings : undefined,
         scenarioName: cleanText(value.scenarioName, 200) || undefined,
         presenterSettings: value.presenterSettings ? normalizePresenterSettingsPayload(value.presenterSettings) : undefined,

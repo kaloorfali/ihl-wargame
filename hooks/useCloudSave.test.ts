@@ -213,4 +213,25 @@ describe('useCloudSave', () => {
             payload: { scenarioName: 'Echo-v2' },
         }));
     });
+
+    it('reports what was sent, not what the scenario has become since', async () => {
+        const slot = { id: 'slot-1', slotName: 'Alpha', createdAt: '', updatedAt: '2026-02-12T12:00:00.000Z', lastLoadedAt: null };
+        let finishSave: (value: typeof slot) => void = () => undefined;
+        updateCloudSaveSlotMock.mockImplementation(() => new Promise((resolve) => { finishSave = resolve; }));
+        const onSaveSuccess = vi.fn();
+        const { result, rerender } = renderHook(
+            ({ payload }) => useCloudSave({ enabled: true, ownerId: 'user-1', activeSlotId: 'slot-1', payload, onSaveSuccess }),
+            { initialProps: { payload: { scenarioName: 'sent' } } },
+        );
+
+        let saving: Promise<unknown> = Promise.resolve();
+        act(() => { saving = result.current.triggerSave(); });
+        rerender({ payload: { scenarioName: 'later' } });
+        await act(async () => {
+            finishSave(slot);
+            await saving;
+        });
+
+        expect(onSaveSuccess).toHaveBeenCalledWith(slot, { scenarioName: 'sent' });
+    });
 });

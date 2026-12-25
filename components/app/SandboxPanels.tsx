@@ -12,8 +12,9 @@ import {
     SkipBack,
     SkipForward,
     Wand2,
+    X,
 } from 'lucide-react';
-import type { UiTheme } from '../../types';
+import { ToolMode, type UiTheme } from '../../types';
 import Toolbar from '../Toolbar';
 import InfoPanel from '../InfoPanel';
 import Timeline from '../Timeline';
@@ -49,6 +50,19 @@ interface SandboxPanelsProps {
     timelineProps: React.ComponentPropsWithoutRef<typeof Timeline>;
 }
 
+/** Shown over the map on phones and tablets, where the menu is closed while a tool is used. */
+const TOOL_LABELS: Partial<Record<ToolMode, string>> = {
+    [ToolMode.DRAW_ARROW]: 'Arrow: tap start, then end',
+    [ToolMode.MEASURE]: 'Ruler: tap start, then end',
+    [ToolMode.PLACE_ZONE]: 'Area: tap the map',
+    [ToolMode.ERASE]: 'Erase: tap an item',
+    [ToolMode.PEN]: 'Pen: draw on the map',
+    [ToolMode.CLASSIFY_BUILDING]: 'Classify: tap a building',
+};
+
+/** The tabs that open the side panels: shorter on a phone held sideways, to stay clear of the map buttons. */
+const SIDE_TAB_CLASS = 'absolute top-1/2 -translate-y-1/2 w-8 sm:w-6 pointer-coarse:w-8 h-32 sm:h-28 [@media(max-height:500px)]:h-24 [@media(max-height:500px)]:top-[34%] border flex flex-col items-center justify-center gap-1 z-50 transition-colors';
+
 const SandboxPanels: React.FC<SandboxPanelsProps> = ({
     leftOpen,
     rightOpen,
@@ -75,6 +89,7 @@ const SandboxPanels: React.FC<SandboxPanelsProps> = ({
     const currentSlide = timelineProps.slides[safeCurrentSlideIndex];
     const canClosePanels = typeof onClosePanels === 'function';
     const useCompactDrawers = Boolean(isMobileViewport);
+    const sideDrawerOpen = useCompactDrawers && (leftOpen || rightOpen);
     const isReadOnlyTimeline = Boolean(timelineProps.readOnly);
     const scenarioTimeline = timelineProps.scenarioTimeline;
     const isEventTimeline = scenarioTimeline?.clock.mode === 'EVENT_TIMELINE';
@@ -85,6 +100,8 @@ const SandboxPanels: React.FC<SandboxPanelsProps> = ({
     const sidePanelMaxWidth = useCompactDrawers
         ? 'calc(100vw - var(--safe-left) - var(--safe-right) - 40px)'
         : '90vw';
+    // The folded timeline lies over the foot of the drawers.
+    const sidePanelPaddingBottom = useCompactDrawers ? 'calc(28px + var(--safe-bottom))' : undefined;
     const timelineLeft = useCompactDrawers
         ? 'var(--safe-left)'
         : leftOpen ? `${clampedLeftWidth}px` : '0';
@@ -95,7 +112,7 @@ const SandboxPanels: React.FC<SandboxPanelsProps> = ({
         ? useCompactDrawers
             ? `min(calc(55dvh - var(--safe-bottom)), ${clampedBottomHeight}px)`
             : `${clampedBottomHeight}px`
-        : '20px';
+        : useCompactDrawers ? '28px' : '20px';
     const collapsedButtonClass = uiTheme === 'LIGHT'
         ? 'border-slate-200 bg-white/90 text-slate-600 hover:bg-slate-100 disabled:text-slate-300'
         : 'border-white/10 bg-black/20 text-gray-300 hover:bg-white/10 disabled:text-gray-600';
@@ -213,6 +230,10 @@ const SandboxPanels: React.FC<SandboxPanelsProps> = ({
         }
     }, [bottomOpen, isEventTimeline]);
 
+    const activeToolLabel = toolbarProps.toolMode === ToolMode.PLACE_UNIT
+        ? `${toolbarProps.unitDefinitions.find((unit) => unit.id === toolbarProps.selectedUnitType)?.label ?? 'Unit'}: tap the map`
+        : TOOL_LABELS[toolbarProps.toolMode] ?? '';
+
     const renderCollapsedIconButton = (
         label: string,
         onClick: () => void,
@@ -228,7 +249,7 @@ const SandboxPanels: React.FC<SandboxPanelsProps> = ({
             disabled={disabled}
             aria-label={label}
             title={label}
-            className={`h-4 w-4 sm:h-5 sm:w-5 flex flex-none items-center justify-center rounded border transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${collapsedButtonClass}`}
+            className={`${useCompactDrawers ? 'h-7 w-7' : 'h-5 w-5'} flex flex-none items-center justify-center rounded border transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${collapsedButtonClass}`}
         >
             {icon}
         </button>
@@ -245,12 +266,32 @@ const SandboxPanels: React.FC<SandboxPanelsProps> = ({
                 />
             )}
 
+            {useCompactDrawers && !isAnyPanelOpen && toolbarProps.toolMode !== ToolMode.SELECT && (
+                <div
+                    role="status"
+                    className={`absolute left-1/2 top-14 z-20 flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-1 rounded-lg border p-1 pl-3 text-xs shadow-lg ${themeColors.panelBg} ${themeColors.panelBorder} ${uiTheme === 'LIGHT' ? 'text-slate-800' : 'text-gray-100'}`}
+                >
+                    <span className="truncate">{activeToolLabel}</span>
+                    <button type="button" onClick={onToggleLeft} className="flex-none rounded-md px-3 py-2 font-semibold hover:bg-white/10">
+                        Options
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => toolbarProps.setToolMode(ToolMode.SELECT)}
+                        aria-label="Stop using the tool"
+                        className="flex-none rounded-md p-2 hover:bg-white/10"
+                    >
+                        <X size={16} aria-hidden="true" />
+                    </button>
+                </div>
+            )}
+
             <div className={`absolute top-0 left-0 h-full z-20 transition-transform duration-300 ease-in-out ${leftOpen ? 'translate-x-0' : '-translate-x-full'}`}>
                 <aside
                     id="sandbox-panel"
                     aria-hidden={!leftOpen}
                     className={`h-full border-r backdrop-blur-sm overflow-hidden flex flex-col ${themeColors.panelBg} ${themeColors.panelBorder}`}
-                    style={{ width: `${clampedLeftWidth}px`, maxWidth: sidePanelMaxWidth }}
+                    style={{ width: `${clampedLeftWidth}px`, maxWidth: sidePanelMaxWidth, paddingBottom: sidePanelPaddingBottom }}
                 >
                     <Toolbar {...toolbarProps} />
                 </aside>
@@ -260,7 +301,7 @@ const SandboxPanels: React.FC<SandboxPanelsProps> = ({
                     aria-label={leftOpen ? 'Collapse sandbox panel' : 'Expand sandbox panel'}
                     aria-expanded={leftOpen}
                     aria-controls="sandbox-panel"
-                    className={`absolute top-1/2 -translate-y-1/2 left-full w-8 sm:w-6 h-32 sm:h-28 border border-l-0 rounded-r-md flex flex-col items-center justify-center gap-1 z-50 transition-colors ${themeColors.panelButtonBg} ${themeColors.panelBorder}`}
+                    className={`${SIDE_TAB_CLASS} left-full border-l-0 rounded-r-md ${sideDrawerOpen && !leftOpen ? 'hidden' : ''} ${bottomOpen ? '[@media(max-height:500px)]:hidden' : ''} ${themeColors.panelButtonBg} ${themeColors.panelBorder}`}
                 >
                     {leftOpen ? <ChevronLeft size={10} className={themeColors.sideButtonText} /> : <ChevronRight size={10} className={themeColors.sideButtonText} />}
                     <span className={`[writing-mode:vertical-rl] rotate-180 text-[9px] font-bold uppercase tracking-wider ${themeColors.sideButtonText}`}>Sandbox</span>
@@ -272,7 +313,7 @@ const SandboxPanels: React.FC<SandboxPanelsProps> = ({
                     id="intelligence-panel"
                     aria-hidden={!rightOpen}
                     className={`h-full border-l backdrop-blur-sm overflow-hidden flex flex-col ${themeColors.panelBg} ${themeColors.panelBorder}`}
-                    style={{ width: `${clampedRightWidth}px`, maxWidth: sidePanelMaxWidth }}
+                    style={{ width: `${clampedRightWidth}px`, maxWidth: sidePanelMaxWidth, paddingBottom: sidePanelPaddingBottom }}
                 >
                     <InfoPanel {...infoPanelProps} />
                 </aside>
@@ -282,7 +323,7 @@ const SandboxPanels: React.FC<SandboxPanelsProps> = ({
                     aria-label={rightOpen ? 'Collapse intelligence panel' : 'Expand intelligence panel'}
                     aria-expanded={rightOpen}
                     aria-controls="intelligence-panel"
-                    className={`absolute top-1/2 -translate-y-1/2 right-full w-8 sm:w-6 h-32 sm:h-28 border border-r-0 rounded-l-md flex flex-col items-center justify-center gap-1 z-50 transition-colors ${themeColors.panelButtonBg} ${themeColors.panelBorder}`}
+                    className={`${SIDE_TAB_CLASS} right-full border-r-0 rounded-l-md ${sideDrawerOpen && !rightOpen ? 'hidden' : ''} ${bottomOpen ? '[@media(max-height:500px)]:hidden' : ''} ${themeColors.panelButtonBg} ${themeColors.panelBorder}`}
                 >
                     {rightOpen ? <ChevronRight size={10} className={themeColors.sideButtonText} /> : <ChevronLeft size={10} className={themeColors.sideButtonText} />}
                     <span className={`[writing-mode:vertical-rl] text-[9px] font-bold uppercase tracking-wider ${themeColors.sideButtonText}`}>Intelligence</span>
@@ -300,14 +341,14 @@ const SandboxPanels: React.FC<SandboxPanelsProps> = ({
                 }}
             >
                 <div className={`relative w-full h-full border-t ${themeColors.panelBg} ${themeColors.panelBorder}`}>
-                    <div className="absolute -top-5 left-1/2 -translate-x-1/2 z-40">
+                    <div className={`absolute bottom-full left-1/2 -translate-x-1/2 z-40 ${sideDrawerOpen ? 'hidden' : ''}`}>
                         <button
                             type="button"
                             onClick={onToggleBottom}
                             aria-label={bottomOpen ? 'Collapse timeline' : 'Expand timeline'}
                             aria-expanded={bottomOpen}
                             aria-controls="timeline-panel"
-                            className={`h-6 sm:h-5 px-4 border border-b-0 rounded-t-md flex items-center justify-center gap-1 text-[9px] font-bold uppercase tracking-wider ${themeColors.panelButtonBg} ${themeColors.panelBorder} ${themeColors.sideButtonText}`}
+                            className={`h-6 sm:h-5 pointer-coarse:h-8 px-4 border border-b-0 rounded-t-md flex items-center justify-center gap-1 text-[9px] font-bold uppercase tracking-wider ${themeColors.panelButtonBg} ${themeColors.panelBorder} ${themeColors.sideButtonText}`}
                         >
                             {bottomOpen ? <ChevronDown size={10} /> : <ChevronUp size={10} />} Timeline
                         </button>

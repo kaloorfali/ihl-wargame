@@ -23,6 +23,27 @@ describe('sanitizeAppPath', () => {
         expect(sanitizeAppPath('//example.com')).toBe(DEFAULT_POST_AUTH_REDIRECT);
         expect(sanitizeAppPath('/%2F%2Fevil.com')).toBe(DEFAULT_POST_AUTH_REDIRECT);
     });
+
+    it.each([
+        '/\t/evil.example',
+        '/\n/evil.example',
+        '/\r/evil.example',
+        '/\t\\evil.example',
+        '/%09/evil.example',
+        '/%0a/evil.example',
+        '/\u0000/evil.example',
+        '/.//evil.example',
+        '/x/..//evil.example',
+        '/\\evil.example',
+        '\t//evil.example',
+    ])('does not let %j lead to another site', (path) => {
+        expect(sanitizeAppPath(path)).toBe(DEFAULT_POST_AUTH_REDIRECT);
+    });
+
+    it('keeps an address inside the query', () => {
+        const path = '/mcp/authorize?redirect_uri=https%3A%2F%2Fclient.example%2Fcallback&state=a%2Fb#top';
+        expect(sanitizeAppPath(path)).toBe(path);
+    });
 });
 
 describe('post-auth redirect storage', () => {

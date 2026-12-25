@@ -31,22 +31,41 @@ const suggest = (name: string, known: string[]): string | undefined => {
     return known.find((candidate) => candidate.toLowerCase().startsWith(wanted));
 };
 
+const MAX_PROBLEMS = 8;
+/** Comparing a longer name with the known ones takes time, and it is not a misspelling anyway. */
+const MAX_NAME_LENGTH = 64;
+
 /** Fields the tool would otherwise ignore in silence, described so that the agent can correct them. */
-export function findUnknownFields(schema: unknown, value: unknown, path = '', nested = true): string[] {
+export function findUnknownFields(schema: unknown, value: unknown, nested = true): string[] {
+    const problems: string[] = [];
+    for (const problem of unknownFields(schema, value, '', nested)) {
+        problems.push(problem);
+        if (problems.length === MAX_PROBLEMS) break;
+    }
+    return problems;
+}
+
+function* unknownFields(schema: unknown, value: unknown, path: string, nested = true): Generator<string> {
     const { properties, items, additionalProperties } = (schema ?? {}) as Schema;
     if (Array.isArray(value)) {
-        return items ? value.flatMap((entry, index) => findUnknownFields(items, entry, `${path}${index}.`)) : [];
+        if (!items) return;
+        for (const [index, entry] of value.entries()) yield* unknownFields(items, entry, `${path}${index}.`);
+        return;
     }
-    if (!properties || !isRecord(value)) return [];
+    if (!properties || !isRecord(value)) return;
 
     const known = Object.keys(properties);
     const isClosed = path === '' || additionalProperties === false;
-    return Object.entries(value).flatMap(([key, entry]) => {
-        if (key in properties) return nested ? findUnknownFields(properties[key], entry, `${path}${key}.`) : [];
-        if (!isClosed) return [];
-        const suggestion = suggest(key, known);
-        return [`${path}${key}: unknown field. ${suggestion ? `Did you mean "${suggestion}"?` : `Known fields: ${known.join(', ')}.`}`];
-    });
+    for (const [key, entry] of Object.entries(value)) {
+        if (Object.hasOwn(properties, key)) {
+            if (nested) yield* unknownFields(properties[key], entry, `${path}${key}.`);
+        } else if (isClosed) {
+            const isLong = key.length > MAX_NAME_LENGTH;
+            const suggestion = isLong ? undefined : suggest(key, known);
+            const name = isLong ? `${key.slice(0, MAX_NAME_LENGTH)}...` : key;
+            yield `${path}${name}: unknown field. ${suggestion ? `Did you mean "${suggestion}"?` : `Known fields: ${known.join(', ')}.`}`;
+        }
+    }
 }
 
 export const describeUnknownFields = (target: string, problems: string[]): string => (

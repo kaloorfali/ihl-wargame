@@ -8,6 +8,11 @@ export type AuthCallbackIntent =
   | { kind: 'recovery'; code: string | null }
   | { kind: 'standard'; code: string | null };
 
+// Browsers drop tabs and line breaks inside an address, so "/<tab>/host" opens another site.
+const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f-\u009f]/;
+const OWN_ORIGIN = 'http://app.invalid';
+
+/** Returns a path within this app, or the fallback when the given path could lead anywhere else. */
 export function sanitizeAppPath(
   path: string,
   fallback: string = DEFAULT_POST_AUTH_REDIRECT
@@ -23,7 +28,13 @@ export function sanitizeAppPath(
 
   try {
     const decoded = decodeURIComponent(normalized);
-    if (decoded.startsWith('//') || decoded.includes('\\')) {
+    if (decoded.startsWith('//') || decoded.includes('\\') || CONTROL_CHARACTERS.test(decoded)) {
+      return fallback;
+    }
+
+    // The browser has the last word on where the path leads.
+    const resolved = new URL(normalized, OWN_ORIGIN);
+    if (resolved.origin !== OWN_ORIGIN || resolved.pathname.startsWith('//')) {
       return fallback;
     }
   } catch {

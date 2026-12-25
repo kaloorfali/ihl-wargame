@@ -7,7 +7,7 @@ import { formatContentDate, getBlogPosts } from '@/lib/content';
 export const metadata: Metadata = {
   title: 'Blog',
   description:
-    'Articles on protecting educational content, International Humanitarian Law training, and content integrity.',
+    'Notes about IHL Wargame and about teaching international humanitarian law.',
   alternates: {
     canonical: '/blog',
   },
@@ -24,7 +24,7 @@ export default function BlogPage() {
           Notes from the project
         </h1>
         <p className="mt-3 text-base leading-7 text-gray-400">
-          Articles on IHL education, content protection, and training integrity.
+          About the app and about teaching international humanitarian law.
         </p>
 
         <div className="mt-12 flex flex-col gap-4">

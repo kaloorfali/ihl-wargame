@@ -8,7 +8,3 @@ export function normalizePresenterChannelCode(value: string | null | undefined):
 
     return normalized;
 }
-
-export function isPresenterChannelCode(value: string | null | undefined): boolean {
-    return normalizePresenterChannelCode(value) !== null;
-}

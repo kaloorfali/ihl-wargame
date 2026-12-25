@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_FACTIONS, DEFAULT_UNIT_DEFINITIONS, INITIAL_STATE } from '../../../constants';
 import { createCurrentScenarioFile, CurrentScenarioFile } from '../../../services/scenario/schema';
 import type { ScenarioState, Slide } from '../../../types';
@@ -130,16 +130,14 @@ class FakeRepository {
     }
 }
 
-function createContext(repository = new FakeRepository()): McpToolContext {
+function createContext(repository = new FakeRepository(), channelStatus = 'SUBSCRIBED', channels: unknown[] = []): McpToolContext {
     const supabase = {
-        from: () => ({
-            insert: async () => ({ error: null }),
-        }),
-        channel: () => ({
+        channel: (name: string, options: unknown) => ({
             subscribe: (callback: (status: string) => void) => {
-                callback('SUBSCRIBED');
+                channels.push({ name, options });
+                callback(channelStatus);
             },
-            send: async () => undefined,
+            send: async () => 'ok',
         }),
         removeChannel: async () => undefined,
     };
@@ -1119,5 +1117,72 @@ describe('MCP scenario tools', () => {
 
         expect(result.isError).toBeUndefined();
         expect(repository.deletedSlot?.id).toBe(SLOT_ID);
+    });
+
+    it('sends live actions on a private channel, and says so when they could not be sent', async () => {
+        const action = { slotId: SLOT_ID, action: { type: 'CLOSE_POLL', payload: {} } };
+        const channels: unknown[] = [];
+        const sent = await callMcpTool(createContext(undefined, 'SUBSCRIBED', channels), 'send_live_session_action', action);
+        expect(sent.isError).toBeUndefined();
+        expect(channels).toEqual([{
+            name: `mcp-cloud:${OWNER_ID}:${SLOT_ID}`,
+            options: { config: expect.objectContaining({ private: true }) },
+        }]);
+
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        const failed = await callMcpTool(createContext(undefined, 'CHANNEL_ERROR'), 'send_live_session_action', action);
+        warn.mockRestore();
+        expect(failed.isError).toBe(true);
+    });
+
+    const suggestFor = async (label: string, notes?: string) => {
+        const context = createContext(new FakeRepository(createScenario({
+            slides: [{
+                id: 'phase-1',
+                name: 'Names',
+                state: createState({
+                    buildingClassifications: [{
+                        id: 'building-1', label, notes, centroid: { lat: 1, lng: 1 },
+                        footprint: [{ lat: 1, lng: 1 }, { lat: 1, lng: 2 }, { lat: 2, lng: 1 }],
+                        legalStatus: 'UNKNOWN', controlStatus: 'UNKNOWN', militaryUse: 'UNKNOWN', source: 'MCP',
+                    }] as unknown as ScenarioState['buildingClassifications'],
+                }),
+            }],
+        })));
+        const result = await callMcpTool(context, 'suggest_building_classifications', { slotId: SLOT_ID });
+        expect(result.isError).toBeUndefined();
+        return (result.structuredContent as { suggestions: Array<{ suggested: Record<string, unknown> }> }).suggestions[0]?.suggested;
+    };
+
+    it.each(['Bus depot', 'Inactive factory', 'Sports hall', 'Company headquarters', 'Support centre'])('has no opinion about "%s"', async (label) => {
+        expect(await suggestFor(label)).toBeUndefined();
+    });
+
+    it('sees a humanitarian organization in "UNHCR headquarters"', async () => {
+        expect(await suggestFor('UNHCR headquarters')).toMatchObject({ legalStatus: 'CIVILIAN_OBJECT', militaryUse: 'UNKNOWN' });
+    });
+
+    it.each(['Army barracks', 'Command post, confirmed active', 'Ammo depot'])('only suspects military use from the name "%s"', async (label) => {
+        const suggested = await suggestFor(label);
+        expect(suggested).toMatchObject({
+            legalStatus: 'UNKNOWN',
+            militaryUse: 'SUSPECTED',
+            classificationReason: 'The name suggests possible military use; verify.',
+        });
+        expect(suggested).not.toHaveProperty('controlStatus');
+    });
+
+    it('keeps the protected status of a school with ammunition in it, and raises the suspicion', async () => {
+        expect(await suggestFor('Riverside School', 'Ammunition reported in the cellar')).toMatchObject({
+            legalStatus: 'PROTECTED_EDUCATIONAL', militaryUse: 'SUSPECTED',
+        });
+    });
+
+    it('does not call an attack lawful because it was verified', async () => {
+        const result = await callMcpTool(createContext(), 'start_learn_session', { slotId: SLOT_ID });
+        const { cards } = (result.structuredContent as {
+            learnSession: { cards: Array<{ options?: Array<{ label: string; legalAssessment: string }> }> };
+        }).learnSession;
+        expect(cards[0].options?.find(({ label }) => label.startsWith('Corroborate'))?.legalAssessment).toBe('UNCERTAIN');
     });
 });

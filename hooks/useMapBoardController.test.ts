@@ -609,4 +609,42 @@ describe('useMapBoardController', () => {
 
         expect(result.current.currentCamera).toEqual(camera);
     });
+
+    it.each([
+        ['in its own grid cell', { lat: 0.0005, lng: 0.0004 }, 1],
+        ['on the unit itself', { lat: 0, lng: 0 }, 0],
+    ])('does not save an arrow without length when the target is clicked %s', (_, clicked, arrowCount) => {
+        const onUpdateState = vi.fn();
+        const { result } = renderHook(() => useMapBoardController(createProps({
+            state: { ...INITIAL_STATE, units: [createUnit('u1', 'BLUE', { lat: 0, lng: 0 })] },
+            onUpdateState,
+            snapToGrid: true,
+        })));
+
+        act(() => result.current.handleEnterPendingLink('u1', 'ATTACK'));
+        act(() => result.current.handleCompletePendingLinkToLocation(clicked));
+
+        expect(onUpdateState).toHaveBeenCalledTimes(arrowCount);
+        if (arrowCount > 0) {
+            expect(onUpdateState.mock.calls[0][0].arrows[0].to).toEqual(clicked);
+        }
+    });
+
+    it('keeps units on the map when a group is moved over the 180th meridian', () => {
+        const onUpdateState = vi.fn();
+        const units = [
+            createUnit('u1', 'BLUE', { lat: 0, lng: 179 }),
+            createUnit('u2', 'BLUE', { lat: 0, lng: 179.5 }),
+        ];
+        const { result } = renderHook(() => useMapBoardController(createProps({
+            state: { ...INITIAL_STATE, units },
+            selection: setSingleSelection('UNIT', ['u1', 'u2']),
+            onUpdateState,
+        })));
+
+        act(() => result.current.handleUpdateUnitPosition('u1', { lat: 0, lng: -179.5 }));
+
+        const moved: MapUnit[] = onUpdateState.mock.calls[0][0].units;
+        expect(moved.map((unit) => unit.position.lng)).toEqual([-179.5, -179]);
+    });
 });

@@ -3,7 +3,7 @@ import { MapBuildingClassification, MapOverlay, ScenarioState } from '../../type
 import {
     appendScenarioMapItem,
     findScenarioMapItem,
-    getScenarioMapItemEntity,
+    getScenarioMapItemRegistryEntry,
     removeScenarioMapItems,
     updateScenarioMapItem,
 } from './itemRegistry';
@@ -119,7 +119,7 @@ describe('itemRegistry', () => {
 
         expect(zone?.id).toBe('zone-1');
 
-        const entity = getScenarioMapItemEntity(state, 'ZONE', zone!);
+        const entity = getScenarioMapItemRegistryEntry('ZONE').toEntity(zone!, state);
         expect(entity.kind).toBe('zone');
         expect(entity.geometry).toEqual({
             type: 'rectangle',

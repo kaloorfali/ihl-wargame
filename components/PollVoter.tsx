@@ -1,6 +1,8 @@
 import React, { useCallback, useState, useEffect } from 'react';
 import { Clock, Send, Check, X } from 'lucide-react';
 import type { Poll, PollVote } from '../types';
+import type { PollResultsForAudience } from '../utils/pollResults';
+import { PollResultBars } from './PollAudienceResults';
 
 interface PollVoterProps {
     poll: Poll;
@@ -8,8 +10,11 @@ interface PollVoterProps {
     viewerName: string;
     teamId?: string;
     teamColor?: string;
-    onVote: (vote: PollVote) => void;
+    /** Resolves to false when the vote did not get through. */
+    onVote: (vote: PollVote) => void | Promise<boolean>;
     hasVoted?: boolean;
+    /** The results so far, if the presenter shows them while the poll is open. */
+    results?: PollResultsForAudience | null;
     onClose?: () => void;
 }
 
@@ -21,6 +26,7 @@ const PollVoter: React.FC<PollVoterProps> = ({
     teamColor,
     onVote,
     hasVoted = false,
+    results,
     onClose,
 }) => {
     const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
@@ -47,9 +53,13 @@ const PollVoter: React.FC<PollVoterProps> = ({
             timestamp: Date.now(),
         };
 
-        onVote(vote);
         setSubmitted(true);
-    }, [onVote, poll.id, selectedOptions, submitted, teamId, viewerId, viewerName]);
+        void Promise.resolve(onVote(vote)).then((arrived) => {
+            const isTimeUp = Boolean(poll.timeLimitSeconds && poll.startedAt
+                && Date.now() >= poll.startedAt + poll.timeLimitSeconds * 1000);
+            if (arrived === false && !isTimeUp) setSubmitted(false);
+        });
+    }, [onVote, poll.id, poll.startedAt, poll.timeLimitSeconds, selectedOptions, submitted, teamId, viewerId, viewerName]);
 
     // Timer countdown
     useEffect(() => {
@@ -100,7 +110,7 @@ const PollVoter: React.FC<PollVoterProps> = ({
 
     return (
         <div className="fixed inset-0 z-[1800] flex items-center justify-center pointer-events-none">
-            <div className="bg-[#1a1a1c]/95 border border-white/10 rounded-2xl p-6 max-w-md w-full mx-4 shadow-2xl backdrop-blur-sm pointer-events-auto">
+            <div className="bg-[#1a1a1c]/95 border border-white/10 rounded-2xl p-4 sm:p-6 max-w-md w-full mx-4 max-h-[calc(100dvh-1.5rem)] overflow-y-auto shadow-2xl backdrop-blur-sm pointer-events-auto">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-2">
@@ -141,7 +151,7 @@ const PollVoter: React.FC<PollVoterProps> = ({
                 </h3>
 
                 {/* Options */}
-                <div className="space-y-2 mb-6">
+                {submitted && results ? <PollResultBars results={results} /> : <div className="space-y-2 mb-6">
                     {poll.options.map((option, index) => (
                         <button
                             key={option.id}
@@ -166,7 +176,7 @@ const PollVoter: React.FC<PollVoterProps> = ({
                             )}
                         </button>
                     ))}
-                </div>
+                </div>}
 
                 {/* Submit button */}
                 {submitted ? (

@@ -9,13 +9,12 @@ vi.mock('./compression', () => ({
 
 import {
     FILE_SIZE_LIMITS,
+    downloadJsonText,
     downloadScenarioCompressed,
-    exportScenarioAsCurrent,
     IMAGE_FILE_ACCEPT,
     isScenarioFile,
     isSupportedRasterImageFile,
     readImageFileAsDataUrl,
-    readFileAsJSON,
     readScenarioFile,
 } from './fileUtils';
 import {
@@ -23,6 +22,7 @@ import {
     decompressScenarioJson,
     isCompressionSupported,
 } from './compression';
+import { createCurrentScenarioFile } from '../services/scenario/schema';
 
 const compressScenarioJsonMock = vi.mocked(compressScenarioJson);
 const decompressScenarioJsonMock = vi.mocked(decompressScenarioJson);
@@ -47,51 +47,13 @@ describe('fileUtils', () => {
         vi.restoreAllMocks();
     });
 
-    describe('readFileAsJSON', () => {
-        it('parses a valid JSON file', async () => {
-            const content = { name: 'test', value: 123 };
-            const file = new File([JSON.stringify(content)], 'test.json', {
-                type: 'application/json',
-            });
-
-            await expect(readFileAsJSON(file)).resolves.toEqual(content);
-        });
-
-        it('rejects invalid JSON', async () => {
-            const file = new File(['not valid json {'], 'invalid.json', {
-                type: 'application/json',
-            });
-
-            await expect(readFileAsJSON(file)).rejects.toThrow('Failed to parse JSON file');
-        });
-    });
-
     describe('scenario file helpers', () => {
         it('exports current scenario files with per-faction and global unit libraries', () => {
-            const file = exportScenarioAsCurrent(
-                'Library Round Trip',
-                [{
-                    id: 'slide-1',
-                    state: {
-                        units: [],
-                        arrows: [],
-                        annotations: [],
-                        rulers: [],
-                        drawings: [],
-                        mapImages: [],
-                        zones: [],
-                        environment: {
-                            time: '1200',
-                            weather: 'CLEAR',
-                            windSpeed: 0,
-                            visibility: 1000,
-                            civilianPattern: 'NORMAL',
-                            civilianDensity: 'SPARSE',
-                        },
-                        notes: '',
-                    },
-                }],
-                [{
+            const file = createCurrentScenarioFile({
+                scenarioName: 'Library Round Trip',
+                timestamp: '2026-01-01T00:00:00.000Z',
+                slides: [],
+                factions: [{
                     id: 'BLUE',
                     label: 'Blue',
                     color: '#2563eb',
@@ -105,20 +67,25 @@ describe('fileUtils', () => {
                         categories: [],
                     },
                 }],
-                {},
-                {},
-                undefined,
-                undefined,
-                [{
+                unitDefinitions: [{
                     id: 'GLOBAL_RECON',
                     label: 'Global Recon',
                     symbol: { type: 'SVG', svgKey: 'RECON' },
                     type: 'LAND',
                 }],
-            );
+            });
 
             expect(file.factions[0]?.unitLibrary.units[0]?.id).toBe('LIB_RECON');
             expect(file.unitDefinitions?.[0]?.id).toBe('GLOBAL_RECON');
+        });
+
+        it('downloads text that nothing can read exactly as it is', async () => {
+            const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+            downloadJsonText('{"slides": [broken', 'My copy');
+
+            expect(click).toHaveBeenCalledTimes(1);
+            const blob = vi.mocked(URL.createObjectURL).mock.calls[0][0] as Blob;
+            expect(blob.size).toBe('{"slides": [broken'.length);
         });
 
         it('accepts both .json and .wargame scenario files', () => {

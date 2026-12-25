@@ -19,6 +19,7 @@ import {
     interpolateAlongRoute,
     reshapeRouteForEndpoints,
 } from '../routing';
+import { interpolatePosition } from '../../utils/spatial';
 
 export const TIMELINE_MOVEMENT_ARROW_PREFIX = 'timeline-movement:';
 
@@ -88,18 +89,6 @@ const projectedUnitsEqual = (left: MapUnit, right: MapUnit): boolean =>
     positionsEqual(left.position, right.position)
     && left.status === right.status
     && left.label === right.label;
-
-const interpolatePosition = (
-    from: Position,
-    to: Position,
-    ratio: number,
-): Position => ({
-    lat: from.lat + (to.lat - from.lat) * ratio,
-    lng: from.lng + (to.lng - from.lng) * ratio,
-    ...(from.alt !== undefined || to.alt !== undefined
-        ? { alt: (from.alt ?? 0) + ((to.alt ?? 0) - (from.alt ?? 0)) * ratio }
-        : {}),
-});
 
 const getTimelineEntryRoutePoints = (
     previous: UnitTimelineEntry,

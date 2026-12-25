@@ -43,7 +43,6 @@ interface CloudSaveErrorBody {
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const CONTROL_CHAR_PATTERN = /[\u0000-\u001f\u007f]/g;
-const SLOT_NAME_CONFLICT_MESSAGE = 'Slot name already exists';
 
 class CloudSaveHttpError extends Error {
     constructor(
@@ -130,16 +129,6 @@ export function buildUniqueCloudSaveSlotName(slotName: string, existingSlotNames
     }
 
     throw new Error('No available cloud save name. Delete or rename an existing cloud save and try again.');
-}
-
-export function isCloudSaveSlotNameConflictError(error: unknown): boolean {
-    if (!error || typeof error !== 'object') return false;
-    const maybeError = error as { code?: unknown; message?: unknown };
-    const code = typeof maybeError.code === 'string' ? maybeError.code : '';
-    const message = typeof maybeError.message === 'string' ? maybeError.message.toLowerCase() : '';
-    return code === '23505'
-        || code === 'slot_name_conflict'
-        || message.includes(SLOT_NAME_CONFLICT_MESSAGE.toLowerCase());
 }
 
 export function getCloudSavePayloadSizeBytes(payload: Record<string, unknown>): number {

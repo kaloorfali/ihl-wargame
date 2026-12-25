@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { SupabaseClient } from '@supabase/supabase-js';
 import { McpServerConfig } from './config';
 import { hashToken, randomToken, verifyPkce } from './crypto';
@@ -7,6 +8,10 @@ export type McpScope = typeof MCP_SCOPES[number];
 
 const DEFAULT_SCOPE: McpScope = 'scenario:read';
 const AUTH_CODE_TTL_SECONDS = 10 * 60;
+const MAX_REDIRECT_URIS = 10;
+const MAX_REDIRECT_URI_LENGTH = 2048;
+/** A client that repeats a refresh this soon has most likely lost the reply, not a stolen token. */
+const REUSE_GRACE_MS = 60_000;
 
 interface OAuthClientRow {
     client_id: string;
@@ -30,11 +35,11 @@ interface OAuthCodeRow {
     resource: string;
     expires_at: string;
     consumed_at: string | null;
+    family_id: string;
 }
 
 interface OAuthTokenRow {
     token_hash: string;
-    refresh_token_hash: string | null;
     client_id: string;
     user_id: string;
     scopes: string[];
@@ -42,8 +47,12 @@ interface OAuthTokenRow {
     expires_at: string;
     refresh_expires_at: string | null;
     revoked_at: string | null;
-    created_at: string;
+    /** Shared by all tokens that come from the same sign-in. */
+    family_id: string;
+    family_started_at: string;
 }
+
+const TOKEN_COLUMNS = 'token_hash, client_id, user_id, scopes, audience, expires_at, refresh_expires_at, revoked_at, family_id, family_started_at';
 
 export interface McpAuthSession {
     tokenHash: string;
@@ -70,15 +79,15 @@ function nowIso(): string {
     return new Date().toISOString();
 }
 
-function addSeconds(seconds: number): string {
-    return new Date(Date.now() + seconds * 1000).toISOString();
+function addSeconds(seconds: number, from = Date.now()): string {
+    return new Date(from + seconds * 1000).toISOString();
 }
 
 function isExpired(iso: string): boolean {
     return Date.parse(iso) <= Date.now();
 }
 
-function asStringArray(value: unknown): string[] {
+export function asStringArray(value: unknown): string[] {
     if (!Array.isArray(value)) return [];
     return value.filter((item): item is string => typeof item === 'string');
 }
@@ -112,7 +121,7 @@ function scopeString(scopes: readonly string[]): string {
     return Array.from(new Set(scopes)).join(' ');
 }
 
-function isLoopbackHost(hostname: string): boolean {
+export function isLoopbackHost(hostname: string): boolean {
     return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
 }
 
@@ -187,6 +196,9 @@ export async function registerClient(
     const redirectUris = asStringArray(body.redirect_uris);
     if (redirectUris.length === 0) {
         throw new OAuthHttpError(400, 'invalid_client_metadata', 'At least one redirect URI is required.');
+    }
+    if (redirectUris.length > MAX_REDIRECT_URIS || redirectUris.some((uri) => uri.length > MAX_REDIRECT_URI_LENGTH)) {
+        throw new OAuthHttpError(400, 'invalid_client_metadata', `At most ${MAX_REDIRECT_URIS} redirect URIs of ${MAX_REDIRECT_URI_LENGTH} characters each are allowed.`);
     }
     redirectUris.forEach(assertRedirectUri);
 
@@ -282,105 +294,50 @@ export async function parseAuthorizationRequest(
     };
 }
 
-export function renderAuthorizationPage(input: {
-    clientName?: string;
-    request?: AuthorizationRequest;
-    error?: string;
-}): string {
-    const hidden = input.request
-        ? Object.entries({
-            response_type: input.request.responseType,
-            client_id: input.request.clientId,
-            redirect_uri: input.request.redirectUri,
-            code_challenge: input.request.codeChallenge,
-            code_challenge_method: input.request.codeChallengeMethod,
-            scope: scopeString(input.request.scope),
-            state: input.request.state ?? '',
-            resource: input.request.resource,
-        }).map(([key, value]) => `<input type="hidden" name="${escapeHtml(key)}" value="${escapeHtml(value)}" />`).join('\n')
-        : '';
+/** Checks email and password. Returns the id of the user. */
+export async function signIn(supabase: SupabaseClient, email: string, password: string): Promise<string> {
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error?.status === 429) {
+        throw new OAuthHttpError(429, 'rate_limited', 'Too many sign-in attempts. Try again in a few minutes.');
+    }
+    if (error && (!error.status || error.status >= 500)) {
+        throw new OAuthHttpError(503, 'server_error', `Sign-in is unavailable: ${error.message}`);
+    }
+    if (error || !data.user) throw new OAuthHttpError(401, 'access_denied', 'Wrong email or password.');
 
-    return `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>IHL Wargame MCP Authorization</title>
-  <style>
-    body { margin: 0; font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; }
-    main { max-width: 440px; margin: 10vh auto; padding: 28px; background: #111827; border: 1px solid #334155; border-radius: 8px; }
-    h1 { margin: 0 0 8px; font-size: 24px; }
-    p { color: #cbd5e1; line-height: 1.5; }
-    label { display: block; margin: 14px 0 6px; color: #cbd5e1; font-size: 14px; }
-    input { box-sizing: border-box; width: 100%; border: 1px solid #475569; border-radius: 6px; padding: 10px 12px; color: #e2e8f0; background: #020617; }
-    button { width: 100%; margin-top: 18px; padding: 11px 14px; border: 0; border-radius: 6px; background: #2563eb; color: white; font-weight: 700; cursor: pointer; }
-    .error { color: #fecaca; background: #7f1d1d; border: 1px solid #ef4444; padding: 10px; border-radius: 6px; }
-    .scopes { color: #93c5fd; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Authorize IHL MCP</h1>
-    <p><strong>${escapeHtml(input.clientName ?? 'MCP client')}</strong> is requesting access to your IHL Wargame cloud saves.</p>
-    ${input.request ? `<p>Scopes: <span class="scopes">${escapeHtml(scopeString(input.request.scope))}</span></p>` : ''}
-    ${input.error ? `<p class="error">${escapeHtml(input.error)}</p>` : ''}
-    ${input.request ? `<form method="post" action="/oauth/authorize">
-      ${hidden}
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" autocomplete="username" required />
-      <label for="password">Password</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required />
-      <button type="submit">Authorize</button>
-    </form>
-    <p>Email/password sign-in is required for MCP authorization in this first hosted version.</p>` : ''}
-  </main>
-</body>
-</html>`;
+    // Only this session. The default would sign the user out of the app everywhere.
+    await supabase.auth.signOut({ scope: 'local' });
+
+    if (!data.user.email_confirmed_at && !data.user.confirmed_at) {
+        throw new OAuthHttpError(403, 'access_denied', 'Verify your email address in the app first.');
+    }
+    return data.user.id;
 }
 
-export async function completeAuthorization(input: {
-    adminSupabase: SupabaseClient;
-    anonSupabase: SupabaseClient;
-    config: McpServerConfig;
-    params: URLSearchParams;
-}): Promise<string> {
-    const { request } = await parseAuthorizationRequest(input.adminSupabase, input.config, input.params);
-    const email = input.params.get('email') ?? '';
-    const password = input.params.get('password') ?? '';
-    if (!email || !password) {
-        throw new OAuthHttpError(400, 'invalid_request', 'Email and password are required.');
-    }
-
-    const { data, error } = await input.anonSupabase.auth.signInWithPassword({ email, password });
-    if (error || !data.user) {
-        throw new OAuthHttpError(401, 'access_denied', 'Sign-in failed.');
-    }
-
-    const user = data.user;
-    if (!user.email_confirmed_at && !user.confirmed_at) {
-        throw new OAuthHttpError(403, 'access_denied', 'Email verification is required before authorizing MCP access.');
-    }
-
-    await input.anonSupabase.auth.signOut();
-
+/** Saves the user's consent and returns the address that hands the client its code. */
+export async function completeAuthorization(
+    supabase: SupabaseClient,
+    request: AuthorizationRequest,
+    userId: string,
+): Promise<string> {
     const code = randomToken(32);
-    const codeHash = hashToken(code);
-    const { error: codeError } = await input.adminSupabase.from('mcp_oauth_auth_codes').insert({
-        code_hash: codeHash,
+    const { error: codeError } = await supabase.from('mcp_oauth_auth_codes').insert({
+        code_hash: hashToken(code),
         client_id: request.clientId,
-        user_id: user.id,
+        user_id: userId,
         redirect_uri: request.redirectUri,
         scopes: request.scope,
         code_challenge: request.codeChallenge,
         code_challenge_method: request.codeChallengeMethod,
         resource: request.resource,
         expires_at: addSeconds(AUTH_CODE_TTL_SECONDS),
+        family_id: randomUUID(),
     });
     if (codeError) throw new OAuthHttpError(500, 'server_error', codeError.message || 'Failed to issue authorization code.');
 
-    const { error: grantError } = await input.adminSupabase.from('mcp_oauth_grants').upsert({
+    const { error: grantError } = await supabase.from('mcp_oauth_grants').upsert({
         client_id: request.clientId,
-        user_id: user.id,
+        user_id: userId,
         scopes: request.scope,
         revoked_at: null,
     }, { onConflict: 'client_id,user_id' });
@@ -390,6 +347,28 @@ export async function completeAuthorization(input: {
     redirect.searchParams.set('code', code);
     if (request.state) redirect.searchParams.set('state', request.state);
     return redirect.toString();
+}
+
+/** False when the user has disconnected the client. */
+async function hasGrant(supabase: SupabaseClient, clientId: string, userId: string): Promise<boolean> {
+    const { data, error } = await supabase
+        .from('mcp_oauth_grants')
+        .select('revoked_at')
+        .eq('client_id', clientId)
+        .eq('user_id', userId)
+        .maybeSingle();
+    if (error) throw new OAuthHttpError(500, 'server_error', error.message || 'Failed to check the authorization grant.');
+    return Boolean(data) && !(data as { revoked_at: string | null }).revoked_at;
+}
+
+/** Ends everything that came from one sign-in. */
+async function revokeFamily(supabase: SupabaseClient, familyId: string): Promise<void> {
+    const { error } = await supabase
+        .from('mcp_oauth_tokens')
+        .update({ revoked_at: nowIso() })
+        .eq('family_id', familyId)
+        .is('revoked_at', null);
+    if (error) throw new OAuthHttpError(500, 'server_error', error.message || 'Failed to revoke tokens.');
 }
 
 export async function issueToken(input: {
@@ -422,32 +401,42 @@ async function issueAuthorizationCodeToken(input: {
     const codeHash = hashToken(code);
     const { data, error } = await input.supabase
         .from('mcp_oauth_auth_codes')
-        .select('code_hash, client_id, user_id, redirect_uri, scopes, code_challenge, code_challenge_method, resource, expires_at, consumed_at')
+        .select('code_hash, client_id, user_id, redirect_uri, scopes, code_challenge, code_challenge_method, resource, expires_at, consumed_at, family_id')
         .eq('code_hash', codeHash)
         .maybeSingle();
 
     if (error) throw new OAuthHttpError(500, 'server_error', error.message || 'Failed to validate authorization code.');
     if (!data) throw new OAuthHttpError(400, 'invalid_grant', 'Invalid authorization code.');
     const row = data as OAuthCodeRow;
-    if (row.client_id !== clientId || row.redirect_uri !== redirectUri || row.consumed_at || isExpired(row.expires_at)) {
+    if (row.client_id !== clientId || row.redirect_uri !== redirectUri || isExpired(row.expires_at)) {
         throw new OAuthHttpError(400, 'invalid_grant', 'Authorization code is invalid or expired.');
     }
     if (!verifyPkce({ verifier, challenge: row.code_challenge, method: row.code_challenge_method })) {
         throw new OAuthHttpError(400, 'invalid_grant', 'PKCE verifier did not match.');
     }
 
-    const { error: consumeError } = await input.supabase
+    const { data: consumed, error: consumeError } = await input.supabase
         .from('mcp_oauth_auth_codes')
         .update({ consumed_at: nowIso() })
         .eq('code_hash', codeHash)
-        .is('consumed_at', null);
+        .is('consumed_at', null)
+        .select('code_hash');
     if (consumeError) throw new OAuthHttpError(500, 'server_error', consumeError.message || 'Failed to consume authorization code.');
+    if (!consumed?.length) {
+        await revokeFamily(input.supabase, row.family_id);
+        throw new OAuthHttpError(400, 'invalid_grant', 'Authorization code has already been used.');
+    }
+    if (!await hasGrant(input.supabase, clientId, row.user_id)) {
+        throw new OAuthHttpError(400, 'invalid_grant', 'The user has disconnected this client.');
+    }
 
     return createTokenPair(input.supabase, input.config, {
         clientId,
         userId: row.user_id,
         scopes: row.scopes as McpScope[],
         audience: normalizeResource(input.config, row.resource),
+        familyId: row.family_id,
+        familyStartedAt: nowIso(),
     });
 }
 
@@ -466,28 +455,41 @@ async function issueRefreshToken(input: {
     const refreshHash = hashToken(refreshToken);
     const { data, error } = await input.supabase
         .from('mcp_oauth_tokens')
-        .select('token_hash, refresh_token_hash, client_id, user_id, scopes, audience, expires_at, refresh_expires_at, revoked_at, created_at')
+        .select(TOKEN_COLUMNS)
         .eq('refresh_token_hash', refreshHash)
         .maybeSingle();
 
     if (error) throw new OAuthHttpError(500, 'server_error', error.message || 'Failed to validate refresh token.');
     if (!data) throw new OAuthHttpError(400, 'invalid_grant', 'Invalid refresh token.');
     const row = data as OAuthTokenRow;
-    if (row.client_id !== clientId || row.revoked_at || !row.refresh_expires_at || isExpired(row.refresh_expires_at)) {
+    if (row.client_id !== clientId || !row.refresh_expires_at || isExpired(row.refresh_expires_at)) {
         throw new OAuthHttpError(400, 'invalid_grant', 'Refresh token is invalid or expired.');
     }
+    if (row.revoked_at) {
+        // Two parties hold the same token, and one of them may have stolen it.
+        if (Date.now() - Date.parse(row.revoked_at) > REUSE_GRACE_MS) await revokeFamily(input.supabase, row.family_id);
+        throw new OAuthHttpError(400, 'invalid_grant', 'Refresh token has already been used.');
+    }
+    if (!await hasGrant(input.supabase, clientId, row.user_id)) {
+        throw new OAuthHttpError(400, 'invalid_grant', 'The user has disconnected this client.');
+    }
 
-    const { error: revokeError } = await input.supabase
+    const { data: rotated, error: revokeError } = await input.supabase
         .from('mcp_oauth_tokens')
         .update({ revoked_at: nowIso() })
-        .eq('token_hash', row.token_hash);
+        .eq('token_hash', row.token_hash)
+        .is('revoked_at', null)
+        .select('token_hash');
     if (revokeError) throw new OAuthHttpError(500, 'server_error', revokeError.message || 'Failed to rotate refresh token.');
+    if (!rotated?.length) throw new OAuthHttpError(400, 'invalid_grant', 'Refresh token has already been used.');
 
     return createTokenPair(input.supabase, input.config, {
         clientId,
         userId: row.user_id,
         scopes: row.scopes as McpScope[],
         audience: normalizeResource(input.config, row.audience),
+        familyId: row.family_id,
+        familyStartedAt: row.family_started_at,
     });
 }
 
@@ -499,14 +501,17 @@ async function createTokenPair(
         userId: string;
         scopes: McpScope[];
         audience: string;
+        familyId: string;
+        familyStartedAt: string;
     },
 ): Promise<Record<string, unknown>> {
     const accessToken = randomToken(32);
     const refreshToken = randomToken(32);
     const accessHash = hashToken(accessToken);
     const refreshHash = hashToken(refreshToken);
-    const expiresAt = addSeconds(config.accessTokenTtlSeconds);
-    const refreshExpiresAt = addSeconds(config.refreshTokenTtlSeconds);
+    const secondsLeft = Math.floor((Date.parse(input.familyStartedAt) - Date.now()) / 1000) + config.sessionTtlSeconds;
+    if (secondsLeft <= 0) throw new OAuthHttpError(400, 'invalid_grant', 'Sign in again to keep using this client.');
+    const accessSeconds = Math.min(config.accessTokenTtlSeconds, secondsLeft);
 
     const { error } = await supabase.from('mcp_oauth_tokens').insert({
         token_hash: accessHash,
@@ -515,15 +520,17 @@ async function createTokenPair(
         user_id: input.userId,
         scopes: input.scopes,
         audience: input.audience,
-        expires_at: expiresAt,
-        refresh_expires_at: refreshExpiresAt,
+        expires_at: addSeconds(accessSeconds),
+        refresh_expires_at: addSeconds(Math.min(config.refreshTokenTtlSeconds, secondsLeft)),
+        family_id: input.familyId,
+        family_started_at: input.familyStartedAt,
     });
     if (error) throw new OAuthHttpError(500, 'server_error', error.message || 'Failed to issue access token.');
 
     return {
         access_token: accessToken,
         token_type: 'Bearer',
-        expires_in: config.accessTokenTtlSeconds,
+        expires_in: accessSeconds,
         refresh_token: refreshToken,
         scope: scopeString(input.scopes),
         resource: input.audience,
@@ -533,18 +540,15 @@ async function createTokenPair(
 export async function revokeToken(supabase: SupabaseClient, params: URLSearchParams): Promise<void> {
     const token = params.get('token') ?? '';
     if (!token) return;
-    const tokenHash = hashToken(token);
-    const { error: accessError } = await supabase
-        .from('mcp_oauth_tokens')
-        .update({ revoked_at: nowIso() })
-        .eq('token_hash', tokenHash);
-    if (accessError) throw new OAuthHttpError(500, 'server_error', accessError.message || 'Failed to revoke token.');
-
-    const { error: refreshError } = await supabase
-        .from('mcp_oauth_tokens')
-        .update({ revoked_at: nowIso() })
-        .eq('refresh_token_hash', tokenHash);
-    if (refreshError) throw new OAuthHttpError(500, 'server_error', refreshError.message || 'Failed to revoke refresh token.');
+    for (const column of ['token_hash', 'refresh_token_hash']) {
+        const { data, error } = await supabase
+            .from('mcp_oauth_tokens')
+            .select('family_id')
+            .eq(column, hashToken(token))
+            .maybeSingle();
+        if (error) throw new OAuthHttpError(500, 'server_error', error.message || 'Failed to revoke token.');
+        if (data) return revokeFamily(supabase, (data as { family_id: string }).family_id);
+    }
 }
 
 export async function validateBearerToken(input: {
@@ -559,7 +563,7 @@ export async function validateBearerToken(input: {
     const tokenHash = hashToken(match[1]);
     const { data, error } = await input.supabase
         .from('mcp_oauth_tokens')
-        .select('token_hash, refresh_token_hash, client_id, user_id, scopes, audience, expires_at, refresh_expires_at, revoked_at, created_at')
+        .select(TOKEN_COLUMNS)
         .eq('token_hash', tokenHash)
         .maybeSingle();
 
@@ -573,19 +577,21 @@ export async function validateBearerToken(input: {
         throw new OAuthHttpError(401, 'invalid_token', 'Bearer token audience does not match this MCP resource.');
     }
 
-    const client = await getClient(input.supabase, token.client_id);
-    const { data: userResult, error: userError } = await input.supabase.auth.admin.getUserById(token.user_id);
+    const [client, isGranted, { data: userResult, error: userError }] = await Promise.all([
+        getClient(input.supabase, token.client_id),
+        hasGrant(input.supabase, token.client_id, token.user_id),
+        input.supabase.auth.admin.getUserById(token.user_id),
+    ]);
+    if (!isGranted) throw new OAuthHttpError(401, 'invalid_token', 'The user has disconnected this client.');
     if (userError || !userResult.user) {
         throw new OAuthHttpError(401, 'invalid_token', 'Token user no longer exists.');
+    }
+    if (userResult.user.banned_until && !isExpired(userResult.user.banned_until)) {
+        throw new OAuthHttpError(401, 'invalid_token', 'This account is suspended.');
     }
     if (!userResult.user.email_confirmed_at && !userResult.user.confirmed_at) {
         throw new OAuthHttpError(403, 'insufficient_user_verification', 'Verified email is required for MCP access.');
     }
-
-    await input.supabase
-        .from('mcp_oauth_tokens')
-        .update({ last_used_at: nowIso() })
-        .eq('token_hash', tokenHash);
 
     return {
         tokenHash,
@@ -603,13 +609,4 @@ export function requireScopes(session: Pick<McpAuthSession, 'scopes'>, requiredS
     if (missing.length > 0) {
         throw new OAuthHttpError(403, 'insufficient_scope', `Missing required scope: ${missing.join(' ')}`);
     }
-}
-
-function escapeHtml(value: string): string {
-    return value
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
 }

@@ -52,7 +52,35 @@ describe('learnSession', () => {
         const done = advanceLearnSession(first, first.cards[1], first.cards[1].options![1]);
         expect(done.status).toBe('completed');
         expect(done.rubric?.map((item) => item.score)).toEqual(['EXCELLENT', 'MISSED']);
-        expect(done.finalAssessment).toBeTruthy();
+        expect(done.finalAssessment).toContain('mixed');
+        expect(done.debrief).toContain("Scenario author's assessment: unlawful.");
+    });
+
+    it('does not score events that are only acknowledged', () => {
+        const start = buildScenarioLearnSession(slide([], [inject('a')]))!;
+        const done = advanceLearnSession(start, start.cards[0]);
+        expect(done.status).toBe('completed');
+        expect(done.rubric).toEqual([]);
+        expect(done.finalAssessment).toBe('Exercise completed. Nothing was scored.');
+    });
+
+    it('lets events leave the result of a decision unchanged', () => {
+        const start = buildScenarioLearnSession(slide([decision('a')], [inject('x', 'a')]))!;
+        const first = advanceLearnSession(start, start.cards[0], start.cards[0].options![0]);
+        const done = advanceLearnSession(first, first.cards[1]);
+        expect(done.rubric?.map((item) => item.score)).toEqual(['EXCELLENT']);
+        expect(done.finalAssessment).toContain('mostly ones that the scenario author assessed as lawful');
+    });
+
+    it('does not count an uncertain choice as a mistake', () => {
+        const open: DecisionPoint = {
+            ...decision('a'),
+            options: [{ id: 'a-open', label: 'Ask for advice', description: 'The law is disputed.', legalAssessment: 'UNCERTAIN' }],
+        };
+        const start = buildScenarioLearnSession(slide([open]))!;
+        const done = advanceLearnSession(start, start.cards[0], start.cards[0].options![0]);
+        expect(done.rubric).toEqual([]);
+        expect(done.finalAssessment).toContain('One decision was not scored');
     });
 
     it('restores valid stored sessions and rejects malformed ones', () => {

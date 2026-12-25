@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: If you use IHL Wargame in teaching or research, please cite it as below.
+type: software
+title: IHL Wargame
+version: 1.0.0
+date-released: 2026-12-25
+authors:
+  - family-names: Orfali
+    given-names: Kalo
+license: Apache-2.0
+repository-code: https://github.com/kaloorfali/ihl-wargame
+abstract: A map-based sandbox for teaching international humanitarian law with fictional scenarios.
+keywords:
+  - international humanitarian law
+  - law of armed conflict
+  - education
+  - wargaming

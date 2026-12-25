@@ -88,23 +88,28 @@ const PollCreator: React.FC<PollCreatorProps> = ({
         setOptions(options.map(o => o.id === id ? { ...o, isCorrect: !o.isCorrect } : o));
     };
 
+    const filledOptions = options.filter(o => o.text.trim());
+    const correctCount = pollType === 'quiz' ? filledOptions.filter(o => o.isCorrect).length : 0;
+    // With several right answers, nobody could be right with only one.
+    const allowsMultiple = allowMultiple || correctCount > 1;
+    const canSubmit = Boolean(question.trim()) && filledOptions.length >= 2 && (pollType === 'poll' || correctCount > 0);
+
     const handleSubmit = () => {
-        if (!question.trim()) return;
-        if (options.filter(o => o.text.trim()).length < 2) return;
+        if (!canSubmit) return;
 
         const poll: Poll = {
             // Preserve ID when editing, generate new ID for new polls
             id: editingPoll?.id || `poll-${Date.now()}`,
             question: question.trim(),
             type: pollType,
-            options: options.filter(o => o.text.trim()),
-            allowMultiple,
+            options: pollType === 'quiz' ? filledOptions : filledOptions.map(({ id, text }) => ({ id, text })),
+            allowMultiple: allowsMultiple,
             showResults,
             resultsMode,
             individualDisplay,
             // Preserve status when editing, default to 'draft' for new polls
             status: editingPoll?.status || 'draft',
-            timeLimitSeconds: timeLimitEnabled ? timeLimitSeconds : undefined,
+            timeLimitSeconds: timeLimitEnabled ? Math.min(300, Math.max(5, timeLimitSeconds || 30)) : undefined,
             // Preserve createdAt when editing
             createdAt: editingPoll?.createdAt || Date.now(),
             // Preserve timestamps when editing
@@ -133,6 +138,7 @@ const PollCreator: React.FC<PollCreatorProps> = ({
                     <h2 className="text-xl font-bold text-white">{editingPoll ? 'Edit Poll' : 'Create Poll / Quiz'}</h2>
                     <button
                         onClick={onClose}
+                        aria-label="Close poll form"
                         className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-white/10"
                     >
                         <X className="w-5 h-5" />
@@ -205,6 +211,8 @@ const PollCreator: React.FC<PollCreatorProps> = ({
                                 {pollType === 'quiz' && (
                                     <button
                                         onClick={() => handleCorrectToggle(option.id)}
+                                        aria-label={`Option ${index + 1} is right`}
+                                        aria-pressed={Boolean(option.isCorrect)}
                                         className={`p-2 rounded-lg transition-colors ${
                                             option.isCorrect
                                                 ? 'bg-green-500/20 text-green-400'
@@ -216,6 +224,7 @@ const PollCreator: React.FC<PollCreatorProps> = ({
                                 )}
                                 <button
                                     onClick={() => handleRemoveOption(option.id)}
+                                    aria-label={`Remove option ${index + 1}`}
                                     disabled={options.length <= 2}
                                     className="p-2 rounded-lg bg-white/5 text-gray-500 hover:text-red-400 disabled:opacity-30 disabled:cursor-not-allowed"
                                 >
@@ -234,6 +243,18 @@ const PollCreator: React.FC<PollCreatorProps> = ({
                         </button>
                     )}
                 </div>
+
+                {/* Several answers */}
+                <label className="mb-4 flex items-center gap-3 text-sm text-gray-300">
+                    <input
+                        type="checkbox"
+                        checked={allowsMultiple}
+                        disabled={correctCount > 1}
+                        onChange={(e) => setAllowMultiple(e.target.checked)}
+                        className="w-4 h-4 rounded border-white/20 bg-black/30"
+                    />
+                    Allow several answers
+                </label>
 
                 {/* Time Limit */}
                 <div className="mb-4">
@@ -254,7 +275,9 @@ const PollCreator: React.FC<PollCreatorProps> = ({
                         <input
                             type="number"
                             value={timeLimitSeconds}
-                            onChange={(e) => setTimeLimitSeconds(Math.max(5, parseInt(e.target.value) || 30))}
+                            onChange={(e) => setTimeLimitSeconds(parseInt(e.target.value, 10) || 0)}
+                            onBlur={() => setTimeLimitSeconds(value => Math.min(300, Math.max(5, value || 30)))}
+                            aria-label="Time limit in seconds"
                             min={5}
                             max={300}
                             className="w-24 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm text-white"
@@ -357,7 +380,7 @@ const PollCreator: React.FC<PollCreatorProps> = ({
                     </button>
                     <button
                         onClick={handleSubmit}
-                        disabled={!question.trim() || options.filter(o => o.text.trim()).length < 2}
+                        disabled={!canSubmit}
                         className="flex-1 py-2.5 px-4 bg-blue-600 hover:bg-blue-500 disabled:bg-blue-600/50 disabled:cursor-not-allowed text-white rounded-lg text-sm font-medium transition-colors"
                     >
                         {editingPoll ? 'Save Changes' : 'Add Poll'}

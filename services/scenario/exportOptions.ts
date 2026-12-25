@@ -97,8 +97,13 @@ export function buildScenarioExportPayload(
 
     return {
         ...deepClone(scenarioPayload),
-        // The undo data holds what was replaced or removed, which must not follow a shared file.
-        mcpEditLog: scenarioPayload.mcpEditLog?.map((entry) => ({ ...entry, undoState: undefined })),
+        // A shared file must not carry what was replaced or removed, nor ids that point to the
+        // account and the saved scenario. The file format requires the two that are left empty.
+        mcpEditLog: scenarioPayload.mcpEditLog?.map(({ undoState, clientId, ...entry }) => {
+            void undoState;
+            void clientId;
+            return { ...entry, userId: '', slotId: '' };
+        }),
         slides: scenarioPayload.slides.map(slide => applySlideExportOptions(slide as Slide, resolvedOptions)),
         factions: resolvedOptions.includeLibraries
             ? deepClone(scenarioPayload.factions)

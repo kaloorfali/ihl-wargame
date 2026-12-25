@@ -1,8 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-    createSafeDivIconHtml,
     escapeHtml,
-    isSafeImageSourceUrl,
     sanitizeColor,
     sanitizeImageSourceUrl,
     sanitizeUrl,
@@ -156,7 +154,7 @@ describe('Security: HTML Sanitization', () => {
             expect(sanitizeImageSourceUrl(dataUri)).toBe(dataUri);
             expect(sanitizeImageSourceUrl('https://example.com/map.png')).toBe('https://example.com/map.png');
             expect(sanitizeImageSourceUrl('/images/map.png')).toBe('/images/map.png');
-            expect(isSafeImageSourceUrl('./overlay.jpg')).toBe(true);
+            expect(sanitizeImageSourceUrl('./overlay.jpg')).toBe('./overlay.jpg');
         });
 
         it('rejects scriptable or externally ambiguous image sources', () => {
@@ -165,27 +163,7 @@ describe('Security: HTML Sanitization', () => {
             expect(sanitizeImageSourceUrl('//tracker.example/map.png')).toBe('');
             expect(sanitizeImageSourceUrl('data:image/svg+xml;base64,PHN2Zy8+')).toBe('');
             expect(sanitizeImageSourceUrl('/safe.png" onerror="alert(1)')).toBe('');
-            expect(isSafeImageSourceUrl('data:text/html,<script>alert(1)</script>')).toBe(false);
-        });
-    });
-
-    describe('createSafeDivIconHtml', () => {
-        it('creates safe HTML with escaped text and validated color', () => {
-            const html = createSafeDivIconHtml('<script>xss</script>', '#ff0000');
-            expect(html).toContain('&lt;script&gt;xss&lt;/script&gt;');
-            expect(html).toContain('color:#ff0000');
-            expect(html).not.toContain('<script>');
-        });
-
-        it('sanitizes malicious color values', () => {
-            const html = createSafeDivIconHtml('Test', 'javascript:alert(1)');
-            expect(html).toContain('color:#000000'); // Default safe color
-            expect(html).not.toContain('javascript');
-        });
-
-        it('includes additional styles', () => {
-            const html = createSafeDivIconHtml('Test', '#fff', 'font-size:12px');
-            expect(html).toContain('font-size:12px');
+            expect(sanitizeImageSourceUrl('data:text/html,<script>alert(1)</script>')).toBe('');
         });
     });
 });

@@ -9,7 +9,6 @@ import {
     getAdaptiveViewerEditFlushMs,
     getMaxTrackedParticipantCursors,
     getMinSyncResponseIntervalMs,
-    getPresenterRoomLoadTier,
     shouldUseDeltaSync,
 } from './presenterScale';
 import type { ScenarioState } from '../types';
@@ -46,13 +45,6 @@ describe('presenterScale', () => {
         });
 
         expect(countScenarioElements(state)).toBe(5);
-    });
-
-    it('classifies room load tiers by viewer count', () => {
-        expect(getPresenterRoomLoadTier(5)).toBe('small');
-        expect(getPresenterRoomLoadTier(20)).toBe('medium');
-        expect(getPresenterRoomLoadTier(50)).toBe('large');
-        expect(getPresenterRoomLoadTier(125)).toBe('massive');
     });
 
     it('increases sync delay as room size and scenario complexity increase', () => {

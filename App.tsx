@@ -39,14 +39,16 @@ import {
     useToast,
 } from './contexts';
 import ToastContainer from './components/Toast';
-import { parseAndMigrateScenario } from './services/scenario/schema';
+import { openScenario, type CurrentScenarioFile } from './services/scenario/schema';
+import { describeScenarioRepair } from './services/scenario/repair';
 import { generateId } from './utils/id';
-import { downloadScenarioCompressed, readScenarioFile, isScenarioFile } from './utils/fileUtils';
+import { getResultsForAudience, isValidVote } from './utils/pollResults';
+import { assignTeamMembers } from './utils/teamAssignment';
+import { downloadJsonText, downloadScenarioCompressed, readScenarioFile, isScenarioFile } from './utils/fileUtils';
 import { DEFAULT_FACTIONS, DEFAULT_PRESENTER_SETTINGS, DEFAULT_UNIT_DEFINITIONS, migrateLegacyUnitDefinitions, migrateLegacyFactionDefinitions } from './constants';
 import { createOwnershipFields } from './utils/ownership';
 import { computeStateDiff, estimateDeltaSize, estimateStateSize } from './utils/stateDiff';
-import { safeConfirm, safeLocalStorage, safeLocation, safeSessionStorage } from './utils/browserGuards';
-import { supabase, isSupabaseConfigured } from './lib/supabase';
+import { safeConfirm, safeLocalStorage, safeLocation } from './utils/browserGuards';
 import { getSmartGridPosition, snapUnitsToGrid } from './utils/mapUtils';
 import {
     countScenarioElements,
@@ -98,20 +100,6 @@ const App: React.FC = () => {
     });
     const effectiveViewerId = user?.id || localViewerId;
 
-    // Record guest visits (once per browser session) so admins can count guest
-    // usage in the database via the guest_usage table.
-    useEffect(() => {
-        if (!isGuest || user || !isSupabaseConfigured) return;
-        if (safeSessionStorage.getItem('ihl-guest-visit-recorded')) return;
-        safeSessionStorage.setItem('ihl-guest-visit-recorded', '1');
-        // @ts-expect-error - Generated DB types may not include freshly deployed RPCs.
-        void supabase.rpc('record_guest_visit', { p_guest_id: localViewerId }).then(({ error }: { error: { message: string } | null }) => {
-            if (error) {
-                console.warn('Failed to record guest visit:', error.message);
-            }
-        });
-    }, [isGuest, localViewerId, user]);
-
     // Track if startup modal should be shown (for logged-in users)
     const [showStartupModal, setShowStartupModal] = useState(true);
     const [isExportModalOpen, setIsExportModalOpen] = useState(false);
@@ -122,10 +110,11 @@ const App: React.FC = () => {
     // --- Scenario Context (always called) ---
     const {
         scenarioName, setScenarioName,
-        slides, setSlides,
+        slides, amendSlides,
         currentSlideIndex, setCurrentSlideIndex,
         currentState,
         scenarioTimeline, setScenarioTimeline,
+        hasTimelineDraft, slidesToSave, timelineToSave,
         unitDefinitions, setUnitDefinitions,
         factions, setFactions,
         handleStateUpdate,
@@ -397,6 +386,9 @@ const App: React.FC = () => {
     const [presenterChatMessages, setPresenterChatMessages] = useState<ChatMessage[]>([]);
     const [presenterAnnotations, setPresenterAnnotations] = useState<ViewerAnnotation[]>([]);
     const [pollVotes, setPollVotes] = useState<Record<string, PollVote[]>>({});
+    const pollVotesRef = useRef(pollVotes);
+    const lastVotedPollIdRef = useRef<string | null>(null);
+    const pollResultsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const [advisorMirrorState, setAdvisorMirrorState] = useState<AIAdvisorMirrorState | null>(null);
     const [mcpEditLog, setMcpEditLog] = useState<McpEditLogEntry[]>([]);
 
@@ -514,6 +506,7 @@ const App: React.FC = () => {
         channelCode: presenterChannelCode,
         isHost: isPresenting,
         connected: presenterConnected,
+        error: presenterError,
         isChannelClosed,
         participants: presenterParticipants,
         channelPassword,
@@ -535,6 +528,7 @@ const App: React.FC = () => {
         generatePassword,
         broadcastPollStart,
         broadcastPollClose,
+        broadcastPollResults,
         assignTeam,
         participantCursors,
         participantLocations,
@@ -619,6 +613,9 @@ const App: React.FC = () => {
         }, []),
         // Poll vote tracking
         onPollVote: useCallback((vote: PollVote) => {
+            const poll = presenterSettingsForViewerEditsRef.current.polls.find(p => p.id === vote.pollId);
+            if (!isValidVote(poll, vote)) return;
+            lastVotedPollIdRef.current = vote.pollId;
             setPollVotes(prev => {
                 const existingVotes = prev[vote.pollId] || [];
                 const dedupedVotes = [
@@ -640,6 +637,10 @@ const App: React.FC = () => {
         }, [applyCollaborativeViewerEdits]),
     });
 
+    useEffect(() => {
+        if (presenterEnabled && presenterError) addToast({ message: presenterError, type: 'error' });
+    }, [presenterEnabled, presenterError, addToast]);
+
     const presenterViewerCount = presenterParticipants.filter(participant => !participant.isHost).length;
 
     useEffect(() => {
@@ -660,7 +661,8 @@ const App: React.FC = () => {
 
         if (!needsBackfill) return;
 
-        setSlides(prev => {
+        // The user has not done this, so it is not a step to undo.
+        amendSlides(prev => {
             const ownership = createOwnershipFields({
                 isPresenter: isPresenting,
                 viewerId: effectiveViewerId,
@@ -718,7 +720,7 @@ const App: React.FC = () => {
                 };
             });
         });
-    }, [effectiveViewerId, isPresenting, setSlides, slides]);
+    }, [effectiveViewerId, isPresenting, amendSlides, slides]);
 
     // Derived presentation mode based on explicit presenter intent (live only when started)
     const effectivePresentationMode = useMemo<'configuring' | 'live' | null>(() => {
@@ -760,23 +762,22 @@ const App: React.FC = () => {
         presenterSettings,
     ]);
 
-    // Update team members in presenterSettings when assigning (used by auto-assign and manual assign)
-    const handleTeamMemberUpdate = useCallback((viewerId: string, teamId: string) => {
-        const updatedSettings: PresenterSettings = {
-            ...presenterSettings,
-            teamSettings: {
-                ...presenterSettings.teamSettings,
-                teams: presenterSettings.teamSettings.teams.map(team => ({
-                    ...team,
-                    members: team.id === teamId
-                        ? [...new Set([...team.members, viewerId])]  // Add to new team (dedupe)
-                        : team.members.filter(id => id !== viewerId)  // Remove from other teams
-                }))
-            }
-        };
+    // Several changes can come before the next render, so each builds on the one before
+    // through the ref and not on the rendered settings.
+    const updatePresenterSettings = useCallback((change: (current: PresenterSettings) => PresenterSettings) => {
+        const updatedSettings = change(presenterSettingsForViewerEditsRef.current);
+        presenterSettingsForViewerEditsRef.current = updatedSettings;
         setPresenterSettingsExternal(updatedSettings);
-        broadcastSettings(updatedSettings);
-    }, [presenterSettings, setPresenterSettingsExternal, broadcastSettings]);
+        if (isPresenting && presenterConnected) broadcastSettings(updatedSettings);
+    }, [isPresenting, presenterConnected, setPresenterSettingsExternal, broadcastSettings]);
+
+    /** Puts viewers in teams. `teamByViewer` has the id of the team, or '' for none. */
+    const updateTeamMembers = useCallback((teamByViewer: Map<string, string>) => {
+        updatePresenterSettings(current => ({
+            ...current,
+            teamSettings: assignTeamMembers(current.teamSettings, teamByViewer),
+        }));
+    }, [updatePresenterSettings]);
 
     const isValidTeamSelection = useCallback((teamId: string): boolean => {
         if (teamId === '') return true; // Unassign
@@ -789,8 +790,8 @@ const App: React.FC = () => {
             return;
         }
         assignTeam(viewerId, teamId);
-        handleTeamMemberUpdate(viewerId, teamId);
-    }, [isValidTeamSelection, addToast, assignTeam, handleTeamMemberUpdate]);
+        updateTeamMembers(new Map([[viewerId, teamId]]));
+    }, [isValidTeamSelection, addToast, assignTeam, updateTeamMembers]);
 
     // Auto-assign viewers to teams when they join (round-robin)
     useEffect(() => {
@@ -821,6 +822,7 @@ const App: React.FC = () => {
         });
 
         // Assign new viewers using round-robin (least members first)
+        const assignments = new Map<string, string>();
         newViewers.forEach(viewer => {
             // Find team with fewest members
             let minCount = Infinity;
@@ -835,11 +837,12 @@ const App: React.FC = () => {
 
             // Assign and update count
             assignTeam(viewer.odUserId, targetTeamId);
-            handleTeamMemberUpdate(viewer.odUserId, targetTeamId);
+            assignments.set(viewer.odUserId, targetTeamId);
             teamCounts.set(targetTeamId, (teamCounts.get(targetTeamId) || 0) + 1);
             assignedViewersRef.current.add(viewer.odUserId);
         });
-    }, [isPresenting, presenterParticipants, presenterSettings.teamSettings, assignTeam, handleTeamMemberUpdate]);
+        updateTeamMembers(assignments);
+    }, [isPresenting, presenterParticipants, presenterSettings.teamSettings, assignTeam, updateTeamMembers]);
 
     // Track participant join/leave for notifications
     const previousParticipantsRef = useRef<typeof presenterParticipants>([]);
@@ -1250,88 +1253,87 @@ const App: React.FC = () => {
 
     // Poll management handlers
     const handleAddPoll = useCallback((poll: Poll) => {
-        const updatedSettings: PresenterSettings = {
-            ...presenterSettings,
-            polls: [...presenterSettings.polls, poll],
-        };
-        setPresenterSettingsExternal(updatedSettings);
-        broadcastSettings(updatedSettings);
-    }, [presenterSettings, setPresenterSettingsExternal, broadcastSettings]);
+        updatePresenterSettings(current => ({ ...current, polls: [...current.polls, poll] }));
+    }, [updatePresenterSettings]);
 
     const handleUpdatePoll = useCallback((poll: Poll) => {
-        const isActivePoll = presenterSettings.activePollId === poll.id;
-        const existingPoll = presenterSettings.polls.find(p => p.id === poll.id);
-        const normalizedPoll = isActivePoll
+        const current = presenterSettingsForViewerEditsRef.current;
+        const isActivePoll = current.activePollId === poll.id;
+        const updatedPoll: Poll = isActivePoll
             ? {
                 ...poll,
-                status: 'active' as const,
-                startedAt: poll.startedAt ?? existingPoll?.startedAt ?? Date.now(),
+                status: 'active',
+                startedAt: poll.startedAt ?? current.polls.find(p => p.id === poll.id)?.startedAt ?? Date.now(),
             }
             : poll;
-        const updatedSettings: PresenterSettings = {
-            ...presenterSettings,
-            polls: presenterSettings.polls.map(p => p.id === poll.id ? normalizedPoll : p),
-        };
-        setPresenterSettingsExternal(updatedSettings);
-        broadcastSettings(updatedSettings);
-        if (isActivePoll) {
-            broadcastPollStart(normalizedPoll);
-        }
-    }, [presenterSettings, setPresenterSettingsExternal, broadcastSettings, broadcastPollStart]);
+        updatePresenterSettings(settings => ({
+            ...settings,
+            polls: settings.polls.map(p => p.id === poll.id ? updatedPoll : p),
+        }));
+        if (isActivePoll) broadcastPollStart(updatedPoll);
+    }, [updatePresenterSettings, broadcastPollStart]);
 
     const handleDeletePoll = useCallback((pollId: string) => {
-        const wasActivePoll = presenterSettings.activePollId === pollId;
-        const updatedSettings: PresenterSettings = {
-            ...presenterSettings,
-            polls: presenterSettings.polls.filter(p => p.id !== pollId),
-            activePollId: wasActivePoll ? null : presenterSettings.activePollId,
-        };
-        setPresenterSettingsExternal(updatedSettings);
-        broadcastSettings(updatedSettings);
-        if (wasActivePoll) {
-            broadcastPollClose(pollId);
-        }
-        // Also clear votes for this poll
+        const wasActivePoll = presenterSettingsForViewerEditsRef.current.activePollId === pollId;
+        updatePresenterSettings(settings => ({
+            ...settings,
+            polls: settings.polls.filter(p => p.id !== pollId),
+            activePollId: wasActivePoll ? null : settings.activePollId,
+        }));
+        if (wasActivePoll) broadcastPollClose(pollId);
         setPollVotes(prev => {
             const newVotes = { ...prev };
             delete newVotes[pollId];
             return newVotes;
         });
-    }, [presenterSettings, setPresenterSettingsExternal, broadcastSettings, broadcastPollClose]);
+    }, [updatePresenterSettings, broadcastPollClose]);
+
+    /** Shows viewers how a poll went, if the presenter chose that. */
+    const sendPollResults = useCallback((pollId: string) => {
+        const { polls, teamSettings } = presenterSettingsForViewerEditsRef.current;
+        const poll = polls.find(p => p.id === pollId);
+        const results = poll && getResultsForAudience(poll, polls, pollVotesRef.current, teamSettings.enabled ? teamSettings.teams : []);
+        if (results) broadcastPollResults(results);
+    }, [broadcastPollResults]);
+
+    useEffect(() => {
+        pollVotesRef.current = pollVotes;
+        // Many can vote at once, so the results go out at most twice a second.
+        if (!lastVotedPollIdRef.current || pollResultsTimerRef.current) return;
+        pollResultsTimerRef.current = setTimeout(() => {
+            pollResultsTimerRef.current = null;
+            if (lastVotedPollIdRef.current) sendPollResults(lastVotedPollIdRef.current);
+        }, 500);
+    }, [pollVotes, sendPollResults]);
 
     const handleActivatePoll = useCallback((pollId: string | null) => {
-        if (pollId) {
-            // Activate poll
-            const poll = presenterSettings.polls.find(p => p.id === pollId);
-            if (poll) {
-                const activatedPoll: Poll = { ...poll, status: 'active', startedAt: Date.now() };
-                const updatedSettings: PresenterSettings = {
-                    ...presenterSettings,
-                    polls: presenterSettings.polls.map(p => p.id === pollId ? activatedPoll : { ...p, status: p.status === 'active' ? 'closed' : p.status }),
-                    activePollId: pollId,
-                };
-                setPresenterSettingsExternal(updatedSettings);
-                broadcastSettings(updatedSettings);
-                broadcastPollStart(activatedPoll);
-            }
-        } else {
-            // Deactivate current poll
-            if (presenterSettings.activePollId) {
-                const closedPoll = presenterSettings.polls.find(p => p.id === presenterSettings.activePollId);
-                if (closedPoll) {
-                    const updatedPoll: Poll = { ...closedPoll, status: 'closed', closedAt: Date.now() };
-                    const updatedSettings: PresenterSettings = {
-                        ...presenterSettings,
-                        polls: presenterSettings.polls.map(p => p.id === updatedPoll.id ? updatedPoll : p),
-                        activePollId: null,
-                    };
-                    setPresenterSettingsExternal(updatedSettings);
-                    broadcastSettings(updatedSettings);
-                    broadcastPollClose(presenterSettings.activePollId);
-                }
-            }
+        const { polls, activePollId } = presenterSettingsForViewerEditsRef.current;
+        const now = Date.now();
+        const close = (poll: Poll): Poll => (poll.status === 'active' ? { ...poll, status: 'closed', closedAt: now } : poll);
+        const poll = polls.find(p => p.id === pollId);
+        if (poll) {
+            const activatedPoll: Poll = { ...poll, status: 'active', startedAt: now, closedAt: undefined };
+            updatePresenterSettings(settings => ({
+                ...settings,
+                polls: settings.polls.map(p => p.id === pollId ? activatedPoll : close(p)),
+                activePollId: pollId,
+            }));
+            broadcastPollStart(activatedPoll);
+        } else if (!pollId && activePollId) {
+            updatePresenterSettings(settings => ({ ...settings, polls: settings.polls.map(close), activePollId: null }));
+            broadcastPollClose(activePollId);
+            sendPollResults(activePollId);
         }
-    }, [presenterSettings, setPresenterSettingsExternal, broadcastSettings, broadcastPollStart, broadcastPollClose]);
+    }, [updatePresenterSettings, broadcastPollStart, broadcastPollClose, sendPollResults]);
+
+    // A poll with a time limit closes by itself. Votes sent at the last moment get time to arrive.
+    const timedPoll = presenterSettings.polls.find(p => p.id === presenterSettings.activePollId && p.timeLimitSeconds && p.startedAt);
+    const pollClosesAt = timedPoll ? timedPoll.startedAt! + timedPoll.timeLimitSeconds! * 1000 + 1500 : null;
+    useEffect(() => {
+        if (pollClosesAt === null) return;
+        const timer = setTimeout(() => handleActivatePoll(null), Math.max(0, pollClosesAt - Date.now()));
+        return () => clearTimeout(timer);
+    }, [pollClosesAt, handleActivatePoll]);
 
     // Legacy poll creation handler (for backwards compatibility)
     const handleCreatePoll = useCallback((poll: Poll) => {
@@ -1345,19 +1347,9 @@ const App: React.FC = () => {
     // Learn-mode bridge: add AND launch a poll in one settings update so the
     // freshly created poll cannot be missed by a stale activate lookup.
     const handlePushLearnPoll = useCallback((poll: Poll) => {
-        const activatedPoll: Poll = { ...poll, status: 'active', startedAt: Date.now() };
-        const updatedSettings: PresenterSettings = {
-            ...presenterSettings,
-            polls: [
-                ...presenterSettings.polls.map(p => (p.status === 'active' ? { ...p, status: 'closed' as const, closedAt: Date.now() } : p)),
-                activatedPoll,
-            ],
-            activePollId: activatedPoll.id,
-        };
-        setPresenterSettingsExternal(updatedSettings);
-        broadcastSettings(updatedSettings);
-        broadcastPollStart(activatedPoll);
-    }, [presenterSettings, setPresenterSettingsExternal, broadcastSettings, broadcastPollStart]);
+        handleAddPoll(poll);
+        handleActivatePoll(poll.id);
+    }, [handleAddPoll, handleActivatePoll]);
 
     // Handle presenter map click for annotations
     const handlePresenterMapClick = useCallback((position: Position) => {
@@ -1463,34 +1455,21 @@ const App: React.FC = () => {
             timestamp: entryInput.timestamp ?? new Date().toISOString(),
             ...entryInput,
         };
-        const currentSettings = presenterSettingsForViewerEditsRef.current;
         // Retention: AI activity entries expire after 24 hours.
         const expiryCutoff = Date.now() - 24 * 60 * 60 * 1000;
-        const updatedSettings: PresenterSettings = {
-            ...currentSettings,
-            aiActivityLog: [entry, ...(currentSettings.aiActivityLog ?? [])]
+        updatePresenterSettings(current => ({
+            ...current,
+            aiActivityLog: [entry, ...(current.aiActivityLog ?? [])]
                 .filter((item) => {
                     const time = Date.parse(item.timestamp);
                     return Number.isFinite(time) && time >= expiryCutoff;
                 })
                 .slice(0, 200),
-        };
-        setPresenterSettingsExternal(updatedSettings);
-        if (isPresenting && presenterConnected) {
-            broadcastSettings(updatedSettings);
-        }
-    }, [broadcastSettings, isPresenting, presenterConnected, setPresenterSettingsExternal]);
+        }));
+    }, [updatePresenterSettings]);
 
     const handleUpdateAIControlSettings = useCallback((settings: AIControlSettings) => {
-        const currentSettings = presenterSettingsForViewerEditsRef.current;
-        const updatedSettings: PresenterSettings = {
-            ...currentSettings,
-            aiControlSettings: settings,
-        };
-        setPresenterSettingsExternal(updatedSettings);
-        if (isPresenting && presenterConnected) {
-            broadcastSettings(updatedSettings);
-        }
+        updatePresenterSettings(current => ({ ...current, aiControlSettings: settings }));
         appendAIActivityLog({
             kind: 'SYSTEM',
             source: 'PRESENTER',
@@ -1498,24 +1477,15 @@ const App: React.FC = () => {
             visibility: 'BOTH',
             summary: 'Updated AI control settings',
             permissionMode: settings.permissionMode,
-            persona: settings.teacherPersona,
             output: settings,
         });
-    }, [appendAIActivityLog, broadcastSettings, isPresenting, presenterConnected, setPresenterSettingsExternal]);
+    }, [appendAIActivityLog, updatePresenterSettings]);
 
     const handleClearAIActivityLog = useCallback(() => {
-        const currentSettings = presenterSettingsForViewerEditsRef.current;
-        const updatedSettings: PresenterSettings = {
-            ...currentSettings,
-            aiActivityLog: [],
-        };
-        setPresenterSettingsExternal(updatedSettings);
+        updatePresenterSettings(current => ({ ...current, aiActivityLog: [] }));
         // Clear must empty the whole visible feed, including MCP edit entries.
         setMcpEditLog([]);
-        if (isPresenting && presenterConnected) {
-            broadcastSettings(updatedSettings);
-        }
-    }, [broadcastSettings, isPresenting, presenterConnected, setPresenterSettingsExternal]);
+    }, [updatePresenterSettings]);
 
     const handleMcpLiveSessionAction = useCallback((action: AILiveSessionAction) => {
         const payload = action.payload && typeof action.payload === 'object' ? action.payload : {};
@@ -1981,7 +1951,7 @@ const App: React.FC = () => {
     }, [handleReplaceSlides, addToast]);
 
     const applyScenarioData = useCallback((
-        data: ReturnType<typeof parseAndMigrateScenario>,
+        data: CurrentScenarioFile,
         source: 'saved' | 'imported' = 'saved'
     ) => {
         // Cast to allow checking for legacy V1/V2 properties after V3 migration
@@ -2032,6 +2002,34 @@ const App: React.FC = () => {
         setSelection,
     ]);
 
+    const handleUnreadableGuestCopy = useCallback((text: string, markAsDownloaded: () => void) => {
+        setConfirmModal({
+            title: 'Your last session could not be opened',
+            message: 'The scenario saved on this device is damaged. It is still here. Download it as a file to keep it, or to have someone look at it.',
+            confirmLabel: 'Download',
+            cancelLabel: 'Not Now',
+            onConfirm: () => {
+                downloadJsonText(text, 'unreadable_scenario');
+                markAsDownloaded();
+                setConfirmModal(null);
+            },
+        });
+    }, []);
+
+    const handleGuestScenarioFound = useCallback((guestScenarioName: string, open: () => void) => {
+        setConfirmModal({
+            title: 'Continue your guest scenario?',
+            message: `You made "${guestScenarioName}" on this device before you signed in. Open it now? You can then save it to the cloud. Otherwise it stays on this device.`,
+            confirmLabel: 'Open It',
+            cancelLabel: 'Leave It',
+            onConfirm: () => {
+                open();
+                setShowStartupModal(false);
+                setConfirmModal(null);
+            },
+        });
+    }, []);
+
     const {
         scenarioPayload,
         saveStatus,
@@ -2063,8 +2061,8 @@ const App: React.FC = () => {
         isStartupSelectionPending: showStartupModal,
         scenarioName,
         setScenarioName,
-        slides,
-        scenarioTimeline,
+        slides: slidesToSave,
+        scenarioTimeline: timelineToSave,
         unitDefinitions,
         factions,
         mcpEditLog,
@@ -2076,6 +2074,8 @@ const App: React.FC = () => {
         addToast,
         applyScenarioData,
         onMcpLiveSessionAction: handleMcpLiveSessionAction,
+        onUnreadableGuestCopy: handleUnreadableGuestCopy,
+        onGuestScenarioFound: handleGuestScenarioFound,
     });
 
     useEffect(() => {
@@ -2090,7 +2090,7 @@ const App: React.FC = () => {
     ]);
 
     // Manual save: Ctrl+S / Cmd+S and explicit Save button/menu.
-    const handleManualSaveNow = useCallback(() => {
+    const handleManualSaveNow = useCallback(async () => {
         if (!user) {
             if (!isGuest) {
                 addToast({ message: 'Sign in to save to cloud.', type: 'info' });
@@ -2103,8 +2103,15 @@ const App: React.FC = () => {
         }
         if (activeCloudSaveSlotId) {
             // Save to active project
-            void triggerCloudSave();
-            addToast({ message: 'Saving...', type: 'info' });
+            const result = await triggerCloudSave();
+            if (result.ok) {
+                addToast({ message: `Saved to "${result.slot?.slotName ?? 'the cloud'}".`, type: 'success' });
+            } else if (result.reason === 'in_progress') {
+                addToast({ message: 'Still saving. Your latest changes are saved right after.', type: 'info' });
+            } else if (result.reason === 'disabled' || result.reason === 'slot_selection_required') {
+                addToast({ message: result.message ?? 'The scenario was not saved.', type: 'warning' });
+            }
+            // Any other error has already been shown by the save itself.
         } else {
             // No active project - open cloud saves modal to create one
             void handleOpenCloudSaves();
@@ -2116,7 +2123,7 @@ const App: React.FC = () => {
         const handleCtrlS = (e: KeyboardEvent) => {
             if ((e.ctrlKey || e.metaKey) && e.key === 's') {
                 e.preventDefault();
-                handleManualSaveNow();
+                void handleManualSaveNow();
             }
         };
         window.addEventListener('keydown', handleCtrlS);
@@ -2221,11 +2228,14 @@ const App: React.FC = () => {
         try {
             // Read and decompress if needed (handles both .json and .wargame)
             const rawData = await readScenarioFile(file);
-            const data = parseAndMigrateScenario(JSON.stringify(rawData));
+            const { data, repair } = openScenario(JSON.stringify(rawData));
             applyScenarioData(data, 'imported');
             clearActiveProject(); // Imported scenarios are untitled
             setShowStartupModal(false);
-            addToast({ message: 'Scenario imported successfully', type: 'success' });
+            const repairMessage = describeScenarioRepair(repair);
+            addToast(repairMessage
+                ? { message: repairMessage, type: 'warning' }
+                : { message: 'Scenario imported successfully', type: 'success' });
         } catch (err) {
             addToast({ message: err instanceof Error ? err.message : 'Failed to import scenario. Invalid file format.', type: 'error' });
         }
@@ -2344,7 +2354,8 @@ const App: React.FC = () => {
     // Memoized handlers for inline functions (prevents re-renders)
     const handleExpandTimeline = useCallback(() => setBottomOpen(true), [setBottomOpen]);
     const handleToolbarToolModeSelect = useCallback((mode: ToolMode) => {
-        if (isMobileViewport && mode === ToolMode.CLASSIFY_BUILDING) {
+        // On phones and tablets the menu covers the map, where the tool is used.
+        if (isMobileViewport && mode !== ToolMode.SELECT) {
             closePanels();
         }
     }, [closePanels, isMobileViewport]);
@@ -2538,19 +2549,49 @@ const App: React.FC = () => {
         };
     }, []);
 
+    /** Moving in time drops map edits that are not recorded, so ask first. */
+    const confirmLosingDraft = useCallback((proceed: () => void) => {
+        if (!hasTimelineDraft) {
+            proceed();
+            return;
+        }
+        setConfirmModal(open => open ?? {
+            title: 'Changes Not Recorded',
+            message: 'You have changed the map at this point in time without pressing Record. Discard the changes and go on? Cancel to go back and record them.',
+            variant: 'danger',
+            confirmLabel: 'Discard Changes',
+            onConfirm: () => {
+                setConfirmModal(null);
+                proceed();
+            },
+        });
+    }, [hasTimelineDraft]);
+    const handleSetTimelineMode = useCallback((mode: ScenarioTimeline['clock']['mode']) => {
+        if (mode !== scenarioTimeline.clock.mode) confirmLosingDraft(() => setTimelineMode(mode));
+    }, [confirmLosingDraft, scenarioTimeline.clock.mode, setTimelineMode]);
+    const handleSetScenarioTime = useCallback((time: number) => {
+        confirmLosingDraft(() => setScenarioTime(time));
+    }, [confirmLosingDraft, setScenarioTime]);
+    const handleDeleteTimelineEvent = useCallback((eventId: string) => {
+        confirmLosingDraft(() => deleteTimelineEvent(eventId));
+    }, [confirmLosingDraft, deleteTimelineEvent]);
+    const handleGenerateTimeline = useCallback(() => {
+        confirmLosingDraft(generateTimelineFromSlides);
+    }, [confirmLosingDraft, generateTimelineFromSlides]);
+
     const timelineProps = useMemo(() => ({
         slides,
         currentSlideIndex,
         setCurrentSlideIndex,
         scenarioTimeline,
-        onSetTimelineMode: setTimelineMode,
-        onSetScenarioTime: setScenarioTime,
+        onSetTimelineMode: handleSetTimelineMode,
+        onSetScenarioTime: handleSetScenarioTime,
         onUpdateTimelineClock: updateTimelineClock,
         onUpdateTimelineSettings: updateTimelineSettings,
         onAddTimelineEvent: addTimelineEvent,
-        onDeleteTimelineEvent: deleteTimelineEvent,
+        onDeleteTimelineEvent: handleDeleteTimelineEvent,
         onRecordCurrentStateAtTime: recordCurrentStateAtTime,
-        onGenerateTimelineFromPhases: generateTimelineFromSlides,
+        onGenerateTimelineFromPhases: handleGenerateTimeline,
         onAddSlide: handleAddSlide,
         onCopySlide: handleCopySlide,
         onDeleteSlide: handleDeleteSlide,
@@ -2570,14 +2611,14 @@ const App: React.FC = () => {
         currentSlideIndex,
         setCurrentSlideIndex,
         scenarioTimeline,
-        setTimelineMode,
-        setScenarioTime,
+        handleSetTimelineMode,
+        handleSetScenarioTime,
         updateTimelineClock,
         updateTimelineSettings,
         addTimelineEvent,
-        deleteTimelineEvent,
+        handleDeleteTimelineEvent,
         recordCurrentStateAtTime,
-        generateTimelineFromSlides,
+        handleGenerateTimeline,
         handleAddSlide,
         handleCopySlide,
         handleDeleteSlide,
@@ -2940,6 +2981,7 @@ const App: React.FC = () => {
                                 currentSlideIndex={currentSlideIndex}
                                 mapBounds={advisorMapBounds || undefined}
                                 rightPanelOpen={panelsReserveMapSpace && rightOpen}
+                                hideOpenButton={!panelsReserveMapSpace && (leftOpen || rightOpen || bottomOpen)}
                                 leftPanelOpen={panelsReserveMapSpace && leftOpen}
                                 bottomPanelOpen={bottomOpen}
                                 scaledLeftWidth={clampedLeftWidth}
@@ -2961,7 +3003,7 @@ const App: React.FC = () => {
                     </AIErrorBoundary>
                 )}
 
-                {!advisorEnabled && (
+                {!advisorEnabled && (panelsReserveMapSpace || !(leftOpen || rightOpen || bottomOpen)) && (
                     <button
                         onClick={handleLaunchAdvisor}
                         aria-label="Open IHL Advisor"

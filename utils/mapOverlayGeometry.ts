@@ -1,4 +1,6 @@
 import { BoundingBox, Position } from '../types';
+import { getGridBand } from './grid';
+import type { GridBand } from './grid';
 import {
     metersToLatitudeDegrees,
     metersToLongitudeDegrees,
@@ -9,7 +11,8 @@ import type { ProjectedPoint } from './spatial';
 
 const MAX_RECT_GRID_LINES = 5000;
 const MAX_HEX_GRID_CELLS = 12000;
-type AxialHexPoint = { q: number; r: number };
+/** A view of the whole world has 170 bands of one degree. */
+const MAX_BANDS = 200;
 
 export interface ScaleDisplay {
     label: string;
@@ -57,37 +60,53 @@ function getProjectedBounds(bounds: BoundingBox) {
     };
 }
 
+/** The bands of the grid that are in view, from south to north, each cut to what is in view. */
+function getVisibleBands(bounds: BoundingBox, sizeMeters: number) {
+    const { minX, maxX, minY, maxY } = getProjectedBounds(bounds);
+    const bands: Array<GridBand & { fromX: number; toX: number; fromY: number; toY: number }> = [];
+    let bottomY = minY;
+    while (bottomY < maxY && bands.length < MAX_BANDS) {
+        const band = getGridBand(unprojectPosition({ x: 0, y: bottomY }).lat, sizeMeters);
+        bands.push({
+            ...band,
+            fromX: minX - band.cellSize,
+            toX: maxX + band.cellSize,
+            fromY: Math.max(band.bottomY, minY - band.cellSize),
+            toY: Math.min(band.topY, maxY + band.cellSize),
+        });
+        if (!(band.topY > bottomY)) break;
+        bottomY = band.topY;
+    }
+    return bands;
+}
+
 export function generateOverlayRectGridLines(bounds: BoundingBox, sizeMeters: number): Position[][] {
     if (!Number.isFinite(sizeMeters) || sizeMeters <= 0) {
         return [];
     }
 
-    const projectedBounds = getProjectedBounds(bounds);
-    const widthMeters = projectedBounds.maxX - projectedBounds.minX;
-    const heightMeters = projectedBounds.maxY - projectedBounds.minY;
-    const estimatedLines = (widthMeters / sizeMeters) + (heightMeters / sizeMeters);
+    const bands = getVisibleBands(bounds, sizeMeters);
+    const estimatedLines = bands.reduce((sum, { fromX, toX, fromY, toY, cellSize }) => (
+        sum + (toX - fromX) / cellSize + (toY - fromY) / cellSize
+    ), 0);
     if (estimatedLines > MAX_RECT_GRID_LINES) {
         return [];
     }
 
     const lines: Position[][] = [];
-    const startX = Math.floor(projectedBounds.minX / sizeMeters) * sizeMeters - sizeMeters;
-    const endX = projectedBounds.maxX + sizeMeters;
-    const startY = Math.floor(projectedBounds.minY / sizeMeters) * sizeMeters - sizeMeters;
-    const endY = projectedBounds.maxY + sizeMeters;
-
-    for (let x = startX; x <= endX; x += sizeMeters) {
-        lines.push([
-            unprojectPosition({ x, y: startY }),
-            unprojectPosition({ x, y: endY }),
-        ]);
-    }
-
-    for (let y = startY; y <= endY; y += sizeMeters) {
-        lines.push([
-            unprojectPosition({ x: startX, y }),
-            unprojectPosition({ x: endX, y }),
-        ]);
+    for (const { bottomY, cellSize, fromX, toX, fromY, toY } of bands) {
+        for (let column = Math.ceil(fromX / cellSize); column * cellSize <= toX; column += 1) {
+            lines.push([
+                unprojectPosition({ x: column * cellSize, y: fromY }),
+                unprojectPosition({ x: column * cellSize, y: toY }),
+            ]);
+        }
+        for (let row = Math.ceil((fromY - bottomY) / cellSize); bottomY + row * cellSize <= toY; row += 1) {
+            lines.push([
+                unprojectPosition({ x: fromX, y: bottomY + row * cellSize }),
+                unprojectPosition({ x: toX, y: bottomY + row * cellSize }),
+            ]);
+        }
     }
 
     return lines;
@@ -98,58 +117,30 @@ export function generateOverlayHexGridPolygons(bounds: BoundingBox, sizeMeters: 
         return [];
     }
 
-    const projectedBounds = getProjectedBounds(bounds);
-    const widthMeters = projectedBounds.maxX - projectedBounds.minX;
-    const heightMeters = projectedBounds.maxY - projectedBounds.minY;
-    const horizontalSpacingMeters = Math.sqrt(3) * sizeMeters;
-    const verticalSpacingMeters = 1.5 * sizeMeters;
-    const estimatedCells = (widthMeters / horizontalSpacingMeters) * (heightMeters / verticalSpacingMeters);
+    const bands = getVisibleBands(bounds, sizeMeters);
+    const estimatedCells = bands.reduce((sum, { fromX, toX, fromY, toY, cellSize }) => (
+        sum + ((toX - fromX) / (Math.sqrt(3) * cellSize)) * ((toY - fromY) / (1.5 * cellSize))
+    ), 0);
     if (estimatedCells > MAX_HEX_GRID_CELLS) {
         return [];
     }
 
     const polygons: Position[][] = [];
-    const expandedBounds = {
-        minX: projectedBounds.minX - horizontalSpacingMeters,
-        maxX: projectedBounds.maxX + horizontalSpacingMeters,
-        minY: projectedBounds.minY - verticalSpacingMeters,
-        maxY: projectedBounds.maxY + verticalSpacingMeters,
-    };
-    const corners: AxialHexPoint[] = [
-        { x: expandedBounds.minX, y: expandedBounds.minY },
-        { x: expandedBounds.minX, y: expandedBounds.maxY },
-        { x: expandedBounds.maxX, y: expandedBounds.minY },
-        { x: expandedBounds.maxX, y: expandedBounds.maxY },
-    ].map((corner) => ({
-        q: (Math.sqrt(3) / 3 * corner.x - 1 / 3 * corner.y) / sizeMeters,
-        r: (2 / 3 * corner.y) / sizeMeters,
-    }));
-    const minQ = Math.floor(Math.min(...corners.map((corner) => corner.q))) - 2;
-    const maxQ = Math.ceil(Math.max(...corners.map((corner) => corner.q))) + 2;
-    const minR = Math.floor(Math.min(...corners.map((corner) => corner.r))) - 2;
-    const maxR = Math.ceil(Math.max(...corners.map((corner) => corner.r))) + 2;
-
-    for (let q = minQ; q <= maxQ; q += 1) {
-        for (let r = minR; r <= maxR; r += 1) {
-            const centerX = sizeMeters * Math.sqrt(3) * (q + r / 2);
-            const centerY = sizeMeters * 3 / 2 * r;
-
-            if (
-                centerX < expandedBounds.minX
-                || centerX > expandedBounds.maxX
-                || centerY < expandedBounds.minY
-                || centerY > expandedBounds.maxY
-            ) {
-                continue;
+    for (const { bottomY, cellSize, fromX, toX, fromY, toY } of bands) {
+        const rowHeight = 1.5 * cellSize;
+        const columnWidth = Math.sqrt(3) * cellSize;
+        for (let r = Math.ceil((fromY - bottomY) / rowHeight); bottomY + r * rowHeight <= toY; r += 1) {
+            const centerY = bottomY + r * rowHeight;
+            for (let q = Math.ceil(fromX / columnWidth - r / 2); columnWidth * (q + r / 2) <= toX; q += 1) {
+                const centerX = columnWidth * (q + r / 2);
+                polygons.push(Array.from({ length: 6 }, (_, vertexIndex) => {
+                    const angle = (30 + 60 * vertexIndex) * Math.PI / 180;
+                    return unprojectPosition({
+                        x: centerX + cellSize * Math.cos(angle),
+                        y: centerY + cellSize * Math.sin(angle),
+                    });
+                }));
             }
-
-            polygons.push(Array.from({ length: 6 }, (_, vertexIndex) => {
-                const angle = (30 + 60 * vertexIndex) * Math.PI / 180;
-                return unprojectPosition({
-                    x: centerX + sizeMeters * Math.cos(angle),
-                    y: centerY + sizeMeters * Math.sin(angle),
-                });
-            }));
         }
     }
 

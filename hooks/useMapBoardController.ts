@@ -66,7 +66,7 @@ import {
 } from '../utils/selection';
 import { sanitizeLabel } from '../utils/sanitize';
 import { TOOL_LABEL_MAX_LENGTH, findKnownFactionUnitDefinition, readUnitDragPayload, resolveKnownFactionId } from '../utils/toolGuards';
-import { scaleGeoBoundsTuple } from '../utils/spatial';
+import { isSamePosition, moveGeoBounds, normalizeLongitude, scaleGeoBoundsTuple } from '../utils/spatial';
 import { OverlayMotionTracker } from '../utils/overlayMotionTracker';
 import { getBuildingCentroid, getBuildingClassificationColor } from '../utils/buildingClassification';
 import {
@@ -115,17 +115,8 @@ const stripOwnership = <T extends MapItemOwnership>(item: T): T => {
 
 const translatePosition = (position: Position, deltaLat: number, deltaLng: number): Position => ({
     lat: position.lat + deltaLat,
-    lng: position.lng + deltaLng,
+    lng: normalizeLongitude(position.lng + deltaLng),
 });
-
-const translateBounds = (
-    bounds: MapOverlay['bounds'],
-    deltaLat: number,
-    deltaLng: number,
-): MapOverlay['bounds'] => ([
-    [bounds[0][0] + deltaLat, bounds[0][1] + deltaLng],
-    [bounds[1][0] + deltaLat, bounds[1][1] + deltaLng],
-]);
 
 const getBuildingClassificationUpsertKey = (building: MapBuildingClassification): string | null => {
     if (!building.sourceFeatureId) {
@@ -894,7 +885,7 @@ export function useMapBoardController(props: MapBoardProps) {
                                 const nextImage: MapOverlay = withOwnership<MapOverlay>({
                                     ...stripOwnership(originalImage),
                                     id: generateId(),
-                                    bounds: translateBounds(originalImage.bounds, deltaLat, deltaLng),
+                                    bounds: moveGeoBounds(originalImage.bounds, deltaLat, deltaLng),
                                 });
                                 pastedGroups.IMAGE = [...(pastedGroups.IMAGE ?? []), nextImage.id];
                                 nextState = appendScenarioMapItem(nextState, 'IMAGE', nextImage);
@@ -1441,7 +1432,7 @@ export function useMapBoardController(props: MapBoardProps) {
             const dLng = nextPosition.lng - unit.position.lng;
             const updatedUnits = currentState.units.map(existingUnit => (
                 selectedUnitIds.includes(existingUnit.id)
-                    ? { ...existingUnit, position: { lat: existingUnit.position.lat + dLat, lng: existingUnit.position.lng + dLng } }
+                    ? { ...existingUnit, position: translatePosition(existingUnit.position, dLat, dLng) }
                     : existingUnit
             ));
             const { nextState, refreshedArrows } = buildStateWithMovedUnitRoutes(currentState, updatedUnits, new Set(selectedUnitIds));
@@ -1473,6 +1464,8 @@ export function useMapBoardController(props: MapBoardProps) {
     const handleUpdateUnitPositionAt = handleUpdateUnitPosition;
 
     const handleUpdateRuler = useCallback((id: string, newTo: Position) => {
+        const ruler = stateRef.current.rulers.find((existing) => existing.id === id);
+        if (ruler && isSamePosition(ruler.from, newTo)) return;
         onUpdateStateRef.current(updateScenarioMapItem(stateRef.current, 'RULER', id, {
             to: { lat: newTo.lat, lng: newTo.lng },
         }));
@@ -1553,6 +1546,16 @@ export function useMapBoardController(props: MapBoardProps) {
         setClipboardDialog(null);
     }, [applyClipboardAction, clipboardDialog]);
 
+    /** Where an arrow from the unit to the clicked place ends, or null when it would have no length. */
+    const getLinkTarget = useCallback((clicked: Position, sourceUnit: MapUnit): Position | null => {
+        const snapped = snapToGrid
+            ? getSmartGridPosition(clicked, stateRef.current.units, gridType, gridSize, gridSnapAnchor)
+            : clicked;
+        // A click in the unit's own grid cell snaps to the unit itself. Point at the click then.
+        const target = isSamePosition(snapped, sourceUnit.position) ? clicked : snapped;
+        return isSamePosition(target, sourceUnit.position) ? null : target;
+    }, [snapToGrid, gridType, gridSize, gridSnapAnchor]);
+
     const handleQuickAction = useCallback((type: ArrowType) => {
         if (!quickActionMenu) return;
         const currentState = stateRef.current;
@@ -1560,7 +1563,8 @@ export function useMapBoardController(props: MapBoardProps) {
         const sourceUnit = currentState.units.find(unit => unit.id === sourceUnitId);
         if (!sourceUnit) return;
 
-        const targetPos = snapToGrid ? getSmartGridPosition(latlng, currentState.units, gridType, gridSize, gridSnapAnchor) : latlng;
+        const targetPos = getLinkTarget(latlng, sourceUnit);
+        if (!targetPos) return;
         const unitColor = getFactionColor(sourceUnit.faction, factions, colorMode, mapTheme);
 
         const newArrow = withOwnership<MapArrow>({
@@ -1587,7 +1591,7 @@ export function useMapBoardController(props: MapBoardProps) {
         requestRoutedArrowRefresh(newArrow, nextState);
 
         setQuickActionMenu(null);
-    }, [activeArrowPathMode, quickActionMenu, snapToGrid, gridType, gridSize, gridSnapAnchor, factions, colorMode, mapTheme, requestRoutedArrowRefresh, withOwnership]);
+    }, [activeArrowPathMode, quickActionMenu, getLinkTarget, factions, colorMode, mapTheme, requestRoutedArrowRefresh, withOwnership]);
 
     const handleCompletePendingLinkToLocation = useCallback((latlng: Position) => {
         if (!pendingLink) return;
@@ -1598,9 +1602,8 @@ export function useMapBoardController(props: MapBoardProps) {
             return;
         }
 
-        const targetPos = snapToGrid
-            ? getSmartGridPosition(latlng, currentState.units, gridType, gridSize, gridSnapAnchor)
-            : latlng;
+        const targetPos = getLinkTarget(latlng, sourceUnit);
+        if (!targetPos) return;
         const unitColor = getFactionColor(sourceUnit.faction, factions, colorMode, mapTheme);
 
         const newArrow = withOwnership<MapArrow>({
@@ -1626,7 +1629,7 @@ export function useMapBoardController(props: MapBoardProps) {
         onUpdateStateRef.current(nextState);
         requestRoutedArrowRefresh(newArrow, nextState);
         setPendingLink(null);
-    }, [pendingLink, snapToGrid, gridType, gridSize, gridSnapAnchor, factions, colorMode, mapTheme, requestRoutedArrowRefresh, withOwnership]);
+    }, [pendingLink, getLinkTarget, factions, colorMode, mapTheme, requestRoutedArrowRefresh, withOwnership]);
 
     const handleDrop = useCallback((e: React.DragEvent<HTMLDivElement>) => {
         if (forcedView) return;

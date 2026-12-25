@@ -28,7 +28,6 @@ export type MapThemeDB =
   | 'BRIGHT'
   | 'LIBERTY'
   | 'LIBERTY_3D';
-export type AIProviderDB = 'OPENROUTER';
 export type DifficultyDB = 'BASIC' | 'INTERMEDIATE' | 'ADVANCED';
 export type PermissionDB = 'VIEW' | 'EDIT';
 export type UnitTypeDB = 'LAND' | 'AIR' | 'SEA' | 'STRUCTURE';
@@ -77,11 +76,6 @@ export type Database = {
                     ui_theme: UiThemeDB;
                     map_theme: MapThemeDB;
                     ui_scale: number;
-                    gemini_api_key: string | null;
-                    openai_api_key: string | null;
-                    anthropic_api_key: string | null;
-                    advisor_provider: AIProviderDB;
-                    searcher_provider: AIProviderDB;
                     created_at: string;
                     updated_at: string;
                 };
@@ -100,11 +94,6 @@ export type Database = {
                     ui_theme?: UiThemeDB;
                     map_theme?: MapThemeDB;
                     ui_scale?: number;
-                    gemini_api_key?: string | null;
-                    openai_api_key?: string | null;
-                    anthropic_api_key?: string | null;
-                    advisor_provider?: AIProviderDB;
-                    searcher_provider?: AIProviderDB;
                 };
                 Update: Partial<Database['public']['Tables']['user_preferences']['Insert']>;
             };
@@ -543,57 +532,6 @@ export type Database = {
                 };
                 Update: Partial<Database['public']['Tables']['presenter_state_checkpoints']['Insert']>;
             };
-            api_usage_log: {
-                Row: {
-                    id: string;
-                    user_id: string;
-                    provider: AIProviderDB;
-                    model: string | null;
-                    request_type: string;
-                    tokens_input: number | null;
-                    tokens_output: number | null;
-                    success: boolean;
-                    error_type: string | null;
-                    latency_ms: number | null;
-                    created_at: string;
-                };
-                Insert: {
-                    id?: string;
-                    user_id: string;
-                    provider: AIProviderDB;
-                    model?: string | null;
-                    request_type?: string;
-                    tokens_input?: number | null;
-                    tokens_output?: number | null;
-                    success?: boolean;
-                    error_type?: string | null;
-                    latency_ms?: number | null;
-                };
-                Update: Partial<Database['public']['Tables']['api_usage_log']['Insert']>;
-            };
-            rate_limit_config: {
-                Row: {
-                    id: string;
-                    user_id: string | null;
-                    provider: AIProviderDB | 'ALL' | null;
-                    requests_per_minute: number;
-                    requests_per_hour: number;
-                    requests_per_day: number;
-                    is_default: boolean;
-                    created_at: string;
-                    updated_at: string;
-                };
-                Insert: {
-                    id?: string;
-                    user_id?: string | null;
-                    provider?: AIProviderDB | 'ALL' | null;
-                    requests_per_minute?: number;
-                    requests_per_hour?: number;
-                    requests_per_day?: number;
-                    is_default?: boolean;
-                };
-                Update: Partial<Database['public']['Tables']['rate_limit_config']['Insert']>;
-            };
         };
         Views: {
             [_ in never]: never;
@@ -604,13 +542,6 @@ export type Database = {
                     p_slide_id: string;
                     p_user_id: string;
                     p_require_edit?: boolean;
-                };
-                Returns: boolean;
-            };
-            check_rate_limit: {
-                Args: {
-                    p_user_id: string;
-                    p_provider?: string;
                 };
                 Returns: boolean;
             };
@@ -845,55 +776,4 @@ export type Database = {
 export type Profile = Database['public']['Tables']['profiles']['Row'];
 export type ProfileInsert = Database['public']['Tables']['profiles']['Insert'];
 export type ProfileUpdate = Database['public']['Tables']['profiles']['Update'];
-
 export type UserPreferences = Database['public']['Tables']['user_preferences']['Row'];
-export type UserPreferencesInsert = Database['public']['Tables']['user_preferences']['Insert'];
-export type UserPreferencesUpdate = Database['public']['Tables']['user_preferences']['Update'];
-
-export type Scenario = Database['public']['Tables']['scenarios']['Row'];
-export type ScenarioInsert = Database['public']['Tables']['scenarios']['Insert'];
-export type ScenarioUpdate = Database['public']['Tables']['scenarios']['Update'];
-
-export type SlideDB = Database['public']['Tables']['slides']['Row'];
-export type SlideInsert = Database['public']['Tables']['slides']['Insert'];
-export type SlideUpdate = Database['public']['Tables']['slides']['Update'];
-
-export type MapUnitDB = Database['public']['Tables']['map_units']['Row'];
-export type MapUnitInsert = Database['public']['Tables']['map_units']['Insert'];
-
-export type MapArrowDB = Database['public']['Tables']['map_arrows']['Row'];
-export type MapArrowInsert = Database['public']['Tables']['map_arrows']['Insert'];
-
-export type MapZoneDB = Database['public']['Tables']['map_zones']['Row'];
-export type MapZoneInsert = Database['public']['Tables']['map_zones']['Insert'];
-
-export type MapAnnotationDB = Database['public']['Tables']['map_annotations']['Row'];
-export type MapAnnotationInsert = Database['public']['Tables']['map_annotations']['Insert'];
-
-export type MapRulerDB = Database['public']['Tables']['map_rulers']['Row'];
-export type MapRulerInsert = Database['public']['Tables']['map_rulers']['Insert'];
-
-export type MapDrawingDB = Database['public']['Tables']['map_drawings']['Row'];
-export type MapDrawingInsert = Database['public']['Tables']['map_drawings']['Insert'];
-
-export type MapOverlayDB = Database['public']['Tables']['map_overlays']['Row'];
-export type MapOverlayInsert = Database['public']['Tables']['map_overlays']['Insert'];
-
-export type MissionBinderFile = Database['public']['Tables']['mission_binder_files']['Row'];
-export type MissionBinderFileInsert = Database['public']['Tables']['mission_binder_files']['Insert'];
-
-export type ScenarioShare = Database['public']['Tables']['scenario_shares']['Row'];
-export type ScenarioShareInsert = Database['public']['Tables']['scenario_shares']['Insert'];
-
-export type ScenarioCollaborator = Database['public']['Tables']['scenario_collaborators']['Row'];
-export type ScenarioCollaboratorInsert = Database['public']['Tables']['scenario_collaborators']['Insert'];
-
-export type PresenterChannel = Database['public']['Tables']['presenter_channels']['Row'];
-export type PresenterChannelInsert = Database['public']['Tables']['presenter_channels']['Insert'];
-
-// API Security types
-export type ApiUsageLog = Database['public']['Tables']['api_usage_log']['Row'];
-export type ApiUsageLogInsert = Database['public']['Tables']['api_usage_log']['Insert'];
-
-export type RateLimitConfig = Database['public']['Tables']['rate_limit_config']['Row'];
-export type RateLimitConfigInsert = Database['public']['Tables']['rate_limit_config']['Insert'];

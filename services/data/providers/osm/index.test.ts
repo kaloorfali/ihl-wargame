@@ -12,7 +12,7 @@ const attack: MapArrow = {
 };
 
 const answerWith = (status: number, body: unknown) => {
-    const fetchMock = vi.fn(async (..._request: [string, RequestInit?]) => new Response(JSON.stringify(body), { status }));
+    const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(async () => new Response(JSON.stringify(body), { status }));
     vi.stubGlobal('fetch', fetchMock);
     return fetchMock;
 };
@@ -40,7 +40,7 @@ describe('IHL search with OpenStreetMap', () => {
         const provider = new OSMDataProvider();
         const result = await provider.analyzeArrow(attack);
 
-        expect(result.warning).toContain('Search failed');
+        expect(result.warning).toContain('nothing was checked');
         await expect(provider.searchProtectedSites(attack.to, 'HOSPITAL')).rejects.toThrow();
     });
 });

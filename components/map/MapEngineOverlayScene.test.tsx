@@ -1265,4 +1265,46 @@ describe('MapEngineOverlayScene', () => {
             rangedUnit.position,
         );
     });
+
+    describe('handles of a zone', () => {
+        const zone: MapZone = {
+            id: 'zone-1', type: 'RECTANGLE', position: { lat: 0.05, lng: 0.05 }, width: 4000, height: 4000, color: '#ff0000',
+        };
+        const drag = async (moveTo?: { x: number; y: number }) => {
+            const onUpdateZone = vi.fn();
+            const { container } = renderOverlayScene({
+                state: {
+                    units: [], arrows: [], annotations: [], rulers: [], drawings: [], mapImages: [],
+                    zones: [zone], buildingClassifications: [],
+                },
+                selection: setSingleSelection('ZONE', [zone.id]),
+                onUpdateZone,
+            });
+            const handle = await waitFor(() => {
+                const element = container.querySelector<SVGElement>('circle.cursor-grab');
+                expect(element).toBeInTheDocument();
+                return element!;
+            });
+            const send = (type: 'pointerDown' | 'pointerMove' | 'pointerUp', target: Element | Window, x: number, y: number) => {
+                const event = createEvent[type](target, { pointerId: 7, clientX: x, clientY: y });
+                Object.defineProperties(event, {
+                    pointerId: { value: 7 }, pointerType: { value: 'mouse' }, button: { value: 0 },
+                    clientX: { value: x }, clientY: { value: y },
+                });
+                fireEvent(target, event);
+            };
+            send('pointerDown', handle, 550, 350);
+            if (moveTo) send('pointerMove', window, moveTo.x, moveTo.y);
+            send('pointerUp', window, moveTo?.x ?? 550, moveTo?.y ?? 350);
+            return onUpdateZone;
+        };
+
+        it('changes nothing when a handle is only clicked', async () => {
+            expect(await drag()).not.toHaveBeenCalled();
+        });
+
+        it('moves the zone when the handle is dragged', async () => {
+            expect(await drag({ x: 600, y: 300 })).toHaveBeenCalledTimes(1);
+        });
+    });
 });

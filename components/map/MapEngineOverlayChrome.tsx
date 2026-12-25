@@ -521,7 +521,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                 aria-label="Toggle 3D terrain"
                 aria-pressed={mapTerrainEnabled}
                 title="Terrain"
-                className={`flex h-7 w-7 items-center justify-center rounded-md border shadow-lg backdrop-blur-sm transition-colors ${mapTerrainEnabled ? layerToggleActive : layerToggleInactive}`}
+                className={`flex h-7 w-7 pointer-coarse:h-9 pointer-coarse:w-9 items-center justify-center rounded-md border shadow-lg backdrop-blur-sm transition-colors ${mapTerrainEnabled ? layerToggleActive : layerToggleInactive}`}
                 onClick={() => onSetMapTerrainEnabled?.(!mapTerrainEnabled)}
             >
                 <Mountain className="h-3.5 w-3.5" aria-hidden="true" />
@@ -534,7 +534,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                 aria-label="Toggle 3D buildings"
                 aria-pressed={mapBuildingsEnabled}
                 title="Buildings"
-                className={`flex h-7 w-7 items-center justify-center rounded-md border shadow-lg backdrop-blur-sm transition-colors ${mapBuildingsEnabled ? layerToggleActive : layerToggleInactive}`}
+                className={`flex h-7 w-7 pointer-coarse:h-9 pointer-coarse:w-9 items-center justify-center rounded-md border shadow-lg backdrop-blur-sm transition-colors ${mapBuildingsEnabled ? layerToggleActive : layerToggleInactive}`}
                 onClick={() => onSetMapBuildingsEnabled?.(!mapBuildingsEnabled)}
             >
                 <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -547,7 +547,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                 aria-label="Toggle globe projection"
                 aria-pressed={mapGlobeEnabled}
                 title="Globe"
-                className={`flex h-7 w-7 items-center justify-center rounded-md border shadow-lg backdrop-blur-sm transition-colors ${mapGlobeEnabled ? layerToggleActive : layerToggleInactive}`}
+                className={`flex h-7 w-7 pointer-coarse:h-9 pointer-coarse:w-9 items-center justify-center rounded-md border shadow-lg backdrop-blur-sm transition-colors ${mapGlobeEnabled ? layerToggleActive : layerToggleInactive}`}
                 onClick={() => onSetMapGlobeEnabled?.(!mapGlobeEnabled)}
             >
                 <Globe className="h-3.5 w-3.5" aria-hidden="true" />
@@ -560,7 +560,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                 aria-label="Toggle sky"
                 aria-pressed={mapSkyEnabled}
                 title="Sky"
-                className={`flex h-7 w-7 items-center justify-center rounded-md border shadow-lg backdrop-blur-sm transition-colors ${mapSkyEnabled ? layerToggleActive : layerToggleInactive}`}
+                className={`flex h-7 w-7 pointer-coarse:h-9 pointer-coarse:w-9 items-center justify-center rounded-md border shadow-lg backdrop-blur-sm transition-colors ${mapSkyEnabled ? layerToggleActive : layerToggleInactive}`}
                 onClick={() => onSetMapSkyEnabled?.(!mapSkyEnabled)}
             >
                 <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
@@ -573,7 +573,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                 aria-label="Toggle maritime zones panel"
                 aria-pressed={maritimePanelOpen}
                 title="Maritime zones"
-                className={`flex h-7 w-7 items-center justify-center rounded-md border shadow-lg backdrop-blur-sm transition-colors ${maritimePanelOpen || mapMaritimeZones.length > 0 ? layerToggleActive : layerToggleInactive}`}
+                className={`flex h-7 w-7 pointer-coarse:h-9 pointer-coarse:w-9 items-center justify-center rounded-md border shadow-lg backdrop-blur-sm transition-colors ${maritimePanelOpen || mapMaritimeZones.length > 0 ? layerToggleActive : layerToggleInactive}`}
                 onClick={() => setMaritimePanelOpen((open) => !open)}
             >
                 <Waves className="h-3.5 w-3.5" aria-hidden="true" />
@@ -586,7 +586,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                 onClick={() => setLegendOpen(true)}
                 aria-label="Open map legend"
                 title="Legend"
-                className={`flex h-7 w-7 items-center justify-center rounded-md border shadow-lg backdrop-blur-sm transition-colors ${layerToggleInactive}`}
+                className={`flex h-7 w-7 pointer-coarse:h-9 pointer-coarse:w-9 items-center justify-center rounded-md border shadow-lg backdrop-blur-sm transition-colors ${layerToggleInactive}`}
             >
                 <Info className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -604,7 +604,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
         <>
             {showMapControls && hasFloatingMapControls && (
                 <div
-                    className="absolute z-[400] transition-all duration-300 ease-in-out"
+                    className={`absolute z-[400] transition-all duration-300 ease-in-out ${bottomPanelOpen ? '[@media(max-height:500px)]:hidden' : ''}`}
                     style={{
                         right: `calc(${rightOffsetPx}px + var(--safe-right))`,
                         bottom: `calc(${bottomControlsOffsetPx}px + var(--safe-bottom))`,
@@ -632,7 +632,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                                 <button
                                     type="button"
                                     aria-label="Zoom in"
-                                    className={`${layerToggleInactive} flex h-7 w-7 items-center justify-center rounded-t-md border shadow-lg backdrop-blur-sm transition-colors`}
+                                    className={`${layerToggleInactive} flex h-7 w-7 pointer-coarse:h-9 pointer-coarse:w-9 items-center justify-center rounded-t-md border shadow-lg backdrop-blur-sm transition-colors`}
                                     onClick={() => handleZoom(0.5)}
                                 >
                                     <Plus className="w-3.5 h-3.5" />
@@ -640,7 +640,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                                 <button
                                     type="button"
                                     aria-label="Zoom out"
-                                    className={`${layerToggleInactive} flex h-7 w-7 items-center justify-center rounded-b-md border border-t-0 shadow-lg backdrop-blur-sm transition-colors`}
+                                    className={`${layerToggleInactive} flex h-7 w-7 pointer-coarse:h-9 pointer-coarse:w-9 items-center justify-center rounded-b-md border border-t-0 shadow-lg backdrop-blur-sm transition-colors`}
                                     onClick={() => handleZoom(-0.5)}
                                 >
                                     <Minus className="w-3.5 h-3.5" />
@@ -656,7 +656,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                                     title={supportsPitchControl
                                         ? 'Reset north. Drag to rotate and tilt.'
                                         : 'Reset north. Drag to rotate.'}
-                                    className={`${layerToggleInactive} group relative flex w-7 touch-none select-none flex-col items-center cursor-grab rounded-md border shadow-lg backdrop-blur-sm transition-colors active:cursor-grabbing ${supportsPitchControl ? 'h-[56px]' : 'h-7'}`}
+                                    className={`${layerToggleInactive} group relative flex w-7 pointer-coarse:w-9 touch-none select-none flex-col items-center cursor-grab rounded-md border shadow-lg backdrop-blur-sm transition-colors active:cursor-grabbing ${supportsPitchControl ? 'h-[56px]' : 'h-7'}`}
                                     onClick={handleResetNorth}
                                     onPointerDown={handleCameraControlPointerDown}
                                 >
@@ -721,14 +721,14 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                                     aria-label="Previous phase"
                                     title="Previous phase"
                                     disabled={!canPrevPhase}
-                                    className={`${layerToggleInactive} flex h-7 w-7 items-center justify-center rounded-l-md border shadow-lg backdrop-blur-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed`}
+                                    className={`${layerToggleInactive} flex h-7 w-7 pointer-coarse:h-9 pointer-coarse:w-9 items-center justify-center rounded-l-md border shadow-lg backdrop-blur-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed`}
                                     onClick={() => onNavigatePhase(-1)}
                                 >
                                     <ChevronLeft className="w-3.5 h-3.5" />
                                 </button>
                                 {typeof phaseCount === 'number' && phaseCount > 0 && (
                                     <div
-                                        className={`${layerToggleInactive} flex h-7 min-w-[36px] items-center justify-center border border-l-0 px-1.5 text-[10px] font-mono font-semibold tabular-nums shadow-lg backdrop-blur-sm select-none`}
+                                        className={`${layerToggleInactive} flex h-7 min-w-[36px] pointer-coarse:h-9 items-center justify-center border border-l-0 px-1.5 text-[10px] font-mono font-semibold tabular-nums shadow-lg backdrop-blur-sm select-none`}
                                         aria-label={`Phase ${(currentPhaseIndex ?? 0) + 1} of ${phaseCount}`}
                                         title={`Phase ${(currentPhaseIndex ?? 0) + 1} of ${phaseCount}`}
                                     >
@@ -740,7 +740,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                                     aria-label="Next phase"
                                     title="Next phase"
                                     disabled={!canNextPhase}
-                                    className={`${layerToggleInactive} flex h-7 w-7 items-center justify-center rounded-r-md border border-l-0 shadow-lg backdrop-blur-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed`}
+                                    className={`${layerToggleInactive} flex h-7 w-7 pointer-coarse:h-9 pointer-coarse:w-9 items-center justify-center rounded-r-md border border-l-0 shadow-lg backdrop-blur-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed`}
                                     onClick={() => onNavigatePhase(1)}
                                 >
                                     <ChevronRight className="w-3.5 h-3.5" />
@@ -754,7 +754,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
 
             {showMapControls && (
                 <div
-                    className={`absolute z-[400] rounded-lg border px-2 py-1.5 shadow-lg backdrop-blur-sm ${hudBg}`}
+                    className={`absolute z-[400] rounded-lg border px-2 py-1.5 shadow-lg backdrop-blur-sm ${hudBg} ${bottomPanelOpen ? '[@media(max-height:500px)]:hidden' : ''}`}
                     style={{
                         left: `calc(${leftOffsetPx}px + var(--safe-left))`,
                         bottom: `calc(${(bottomPanelOpen ? scaledBottomHeight : 0) + (bottomPanelOpen ? 16 : 32)}px + var(--safe-bottom))`,
@@ -769,7 +769,7 @@ const MapEngineOverlayChrome: React.FC<MapEngineOverlayChromeProps> = ({
                         className={`h-1 border-l-2 border-r-2 border-b-2 ${isDarkMap ? 'border-white/75' : 'border-slate-700'}`}
                         style={{ width: `${scaleWidth}px` }}
                     />
-                    <div className="mt-1 min-h-3 text-[10px] font-mono" aria-live="polite">
+                    <div className="mt-1 min-h-3 text-[10px] font-mono pointer-coarse:hidden" aria-live="polite">
                         {coordinateText ?? 'Move cursor for coordinates'}
                     </div>
                 </div>

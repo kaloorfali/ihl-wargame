@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getOverpassRemarkError, OVERPASS_HEDGE_MS, OVERPASS_SERVERS, queryOverpass } from './overpassServers';
+import { getOverpassRemarkError, MAX_OVERPASS_RESPONSE_BYTES, OVERPASS_HEDGE_MS, OVERPASS_SERVERS, queryOverpass } from './overpassServers';
 
 const [FIRST, SECOND] = OVERPASS_SERVERS;
 const hospital = { elements: [{ id: 1, type: 'node' }] };
@@ -51,6 +51,19 @@ describe('queryOverpass', () => {
     it('never turns two failures into an empty list', async () => {
         answers(() => json(gaveUp), () => json({}, 429));
         await expect(ask()).rejects.toMatchObject({ status: 502 });
+    });
+
+    it('stops reading an answer that is too large, also when its length is not announced', async () => {
+        let chunks = 0;
+        const endless = () => new Response(new ReadableStream({
+            pull(controller) {
+                chunks += 1;
+                controller.enqueue(new Uint8Array(1024 * 1024));
+            },
+        }));
+        answers(endless, endless);
+        await expect(ask()).rejects.toMatchObject({ status: 413 });
+        expect(chunks).toBeLessThan(2 * (MAX_OVERPASS_RESPONSE_BYTES / (1024 * 1024)) + 8);
     });
 
     it('accepts a complete empty answer', async () => {

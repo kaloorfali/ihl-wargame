@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, ChevronLeft, ChevronRight, GripHorizontal, Info, ListChecks, Maximize2, Minimize2, Plug, RotateCcw, X } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, GripHorizontal, ListChecks, Maximize2, Minimize2, Plug, RotateCcw, X } from 'lucide-react';
 import { DEFAULT_AI_CONTROL_SETTINGS } from '../constants';
 import { useDraggable } from '../hooks/useDraggable';
 import type {
@@ -7,10 +7,8 @@ import type {
     AIAdvisorMirrorState,
     AIControlPermissionMode,
     AIControlSettings,
-    AITeacherPersona,
     LearnCard,
     LearnCardOption,
-    LearnerAIAccessMode,
     LearnSessionState,
     McpEditLogEntry,
     Poll,
@@ -55,22 +53,6 @@ const AI_PERMISSION_OPTIONS: Array<{ value: AIControlPermissionMode; label: stri
     { value: 'OBSERVE_ONLY', label: 'Observe Only' },
 ];
 
-const AI_TEACHER_PERSONA_OPTIONS: Array<{ value: AITeacherPersona; label: string }> = [
-    { value: 'FRIENDLY_INSTRUCTOR', label: 'Friendly Instructor' },
-    { value: 'STRICT_LEGAL_INSTRUCTOR', label: 'Strict Legal Instructor' },
-    { value: 'OPPOSING_FORCE_REVIEWER', label: 'Opposing Force Reviewer' },
-    { value: 'CIVILIAN_PROTECTION_OBSERVER', label: 'Civilian Protection Observer' },
-    { value: 'ADVERSARIAL_EXAMINER', label: 'Adversarial Examiner' },
-];
-
-const LEARNER_AI_ACCESS_OPTIONS: Array<{ value: LearnerAIAccessMode; label: string }> = [
-    { value: 'HIDDEN', label: 'Hidden' },
-    { value: 'FRIENDLY_HELP', label: 'Friendly Help' },
-    { value: 'SOCRATIC_HINTS', label: 'Socratic Hints' },
-    { value: 'ADVERSARIAL_CHALLENGE', label: 'Adversarial Challenge' },
-    { value: 'FULL_ACCESS', label: 'Full Access' },
-];
-
 const formatOptionLabel = <T extends string>(options: Array<{ value: T; label: string }>, value: T): string => (
     options.find(option => option.value === value)?.label ?? value
 );
@@ -80,39 +62,6 @@ const getActivityStatusClass = (status: AIActivityLogEntry['status'], uiTheme: U
     if (status === 'PREVIEWED' || status === 'REQUESTED') return uiTheme === 'LIGHT' ? 'bg-blue-100 text-blue-800' : 'bg-blue-500/15 text-blue-300';
     if (status === 'BLOCKED') return uiTheme === 'LIGHT' ? 'bg-amber-100 text-amber-800' : 'bg-amber-500/15 text-amber-300';
     return uiTheme === 'LIGHT' ? 'bg-red-100 text-red-800' : 'bg-red-500/15 text-red-300';
-};
-
-interface ToggleSettingProps {
-    label: string;
-    checked: boolean;
-    onChange: (value: boolean) => void;
-    tooltip: string;
-    uiTheme: UiTheme;
-}
-
-const ToggleSetting: React.FC<ToggleSettingProps> = ({ label, checked, onChange, tooltip, uiTheme }) => {
-    const labelId = `toggle-label-${label.replace(/\s+/g, '-').toLowerCase()}`;
-    return (
-        <div
-            className={`flex items-center justify-between p-3 rounded-lg border transition-colors group relative ${uiTheme === 'LIGHT' ? 'bg-gray-50 border-gray-200' : 'bg-white/5 border-white/5 hover:border-white/10'}`}
-            title={tooltip}
-        >
-            <div className="flex items-center gap-2">
-                <span id={labelId} className={`text-xs font-medium ${uiTheme === 'LIGHT' ? 'text-gray-900' : 'text-gray-200'}`}>{label}</span>
-                <Info className="w-3 h-3 text-gray-600 opacity-50 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
-            </div>
-            <button
-                type="button"
-                onClick={() => onChange(!checked)}
-                role="switch"
-                aria-checked={checked}
-                aria-labelledby={labelId}
-                className={`w-9 h-5 rounded-full relative transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 ${checked ? 'bg-blue-600' : 'bg-gray-500'}`}
-            >
-                <div className={`absolute top-1 left-1 w-3 h-3 bg-white rounded-full transition-transform duration-200 shadow-sm ${checked ? 'translate-x-4' : 'translate-x-0'}`} aria-hidden="true" />
-            </button>
-        </div>
-    );
 };
 
 interface SelectSettingProps<T extends string> {
@@ -145,6 +94,8 @@ interface AdvisorPanelProps {
     slides: Slide[];
     currentSlideIndex: number;
     mapBounds?: { left: number; top: number; right: number; bottom: number };
+    /** While a panel covers the map, so that the button does not lie over it. */
+    hideOpenButton?: boolean;
     rightPanelOpen?: boolean;
     leftPanelOpen?: boolean;
     bottomPanelOpen?: boolean;
@@ -177,6 +128,7 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
     slides,
     currentSlideIndex,
     mapBounds,
+    hideOpenButton = false,
     rightPanelOpen,
     leftPanelOpen,
     bottomPanelOpen,
@@ -667,7 +619,7 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
 
     return (
         <div ref={containerRef} className={`${baseClass} pointer-events-none`} style={dynamicStyle}>
-            {!isOpen && (
+            {!isOpen && !hideOpenButton && (
                 <button
                     type="button"
                     onClick={handleOpenPanel}
@@ -740,29 +692,6 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
                                     options={AI_PERMISSION_OPTIONS}
                                     onChange={(value) => updateAIControlSettings({ permissionMode: value })}
                                 />
-                                <SelectSetting
-                                    uiTheme={uiTheme}
-                                    disabled={isReadOnlyMirror || !onAIControlSettingsChange}
-                                    label="Persona"
-                                    value={controlSettings.teacherPersona}
-                                    options={AI_TEACHER_PERSONA_OPTIONS}
-                                    onChange={(value) => updateAIControlSettings({ teacherPersona: value })}
-                                />
-                                <SelectSetting
-                                    uiTheme={uiTheme}
-                                    disabled={isReadOnlyMirror || !onAIControlSettingsChange}
-                                    label="Learner AI"
-                                    value={controlSettings.learnerAccessMode}
-                                    options={LEARNER_AI_ACCESS_OPTIONS}
-                                    onChange={(value) => updateAIControlSettings({ learnerAccessMode: value })}
-                                />
-                                <ToggleSetting
-                                    uiTheme={uiTheme}
-                                    label="Learner Activity Log"
-                                    checked={controlSettings.showLearnerActivityLog}
-                                    onChange={(value) => updateAIControlSettings({ showLearnerActivityLog: value })}
-                                    tooltip="Show learner-safe activity summaries when audience AI access is enabled."
-                                />
                             </div>
 
                             <div>
@@ -805,7 +734,6 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
                                                 <div className={`mt-2 flex flex-wrap gap-1.5 text-[10px] ${textMuted}`}>
                                                     {entry.toolName && <span>Tool: {entry.toolName}</span>}
                                                     {entry.mode && <span>Mode: {entry.mode}</span>}
-                                                    {entry.persona && <span>Persona: {formatOptionLabel(AI_TEACHER_PERSONA_OPTIONS, entry.persona)}</span>}
                                                     {entry.permissionMode && <span>Permission: {formatOptionLabel(AI_PERMISSION_OPTIONS, entry.permissionMode)}</span>}
                                                     {entry.clientName && <span>Client: {entry.clientName}</span>}
                                                     {entry.slotName && <span>Project: {entry.slotName}</span>}

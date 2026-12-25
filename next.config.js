@@ -34,6 +34,8 @@ const mapTileOriginList = mapTileOrigins.join(' ');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Keep "next dev" from writing its own text into AGENTS.md.
+  agentRules: false,
   // Next/Turbopack currently emits traced chunk names like `node:inspector`,
   // which cannot be copied into standalone output on Windows filesystems.
   output: isWindows ? undefined : 'standalone',
@@ -41,6 +43,7 @@ const nextConfig = {
 
   // Optimize browser-side package imports where Next can safely split them.
   experimental: {
+    agentUpgrade: false,
     // Optimize package imports for better tree-shaking
     // This enables modular imports to reduce bundle size
     optimizePackageImports: [

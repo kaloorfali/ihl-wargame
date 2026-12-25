@@ -17,7 +17,6 @@ import {
     createCloudSaveSlot,
     deleteCloudSaveSlot,
     getCloudSaveSlot,
-    isCloudSaveSlotNameConflictError,
     listCloudSaveSlots,
     normalizeCloudSaveSlotName,
     renameCloudSaveSlot,
@@ -181,7 +180,7 @@ describe('cloudSaveService', () => {
             });
             throw new Error('Expected createCloudSaveSlot to reject');
         } catch (error) {
-            expect(isCloudSaveSlotNameConflictError(error)).toBe(true);
+            expect(error).toMatchObject({ code: 'slot_name_conflict' });
         }
     });
 
