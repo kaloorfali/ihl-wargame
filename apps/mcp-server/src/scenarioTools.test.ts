@@ -426,26 +426,6 @@ describe('MCP scenario tools', () => {
         expect((repository.slot.payload.slides as Array<{ state: ScenarioState }>)[0].state.annotations).toHaveLength(0);
     });
 
-    it('lists Scenario templates and creates a cloud save from one', async () => {
-        const repository = new FakeRepository();
-        const context = createContext(repository);
-
-        const list = await callMcpTool(context, 'list_scenarios', {
-            query: 'Protected Sniper',
-        });
-        expect(list.isError).toBeUndefined();
-        expect((list.structuredContent as { scenarios: Array<{ id: string }> }).scenarios[0].id).toBe('DRILL_SNIPER');
-
-        const created = await callMcpTool(context, 'create_cloud_save_from_scenario', {
-            scenarioId: 'DRILL_SNIPER',
-            slotName: 'Protected Sniper Scenario',
-        });
-        expect(created.isError).toBeUndefined();
-        expect(repository.slot.slotName).toBe('Protected Sniper Scenario');
-        expect(repository.slot.payload.scenarioName).toBe('The Protected Sniper');
-        expect((repository.slot.payload.slides as TestSlidePayload[])[0].state.units.length).toBeGreaterThan(0);
-    });
-
     it('updates persisted display settings and persists camera tilt', async () => {
         const repository = new FakeRepository();
         const context = createContext(repository);

@@ -774,14 +774,6 @@ const TOOLS = [
     image: '/screenshots/ihl-searcher.png',
   },
   {
-    icon: Target,
-    title: 'Scenarios',
-    tagline: 'Train on Scenarios',
-    description:
-      'Pre-built training scenarios covering distinction, proportionality, loss of protection, and more. Each scenario includes a situation briefing, rules of engagement, and defined learning objectives.',
-    image: '/screenshots/battle-drills.png',
-  },
-  {
     icon: MonitorPlay,
     title: 'Presenter Mode',
     tagline: 'Teach a Class',

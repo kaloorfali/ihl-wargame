@@ -13,7 +13,7 @@ It runs in the browser. AI agents can build and review scenarios through the inc
 - **Build scenarios** on a real map with units (simplified, MIL-STD-2525 or APP-6 symbols), movement and attack arrows, zones, buildings, drawings, text and measurements.
 - **Set the frame**: phases on a timeline, rules of engagement, weather, visibility, civilian presence and documents.
 - **See what is protected**: hospitals, schools and religious sites are fetched from OpenStreetMap, and attacks close to them give a warning.
-- **Learn**: decision points and events in a scenario become question cards with feedback. Ready-made exercises are included.
+- **Learn**: decision points and events in a scenario become question cards with feedback.
 - **Teach a group**: share the map live with a code, use pointers, polls, quizzes, teams and chat. Requires Supabase.
 - **Connect your AI**: Claude, ChatGPT or another MCP client can create, change and quality-check scenarios. The app contains no AI of its own and needs no AI key.
 

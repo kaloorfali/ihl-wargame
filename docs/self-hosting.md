@@ -66,7 +66,7 @@ It listens on port 7001 or `PORT`. Set `NEXT_PUBLIC_MCP_URL=https://mcp.example.
 
 ## Large audiences
 
-Presenter mode sends live updates over Supabase Realtime. With around a hundred viewers or more you need to raise the project's limits for concurrent users and messages per second. On a self-hosted Supabase, run this in its Postgres and restart the Realtime container:
+Presenter mode sends live updates over Supabase Realtime. With around a hundred viewers or more you need to raise the project's limits for concurrent users and messages per second. On a self-hosted Supabase, run this in its Postgres:
 
 ```sql
 UPDATE _realtime.tenants
@@ -74,6 +74,22 @@ SET max_concurrent_users = 500,
     max_events_per_second = 1000,
     max_bytes_per_second  = 5000000,
     max_joins_per_second  = 200;
+```
+
+With `SEED_SELF_HOST: true`, Realtime goes back to its default limits every time it starts. Set it to `"false"` in the compose file of Supabase after the first start to keep yours. Set it to `true` for one start when you change `JWT_SECRET`.
+
+## Keep Supabase small
+
+The Supabase compose file starts a log service (`analytics` and `vector`) that never deletes anything. It can fill many gigabytes in a few months and uses about 2 GB of memory. The app does not need it: remove both services and every `depends_on` that names them. `storage`, `imgproxy`, `functions` and `supavisor` are not used by the app either and can be removed in the same way.
+
+Docker also keeps container logs without a limit. Set one for each service:
+
+```yaml
+logging:
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
 ```
 
 ## Map services

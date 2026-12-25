@@ -642,17 +642,6 @@ export interface Slide {
     phaseType?: PhaseType;
 }
 
-export interface ScenarioTemplate {
-    id: string;
-    title: string;
-    description: string;
-    difficulty: 'BASIC' | 'INTERMEDIATE' | 'ADVANCED';
-    legalFocus: string[]; // e.g., ["Distinction", "Proportionality"]
-    terrainType: string; // e.g., "Urban", "Rural"
-    initialState: ScenarioState;
-    learningObjectives: string[];
-}
-
 // View settings that can be saved with a scenario
 export interface ScenarioViewSettings {
     leftPanelOpen: boolean;   // Toolbar visibility
@@ -660,7 +649,7 @@ export interface ScenarioViewSettings {
     bottomPanelOpen: boolean; // Timeline visibility
 }
 
-export type AutosaveStatus = 'idle' | 'saving' | 'saved' | 'error';
+export type CloudSaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 
 export interface CloudSaveSlotSummary {
     id: string;

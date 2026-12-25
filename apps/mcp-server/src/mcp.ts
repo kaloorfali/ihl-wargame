@@ -43,7 +43,7 @@ const PROTOCOL_VERSION = '2025-06-18';
 const SERVER_INSTRUCTIONS = [
     'IHL Wargame is a training sandbox for teaching International Humanitarian Law. Keep every scenario and analysis educational and fictional.',
     'A scenario ("cloud save") contains phases. Each phase holds units, arrows, zones, decision points, injects and rules of engagement.',
-    'Start with list_cloud_saves or list_scenarios, then get_scenario_summary. Use create_cloud_save_from_scenario for a ready-made exercise, or create_cloud_save followed by generate_complex_scenario for a new one.',
+    'Start with list_cloud_saves, then get_scenario_summary. For a new scenario, use create_cloud_save followed by generate_complex_scenario.',
     'Put everything of one kind in a single add_units, add_arrows, add_zones or add_decision_points call. undo_last_mcp_edit reverts what was added last. Run scenario_quality_check when done.',
     'Frame legal reasoning around distinction, proportionality, precautions and protected status, and state assumptions and uncertainty.',
 ].join('\n');

@@ -33,8 +33,6 @@ interface UIContextType {
     // Modals
     isSettingsOpen: boolean;
     setIsSettingsOpen: React.Dispatch<React.SetStateAction<boolean>>;
-    isDrillsOpen: boolean;
-    setIsDrillsOpen: React.Dispatch<React.SetStateAction<boolean>>;
     isProfileOpen: boolean;
     setIsProfileOpen: React.Dispatch<React.SetStateAction<boolean>>;
 
@@ -60,8 +58,6 @@ interface UIContextType {
     // Modal actions
     openSettings: () => void;
     closeSettings: () => void;
-    openDrills: () => void;
-    closeDrills: () => void;
     openProfile: () => void;
     closeProfile: () => void;
 }
@@ -85,7 +81,6 @@ export const UIProvider: React.FC<UIProviderProps> = ({ children }) => {
 
     // Modals
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-    const [isDrillsOpen, setIsDrillsOpen] = useState(false);
     const [isProfileOpen, setIsProfileOpen] = useState(false);
 
     // Temp Shapes & AI Context
@@ -195,8 +190,6 @@ export const UIProvider: React.FC<UIProviderProps> = ({ children }) => {
     // Modal handlers
     const openSettings = useCallback(() => setIsSettingsOpen(true), []);
     const closeSettings = useCallback(() => setIsSettingsOpen(false), []);
-    const openDrills = useCallback(() => setIsDrillsOpen(true), []);
-    const closeDrills = useCallback(() => setIsDrillsOpen(false), []);
     const openProfile = useCallback(() => setIsProfileOpen(true), []);
     const closeProfile = useCallback(() => setIsProfileOpen(false), []);
 
@@ -212,8 +205,6 @@ export const UIProvider: React.FC<UIProviderProps> = ({ children }) => {
         closePanels,
         isSettingsOpen,
         setIsSettingsOpen,
-        isDrillsOpen,
-        setIsDrillsOpen,
         isProfileOpen,
         setIsProfileOpen,
         tempShapes,
@@ -231,8 +222,6 @@ export const UIProvider: React.FC<UIProviderProps> = ({ children }) => {
         toggleBottom,
         openSettings,
         closeSettings,
-        openDrills,
-        closeDrills,
         openProfile,
         closeProfile,
     }), [
@@ -246,7 +235,6 @@ export const UIProvider: React.FC<UIProviderProps> = ({ children }) => {
         applyPanelVisibility,
         closePanels,
         isSettingsOpen,
-        isDrillsOpen,
         isProfileOpen,
         tempShapes,
         viewportBounds,
@@ -258,8 +246,6 @@ export const UIProvider: React.FC<UIProviderProps> = ({ children }) => {
         toggleBottom,
         openSettings,
         closeSettings,
-        openDrills,
-        closeDrills,
         openProfile,
         closeProfile,
     ]);

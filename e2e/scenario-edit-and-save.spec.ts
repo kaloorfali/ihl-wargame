@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { chooseNewScenario, hasE2EAuth, signIn } from './helpers/auth';
 
-test.describe('scenario edit and autosave', () => {
+test.describe('scenario edit and save', () => {
     test.skip(!hasE2EAuth, 'Requires E2E_AUTH_EMAIL and E2E_AUTH_PASSWORD.');
 
     test('renames scenario and exposes cloud save controls', async ({ page }) => {

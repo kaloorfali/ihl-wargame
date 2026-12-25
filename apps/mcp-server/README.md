@@ -33,8 +33,8 @@ See the [hosting guide](../../docs/self-hosting.md) for the settings. Endpoints:
 
 ## A typical session
 
-1. `list_scenarios` shows the ready-made exercises, `list_cloud_saves` the saved ones.
-2. `create_cloud_save_from_scenario` or `create_cloud_save` starts a new scenario.
+1. `list_cloud_saves` shows the saved scenarios.
+2. `create_cloud_save` starts a new one.
 3. `generate_complex_scenario` writes several phases in one call. `add_units`, `add_arrows`, `add_zones` and `add_decision_points` add to a phase.
 4. `scenario_quality_check` finds mistakes, such as ground units in water.
 5. `start_learn_session` and `record_multiple_choice_answer` run the exercise with a learner.

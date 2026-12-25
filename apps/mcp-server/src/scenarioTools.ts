@@ -5,7 +5,6 @@ import { describeStrikeZoneImpact, getStrikeZoneImpacts } from './strikeZones';
 import { SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import {
-    BATTLE_DRILLS,
     DEFAULT_PRESENTER_SETTINGS,
     DEFAULT_FACTIONS,
     DEFAULT_UNIT_DEFINITIONS,
@@ -136,7 +135,7 @@ export function getMcpPrompt(name: string, args: Record<string, unknown> = {}): 
         .join('\n');
     const promptBodies: Record<string, string> = {
         create_training_scenario:
-            'Create or seed an IHL training scenario. First create a compact teaching model: 3-5 phases, one IHL friction point per phase, limited units, clear decision points, and explicit map/AO constraints. First use list_scenarios when a built-in template may fit; otherwise use generate_complex_scenario with qualityModel and keep the payload simple. Use manage_unit_template or manage_unit_library_import for advanced unit-generator additions, query_map_features_in_area plus batch_classify_buildings for faction-linked buildings, import_geojson_layer/export_geojson_layer for external overlays, manage_battlefield_settings for terrain/weather/civilian context/objectives, update_display_settings for map style/mapboard defaults, create_route_plan/route_recalculate for routed movement, manage_mission_binder for ROE/orders/intel, set_camera for phase camera framing, and scenario_quality_check after large edits.',
+            'Create or seed an IHL training scenario. First create a compact teaching model: 3-5 phases, one IHL friction point per phase, limited units, clear decision points, and explicit map/AO constraints. Use generate_complex_scenario with qualityModel and keep the payload simple. Use manage_unit_template or manage_unit_library_import for advanced unit-generator additions, query_map_features_in_area plus batch_classify_buildings for faction-linked buildings, import_geojson_layer/export_geojson_layer for external overlays, manage_battlefield_settings for terrain/weather/civilian context/objectives, update_display_settings for map style/mapboard defaults, create_route_plan/route_recalculate for routed movement, manage_mission_binder for ROE/orders/intel, set_camera for phase camera framing, and scenario_quality_check after large edits.',
         review_scenario_ihl:
             'Review the selected IHL scenario for distinction, proportionality, precautions, protected status, civilian harm, unclear assumptions, and debrief questions. Use read_phase/read_phase_items, scenario_consistency_check, get_building_status_summary, get_attack_risk_summary, suggest_building_classifications, create_after_action_review, and read_display_settings before making recommendations.',
         drive_live_session:
@@ -277,7 +276,6 @@ const TOOL_SCOPE_REQUIREMENTS: Record<string, readonly McpScope[]> = {
     search: READ_SCOPES,
     fetch: READ_SCOPES,
     list_cloud_saves: READ_SCOPES,
-    list_scenarios: READ_SCOPES,
     read_cloud_save: READ_SCOPES,
     get_scenario_summary: READ_SCOPES,
     read_display_settings: READ_SCOPES,
@@ -306,7 +304,6 @@ const TOOL_SCOPE_REQUIREMENTS: Record<string, readonly McpScope[]> = {
     export_cloud_save: READ_SCOPES,
     list_mcp_edits: READ_SCOPES,
     create_cloud_save: CREATE_SCOPES,
-    create_cloud_save_from_scenario: CREATE_SCOPES,
     rename_cloud_save: RENAME_SCOPES,
     delete_cloud_save: DELETE_SCOPES,
 };
@@ -500,19 +497,6 @@ const createCloudSaveSchema = z.object({
     slotName: z.string().min(1).max(48),
     scenarioName: z.string().min(1).max(160).optional(),
     payload: z.record(z.string(), z.unknown()).optional(),
-});
-
-const listScenariosSchema = z.object({
-    query: z.string().min(1).max(200).optional(),
-    difficulty: z.enum(['BASIC', 'INTERMEDIATE', 'ADVANCED']).optional(),
-    legalFocus: z.string().min(1).max(120).optional(),
-    limit: z.number().int().min(1).max(50).default(25),
-});
-
-const createCloudSaveFromScenarioSchema = z.object({
-    scenarioId: z.string().min(1).max(120),
-    slotName: z.string().min(1).max(48).optional(),
-    scenarioName: z.string().min(1).max(160).optional(),
 });
 
 const renameCloudSaveSchema = z.object({
@@ -1938,19 +1922,6 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
         inputSchema: { type: 'object', properties: {} },
     },
     {
-        name: 'list_scenarios',
-        description: 'List built-in training Scenario templates that can seed a cloud save.',
-        inputSchema: {
-            type: 'object',
-            properties: {
-                query: { type: 'string' },
-                difficulty: stringEnumSchema(['BASIC', 'INTERMEDIATE', 'ADVANCED'] as const),
-                legalFocus: { type: 'string' },
-                limit: { type: 'number', default: 25 },
-            },
-        },
-    },
-    {
         name: 'read_cloud_save',
         description: 'Read a full cloud save scenario JSON payload, including phases, map items, ROE, notes, mission binder metadata, and MCP edit log.',
         inputSchema: {
@@ -1972,19 +1943,6 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
                 payload: { type: 'object', description: 'Optional full scenario payload. Defaults to an empty current-schema scenario.' },
             },
             required: ['slotName'],
-        },
-    },
-    {
-        name: 'create_cloud_save_from_scenario',
-        description: 'Create a new cloud save from a built-in Scenario template. Requires cloud:create scope.',
-        inputSchema: {
-            type: 'object',
-            properties: {
-                scenarioId: { type: 'string', description: 'Scenario template id returned by list_scenarios.' },
-                slotName: { type: 'string', description: 'Optional cloud-save slot name. Defaults to the Scenario title.' },
-                scenarioName: { type: 'string', description: 'Optional internal scenario title. Defaults to the Scenario title.' },
-            },
-            required: ['scenarioId'],
         },
     },
     {
@@ -3364,9 +3322,6 @@ async function dispatchTool(
         case 'list_cloud_saves':
             requireScopes(context.session, ['scenario:read']);
             return jsonResult({ cloudSaves: await context.repository.listSlots(context.session.userId) });
-        case 'list_scenarios':
-            requireScopes(context.session, ['scenario:read']);
-            return listScenarios(listScenariosSchema.parse(rawArgs ?? {}));
         case 'read_cloud_save': {
             requireScopes(context.session, ['scenario:read']);
             const args = readCloudSaveSchema.parse(rawArgs ?? {});
@@ -3383,8 +3338,6 @@ async function dispatchTool(
         }
         case 'create_cloud_save':
             return createCloudSave(context, createCloudSaveSchema.parse(rawArgs ?? {}), noteTarget);
-        case 'create_cloud_save_from_scenario':
-            return createCloudSaveFromScenario(context, createCloudSaveFromScenarioSchema.parse(rawArgs ?? {}), noteTarget);
         case 'rename_cloud_save':
             return renameCloudSave(context, renameCloudSaveSchema.parse(rawArgs ?? {}), noteTarget);
         case 'delete_cloud_save':
@@ -3602,93 +3555,6 @@ async function createCloudSave(
     return jsonResult({ slot, phases: summarizeScenario(payload).phases });
 }
 
-function summarizeScenarioTemplate(template: (typeof BATTLE_DRILLS)[number]): Record<string, unknown> {
-    return {
-        id: template.id,
-        title: template.title,
-        description: template.description,
-        difficulty: template.difficulty,
-        legalFocus: template.legalFocus,
-        terrainType: template.terrainType,
-        learningObjectives: template.learningObjectives,
-        counts: {
-            units: template.initialState.units.length,
-            arrows: template.initialState.arrows.length,
-            zones: template.initialState.zones?.length ?? 0,
-            buildings: template.initialState.buildingClassifications?.length ?? 0,
-            annotations: template.initialState.annotations.length,
-        },
-    };
-}
-
-function listScenarios(args: z.infer<typeof listScenariosSchema>): McpToolResult {
-    const normalizedQuery = args.query?.trim().toLocaleLowerCase();
-    const normalizedFocus = args.legalFocus?.trim().toLocaleLowerCase();
-    const scenarios = BATTLE_DRILLS
-        .filter((template) => !args.difficulty || template.difficulty === args.difficulty)
-        .filter((template) => !normalizedFocus || template.legalFocus.some((focus) => focus.toLocaleLowerCase().includes(normalizedFocus)))
-        .filter((template) => {
-            if (!normalizedQuery) return true;
-            const haystack = [
-                template.id,
-                template.title,
-                template.description,
-                template.difficulty,
-                template.terrainType,
-                ...template.legalFocus,
-                ...template.learningObjectives,
-            ].join(' ').toLocaleLowerCase();
-            return haystack.includes(normalizedQuery);
-        })
-        .slice(0, args.limit)
-        .map(summarizeScenarioTemplate);
-
-    return jsonResult({
-        scenarios,
-        totalAvailable: BATTLE_DRILLS.length,
-        label: 'Scenarios',
-    });
-}
-
-async function createCloudSaveFromScenario(
-    context: McpToolContext,
-    args: z.infer<typeof createCloudSaveFromScenarioSchema>,
-    noteTarget: (details: { slotId?: string; phaseId?: string }) => void,
-): Promise<McpToolResult> {
-    requireScopes(context.session, ['cloud:create']);
-    const template = BATTLE_DRILLS.find((candidate) => candidate.id.toLocaleLowerCase() === args.scenarioId.toLocaleLowerCase());
-    if (!template) throw new Error(`Scenario template not found: ${args.scenarioId}`);
-    const phaseId = generateId();
-    const payload = createCurrentScenarioFile({
-        scenarioName: args.scenarioName ?? template.title,
-        timestamp: new Date().toISOString(),
-        slides: [{
-            id: phaseId,
-            name: 'Phase 1',
-            state: cloneScenarioState(template.initialState),
-        }],
-        factions: cloneJsonValue(DEFAULT_FACTIONS),
-        unitDefinitions: cloneJsonValue(DEFAULT_UNIT_DEFINITIONS),
-        scenarioTimeline: createDefaultScenarioTimeline(),
-    });
-    const slot = await context.repository.createSlot(
-        context.session.userId,
-        args.slotName ?? template.title,
-        payload as unknown as Record<string, unknown>,
-    );
-    noteTarget({ slotId: slot.id, phaseId });
-    await publishCloudSlotUpdated(context, {
-        slotId: slot.id,
-        updatedAt: slot.updatedAt,
-        toolName: 'create_cloud_save_from_scenario',
-    });
-    return jsonResult({
-        slot,
-        phaseId,
-        scenario: summarizeScenarioTemplate(template),
-    });
-}
-
 async function renameCloudSave(
     context: McpToolContext,
     args: z.infer<typeof renameCloudSaveSchema>,
@@ -3837,7 +3703,6 @@ function getSchemaCapabilities(context: McpToolContext): McpToolResult {
             slotNaming: 'Slot name and scenario title are separate. Use rename_cloud_save only when the slot label should change.',
         },
         readTools: [
-            'list_scenarios',
             'read_cloud_save',
             'read_phase',
             'read_phase_items',
@@ -3873,7 +3738,6 @@ function getSchemaCapabilities(context: McpToolContext): McpToolResult {
         },
         createTools: [
             'create_cloud_save',
-            'create_cloud_save_from_scenario',
             'generate_complex_scenario',
             'update_phase',
             'add_units',
@@ -8649,12 +8513,6 @@ export async function listMcpResources(context: McpToolContext): Promise<Array<R
             mimeType: 'application/json',
             description: 'List of cloud save slots owned by the authenticated user.',
         },
-        {
-            uri: 'ihl://scenarios',
-            name: 'IHL Scenario templates',
-            mimeType: 'application/json',
-            description: 'Built-in Scenario templates that can seed new cloud saves.',
-        },
         ...slots.map((slot) => ({
             uri: `ihl://cloud-saves/${slot.id}`,
             name: slot.slotName,
@@ -8670,17 +8528,6 @@ export async function readMcpResource(context: McpToolContext, uri: string): Pro
         const slots = await context.repository.listSlots(context.session.userId);
         return [{ uri, mimeType: 'application/json', text: JSON.stringify({ cloudSaves: slots }, null, 2) }];
     }
-    if (uri === 'ihl://scenarios') {
-        return [{
-            uri,
-            mimeType: 'application/json',
-            text: JSON.stringify({
-                scenarios: BATTLE_DRILLS.map(summarizeScenarioTemplate),
-                label: 'Scenarios',
-            }, null, 2),
-        }];
-    }
-
     const match = /^ihl:\/\/cloud-saves\/([0-9a-f-]+)(?:\/(summary))?$/i.exec(uri);
     if (!match) throw new Error('Unknown MCP resource URI.');
     const slot = await context.repository.getSlot(context.session.userId, match[1]);

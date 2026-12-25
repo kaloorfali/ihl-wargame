@@ -77,9 +77,8 @@ describe('MCP without a database', () => {
     };
     const call = (name: string, args: unknown) => rpc('tools/call', { name, arguments: args }) as Promise<McpToolResult>;
 
-    it('builds and edits a scenario from a ready-made exercise', async () => {
-        const [scenario] = ((await call('list_scenarios', {})).structuredContent as { scenarios: Array<{ id: string }> }).scenarios;
-        const created = await call('create_cloud_save_from_scenario', { scenarioId: scenario.id, slotName: 'My exercise' });
+    it('creates and edits a scenario', async () => {
+        const created = await call('create_cloud_save', { slotName: 'My exercise' });
         expect(created.isError).toBeFalsy();
 
         const edited = await call('update_intelligence', { slotName: 'My exercise', phaseIndex: 0, category: 'STRATEGIC', content: 'Clinic marked on the map.' });

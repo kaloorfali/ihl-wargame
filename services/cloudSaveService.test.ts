@@ -233,13 +233,13 @@ describe('cloudSaveService', () => {
         });
     });
 
-    it('builds a unique autosave slot name from existing names', () => {
+    it('builds a unique slot name from existing names', () => {
         expect(buildUniqueCloudSaveSlotName('New Operation', ['New Operation'])).toBe('New Operation 2');
         expect(buildUniqueCloudSaveSlotName('New Operation', ['New Operation', 'new operation 2'])).toBe('New Operation 3');
         expect(buildUniqueCloudSaveSlotName('  Alpha\nBeta  ', ['alpha beta'])).toBe('Alpha Beta 2');
     });
 
-    it('keeps unique autosave slot names within the slot name limit', () => {
+    it('keeps unique slot names within the slot name limit', () => {
         const longName = 'A'.repeat(MAX_CLOUD_SAVE_SLOT_NAME_LENGTH);
         const unique = buildUniqueCloudSaveSlotName(longName, [longName]);
 

@@ -7,6 +7,7 @@ import {
     noteSupabasePoolTimeout,
     SUPABASE_POOL_SATURATED_MESSAGE,
 } from '../utils/supabasePoolHealth';
+import { compactScenarioFile } from './scenario/compact';
 
 export const MAX_CLOUD_SAVE_PAYLOAD_BYTES = 5 * 1024 * 1024;
 export const MAX_CLOUD_SAVE_SLOT_NAME_LENGTH = 48;
@@ -156,11 +157,12 @@ export function getCloudSavePayloadSizeBytes(payload: Record<string, unknown>): 
     return getUtf8ByteLength(serialized);
 }
 
-function prepareCloudSavePayload(payload: Record<string, unknown>): Record<string, unknown> {
-    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+function prepareCloudSavePayload(fullPayload: Record<string, unknown>): Record<string, unknown> {
+    if (!fullPayload || typeof fullPayload !== 'object' || Array.isArray(fullPayload)) {
         throw new Error('Cloud save payload must be a scenario object.');
     }
 
+    const payload = compactScenarioFile(fullPayload);
     const sizeBytes = getCloudSavePayloadSizeBytes(payload);
     if (sizeBytes > MAX_CLOUD_SAVE_PAYLOAD_BYTES) {
         throw new Error(

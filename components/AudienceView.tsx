@@ -2059,7 +2059,6 @@ const AudienceView: React.FC<AudienceViewProps> = ({ channelCode }) => {
                     onSetMapGlobeEnabled={setMapGlobeEnabled}
                     mapSkyEnabled={mapSkyEnabled}
                     onSetMapSkyEnabled={setMapSkyEnabled}
-                    onOpenDrills={noop}
                     onOpenProfile={noop}
                     onStartPresentation={noop}
                     isPresenting={false}
