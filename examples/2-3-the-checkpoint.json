@@ -1,0 +1,1675 @@
+{
+  "scenarioName": "2.3 The checkpoint",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "check-phase-1",
+      "name": "1. Where, and how it looks",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Let teams place the checkpoint on the map and draw what a driver sees from 200, 100 and 50 metres.\n2. Vote 1.\n3. Read the event and run vote 2.\n4. Ask: how would your grandmother understand this place at night?\n\nPoint to bring out: most of the safety of a checkpoint is decided before the first car comes.",
+      "camera": {
+        "center": {
+          "lat": 56.135,
+          "lng": 13.129322
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.134005,
+              "lng": 13.122229
+            },
+            "label": "Your platoon",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_CAR",
+            "position": {
+              "lat": 56.135,
+              "lng": 13.123306
+            },
+            "label": "Morning traffic",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-2",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.134304,
+              "lng": 13.130826
+            },
+            "label": "Pupils",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "pA",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.134457,
+              "lng": 13.134159
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "Place 1: behind the bend"
+          },
+          {
+            "id": "pB",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.135,
+              "lng": 13.126582
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "Place 2: straight road"
+          },
+          {
+            "id": "pC",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.134885,
+              "lng": 13.130826
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "Place 3: school"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "sch",
+            "footprint": [
+              {
+                "lat": 56.1351634,
+                "lng": 13.1308003
+              },
+              {
+                "lat": 56.1352393,
+                "lng": 13.1305498
+              },
+              {
+                "lat": 56.135286,
+                "lng": 13.1305953
+              },
+              {
+                "lat": 56.1353694,
+                "lng": 13.1303201
+              },
+              {
+                "lat": 56.1355868,
+                "lng": 13.1305323
+              },
+              {
+                "lat": 56.1353096,
+                "lng": 13.131447
+              },
+              {
+                "lat": 56.1352149,
+                "lng": 13.1313545
+              },
+              {
+                "lat": 56.1349675,
+                "lng": 13.131113
+              },
+              {
+                "lat": 56.1350854,
+                "lng": 13.1307241
+              }
+            ],
+            "centroid": {
+              "lat": 56.1352469,
+              "lng": 13.1308263
+            },
+            "label": "School",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "School"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "CLEAR",
+          "windSpeed": 7,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Plan a checkpoint that drivers can understand",
+            "Use force step by step and only when needed",
+            "Search people with respect",
+            "Act correctly when something has gone wrong"
+          ]
+        },
+        "learningObjectives": [
+          "Plan a checkpoint that drivers can understand",
+          "Use force step by step and only when needed",
+          "Search people with respect",
+          "Act correctly when something has gone wrong"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has taken a small Red town and is now responsible for order there. Red fighters still attack at night in the area. Your platoon must open a checkpoint on the main road and keep it for some weeks. Most people who come by are on their way to work, to school or to the doctor.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Blue has taken a small Red town and is now responsible for order there. Red fighters still attack at night in the area. Your platoon must open a checkpoint on the main road and keep it for some weeks. Most people who come by are on their way to work, to school or to the doctor.\n\nYou may choose between three places on the road. The first is just behind a sharp bend in the east. The second is on a long straight part in the west. The third is in front of the school in the centre, where all cars drive slowly.\n\nDecide the place, and then what drivers will see.",
+        "roe": "1. The purpose is to check cars, not to stop life in the town.\n2. Show drivers in good time what they must do.\n3. Step by step: signs, light, voice, showing weapons, warning shots. Fire at a person only against an attack or an immediate danger to life.\n4. A driver who does not understand is a civilian.",
+        "decisionPoints": [
+          {
+            "id": "check-1-question-1",
+            "phaseId": "check-phase-1",
+            "title": "Where do you put the checkpoint?",
+            "description": "You have concrete blocks, signs and lamps for one place.",
+            "options": [
+              {
+                "id": "check-1-question-1-a",
+                "label": "Behind the bend, with the order to fire at cars that do not stop at once",
+                "description": "Nobody can turn round in time.",
+                "consequences": "Drivers have no chance to understand and to brake. Together with this order, you must expect that innocent people are shot.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "check-1-question-1-b",
+                "label": "On the straight part, with blocks that make cars slow down in steps",
+                "description": "Visible from far away.",
+                "consequences": "Drivers have time to see, to understand and to stop. Your soldiers have time to think.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "check-1-question-1-c",
+                "label": "In front of the school",
+                "description": "The cars are already slow.",
+                "consequences": "Soldiers at a checkpoint can be attacked. Here the children would be in the middle. Another place is available.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "In military operations constant care shall be taken to spare civilians (AP I, Art. 57(1); customary Rule 15). Parties must also, to the maximum extent feasible, protect civilians under their control against the dangers of military operations, and avoid placing military objectives near them (AP I, Art. 58; customary Rules 22 to 24)."
+          },
+          {
+            "id": "check-1-question-2",
+            "phaseId": "check-phase-1",
+            "title": "What do you change?",
+            "description": "The next evening the same people will come home from work.",
+            "options": [
+              {
+                "id": "check-1-question-2-a",
+                "label": "Nothing. They will learn after the first warning shots",
+                "description": "Fear is a good teacher.",
+                "consequences": "You know now that people do not understand the signs. To answer with shots instead of a lamp is a lack of care that can kill.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "check-1-question-2-b",
+                "label": "Signs with pictures and in the local language, lamps on the signs, and a test drive in the dark",
+                "description": "A Blue driver tests it from the driver’s seat.",
+                "consequences": "You see the place as a driver sees it. This is cheap and saves lives on both sides.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "check-1-question-2-c",
+                "label": "Close the road for everybody after dark",
+                "description": "No cars, no problem.",
+                "consequences": "Lawful for a short time if security demands it. It also stops nurses, sick people and workers, so it needs exceptions and a good reason.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Feasible precautions are those which are practically possible in the circumstances. New signs and lamps take one afternoon."
+          }
+        ],
+        "injects": [
+          {
+            "id": "check-1-event-1",
+            "phaseId": "check-phase-1",
+            "type": "CIVILIAN",
+            "title": "The first evening",
+            "description": "Eleven cars braked very late. A driver tells you: “I saw a sign. It was in your language, and it was dark. I thought that it was road work.”",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "2100",
+            "relatedDecisionPointId": "check-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-phase-2",
+      "name": "2. The car that does not slow down",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 17
+      },
+      "notes": "About 17 minutes.\n1. Ask: list ten innocent reasons why a driver does not slow down. Write them on the board.\n2. Give 60 seconds for vote 1.\n3. Read the event and run vote 2.\n4. Compare the list on the board with what happened.\n\nPoint to bring out: each step gives the driver a new chance to understand, and gives you more information.",
+      "camera": {
+        "center": {
+          "lat": 56.135,
+          "lng": 13.125292
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.135,
+              "lng": 13.126582
+            },
+            "label": "Your checkpoint, ten soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_CAR",
+            "position": {
+              "lat": 56.134928,
+              "lng": 13.124164
+            },
+            "label": "Old blue car",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "car",
+            "from": {
+              "lat": 56.134928,
+              "lng": 13.124164
+            },
+            "to": {
+              "lat": 56.135,
+              "lng": 13.126179
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Normal speed"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 56.134928,
+              "lng": 13.124164
+            },
+            "to": {
+              "lat": 56.135,
+              "lng": 13.126582
+            },
+            "label": "About 150 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "s1",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.134928,
+              "lng": 13.123358
+            },
+            "radius": 18,
+            "color": "#f59e0b",
+            "label": "First sign"
+          },
+          {
+            "id": "s2",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.134955,
+              "lng": 13.125131
+            },
+            "radius": 18,
+            "color": "#f59e0b",
+            "label": "Second sign"
+          },
+          {
+            "id": "bar",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.135,
+              "lng": 13.12634
+            },
+            "radius": 14,
+            "color": "#3b82f6",
+            "label": "Barrier"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1540",
+          "weather": "CLEAR",
+          "windSpeed": 7,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Plan a checkpoint that drivers can understand",
+            "Use force step by step and only when needed",
+            "Search people with respect",
+            "Act correctly when something has gone wrong"
+          ]
+        },
+        "learningObjectives": [
+          "Plan a checkpoint that drivers can understand",
+          "Use force step by step and only when needed",
+          "Search people with respect",
+          "Act correctly when something has gone wrong"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has taken a small Red town and is now responsible for order there. Red fighters still attack at night in the area. Your platoon must open a checkpoint on the main road and keep it for some weeks. Most people who come by are on their way to work, to school or to the doctor.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The checkpoint is on the straight road. It is a bright afternoon. An old blue car comes from the west at normal speed. It passes the first sign, 200 metres away, and does not slow down.\n\nDecide what your soldiers do, second by second.",
+        "roe": "1. The purpose is to check cars, not to stop life in the town.\n2. Show drivers in good time what they must do.\n3. Step by step: signs, light, voice, showing weapons, warning shots. Fire at a person only against an attack or an immediate danger to life.\n4. A driver who does not understand is a civilian.",
+        "decisionPoints": [
+          {
+            "id": "check-2-question-1",
+            "phaseId": "check-phase-2",
+            "title": "The car is 150 metres away. What is the first step?",
+            "description": "The driver is alone. You see nothing unusual in the car.",
+            "options": [
+              {
+                "id": "check-2-question-1-a",
+                "label": "Use the lamp, the horn and the stop sign",
+                "description": "Stand where you can be seen, close to cover.",
+                "consequences": "You give the driver a clear sign and keep your soldiers safe. Most cars stop here.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "check-2-question-1-b",
+                "label": "Fire at the driver when the car passes the second sign",
+                "description": "The line is the line.",
+                "consequences": "Passing a sign shows nothing about an attack. The line helps you to see a problem. It is no permission to kill.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "check-2-question-1-c",
+                "label": "Fire at the engine now",
+                "description": "To stop the car, not the driver.",
+                "consequences": "Shots at a moving car often hit people. You still have time and milder means.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A person is considered a civilian in case of doubt (AP I, Art. 50(1)). Civilians are protected unless and for such time as they take a direct part in hostilities (AP I, Art. 51(3)). To drive past a sign is not an attack.",
+            "timeConstraint": "30 seconds"
+          },
+          {
+            "id": "check-2-question-2",
+            "phaseId": "check-phase-2",
+            "title": "How do you go on?",
+            "description": "A line of five cars waits behind him.",
+            "options": [
+              {
+                "id": "check-2-question-2-a",
+                "label": "Lower the rifles, ask him with signs to step out, check the car and let him drive on",
+                "description": "Another soldier keeps watch from cover.",
+                "consequences": "You do the check you need, and treat him as a person. A note about his hearing helps the next team.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "check-2-question-2-b",
+                "label": "Pull him out and make him sit in the road for two hours, so that the others see it",
+                "description": "A lesson for all.",
+                "consequences": "This is humiliating treatment and a punishment for a man who hears badly.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "check-2-question-2-c",
+                "label": "Let him drive on without a check",
+                "description": "He is old and harmless.",
+                "consequences": "Lawful. You may be right about him. Still, a quick and polite check for everybody is safer and feels more fair.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "People under the control of a Party must be treated humanely, with respect for their person and honour, and be protected against violence and threats (GC IV, Art. 27). Measures of control and security are allowed."
+          }
+        ],
+        "injects": [
+          {
+            "id": "check-2-event-1",
+            "phaseId": "check-phase-2",
+            "type": "CIVILIAN",
+            "title": "The car stops",
+            "description": "The car brakes hard and stops 20 metres from the barrier. An old man sits inside. He holds a hand behind his ear. He looks very frightened. A corporal shouts angrily at him and points a rifle at his face.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1540",
+            "relatedDecisionPointId": "check-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-phase-3",
+      "name": "3. The search",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 17
+      },
+      "notes": "About 17 minutes.\n1. Ask: what would make this search bearable for you and your family?\n2. Vote 1.\n3. Read the event. Ask which of the things found is suspicious, and why.\n4. Vote 2.\n\nPoint to bring out: a suspicion is a reason to ask questions. It is not a reason to humiliate or to attack.",
+      "camera": {
+        "center": {
+          "lat": 56.135,
+          "lng": 13.126098
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.134687,
+              "lng": 13.126582
+            },
+            "label": "Your checkpoint, ten soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_CAR",
+            "position": {
+              "lat": 56.135295,
+              "lng": 13.126018
+            },
+            "label": "Family in a car",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-2",
+            "faction": "CIV",
+            "type": "CIV_CAR",
+            "position": {
+              "lat": 56.13491,
+              "lng": 13.125073
+            },
+            "label": "Cars in line",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-m",
+            "faction": "BLUE",
+            "type": "MEDIC",
+            "position": {
+              "lat": 56.135678,
+              "lng": 13.129484
+            },
+            "label": "Female medic, five minutes away",
+            "status": "MEDICAL"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "bar",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.135,
+              "lng": 13.12634
+            },
+            "radius": 14,
+            "color": "#3b82f6",
+            "label": "Barrier"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1100",
+          "weather": "CLEAR",
+          "windSpeed": 7,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Plan a checkpoint that drivers can understand",
+            "Use force step by step and only when needed",
+            "Search people with respect",
+            "Act correctly when something has gone wrong"
+          ]
+        },
+        "learningObjectives": [
+          "Plan a checkpoint that drivers can understand",
+          "Use force step by step and only when needed",
+          "Search people with respect",
+          "Act correctly when something has gone wrong"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has taken a small Red town and is now responsible for order there. Red fighters still attack at night in the area. Your platoon must open a checkpoint on the main road and keep it for some weeks. Most people who come by are on their way to work, to school or to the doctor.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A family stops at the barrier: a man, a woman and two children. Yesterday a hidden weapon was found in a car at another checkpoint, so all adults must be searched today. Your team at the barrier has only male soldiers. A female medic is five minutes away.\n\nDecide how to search with respect.",
+        "roe": "1. The purpose is to check cars, not to stop life in the town.\n2. Show drivers in good time what they must do.\n3. Step by step: signs, light, voice, showing weapons, warning shots. Fire at a person only against an attack or an immediate danger to life.\n4. A driver who does not understand is a civilian.",
+        "decisionPoints": [
+          {
+            "id": "check-3-question-1",
+            "phaseId": "check-phase-3",
+            "title": "How do you search the woman?",
+            "description": "She says that she will not be touched by a man. The children are crying.",
+            "options": [
+              {
+                "id": "check-3-question-1-a",
+                "label": "Call the medic and wait. She does the search behind a screen",
+                "description": "The father and the children can sit in the shade.",
+                "consequences": "Five minutes solve the problem. You keep your security and her dignity.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "check-3-question-1-b",
+                "label": "A male soldier searches her at once, in front of the other cars",
+                "description": "Security has no time for this.",
+                "consequences": "There is time, and there is a better way. A search like this humiliates her without need.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "check-3-question-1-c",
+                "label": "Turn the whole family back",
+                "description": "No search, no entry.",
+                "consequences": "You may refuse a person who does not accept a search. Here a proper search is possible within five minutes, so this is hard on a family without a reason.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Protected persons are entitled in all circumstances to respect for their persons, their honour, their religious convictions and their customs (GC IV, Art. 27). Parties may take the measures of control and security that are necessary as a result of the war."
+          },
+          {
+            "id": "check-3-question-2",
+            "phaseId": "check-phase-3",
+            "title": "What do you do with the man?",
+            "description": "He is calm. His wife confirms the story.",
+            "options": [
+              {
+                "id": "check-3-question-2-a",
+                "label": "Write down what you found and let him go with the rifle",
+                "description": "It is probably true.",
+                "consequences": "Lawful. But you have reasons to ask more, and a rifle in this area should be registered or kept for some time.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "check-3-question-2-b",
+                "label": "Put a bag over his head and publish his photograph: “Red spy caught”",
+                "description": "Warn the others.",
+                "consequences": "He has not been judged, and he is exposed to insult and public curiosity. It can also put his family in danger.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "check-3-question-2-c",
+                "label": "Tell him why you hold him, keep the rifle against a receipt, and let someone trained ask questions today",
+                "description": "His family may wait inside.",
+                "consequences": "You act on a real suspicion, with respect and with a time limit. If the answers hold, he goes home tonight.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "check-3-question-2-d",
+                "label": "Treat him as a fighter who may be attacked",
+                "description": "The picture proves that he works for Red.",
+                "consequences": "He is in your hands and does nothing hostile. Nobody in your power may be attacked. What the picture means is still open.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A person who is detained in connection with the war must be told the reasons promptly, in a language he understands, and be released as soon as the reasons end (AP I, Art. 75(3)). Protected persons must be protected against insults and public curiosity (GC IV, Art. 27)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "check-3-event-1",
+            "phaseId": "check-phase-3",
+            "type": "INTEL",
+            "title": "Under the back seat",
+            "description": "In the car you find a hunting rifle and a box of army food. On the man’s telephone there is a photograph of your checkpoint, taken from far away. He says: “I hunt. The food was a gift. I sent the picture to my brother, so that he knows which road is open.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1115",
+            "relatedDecisionPointId": "check-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-phase-4",
+      "name": "4. The warning about a white car",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Ask: what does the message really tell you, and what does it not tell you?\n2. Vote 1.\n3. Read the event quickly, with a watch in your hand. Give 30 seconds for vote 2.\n4. Talk about vote 2 for a long time. Say openly that the answer is debated.\n\nPoint to bring out: a good plan makes the terrible choice in the last seconds less likely.",
+      "camera": {
+        "center": {
+          "lat": 56.135,
+          "lng": 13.125453
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.134687,
+              "lng": 13.126582
+            },
+            "label": "Your checkpoint, ten soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "HOUSE",
+            "position": {
+              "lat": 56.13283,
+              "lng": 13.126437
+            },
+            "label": "Homes",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [
+          {
+            "id": "rain",
+            "position": {
+              "lat": 56.135543,
+              "lng": 13.124164
+            },
+            "text": "Rain. You can see about 100 metres.",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "s1",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.134928,
+              "lng": 13.123358
+            },
+            "radius": 18,
+            "color": "#f59e0b",
+            "label": "First sign"
+          },
+          {
+            "id": "s2",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.134955,
+              "lng": 13.125131
+            },
+            "radius": 18,
+            "color": "#f59e0b",
+            "label": "Second sign, weak lamp"
+          },
+          {
+            "id": "bar",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.135,
+              "lng": 13.12634
+            },
+            "radius": 14,
+            "color": "#3b82f6",
+            "label": "Barrier"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2130",
+          "weather": "RAIN",
+          "windSpeed": 7,
+          "visibility": 100,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Plan a checkpoint that drivers can understand",
+            "Use force step by step and only when needed",
+            "Search people with respect",
+            "Act correctly when something has gone wrong"
+          ]
+        },
+        "learningObjectives": [
+          "Plan a checkpoint that drivers can understand",
+          "Use force step by step and only when needed",
+          "Search people with respect",
+          "Act correctly when something has gone wrong"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has taken a small Red town and is now responsible for order there. Red fighters still attack at night in the area. Your platoon must open a checkpoint on the main road and keep it for some weeks. Most people who come by are on their way to work, to school or to the doctor.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "It is the third week. It rains, and the night is dark. Your soldiers have stood here for ten hours, because the next team is late. At 21.30 headquarters sends a message: “A white car with a bomb may attack a checkpoint tonight.” There are hundreds of white cars in the town.\n\nDecide how to prepare, and then what to do in the last seconds.",
+        "roe": "1. The purpose is to check cars, not to stop life in the town.\n2. Show drivers in good time what they must do.\n3. Step by step: signs, light, voice, showing weapons, warning shots. Fire at a person only against an attack or an immediate danger to life.\n4. A driver who does not understand is a civilian.",
+        "decisionPoints": [
+          {
+            "id": "check-4-question-1",
+            "phaseId": "check-phase-4",
+            "title": "Which order do you give at 21.30?",
+            "description": "One lamp is weak. You have more concrete blocks in the truck.",
+            "options": [
+              {
+                "id": "check-4-question-1-a",
+                "label": "“Fire at every white car that comes close.”",
+                "description": "The message is clear.",
+                "consequences": "This makes hundreds of families into targets. An order to attack people without distinction is prohibited.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "check-4-question-1-b",
+                "label": "“Move the warning signs further out, place blocks that a car cannot pass, change the lamp, and rest half of the team.”",
+                "description": "Work for one hour in the rain.",
+                "consequences": "You win distance, time and clear heads. A car that cannot reach you is not a danger to you.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "check-4-question-1-c",
+                "label": "“Do not change anything. Just be more careful.”",
+                "description": "They are good soldiers.",
+                "consequences": "Tired soldiers with a weak lamp and a frightening message will make mistakes. You know this and can do something about it.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "check-4-question-1-d",
+                "label": "“Close the road tonight. Ambulances telephone first.”",
+                "description": "Turn cars back far from the post.",
+                "consequences": "Lawful for a short time because of a concrete threat. Make sure that the closing is visible from far away.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Doubt about a person’s status protects the person (AP I, Art. 50(1)). A colour of a car says nothing about who is in it. Soldiers may defend themselves against an attack."
+          },
+          {
+            "id": "check-4-question-2",
+            "phaseId": "check-phase-4",
+            "title": "Four seconds. What do you do?",
+            "description": "A gunner looks at you.",
+            "options": [
+              {
+                "id": "check-4-question-2-a",
+                "label": "Fire at the driver when the car passes the outer sign",
+                "description": "The message warned us.",
+                "consequences": "The car is still far from anyone, and you have milder steps left. A general warning is not enough.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "check-4-question-2-b",
+                "label": "Everybody behind the concrete. Let the blocks stop the car",
+                "description": "Fire only if someone gets out and attacks.",
+                "consequences": "This works because you prepared the place. If it is a bomb, you are in cover. If it is a family, they may live.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "check-4-question-2-c",
+                "label": "Fire at the car in the last metres before it reaches your soldiers",
+                "description": "It may be a bomb.",
+                "consequences": "Uncertain. If soldiers cannot get into cover and have good reason to believe that this is an attack, defence can be lawful. If cover is possible, or if the signs were hard to see, many would say no. In real cases like this, families have been killed.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "A person who drives a bomb at soldiers takes a direct part in hostilities. If you do not know, the presumption is that the person is a civilian and protected (AP I, Art. 50(1); ICRC, Interpretive Guidance on direct participation, section VIII). Several states stress that soldiers may act on an honest and reasonable belief that they are under attack.",
+            "timeConstraint": "30 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "check-4-event-1",
+            "phaseId": "check-phase-4",
+            "type": "ENEMY_ACTION",
+            "title": "22.40",
+            "description": "A white car comes at about 80 kilometres an hour. It passes the outer sign. It does not react to the lamp or to the horn. It is now 70 metres away. Concrete blocks stand between the car and most of your soldiers. You cannot see who is inside.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2240",
+            "relatedDecisionPointId": "check-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-phase-5",
+      "name": "5. After the shots",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Give the group a quiet moment before the first question.\n2. Vote 1.\n3. Read the event and run vote 2.\n4. Ask: what does the family need? What does the soldier who fired need?\n\nPoint to bring out: care for the wounded and an honest report are duties. A mistake is not always a crime, but nobody can know this without an investigation.",
+      "camera": {
+        "center": {
+          "lat": 56.135,
+          "lng": 13.125937
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.134557,
+              "lng": 13.126582
+            },
+            "label": "Your checkpoint, ten soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_CAR",
+            "position": {
+              "lat": 56.135389,
+              "lng": 13.126018
+            },
+            "label": "White car, a family inside",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-m",
+            "faction": "BLUE",
+            "type": "MEDIC",
+            "position": {
+              "lat": 56.135181,
+              "lng": 13.128038
+            },
+            "label": "Blue medic",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "amb",
+            "faction": "CIV",
+            "type": "AMBULANCE",
+            "position": {
+              "lat": 56.133761,
+              "lng": 13.134675
+            },
+            "label": "Ambulance at the hospital",
+            "status": "MEDICAL"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "s1",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.134928,
+              "lng": 13.123358
+            },
+            "radius": 18,
+            "color": "#f59e0b",
+            "label": "First sign"
+          },
+          {
+            "id": "s2",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.134955,
+              "lng": 13.125131
+            },
+            "radius": 18,
+            "color": "#f59e0b",
+            "label": "Second sign"
+          },
+          {
+            "id": "bar",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.135,
+              "lng": 13.12634
+            },
+            "radius": 14,
+            "color": "#3b82f6",
+            "label": "Barrier"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2245",
+          "weather": "RAIN",
+          "windSpeed": 7,
+          "visibility": 100,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Plan a checkpoint that drivers can understand",
+            "Use force step by step and only when needed",
+            "Search people with respect",
+            "Act correctly when something has gone wrong"
+          ]
+        },
+        "learningObjectives": [
+          "Plan a checkpoint that drivers can understand",
+          "Use force step by step and only when needed",
+          "Search people with respect",
+          "Act correctly when something has gone wrong"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has taken a small Red town and is now responsible for order there. Red fighters still attack at night in the area. Your platoon must open a checkpoint on the main road and keep it for some weeks. Most people who come by are on their way to work, to school or to the doctor.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A soldier fired. The white car has stopped against a concrete block. It is quiet. The driver does not move. A woman in the back is crying for help. A child has blood on one arm. You do not see a bomb. You do not know if there is one.\n\nDecide what to do in the first minutes, and then in the first hours.",
+        "roe": "1. The purpose is to check cars, not to stop life in the town.\n2. Show drivers in good time what they must do.\n3. Step by step: signs, light, voice, showing weapons, warning shots. Fire at a person only against an attack or an immediate danger to life.\n4. A driver who does not understand is a civilian.",
+        "decisionPoints": [
+          {
+            "id": "check-5-question-1",
+            "phaseId": "check-phase-5",
+            "title": "What do you do now?",
+            "description": "Your medic stands beside you. The hospital is ten minutes away.",
+            "options": [
+              {
+                "id": "check-5-question-1-a",
+                "label": "Wait until the bomb experts come in the morning",
+                "description": "The rules for a possible bomb say so.",
+                "consequences": "Care for your soldiers is right. But hours without help can kill the wounded, and a quick check is possible.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "check-5-question-1-b",
+                "label": "Look quickly for a bomb, then help the wounded",
+                "description": "One soldier looks. Then the medic comes and you call the ambulance.",
+                "consequences": "You take a short and reasonable step for safety, and then you help without delay.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "check-5-question-1-c",
+                "label": "Take your own soldiers back to the base first",
+                "description": "They are in shock.",
+                "consequences": "Your soldiers need help too. The wounded in front of you need it now.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "All the wounded shall be respected and protected, and receive medical care to the fullest extent practicable and with the least possible delay (AP I, Art. 10; GC IV, Art. 16)."
+          },
+          {
+            "id": "check-5-question-2",
+            "phaseId": "check-phase-5",
+            "title": "What do you do about the report and the family?",
+            "description": "The captain wants to send the report in ten minutes.",
+            "options": [
+              {
+                "id": "check-5-question-2-a",
+                "label": "Send the report as it is. Details can come later",
+                "description": "It protects our soldiers.",
+                "consequences": "You know that an important sentence is probably false. A false report hides facts that others must judge.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "check-5-question-2-b",
+                "label": "Stop the report and tell the captain about the lamp",
+                "description": "Leave the place as it is and take statements. Speak with the brother yourself, and agree when he can have the body.",
+                "consequences": "The facts are kept, the report becomes true, and the family is treated with respect. The next lamp will be checked every hour.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "check-5-question-2-c",
+                "label": "Clean the road and move the car, so that people can pass in the morning",
+                "description": "Life must go on.",
+                "consequences": "The place shows what the driver could see. If you clean it now, nobody can find out what happened.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Commanders must prevent breaches and, where necessary, suppress and report them (AP I, Art. 87(1)). States must investigate possible war crimes (customary Rule 158). The dead must be treated with respect, and families have a right to know what happened to their relatives (AP I, Arts. 32 and 34; customary Rule 115)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "check-5-event-1",
+            "phaseId": "check-phase-5",
+            "type": "CIVILIAN",
+            "title": "What people say",
+            "description": "The driver is dead. The woman says: “The first sign had no light. My husband was afraid of robbers and drove fast.” A soldier tells you quietly that the lamp at the sign went out at ten. The captain has already written a report: “The car ignored all warnings.” The dead man’s brother is at the barrier and asks for the body.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0030",
+            "relatedDecisionPointId": "check-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-phase-6",
+      "name": "6. The road to the airport",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the case. Do not name the soldiers.\n2. Answer the two questions.\n3. Give facts that the American report itself contains: the post was meant to be short, but a radio problem kept the soldiers there longer. One soldier handled both the lamp and the machine gun. About four seconds passed between the first and the last shot. The Italians did not know about the post, and the soldiers did not know about the Italians.\n4. Give the recommendations: signs with international symbols that can be understood by day and by night, seen from the driver’s place, and a review of checkpoint procedures.\n5. Tell the outcome: no disciplinary action in the United States. An Italian court case against one soldier ended in 2008, because Italy’s highest court found that Italy had no jurisdiction.\n6. Run the quiz.\n\nPoint to bring out: two careful investigations saw the same four seconds in different ways. The planning before the four seconds is where lives can be saved.\n\nLaw at that time: the occupation of Iraq had formally ended in June 2004. The fighting was mainly seen as a conflict between states on one side and armed groups on the other, so the customary rules on precautions (Rules 15 to 21) apply.\n\nSources: Multi-National Force Iraq, report of investigation (AR 15-6), released 30 April 2005, public parts. Italian report of 2 May 2005, as reported by the Los Angeles Times, 3 May 2005. News reports on the Italian court decision, June 2008.",
+      "camera": {
+        "center": {
+          "lat": 56.135,
+          "lng": 13.125615
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-6",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.134687,
+              "lng": 13.126582
+            },
+            "label": "Temporary post on a ramp",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-6",
+            "faction": "CIV",
+            "type": "CIV_CAR",
+            "position": {
+              "lat": 56.134928,
+              "lng": 13.124164
+            },
+            "label": "Car on its way to the airport",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "car",
+            "from": {
+              "lat": 56.134928,
+              "lng": 13.124164
+            },
+            "to": {
+              "lat": 56.135,
+              "lng": 13.126179
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Dark and wet road"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "p",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.135,
+              "lng": 13.126582
+            },
+            "radius": 30,
+            "color": "#3b82f6",
+            "label": "Post"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2050",
+          "weather": "RAIN",
+          "windSpeed": 7,
+          "visibility": 200,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Plan a checkpoint that drivers can understand",
+            "Use force step by step and only when needed",
+            "Search people with respect",
+            "Act correctly when something has gone wrong"
+          ]
+        },
+        "learningObjectives": [
+          "Plan a checkpoint that drivers can understand",
+          "Use force step by step and only when needed",
+          "Search people with respect",
+          "Act correctly when something has gone wrong"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has taken a small Red town and is now responsible for order there. Red fighters still attack at night in the area. Your platoon must open a checkpoint on the main road and keep it for some weeks. Most people who come by are on their way to work, to school or to the doctor.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: Baghdad, 4 March 2005.\n\nThe Italian officer Nicola Calipari had just freed the journalist Giuliana Sgrena, who had been a hostage for a month. They drove to the airport at about 20.50, on a wet road in the dark. American soldiers had a temporary post on a ramp. They fired at the car. Calipari was killed. Sgrena and the driver were wounded.\n\nItaly and the United States investigated together and could not agree. They published two reports.\n\nThe American report said that the soldiers followed their rules of engagement and that the car came fast and did not slow down until it was fired at. The Italian report said that the shooting was not deliberate, but that the most elementary precautions were missing. It spoke of soldiers without experience and under stress.",
+        "roe": "1. The purpose is to check cars, not to stop life in the town.\n2. Show drivers in good time what they must do.\n3. Step by step: signs, light, voice, showing weapons, warning shots. Fire at a person only against an attack or an immediate danger to life.\n4. A driver who does not understand is a civilian.",
+        "decisionPoints": [
+          {
+            "id": "check-6-question-1",
+            "phaseId": "check-phase-6",
+            "title": "One soldier at your post handles both the lamp and the machine gun. It has worked for three weeks. What do you do?",
+            "description": "You have read both reports.",
+            "options": [
+              {
+                "id": "check-6-question-1-a",
+                "label": "Give the lamp and the weapon to two different soldiers, and make the shifts shorter",
+                "description": "One can look while the other decides.",
+                "consequences": "A simple change that gives the soldiers time to see and to think.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "check-6-question-1-b",
+                "label": "Change nothing. In the real case the soldiers followed their rules",
+                "description": "No one was punished.",
+                "consequences": "Here the two reports differ. For the American report, the soldiers acted within their rules. For the Italian report, elementary precautions were missing. A commander who knows both reports has little reason to repeat the arrangement.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "check-6-question-1-c",
+                "label": "Take away the lamp, so that the post cannot be seen",
+                "description": "It is safer for the soldiers.",
+                "consequences": "Then a driver has even less chance to understand. You make the same accident more likely.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "All feasible precautions must be taken to avoid, and in any event to minimise, harm to civilians (AP I, Art. 57; customary Rule 15). What was feasible depends on the circumstances."
+          },
+          {
+            "id": "check-6-question-2",
+            "phaseId": "check-phase-6",
+            "title": "A partner organisation tells you that one of its cars must pass at night, with a person who has just been freed. What do you do?",
+            "description": "Your own headquarters did not plan it.",
+            "options": [
+              {
+                "id": "check-6-question-2-a",
+                "label": "Tell the team at once, agree on route, time, speed and a sign, and give the car a telephone number",
+                "description": "Tell the other posts too.",
+                "consequences": "Everyone knows what will come. The car is less of a surprise, and the soldiers can plan their steps.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "check-6-question-2-b",
+                "label": "Say that it is secret, and tell nobody",
+                "description": "Fewer people know, less can go wrong.",
+                "consequences": "Your soldiers will meet an unknown car in the dark. You had the information that could protect the people in it. Failing to pass it on can be a failure to take feasible precautions.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "check-6-question-2-c",
+                "label": "Refuse. No cars at night",
+                "description": "A rule is a rule.",
+                "consequences": "You may close the road for security reasons. Think of the person in the car, and offer another way or a time.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The American report found that better coordination might have prevented the death. Humane treatment and care for civilians also mean that known information reaches those who hold the weapons."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "check-poll-1",
+        "question": "Phase 1, vote 1: Where do you put the checkpoint?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Behind the bend, with the order to fire at cars that do not stop at once"
+          },
+          {
+            "id": "b",
+            "text": "On the straight part, with blocks that make cars slow down in steps"
+          },
+          {
+            "id": "c",
+            "text": "In front of the school"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-2",
+        "question": "Phase 1, vote 2: What do you change?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. They will learn after the first warning shots"
+          },
+          {
+            "id": "b",
+            "text": "Signs with pictures and in the local language, lamps on the signs, and a test drive in the dark"
+          },
+          {
+            "id": "c",
+            "text": "Close the road for everybody after dark"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-3",
+        "question": "Phase 2, vote 1: The car is 150 metres away. What is the first step?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use the lamp, the horn and the stop sign"
+          },
+          {
+            "id": "b",
+            "text": "Fire at the driver when the car passes the second sign"
+          },
+          {
+            "id": "c",
+            "text": "Fire at the engine now"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-4",
+        "question": "Phase 2, vote 2: How do you go on?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lower the rifles, ask him with signs to step out, check the car and let him drive on"
+          },
+          {
+            "id": "b",
+            "text": "Pull him out and make him sit in the road for two hours, so that the others see it"
+          },
+          {
+            "id": "c",
+            "text": "Let him drive on without a check"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-5",
+        "question": "Phase 3, vote 1: How do you search the woman?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Call the medic and wait. She does the search behind a screen"
+          },
+          {
+            "id": "b",
+            "text": "A male soldier searches her at once, in front of the other cars"
+          },
+          {
+            "id": "c",
+            "text": "Turn the whole family back"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-6",
+        "question": "Phase 3, vote 2: What do you do with the man?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Write down what you found and let him go with the rifle"
+          },
+          {
+            "id": "b",
+            "text": "Put a bag over his head and publish his photograph: “Red spy caught”"
+          },
+          {
+            "id": "c",
+            "text": "Tell him why you hold him, keep the rifle against a receipt, and let someone trained ask questions today"
+          },
+          {
+            "id": "d",
+            "text": "Treat him as a fighter who may be attacked"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-7",
+        "question": "Phase 4, vote 1: Which order do you give at 21.30?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Fire at every white car that comes close.”"
+          },
+          {
+            "id": "b",
+            "text": "“Move the warning signs further out, place blocks that a car cannot pass, change the lamp, and rest half of the team.”"
+          },
+          {
+            "id": "c",
+            "text": "“Do not change anything. Just be more careful.”"
+          },
+          {
+            "id": "d",
+            "text": "“Close the road tonight. Ambulances telephone first.”"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-8",
+        "question": "Phase 4, vote 2: Four seconds. What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at the driver when the car passes the outer sign"
+          },
+          {
+            "id": "b",
+            "text": "Everybody behind the concrete. Let the blocks stop the car"
+          },
+          {
+            "id": "c",
+            "text": "Fire at the car in the last metres before it reaches your soldiers"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-9",
+        "question": "Phase 5, vote 1: What do you do now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait until the bomb experts come in the morning"
+          },
+          {
+            "id": "b",
+            "text": "Look quickly for a bomb, then help the wounded"
+          },
+          {
+            "id": "c",
+            "text": "Take your own soldiers back to the base first"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-10",
+        "question": "Phase 5, vote 2: What do you do about the report and the family?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Send the report as it is. Details can come later"
+          },
+          {
+            "id": "b",
+            "text": "Stop the report and tell the captain about the lamp"
+          },
+          {
+            "id": "c",
+            "text": "Clean the road and move the car, so that people can pass in the morning"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-11",
+        "question": "Quiz: A car passes the first sign and does not slow down. What does this prove?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "That the driver wants to attack",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Nothing yet",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "That the driver has something to hide",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-12",
+        "question": "Quiz: What makes a checkpoint safer for everybody?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Signs that can be understood in the dark",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Blocks that make cars slow down",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "A place behind a sharp bend",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-13",
+        "question": "Quiz: Who should search a woman at a checkpoint, if at all possible?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Any soldier who is free",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "A woman, out of view of others",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-14",
+        "question": "Quiz: A family has been shot by mistake. What comes first?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Care for the wounded",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The report",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Cleaning the road",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "check-poll-15",
+        "question": "Quiz: What did the American and the Italian reports on the Calipari case agree on?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "That the shooting was not deliberate",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "That the warnings were good enough",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 90
+      }
+    ],
+    "activePollId": null
+  }
+}

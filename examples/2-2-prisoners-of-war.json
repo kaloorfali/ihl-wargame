@@ -1,0 +1,1895 @@
+{
+  "scenarioName": "2.2 Prisoners of war",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "pow-phase-1",
+      "name": "1. The first ten minutes",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Ask teams to put the first five actions in order on paper. Give them three minutes.\n2. Vote 1. Let one person from each team speak.\n3. Read the event and run vote 2.\n4. Ask: which of these mistakes would be easy to make when you are tired and angry?\n\nPoint to bring out: responsibility for prisoners begins at capture, long before the camp.",
+      "camera": {
+        "center": {
+          "lat": 56.379457,
+          "lng": 13.988944
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.379005,
+              "lng": 13.987646
+            },
+            "label": "Your platoon",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.379861,
+              "lng": 13.988538
+            },
+            "label": "Fourteen Red soldiers, hands up",
+            "status": "SURRENDERING"
+          },
+          {
+            "id": "red-w",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.378248,
+              "lng": 13.988701
+            },
+            "label": "Two wounded Red soldiers",
+            "status": "INCAPACITATED"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "back",
+            "from": {
+              "lat": 56.379005,
+              "lng": 13.987646
+            },
+            "to": {
+              "lat": 56.377649,
+              "lng": 13.978398
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Way to the rear, 4 km"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "dan",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.37905,
+              "lng": 13.988457
+            },
+            "radius": 110,
+            "color": "#ef4444",
+            "label": "Red guns fire here"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0700",
+          "weather": "CLOUDY",
+          "windSpeed": 9,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Treat captured soldiers correctly from the first minute",
+            "Handle doubt about who is a prisoner of war",
+            "Question, house and employ prisoners within the law",
+            "Release prisoners when the fighting ends"
+          ]
+        },
+        "learningObjectives": [
+          "Treat captured soldiers correctly from the first minute",
+          "Handle doubt about who is a prisoner of war",
+          "Question, house and employ prisoners within the law",
+          "Release prisoners when the fighting ends"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue battalion has taken a small Red town after two days of fighting. For the first time it has prisoners, and nobody in the battalion has done this before. The story begins with fourteen soldiers who have put down their rifles, and ends when the war is over.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A Blue battalion has taken a small Red town after two days of fighting. For the first time it has prisoners, and nobody in the battalion has done this before. The story begins with fourteen soldiers who have put down their rifles, and ends when the war is over.\n\nFourteen Red soldiers have surrendered at the edge of the forest in the west. They stand in a line with their hands up. Two are wounded. Red guns still fire at this place from time to time.\n\nDecide what your platoon does first.",
+        "roe": "1. Everyone in our hands is treated humanely, always.\n2. A person whose status is unclear is treated as a prisoner of war until a tribunal has decided.\n3. No force, threats or worse conditions to get information.\n4. Weapons against prisoners who flee are the very last step, and only after warnings.",
+        "decisionPoints": [
+          {
+            "id": "pow-1-question-1",
+            "phaseId": "pow-phase-1",
+            "title": "What does the platoon do first?",
+            "description": "You have eight soldiers. The next safe place is four kilometres behind you.",
+            "options": [
+              {
+                "id": "pow-1-question-1-a",
+                "label": "Take their boots and jackets, so that nobody can run away",
+                "description": "It is simple and needs few guards.",
+                "consequences": "Clothing and footwear belong to the things that they keep. A four-kilometre walk without boots in cold weather is also inhumane treatment.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-1-question-1-b",
+                "label": "Take the weapons, search them, help the wounded, and lead them back with helmets on",
+                "description": "Both wounded men get first aid at once.",
+                "consequences": "This is the right order: safety, care, and then away from the danger. The helmet protects them on the way.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "pow-1-question-1-c",
+                "label": "Keep them in a line in front of your position until tonight",
+                "description": "Red will stop firing when it sees them.",
+                "consequences": "Using prisoners to protect a place from attack is prohibited (GC III, Art. 23).",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Prisoners of war are in the hands of the enemy Power, not of the soldiers who captured them (GC III, Art. 12). They must be treated humanely at all times (Art. 13). They keep their clothing, helmets and personal things, except weapons and military equipment (Art. 18). They must be moved out of the danger zone as soon as possible (Art. 19)."
+          },
+          {
+            "id": "pow-1-question-2",
+            "phaseId": "pow-phase-1",
+            "title": "What do you order?",
+            "description": "Everyone is looking at you.",
+            "options": [
+              {
+                "id": "pow-1-question-2-a",
+                "label": "Stop the film and delete it. Give the watch back. An officer writes a receipt for the money",
+                "description": "It takes five minutes.",
+                "consequences": "Each part follows a rule. Your soldiers also learn at the first moment what you accept.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "pow-1-question-2-b",
+                "label": "Let the soldiers keep small things. Send the film to the press office",
+                "description": "It shows that we are winning.",
+                "consequences": "Taking the watch is pillage. A public film that shows the faces exposes the prisoners to public curiosity and can put their families in danger.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-1-question-2-c",
+                "label": "Take all personal things, also letters and photographs, and burn them",
+                "description": "Nobody can hide anything.",
+                "consequences": "You may search everything. Letters, photographs and other personal things stay with the prisoner.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Prisoners must be protected against insults and public curiosity (GC III, Art. 13). Money may be taken only by order of an officer, with a record and a receipt (Art. 18). Taking personal belongings to keep them is pillage (customary Rule 122).",
+            "timeConstraint": "2 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "pow-1-event-1",
+            "phaseId": "pow-phase-1",
+            "type": "INTEL",
+            "title": "Watches, letters and a telephone",
+            "description": "During the search a Blue soldier puts a gold watch into his own pocket. Another soldier films the faces of the prisoners with a telephone and laughs. A prisoner has a large sum of money in an envelope.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "0720",
+            "relatedDecisionPointId": "pow-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pow-phase-2",
+      "name": "2. Who are they?",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Give each team one of the three people. They must say what they know and what is missing.\n2. Vote 1. The question is about today, before anyone has decided.\n3. Read the event. The tribunal has decided about A and B. Now the group decides about C.\n4. Vote 2.\n\nPoint to bring out: there is no person without protection. If a person is not a prisoner of war, other rules apply.",
+      "camera": {
+        "center": {
+          "lat": 56.380543,
+          "lng": 13.993
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.380814,
+              "lng": 13.993649
+            },
+            "label": "Blue battalion",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "pa",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 56.380027,
+              "lng": 13.993
+            },
+            "label": "Person A: rifle, no uniform",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "pb",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 56.380181,
+              "lng": 13.993406
+            },
+            "label": "Person B: army cook",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "pc",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 56.380362,
+              "lng": 13.993811
+            },
+            "label": "Person C: lives in the town",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "pol",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 56.379266,
+              "lng": 13.991378
+            },
+            "label": "Local police",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [
+          {
+            "id": "n",
+            "position": {
+              "lat": 56.37991,
+              "lng": 13.993
+            },
+            "text": "Status not decided",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1900",
+          "weather": "CLOUDY",
+          "windSpeed": 9,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Treat captured soldiers correctly from the first minute",
+            "Handle doubt about who is a prisoner of war",
+            "Question, house and employ prisoners within the law",
+            "Release prisoners when the fighting ends"
+          ]
+        },
+        "learningObjectives": [
+          "Treat captured soldiers correctly from the first minute",
+          "Handle doubt about who is a prisoner of war",
+          "Question, house and employ prisoners within the law",
+          "Release prisoners when the fighting ends"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue battalion has taken a small Red town after two days of fighting. For the first time it has prisoners, and nobody in the battalion has done this before. The story begins with fourteen soldiers who have put down their rifles, and ends when the war is over.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "More people have been brought in. Three of them have no uniform.\n\nPerson A was caught with a rifle during the fighting and says: “I am a Red soldier. I lost my jacket.”\nPerson B cooks for the Red army and has a card that says so.\nPerson C lives in the town and fired at a Blue patrol from a garden.\n\nDecide how to treat them, and who decides.",
+        "roe": "1. Everyone in our hands is treated humanely, always.\n2. A person whose status is unclear is treated as a prisoner of war until a tribunal has decided.\n3. No force, threats or worse conditions to get information.\n4. Weapons against prisoners who flee are the very last step, and only after warnings.",
+        "decisionPoints": [
+          {
+            "id": "pow-2-question-1",
+            "phaseId": "pow-phase-2",
+            "title": "Nobody has decided their status yet. What do you do with the three tonight?",
+            "description": "The camp has free beds. The local police offer to take them.",
+            "options": [
+              {
+                "id": "pow-2-question-1-a",
+                "label": "Send them to the local police. They have no uniform",
+                "description": "A soldier wears a uniform.",
+                "consequences": "A missing uniform creates doubt. It does not end it. The rule for doubt protects them.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "pow-2-question-1-b",
+                "label": "Let the interrogation officer decide tonight",
+                "description": "He talks to them anyway.",
+                "consequences": "The person who wants information should not decide about protection. The Convention asks for a competent tribunal.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "pow-2-question-1-c",
+                "label": "Treat all three as prisoners of war, and ask for a tribunal",
+                "description": "A clear note goes with each person.",
+                "consequences": "This is what the rule for doubt says. It costs you nothing and avoids mistakes that you cannot repair.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "If there is any doubt about a person who has committed a belligerent act and has been captured, the person is protected by GC III until a competent tribunal has decided (GC III, Art. 5; AP I, Art. 45(1)). People who accompany the armed forces with permission, such as cooks and other suppliers, are prisoners of war after capture (GC III, Art. 4A(4))."
+          },
+          {
+            "id": "pow-2-question-2",
+            "phaseId": "pow-phase-2",
+            "title": "What happens to person C?",
+            "description": "C did not hurt anyone. A sergeant says: “Then there are no rules for C.”",
+            "options": [
+              {
+                "id": "pow-2-question-2-a",
+                "label": "Hold C under the rules for civilians, and let a court judge the shooting",
+                "description": "Tell C why.",
+                "consequences": "C has no right to fight, so a trial is possible. It must be a fair trial by a real court.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "pow-2-question-2-b",
+                "label": "No convention protects C. The battalion decides the punishment",
+                "description": "It was an attack on soldiers.",
+                "consequences": "Punishment without a proper court is prohibited (AP I, Art. 75(4)). The idea of a person outside all rules is wrong.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-2-question-2-c",
+                "label": "Go on treating C as a prisoner of war",
+                "description": "More than the law requires.",
+                "consequences": "You may give better treatment. Remember that a real prisoner of war may not be punished only for fighting. C can still be tried.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A civilian who takes a direct part in hostilities is not a prisoner of war and may be tried for the shooting. The person still has the protection of GC IV, as far as it applies, and in every case the guarantees of AP I, Art. 75 (AP I, Art. 45(3))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "pow-2-event-1",
+            "phaseId": "pow-phase-2",
+            "type": "INTEL",
+            "title": "The tribunal meets",
+            "description": "Three officers listen to each person. A knows the names of the officers in a Red company and is on its list: prisoner of war. B’s card is real: prisoner of war. C says: “I belong to no army. Soldiers came into my garden. I was angry and I fired.” The tribunal finds that C is a civilian.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1500",
+            "relatedDecisionPointId": "pow-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pow-phase-3",
+      "name": "3. Questions",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Play the scene: one person asks, one person answers only the five facts. Two minutes.\n2. Vote 1.\n3. Read the event. The pressure is real now. Give 90 seconds.\n4. Vote 2. Ask which lawful options help the patrol most.\n\nPoint to bring out: you may ask about anything. The prisoner may refuse, and nothing bad may follow.",
+      "camera": {
+        "center": {
+          "lat": 56.381085,
+          "lng": 13.993649
+        },
+        "zoom": 14.6
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.380814,
+              "lng": 13.993649
+            },
+            "label": "Blue intelligence officer",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-l",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.380995,
+              "lng": 13.993973
+            },
+            "label": "Red lieutenant, prisoner",
+            "status": "SURRENDERING"
+          },
+          {
+            "id": "blue-p",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.377513,
+              "lng": 13.997056
+            },
+            "label": "Blue patrol, leaves at dawn",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "road",
+            "from": {
+              "lat": 56.377513,
+              "lng": 13.997056
+            },
+            "to": {
+              "lat": 56.375297,
+              "lng": 14.006791
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Forest road"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLOUDY",
+          "windSpeed": 9,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Treat captured soldiers correctly from the first minute",
+            "Handle doubt about who is a prisoner of war",
+            "Question, house and employ prisoners within the law",
+            "Release prisoners when the fighting ends"
+          ]
+        },
+        "learningObjectives": [
+          "Treat captured soldiers correctly from the first minute",
+          "Handle doubt about who is a prisoner of war",
+          "Question, house and employ prisoners within the law",
+          "Release prisoners when the fighting ends"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue battalion has taken a small Red town after two days of fighting. For the first time it has prisoners, and nobody in the battalion has done this before. The story begins with fourteen soldiers who have put down their rifles, and ends when the war is over.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The next morning an intelligence officer meets the prisoners. A Red lieutenant gives surname, first name, rank, date of birth and army number, and then says: “I will answer nothing more.”\n\nDecide what the officer may do.",
+        "roe": "1. Everyone in our hands is treated humanely, always.\n2. A person whose status is unclear is treated as a prisoner of war until a tribunal has decided.\n3. No force, threats or worse conditions to get information.\n4. Weapons against prisoners who flee are the very last step, and only after warnings.",
+        "decisionPoints": [
+          {
+            "id": "pow-3-question-1",
+            "phaseId": "pow-phase-3",
+            "title": "How does the officer go on?",
+            "description": "The officer has the whole day.",
+            "options": [
+              {
+                "id": "pow-3-question-1-a",
+                "label": "Go on with friendly questions, in a language the lieutenant understands",
+                "description": "Coffee on the table. A break when it is needed.",
+                "consequences": "Asking is allowed. The lieutenant may answer or be silent.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "pow-3-question-1-b",
+                "label": "Say: “Your group will be handed to another unit. They are not as kind as we are.”",
+                "description": "Only words.",
+                "consequences": "This is a threat. The rule forbids threats, also when you do not plan to carry them out.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-3-question-1-c",
+                "label": "No blankets until there are answers",
+                "description": "A small discomfort, nobody is hurt.",
+                "consequences": "Worse conditions because of a refusal are exactly what the rule prohibits.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-3-question-1-d",
+                "label": "Ask nothing more and send the lieutenant to the camp",
+                "description": "Respect the answer.",
+                "consequences": "Lawful. You also give up questions that you are allowed to ask.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A prisoner must give only surname, first names, rank, date of birth and number. No physical or mental torture, nor any other form of coercion, may be used. Prisoners who refuse may not be threatened, insulted or exposed to unpleasant or disadvantageous treatment of any kind (GC III, Art. 17)."
+          },
+          {
+            "id": "pow-3-question-2",
+            "phaseId": "pow-phase-3",
+            "title": "How do you protect the patrol?",
+            "description": "You have nine hours.",
+            "options": [
+              {
+                "id": "pow-3-question-2-a",
+                "label": "Keep the prisoner awake all night with bright light until the answer comes",
+                "description": "Twenty lives are at stake.",
+                "consequences": "Taking away sleep to force an answer is coercion. The number of lives does not open an exception. Forced answers are often false as well.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-3-question-2-b",
+                "label": "Let the prisoner walk in front of the patrol",
+                "description": "The prisoner will avoid the mines.",
+                "consequences": "This uses a prisoner as a living mine detector. It is prohibited.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-3-question-2-c",
+                "label": "Explain the danger, also for Red’s own wounded on that road, and ask for help",
+                "description": "The prisoner may say no.",
+                "consequences": "You may explain and ask. There is no threat and no punishment for a refusal.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "pow-3-question-2-d",
+                "label": "Send engineers to check the road, or choose another road",
+                "description": "Slower.",
+                "consequences": "Lawful, and it does not depend on what a prisoner says. The best plan may be this one together with a polite question.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The ban on coercion has no exception for urgent information (GC III, Arts. 13 and 17). Prisoners may not be sent to places where they are exposed to the fire of the combat zone, and removing mines is dangerous work (GC III, Arts. 23 and 52)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "pow-3-event-1",
+            "phaseId": "pow-phase-3",
+            "type": "INTEL",
+            "title": "A patrol must leave at dawn",
+            "description": "Twenty Blue soldiers must use the forest road at dawn to reach a village. There may be mines. A prisoner from an engineer unit is said to know where they are.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2200",
+            "relatedDecisionPointId": "pow-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pow-phase-4",
+      "name": "4. The camp",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Let teams mark a camp on the map and give three reasons.\n2. Vote 1.\n3. Read the event. Ask teams to sort each job: allowed, forbidden, only for volunteers.\n4. Vote 2.\n\nPoint to bring out: the camp has to be safe, healthy and open to visits by the ICRC.",
+      "camera": {
+        "center": {
+          "lat": 56.38,
+          "lng": 13.992027
+        },
+        "zoom": 14.8
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.380814,
+              "lng": 13.993649
+            },
+            "label": "Blue battalion",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "fuel",
+            "faction": "BLUE",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 56.378702,
+              "lng": 13.98864
+            },
+            "label": "Blue fuel depot",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "z1",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.379416,
+              "lng": 13.98864
+            },
+            "radius": 80,
+            "color": "#ef4444",
+            "label": "Fuel depot"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "dep",
+            "footprint": [
+              {
+                "lat": 56.379695,
+                "lng": 13.9874867
+              },
+              {
+                "lat": 56.3797211,
+                "lng": 13.9874175
+              },
+              {
+                "lat": 56.379619,
+                "lng": 13.9872919
+              },
+              {
+                "lat": 56.3795901,
+                "lng": 13.9873686
+              },
+              {
+                "lat": 56.379415,
+                "lng": 13.9871533
+              },
+              {
+                "lat": 56.3795143,
+                "lng": 13.9868899
+              },
+              {
+                "lat": 56.3797915,
+                "lng": 13.9872308
+              },
+              {
+                "lat": 56.379814,
+                "lng": 13.9871711
+              },
+              {
+                "lat": 56.3799232,
+                "lng": 13.9873054
+              },
+              {
+                "lat": 56.3799509,
+                "lng": 13.9872318
+              },
+              {
+                "lat": 56.3800524,
+                "lng": 13.9873566
+              },
+              {
+                "lat": 56.3800384,
+                "lng": 13.9873935
+              },
+              {
+                "lat": 56.3801098,
+                "lng": 13.9874813
+              },
+              {
+                "lat": 56.3800427,
+                "lng": 13.9876594
+              },
+              {
+                "lat": 56.3799713,
+                "lng": 13.9875715
+              },
+              {
+                "lat": 56.3799574,
+                "lng": 13.9876084
+              },
+              {
+                "lat": 56.3800601,
+                "lng": 13.9877348
+              },
+              {
+                "lat": 56.3800072,
+                "lng": 13.9878751
+              },
+              {
+                "lat": 56.3799936,
+                "lng": 13.9878584
+              },
+              {
+                "lat": 56.3799787,
+                "lng": 13.987898
+              },
+              {
+                "lat": 56.3799916,
+                "lng": 13.9879138
+              },
+              {
+                "lat": 56.3799622,
+                "lng": 13.9879916
+              },
+              {
+                "lat": 56.3800816,
+                "lng": 13.9881384
+              },
+              {
+                "lat": 56.3800272,
+                "lng": 13.9882829
+              },
+              {
+                "lat": 56.3799078,
+                "lng": 13.988136
+              },
+              {
+                "lat": 56.379873,
+                "lng": 13.9882283
+              },
+              {
+                "lat": 56.3798027,
+                "lng": 13.9881418
+              },
+              {
+                "lat": 56.3798301,
+                "lng": 13.988069
+              },
+              {
+                "lat": 56.3798001,
+                "lng": 13.988032
+              },
+              {
+                "lat": 56.3797802,
+                "lng": 13.9880848
+              },
+              {
+                "lat": 56.3796637,
+                "lng": 13.9879416
+              },
+              {
+                "lat": 56.3796836,
+                "lng": 13.9878888
+              },
+              {
+                "lat": 56.379528,
+                "lng": 13.9876974
+              },
+              {
+                "lat": 56.3795685,
+                "lng": 13.9875899
+              },
+              {
+                "lat": 56.3796284,
+                "lng": 13.9876635
+              },
+              {
+                "lat": 56.3796545,
+                "lng": 13.9875942
+              },
+              {
+                "lat": 56.3795956,
+                "lng": 13.9875217
+              },
+              {
+                "lat": 56.3796361,
+                "lng": 13.9874142
+              }
+            ],
+            "centroid": {
+              "lat": 56.3798226,
+              "lng": 13.9876662
+            },
+            "label": "Hall beside the fuel depot",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          },
+          {
+            "id": "jail",
+            "footprint": [
+              {
+                "lat": 56.3773117,
+                "lng": 13.992845
+              },
+              {
+                "lat": 56.3774656,
+                "lng": 13.9922958
+              },
+              {
+                "lat": 56.3776645,
+                "lng": 13.9924775
+              },
+              {
+                "lat": 56.3776335,
+                "lng": 13.9925879
+              },
+              {
+                "lat": 56.377805,
+                "lng": 13.9927445
+              },
+              {
+                "lat": 56.3777512,
+                "lng": 13.9929367
+              },
+              {
+                "lat": 56.377791,
+                "lng": 13.992973
+              },
+              {
+                "lat": 56.3777219,
+                "lng": 13.9932198
+              }
+            ],
+            "centroid": {
+              "lat": 56.3776431,
+              "lng": 13.99276
+            },
+            "label": "Old town prison",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          },
+          {
+            "id": "fac",
+            "footprint": [
+              {
+                "lat": 56.3819372,
+                "lng": 13.9927739
+              },
+              {
+                "lat": 56.3822192,
+                "lng": 13.9929505
+              },
+              {
+                "lat": 56.3821688,
+                "lng": 13.9932261
+              },
+              {
+                "lat": 56.3821439,
+                "lng": 13.9932109
+              },
+              {
+                "lat": 56.3820447,
+                "lng": 13.9937237
+              },
+              {
+                "lat": 56.3822184,
+                "lng": 13.993873
+              },
+              {
+                "lat": 56.3823353,
+                "lng": 13.9934576
+              },
+              {
+                "lat": 56.3824139,
+                "lng": 13.9935418
+              },
+              {
+                "lat": 56.3822491,
+                "lng": 13.9941529
+              },
+              {
+                "lat": 56.3818586,
+                "lng": 13.9937984
+              },
+              {
+                "lat": 56.3819464,
+                "lng": 13.9933443
+              },
+              {
+                "lat": 56.3818463,
+                "lng": 13.9932682
+              }
+            ],
+            "centroid": {
+              "lat": 56.3821152,
+              "lng": 13.9934434
+            },
+            "label": "Furniture factory",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "SNOW",
+          "windSpeed": 9,
+          "visibility": 2500,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Treat captured soldiers correctly from the first minute",
+            "Handle doubt about who is a prisoner of war",
+            "Question, house and employ prisoners within the law",
+            "Release prisoners when the fighting ends"
+          ]
+        },
+        "learningObjectives": [
+          "Treat captured soldiers correctly from the first minute",
+          "Handle doubt about who is a prisoner of war",
+          "Question, house and employ prisoners within the law",
+          "Release prisoners when the fighting ends"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue battalion has taken a small Red town after two days of fighting. For the first time it has prisoners, and nobody in the battalion has done this before. The story begins with fourteen soldiers who have put down their rifles, and ends when the war is over.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Two weeks have passed. The battalion now has 300 prisoners and must open a camp in the town for the winter. Three places are free: a hall beside the Blue fuel depot in the west, the old town prison in the south, and a furniture factory in the north.\n\nDecide where they live and what work they may do.",
+        "roe": "1. Everyone in our hands is treated humanely, always.\n2. A person whose status is unclear is treated as a prisoner of war until a tribunal has decided.\n3. No force, threats or worse conditions to get information.\n4. Weapons against prisoners who flee are the very last step, and only after warnings.",
+        "decisionPoints": [
+          {
+            "id": "pow-4-question-1",
+            "phaseId": "pow-phase-4",
+            "title": "Which place do you choose?",
+            "description": "All three have a roof, water and electricity.",
+            "options": [
+              {
+                "id": "pow-4-question-1-a",
+                "label": "The hall beside the fuel depot",
+                "description": "Easy to guard, and Red will think twice.",
+                "consequences": "The depot is a military objective. The prisoners would be in danger, and they would shield the depot.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-4-question-1-b",
+                "label": "The town prison",
+                "description": "It has walls and locks.",
+                "consequences": "Prisoners of war are not criminals. Their captivity is meant to keep them out of the war, so a prison is not the place.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "pow-4-question-1-c",
+                "label": "The furniture factory",
+                "description": "It needs fences, beds and stoves.",
+                "consequences": "It lies away from military objectives. Mark it as a prisoner-of-war camp, so that it can be seen from the air, and tell the other side through the ICRC.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Camps must be on land and healthy. Prisoners may not be held in prisons, except in special cases that are justified by their own interest (GC III, Art. 22). They may not be held where they are exposed to fire, and their presence may not be used to keep a place safe from attack (Art. 23)."
+          },
+          {
+            "id": "pow-4-question-2",
+            "phaseId": "pow-phase-4",
+            "title": "Which work do you order the ordinary soldiers among the prisoners to do?",
+            "description": "They are healthy, and it is a normal working day. They will be paid.",
+            "options": [
+              {
+                "id": "pow-4-question-2-a",
+                "label": "Load ammunition at the depot, for two hours a day",
+                "description": "Short and well paid.",
+                "consequences": "Handling military stores is not on the list. Short hours do not help.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-4-question-2-b",
+                "label": "Remove mines on the forest road. They laid them",
+                "description": "They know where they are.",
+                "consequences": "This is dangerous work. You may not order it.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-4-question-2-c",
+                "label": "Repair the roof and the kitchen of the camp",
+                "description": "For their own winter.",
+                "consequences": "Work for the camp itself is allowed. Give them tools, gloves and rest.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "pow-4-question-2-d",
+                "label": "Dig new trenches for the Blue battalion",
+                "description": "Only earth and spades.",
+                "consequences": "The work has a military purpose, so it is not allowed.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Healthy prisoners may be made to work, but only in listed kinds of work, and not in work of a military character (GC III, Arts. 49 and 50). Sergeants may only supervise, and officers may not be forced to work (Art. 49). Dangerous work, such as removing mines, is only for volunteers (Art. 52)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "pow-4-event-1",
+            "phaseId": "pow-phase-4",
+            "type": "COMMS",
+            "title": "Requests for workers",
+            "description": "Three Blue units ask for prisoners as workers. The camp also needs to repair its own kitchen and roof. Among the prisoners are forty officers.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1100",
+            "relatedDecisionPointId": "pow-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pow-phase-5",
+      "name": "5. The fence and the way home",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Give only 60 seconds for vote 1. The guard has less.\n2. Ask: is it a crime for a prisoner of war to try to escape? The answer is no.\n3. Read the event. Three months have passed.\n4. Vote 2. Discuss the prisoners who do not want to go home.\n\nPoint to bring out: a prisoner is held to keep the person out of the war. When the reason ends, the captivity ends.",
+      "camera": {
+        "center": {
+          "lat": 56.381809,
+          "lng": 13.993649
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-g",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.382392,
+              "lng": 13.992551
+            },
+            "label": "Blue guard",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-e",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.382788,
+              "lng": 13.993362
+            },
+            "label": "Two prisoners at the fence",
+            "status": "SURRENDERING"
+          },
+          {
+            "id": "blue-g2",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.381663,
+              "lng": 13.994741
+            },
+            "label": "Other guards, one minute away",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "camp",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.382115,
+              "lng": 13.993443
+            },
+            "radius": 60,
+            "color": "#f59e0b",
+            "label": "Prisoner-of-war camp"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "fac",
+            "footprint": [
+              {
+                "lat": 56.3819372,
+                "lng": 13.9927739
+              },
+              {
+                "lat": 56.3822192,
+                "lng": 13.9929505
+              },
+              {
+                "lat": 56.3821688,
+                "lng": 13.9932261
+              },
+              {
+                "lat": 56.3821439,
+                "lng": 13.9932109
+              },
+              {
+                "lat": 56.3820447,
+                "lng": 13.9937237
+              },
+              {
+                "lat": 56.3822184,
+                "lng": 13.993873
+              },
+              {
+                "lat": 56.3823353,
+                "lng": 13.9934576
+              },
+              {
+                "lat": 56.3824139,
+                "lng": 13.9935418
+              },
+              {
+                "lat": 56.3822491,
+                "lng": 13.9941529
+              },
+              {
+                "lat": 56.3818586,
+                "lng": 13.9937984
+              },
+              {
+                "lat": 56.3819464,
+                "lng": 13.9933443
+              },
+              {
+                "lat": 56.3818463,
+                "lng": 13.9932682
+              }
+            ],
+            "centroid": {
+              "lat": 56.3821152,
+              "lng": 13.9934434
+            },
+            "label": "Prisoner-of-war camp",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "observedUse": "300 prisoners of war"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0230",
+          "weather": "SNOW",
+          "windSpeed": 9,
+          "visibility": 600,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Treat captured soldiers correctly from the first minute",
+            "Handle doubt about who is a prisoner of war",
+            "Question, house and employ prisoners within the law",
+            "Release prisoners when the fighting ends"
+          ]
+        },
+        "learningObjectives": [
+          "Treat captured soldiers correctly from the first minute",
+          "Handle doubt about who is a prisoner of war",
+          "Question, house and employ prisoners within the law",
+          "Release prisoners when the fighting ends"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue battalion has taken a small Red town after two days of fighting. For the first time it has prisoners, and nobody in the battalion has done this before. The story begins with fourteen soldiers who have put down their rifles, and ends when the war is over.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "It is a dark night in January. The camp in the furniture factory has a wire fence. A guard sees two prisoners who cut the wire on the north side.\n\nDecide what the guard may do. Later, decide what happens when the war ends.",
+        "roe": "1. Everyone in our hands is treated humanely, always.\n2. A person whose status is unclear is treated as a prisoner of war until a tribunal has decided.\n3. No force, threats or worse conditions to get information.\n4. Weapons against prisoners who flee are the very last step, and only after warnings.",
+        "decisionPoints": [
+          {
+            "id": "pow-5-question-1",
+            "phaseId": "pow-phase-5",
+            "title": "What does the guard do?",
+            "description": "The two are inside the fence. They have no weapons. Other guards are one minute away.",
+            "options": [
+              {
+                "id": "pow-5-question-1-a",
+                "label": "Fire at once",
+                "description": "The camp rules say: whoever touches the fence is shot.",
+                "consequences": "No warning was given and help is near. The rule in the camp is itself unlawful.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-5-question-1-b",
+                "label": "Shout, use the lamp and the alarm, and call the other guards",
+                "description": "Weapons only if nothing else works.",
+                "consequences": "The guard tries the mild means first. In most cases that is enough.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "pow-5-question-1-c",
+                "label": "Let them go, and stop the food for their whole building tomorrow",
+                "description": "The others will watch them better.",
+                "consequences": "Punishing a group for what two people did is prohibited (GC III, Art. 87).",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The use of weapons against prisoners of war, especially those who try to escape, is an extreme measure and must always be preceded by warnings appropriate to the circumstances (GC III, Art. 42). A prisoner who tries to escape and is caught may only get a disciplinary punishment (Art. 92).",
+            "timeConstraint": "60 seconds"
+          },
+          {
+            "id": "pow-5-question-2",
+            "phaseId": "pow-phase-5",
+            "title": "What do you advise?",
+            "description": "The ICRC offers buses and lists for both sides.",
+            "options": [
+              {
+                "id": "pow-5-question-2-a",
+                "label": "Keep everyone until the last of the 25 Blue soldiers is home",
+                "description": "Fair is fair.",
+                "consequences": "People are not a deposit. The duty does not depend on equal numbers. The Commission accepted that a state may look at how the other side behaves, but neither side may stop the process on its own (Claim 17, paras. 148–149).",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "pow-5-question-2-b",
+                "label": "Start now with the ICRC. Someone neutral speaks alone with each of the forty",
+                "description": "And ask Red for the 25 on the same day.",
+                "consequences": "You act without delay and take fear seriously. You also use the open channel to bring your own soldiers home.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "pow-5-question-2-c",
+                "label": "Send all 290 home tomorrow, also those who say no",
+                "description": "The text says: release and send home.",
+                "consequences": "The text of the article has no exception. In later practice, and in the view of the ICRC, a prisoner may not be sent home against his or her will if there is a real risk there. Nobody has listened to the forty.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Prisoners of war shall be released and repatriated without delay after the cessation of active hostilities (GC III, Art. 118). The Eritrea-Ethiopia Claims Commission wrote that there must be adequate procedures to ensure that individuals are not repatriated against their will (Claim 17, para. 147)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "pow-5-event-1",
+            "phaseId": "pow-phase-5",
+            "type": "INTEL",
+            "title": "The war is over",
+            "description": "In April the two states sign an agreement that ends the fighting for good. The camp holds 290 healthy prisoners. Forty of them say that they are afraid to go home. Red still holds 25 Blue soldiers and has not said when they will come back.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1200",
+            "relatedDecisionPointId": "pow-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pow-phase-6",
+      "name": "6. Eritrea and Ethiopia",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the case. Show that the Commission used the same rules as this exercise.\n2. Answer the two questions.\n3. Give examples from both decisions:\n   • Eritrea refused visits by the ICRC until August 2000, did not protect prisoners from being killed at capture, took the footwear of all prisoners for long walks, used threats and beatings in questioning and made prisoners do unlawful work.\n   • Ethiopia did not prevent beatings at capture, often took footwear, gave too little food for a long time, forced prisoners to listen to political teaching and sent the last 1,287 prisoners home later than needed.\n4. Say that some claims failed because the evidence was not strong enough. The Commission did not find that Ethiopia had killed prisoners as a practice.\n5. Run the quiz.\n\nPoint to bring out: the common breaches were simple things such as boots, food, doctors and visits.\n\nSources: Eritrea-Ethiopia Claims Commission, Partial Award, Prisoners of War, Eritrea’s Claim 17, 1 July 2003 (RIAA XXVI, p. 23), paras. 11 (general comment), 57–68 (capture and footwear), 72–77 (property), 143–163 (going home). Partial Award, Prisoners of War, Ethiopia’s Claim 4, 1 July 2003 (RIAA XXVI, p. 73), paras. 55–62 (ICRC visits), 64–68 and 74 (capture and footwear), 75–79 (questioning and property), 126–134 (work).",
+      "camera": {
+        "center": {
+          "lat": 56.380362,
+          "lng": 13.992351
+        },
+        "zoom": 14.8
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-6",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.378643,
+              "lng": 13.991378
+            },
+            "label": "Prisoners on the march",
+            "status": "SURRENDERING"
+          },
+          {
+            "id": "blue-6",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.377749,
+              "lng": 13.990891
+            },
+            "label": "Guards",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "aid",
+            "faction": "CIV",
+            "type": "AID_WORKER",
+            "position": {
+              "lat": 56.381368,
+              "lng": 13.992308
+            },
+            "label": "ICRC delegates",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "march",
+            "from": {
+              "lat": 56.378643,
+              "lng": 13.991378
+            },
+            "to": {
+              "lat": 56.381663,
+              "lng": 13.992957
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Ten kilometres on foot"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "camp",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.382115,
+              "lng": 13.993443
+            },
+            "radius": 60,
+            "color": "#f59e0b",
+            "label": "Camp"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "CLOUDY",
+          "windSpeed": 9,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Treat captured soldiers correctly from the first minute",
+            "Handle doubt about who is a prisoner of war",
+            "Question, house and employ prisoners within the law",
+            "Release prisoners when the fighting ends"
+          ]
+        },
+        "learningObjectives": [
+          "Treat captured soldiers correctly from the first minute",
+          "Handle doubt about who is a prisoner of war",
+          "Question, house and employ prisoners within the law",
+          "Release prisoners when the fighting ends"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue battalion has taken a small Red town after two days of fighting. For the first time it has prisoners, and nobody in the battalion has done this before. The story begins with fourteen soldiers who have put down their rifles, and ends when the war is over.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: the war between Eritrea and Ethiopia, 1998 to 2000.\n\nEach side held prisoners of war. Ethiopia held about 2,600. After the war the two states asked a commission of five persons in The Hague to decide who had broken the law. On 1 July 2003 the Commission gave two decisions on prisoners of war. It found that both states were responsible for serious breaches.\n\nThe Commission also wrote that both states had a commitment to the most basic principles on prisoners of war, and that both had trained their soldiers in them.",
+        "roe": "1. Everyone in our hands is treated humanely, always.\n2. A person whose status is unclear is treated as a prisoner of war until a tribunal has decided.\n3. No force, threats or worse conditions to get information.\n4. Weapons against prisoners who flee are the very last step, and only after warnings.",
+        "decisionPoints": [
+          {
+            "id": "pow-6-question-1",
+            "phaseId": "pow-phase-6",
+            "title": "Your prisoners must walk ten kilometres to the trucks. The guards want to take their boots. What do you order?",
+            "description": "It happened in the real war on both sides.",
+            "options": [
+              {
+                "id": "pow-6-question-1-a",
+                "label": "Take the boots for the first kilometres only",
+                "description": "Then nobody can run far.",
+                "consequences": "The Commission did not accept that the wish to prevent escape makes this lawful treatment.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-6-question-1-b",
+                "label": "Keep the boots on. Use more guards and shorter stages",
+                "description": "It takes more people.",
+                "consequences": "Escape can be made harder without harming people.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "pow-6-question-1-c",
+                "label": "Take the boots of the young and strong only",
+                "description": "The others are too tired to run.",
+                "consequences": "It is the same breach for a smaller group.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Clothing and articles used for protection stay with prisoners (GC III, Art. 18). Evacuation must be humane (GC III, Art. 20). Both states were found liable for taking footwear (Claim 17, para. 68; Claim 4, para. 74)."
+          },
+          {
+            "id": "pow-6-question-2",
+            "phaseId": "pow-phase-6",
+            "title": "The ICRC asks to visit your camp. Your government has not yet joined every treaty. What do you answer?",
+            "description": "A minister says that no visit is needed.",
+            "options": [
+              {
+                "id": "pow-6-question-2-a",
+                "label": "No visit before the treaty has been signed",
+                "description": "No signature, no duty.",
+                "consequences": "This was Eritrea’s argument, and the Commission did not accept it.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-6-question-2-b",
+                "label": "A visit, but an officer listens to every talk",
+                "description": "For security.",
+                "consequences": "The talks must be without witnesses. Prisoners will not speak freely in front of an officer.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "pow-6-question-2-c",
+                "label": "Yes. They may see everything and talk alone with prisoners",
+                "description": "Agree on the day and the practical details.",
+                "consequences": "Visits protect the prisoners, and they protect you against false claims.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Representatives of the ICRC may visit all places where prisoners are and speak with them without witnesses (GC III, Art. 126). The Commission held that Eritrea broke customary law when it refused these visits before it had joined the Conventions (Claim 4, paras. 55–62)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "pow-poll-1",
+        "question": "Phase 1, vote 1: What does the platoon do first?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take their boots and jackets, so that nobody can run away"
+          },
+          {
+            "id": "b",
+            "text": "Take the weapons, search them, help the wounded, and lead them back with helmets on"
+          },
+          {
+            "id": "c",
+            "text": "Keep them in a line in front of your position until tonight"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-2",
+        "question": "Phase 1, vote 2: What do you order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop the film and delete it. Give the watch back. An officer writes a receipt for the money"
+          },
+          {
+            "id": "b",
+            "text": "Let the soldiers keep small things. Send the film to the press office"
+          },
+          {
+            "id": "c",
+            "text": "Take all personal things, also letters and photographs, and burn them"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-3",
+        "question": "Phase 2, vote 1: Nobody has decided their status yet. What do you do with the three tonight?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Send them to the local police. They have no uniform"
+          },
+          {
+            "id": "b",
+            "text": "Let the interrogation officer decide tonight"
+          },
+          {
+            "id": "c",
+            "text": "Treat all three as prisoners of war, and ask for a tribunal"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-4",
+        "question": "Phase 2, vote 2: What happens to person C?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Hold C under the rules for civilians, and let a court judge the shooting"
+          },
+          {
+            "id": "b",
+            "text": "No convention protects C. The battalion decides the punishment"
+          },
+          {
+            "id": "c",
+            "text": "Go on treating C as a prisoner of war"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-5",
+        "question": "Phase 3, vote 1: How does the officer go on?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Go on with friendly questions, in a language the lieutenant understands"
+          },
+          {
+            "id": "b",
+            "text": "Say: “Your group will be handed to another unit. They are not as kind as we are.”"
+          },
+          {
+            "id": "c",
+            "text": "No blankets until there are answers"
+          },
+          {
+            "id": "d",
+            "text": "Ask nothing more and send the lieutenant to the camp"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-6",
+        "question": "Phase 3, vote 2: How do you protect the patrol?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep the prisoner awake all night with bright light until the answer comes"
+          },
+          {
+            "id": "b",
+            "text": "Let the prisoner walk in front of the patrol"
+          },
+          {
+            "id": "c",
+            "text": "Explain the danger, also for Red’s own wounded on that road, and ask for help"
+          },
+          {
+            "id": "d",
+            "text": "Send engineers to check the road, or choose another road"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-7",
+        "question": "Phase 4, vote 1: Which place do you choose?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The hall beside the fuel depot"
+          },
+          {
+            "id": "b",
+            "text": "The town prison"
+          },
+          {
+            "id": "c",
+            "text": "The furniture factory"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-8",
+        "question": "Phase 4, vote 2: Which work do you order the ordinary soldiers among the prisoners to do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Load ammunition at the depot, for two hours a day"
+          },
+          {
+            "id": "b",
+            "text": "Remove mines on the forest road. They laid them"
+          },
+          {
+            "id": "c",
+            "text": "Repair the roof and the kitchen of the camp"
+          },
+          {
+            "id": "d",
+            "text": "Dig new trenches for the Blue battalion"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-9",
+        "question": "Phase 5, vote 1: What does the guard do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at once"
+          },
+          {
+            "id": "b",
+            "text": "Shout, use the lamp and the alarm, and call the other guards"
+          },
+          {
+            "id": "c",
+            "text": "Let them go, and stop the food for their whole building tomorrow"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-10",
+        "question": "Phase 5, vote 2: What do you advise?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep everyone until the last of the 25 Blue soldiers is home"
+          },
+          {
+            "id": "b",
+            "text": "Start now with the ICRC. Someone neutral speaks alone with each of the forty"
+          },
+          {
+            "id": "c",
+            "text": "Send all 290 home tomorrow, also those who say no"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-11",
+        "question": "Quiz: Which facts must a prisoner of war give?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Name, rank, date of birth and number",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The plan of the unit",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Nothing at all",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-12",
+        "question": "Quiz: You do not know if a captured fighter is a prisoner of war. How do you treat the person?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "As a criminal until the opposite is shown",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "As a prisoner of war until a tribunal has decided",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-13",
+        "question": "Quiz: What may you take from a prisoner at capture?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Weapons",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Boots",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Helmet",
+            "isCorrect": false
+          },
+          {
+            "id": "d",
+            "text": "Family photographs",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-14",
+        "question": "Quiz: Which work may you order healthy private soldiers to do?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Repair the roof of the camp",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Load ammunition",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Remove mines",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "pow-poll-15",
+        "question": "Quiz: When must prisoners of war go home?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Without delay after the end of active hostilities",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "When the other side has sent back everyone",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "After five years",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 90
+      }
+    ],
+    "activePollId": null
+  }
+}

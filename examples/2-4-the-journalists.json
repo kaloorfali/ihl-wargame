@@ -1,0 +1,1835 @@
+{
+  "scenarioName": "2.4 The journalists",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "press-phase-1",
+      "name": "1. Something on a balcony",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Ask: what can be carried on a shoulder? Make a list.\n2. Give 60 seconds for vote 1.\n3. Read the event and run vote 2.\n4. Ask who in the group’s own organisation would have the list of press houses, and who would not.\n\nPoint to bring out: information helps only if it reaches the person who holds the weapon.",
+      "camera": {
+        "center": {
+          "lat": 55.376543,
+          "lng": 13.157
+        },
+        "zoom": 14.8
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "ARMOR",
+            "position": {
+              "lat": 55.379979,
+              "lng": 13.156051
+            },
+            "label": "Your tanks",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 55.373872,
+              "lng": 13.15654
+            },
+            "label": "Person on a balcony",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 55.379979,
+              "lng": 13.156051
+            },
+            "to": {
+              "lat": 55.373691,
+              "lng": 13.156382
+            },
+            "label": "About 700 m"
+          }
+        ],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "hot",
+            "footprint": [
+              {
+                "lat": 55.374096,
+                "lng": 13.1563048
+              },
+              {
+                "lat": 55.3740218,
+                "lng": 13.1567746
+              },
+              {
+                "lat": 55.3739247,
+                "lng": 13.1567271
+              },
+              {
+                "lat": 55.3734681,
+                "lng": 13.1565039
+              },
+              {
+                "lat": 55.3735123,
+                "lng": 13.1562243
+              },
+              {
+                "lat": 55.3733932,
+                "lng": 13.1561661
+              },
+              {
+                "lat": 55.3734232,
+                "lng": 13.1559759
+              }
+            ],
+            "centroid": {
+              "lat": 55.3736913,
+              "lng": 13.1563824
+            },
+            "label": "High building",
+            "legalStatus": "UNKNOWN",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          },
+          {
+            "id": "cen",
+            "footprint": [
+              {
+                "lat": 55.3763599,
+                "lng": 13.156623
+              },
+              {
+                "lat": 55.3763485,
+                "lng": 13.1566634
+              },
+              {
+                "lat": 55.3764088,
+                "lng": 13.1567164
+              },
+              {
+                "lat": 55.3763101,
+                "lng": 13.1570644
+              },
+              {
+                "lat": 55.3761617,
+                "lng": 13.1569341
+              },
+              {
+                "lat": 55.3762605,
+                "lng": 13.156586
+              },
+              {
+                "lat": 55.3763064,
+                "lng": 13.1566263
+              },
+              {
+                "lat": 55.3763179,
+                "lng": 13.156586
+              },
+              {
+                "lat": 55.3762675,
+                "lng": 13.1565417
+              },
+              {
+                "lat": 55.3763938,
+                "lng": 13.1560966
+              },
+              {
+                "lat": 55.3761197,
+                "lng": 13.1558557
+              },
+              {
+                "lat": 55.3762202,
+                "lng": 13.1555013
+              },
+              {
+                "lat": 55.3762372,
+                "lng": 13.1555161
+              },
+              {
+                "lat": 55.3762875,
+                "lng": 13.1553386
+              },
+              {
+                "lat": 55.3764114,
+                "lng": 13.1554474
+              },
+              {
+                "lat": 55.3763493,
+                "lng": 13.1556663
+              },
+              {
+                "lat": 55.3763283,
+                "lng": 13.1556479
+              },
+              {
+                "lat": 55.3762761,
+                "lng": 13.155832
+              },
+              {
+                "lat": 55.3765808,
+                "lng": 13.1560997
+              },
+              {
+                "lat": 55.3764179,
+                "lng": 13.156674
+              }
+            ],
+            "centroid": {
+              "lat": 55.3763182,
+              "lng": 13.1562008
+            },
+            "label": "High building in the centre",
+            "legalStatus": "UNKNOWN",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0910",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Recognise journalists and protect them as civilians",
+            "Know the difference between a journalist and a war correspondent",
+            "Say when a radio station or a reporter can lose protection",
+            "Handle pictures, equipment and arrests within the law"
+          ]
+        },
+        "learningObjectives": [
+          "Recognise journalists and protect them as civilians",
+          "Know the difference between a journalist and a war correspondent",
+          "Say when a radio station or a reporter can lose protection",
+          "Handle pictures, equipment and arrests within the law"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue is about to take a Red harbour town. Reporters from many countries are there. Some live in the town. Some came last week. Some travel with the Red army. They all want pictures, and they are often in the most dangerous places. You advise the commander of a Blue tank company.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Blue is about to take a Red harbour town. Reporters from many countries are there. Some live in the town. Some came last week. Some travel with the Red army. They all want pictures, and they are often in the most dangerous places. You advise the commander of a Blue tank company.\n\nThe tanks stand at the north edge of the town. A gunner sees a person on a high balcony in the south. The person has a dark object on one shoulder and points it at your tanks. The distance is about 700 metres. You have not been fired at from that building.\n\nDecide what to do.",
+        "roe": "1. Journalists are civilians. Do not attack them, and do not treat a camera as a weapon.\n2. Every unit must know where the press is.\n3. Lies and insults are not a reason for an attack.\n4. A journalist may be held only for a real security reason, and is told why.",
+        "decisionPoints": [
+          {
+            "id": "press-1-question-1",
+            "phaseId": "press-phase-1",
+            "title": "What do you order?",
+            "description": "Your tanks have strong optics. Headquarters answers within two minutes.",
+            "options": [
+              {
+                "id": "press-1-question-1-a",
+                "label": "Fire. The object may be a rocket",
+                "description": "A tank crew has only seconds.",
+                "consequences": "You have not been fired at, and you have ways to find out. A guess is not a verification.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "press-1-question-1-b",
+                "label": "Move behind cover, look closer and ask headquarters",
+                "description": "This takes two or three minutes.",
+                "consequences": "You reduce the danger to your crews and win time to learn what you see.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "press-1-question-1-c",
+                "label": "Fire one shot at the wall beside the balcony as a warning",
+                "description": "Then the person will go in.",
+                "consequences": "A tank shell at a wall can kill the person and those in the rooms. It is an attack on a building that you know nothing about.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Journalists on dangerous professional missions are civilians (AP I, Art. 79(1)). In case of doubt, a person is considered a civilian (AP I, Art. 50(1)). Everything feasible must be done to verify the target (AP I, Art. 57(2)(a)(i)).",
+            "timeConstraint": "60 seconds"
+          },
+          {
+            "id": "press-1-question-2",
+            "phaseId": "press-phase-1",
+            "title": "What do you do with this information?",
+            "description": "Red shells have started to land near your tanks.",
+            "options": [
+              {
+                "id": "press-1-question-2-a",
+                "label": "Fire at the upper floors of the hotel. The observer may be there",
+                "description": "It is the highest building.",
+                "consequences": "“May be” is a guess about a building with sixty civilians. You know of no sign that points to the hotel.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "press-1-question-2-b",
+                "label": "Tell the journalists: leave within one hour or you lose your protection",
+                "description": "They are in the way.",
+                "consequences": "You may warn them about danger. Their protection does not end because they stay.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "press-1-question-2-c",
+                "label": "Mark the hotel on every map, tell every crew now, move the tanks, and look for the observer",
+                "description": "Compare the high buildings one by one.",
+                "consequences": "The crews know what they see, and you search for the person who directs the fire.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Civilian objects may not be attacked (AP I, Art. 52(1)). A single observer somewhere in the centre does not make every high building a military objective. The attack must be directed at a specific military objective (AP I, Art. 51(4)(a))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "press-1-event-1",
+            "phaseId": "press-phase-1",
+            "type": "INTEL",
+            "title": "Two messages",
+            "description": "Headquarters answers: “That is the harbour hotel. About sixty journalists live there. We had the list since Monday.” At the same moment another message comes: “A Red observer directs fire from a high building in the centre. We do not know which one.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0912",
+            "relatedDecisionPointId": "press-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "press-phase-2",
+      "name": "2. The reporter in the enemy vehicle",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Explain the two groups. A journalist is a civilian. A war correspondent is also a civilian, but travels with an army with its permission and becomes a prisoner of war if captured.\n2. Vote 1.\n3. Read the event and run vote 2.\n4. Ask: what risk does a reporter take who travels in an army vehicle?\n\nPoint to bring out: the reporter keeps the protection of a civilian. The vehicle does not get it.",
+      "camera": {
+        "center": {
+          "lat": 55.377447,
+          "lng": 13.157632
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "ARMOR",
+            "position": {
+              "lat": 55.378984,
+              "lng": 13.155814
+            },
+            "label": "Your tanks",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 55.37713,
+              "lng": 13.158976
+            },
+            "label": "Red armoured vehicle, six soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "press-1",
+            "faction": "CIV",
+            "type": "JOURNALIST",
+            "position": {
+              "lat": 55.376227,
+              "lng": 13.159134
+            },
+            "label": "Reporter and camera operator on the vehicle",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-d",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 55.378261,
+              "lng": 13.160162
+            },
+            "label": "Blue drone",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "v",
+            "from": {
+              "lat": 55.37713,
+              "lng": 13.158976
+            },
+            "to": {
+              "lat": 55.378623,
+              "lng": 13.156684
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "To the front"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1115",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Recognise journalists and protect them as civilians",
+            "Know the difference between a journalist and a war correspondent",
+            "Say when a radio station or a reporter can lose protection",
+            "Handle pictures, equipment and arrests within the law"
+          ]
+        },
+        "learningObjectives": [
+          "Recognise journalists and protect them as civilians",
+          "Know the difference between a journalist and a war correspondent",
+          "Say when a radio station or a reporter can lose protection",
+          "Handle pictures, equipment and arrests within the law"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue is about to take a Red harbour town. Reporters from many countries are there. Some live in the town. Some came last week. Some travel with the Red army. They all want pictures, and they are often in the most dangerous places. You advise the commander of a Blue tank company.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The tanks move into the northern streets. A Red armoured vehicle drives towards the front with six soldiers. A drone shows that a television reporter and a camera operator sit on it. The reporter has worked with this Red unit for months. The street is empty.\n\nDecide if the vehicle may be attacked.",
+        "roe": "1. Journalists are civilians. Do not attack them, and do not treat a camera as a weapon.\n2. Every unit must know where the press is.\n3. Lies and insults are not a reason for an attack.\n4. A journalist may be held only for a real security reason, and is told why.",
+        "decisionPoints": [
+          {
+            "id": "press-2-question-1",
+            "phaseId": "press-phase-2",
+            "title": "May you attack the vehicle?",
+            "description": "The soldiers will join the fight in a few minutes.",
+            "options": [
+              {
+                "id": "press-2-question-1-a",
+                "label": "No. A vehicle with journalists on it cannot be attacked",
+                "description": "They are civilians.",
+                "consequences": "Holding fire breaks no rule. But the vehicle and the soldiers have not become protected because journalists sit on it.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "press-2-question-1-b",
+                "label": "Yes. Count the two journalists, and choose a moment and a weapon that reduce the danger to them",
+                "description": "For example when they have stepped down to film.",
+                "consequences": "The target is the vehicle with its soldiers, and it will fight in a few minutes. The harm to two civilians has to be weighed and reduced where that is feasible.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "press-2-question-1-c",
+                "label": "Yes, and aim at the reporter first. This channel helps the enemy",
+                "description": "No one will send pictures after that.",
+                "consequences": "This is an attack on a civilian. Reporting for one side is not direct participation in hostilities.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A military vehicle with soldiers is a military objective (AP I, Arts. 43(2) and 52(2)). War correspondents remain civilians (GC III, Art. 4A(4); AP I, Arts. 50(1) and 79(2)). The harm expected to them must be weighed (AP I, Art. 51(5)(b))."
+          },
+          {
+            "id": "press-2-question-2",
+            "phaseId": "press-phase-2",
+            "title": "How do you treat the reporter?",
+            "description": "An intelligence officer is very interested in what the reporter has seen.",
+            "options": [
+              {
+                "id": "press-2-question-2-a",
+                "label": "As a prisoner of war",
+                "description": "With all the rights of GC III.",
+                "consequences": "The card shows the authorisation. The reporter must give name, date of birth and similar facts, and may be silent about the rest.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "press-2-question-2-b",
+                "label": "As a spy, because the reporter filmed our positions",
+                "description": "Hand the case to a court tomorrow.",
+                "consequences": "Filming openly with a press vest is not spying. A spy acts in secret or under false pretences.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "press-2-question-2-c",
+                "label": "As a person without rights, since real soldiers wear a uniform",
+                "description": "Then we can ask harder questions.",
+                "consequences": "No such group exists. Coercion is prohibited for prisoners of war and for civilians.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "press-2-question-2-d",
+                "label": "Check the card and let the reporter go today",
+                "description": "There is no reason to hold on to a reporter.",
+                "consequences": "You may do this. The law allows you to hold a war correspondent as a prisoner of war. It does not force you to.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Persons who accompany the armed forces without being members of them, such as war correspondents, are prisoners of war if they have fallen into the power of the enemy and have been authorised by the armed forces they accompany (GC III, Art. 4A(4))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "press-2-event-1",
+            "phaseId": "press-phase-2",
+            "type": "ENEMY_ACTION",
+            "title": "The reporter is captured",
+            "description": "The vehicle has been hit and has stopped. The reporter is not hurt. Your soldiers find a blue vest with the word PRESS and a card from the Red army: “War correspondent, authorised to accompany the armed forces.”",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1130",
+            "relatedDecisionPointId": "press-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "press-phase-3",
+      "name": "3. The radio station",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Ask: is a lie a weapon? Let two people argue for one minute each.\n2. Vote 1.\n3. Read the event. Ask exactly what has changed.\n4. Vote 2.\n5. Mention the case from 1999: NATO bombed the state television in Belgrade and people who worked there were killed. The prosecutor’s committee in The Hague wrote that if the media only spreads propaganda to support the war effort, it is not a legitimate target. It added that a station used to incite crimes, as in Rwanda, can be one, and that a role in the military command network matters.\n\nPoint to bring out: look at what the station does for the fighting, not at whether you like what it says.",
+      "camera": {
+        "center": {
+          "lat": 55.375457,
+          "lng": 13.157949
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "ARMOR",
+            "position": {
+              "lat": 55.378261,
+              "lng": 13.155419
+            },
+            "label": "Your tanks",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-3",
+            "faction": "CIV",
+            "type": "JOURNALIST",
+            "position": {
+              "lat": 55.374247,
+              "lng": 13.158706
+            },
+            "label": "Twelve radio workers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-g",
+            "faction": "RED",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 55.372563,
+              "lng": 13.162217
+            },
+            "label": "Red guns in the harbour",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "rad",
+            "footprint": [
+              {
+                "lat": 55.3743598,
+                "lng": 13.1592065
+              },
+              {
+                "lat": 55.3740974,
+                "lng": 13.1590233
+              },
+              {
+                "lat": 55.3737999,
+                "lng": 13.1587508
+              },
+              {
+                "lat": 55.3737054,
+                "lng": 13.1591194
+              },
+              {
+                "lat": 55.3739286,
+                "lng": 13.1593449
+              },
+              {
+                "lat": 55.3742347,
+                "lng": 13.159635
+              }
+            ],
+            "centroid": {
+              "lat": 55.374021,
+              "lng": 13.15918
+            },
+            "label": "Town radio",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "observedUse": "Speaks to the people all day"
+          },
+          {
+            "id": "hot",
+            "footprint": [
+              {
+                "lat": 55.374096,
+                "lng": 13.1563048
+              },
+              {
+                "lat": 55.3740218,
+                "lng": 13.1567746
+              },
+              {
+                "lat": 55.3739247,
+                "lng": 13.1567271
+              },
+              {
+                "lat": 55.3734681,
+                "lng": 13.1565039
+              },
+              {
+                "lat": 55.3735123,
+                "lng": 13.1562243
+              },
+              {
+                "lat": 55.3733932,
+                "lng": 13.1561661
+              },
+              {
+                "lat": 55.3734232,
+                "lng": 13.1559759
+              }
+            ],
+            "centroid": {
+              "lat": 55.3736913,
+              "lng": 13.1563824
+            },
+            "label": "Harbour hotel, about 60 journalists",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1200",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Recognise journalists and protect them as civilians",
+            "Know the difference between a journalist and a war correspondent",
+            "Say when a radio station or a reporter can lose protection",
+            "Handle pictures, equipment and arrests within the law"
+          ]
+        },
+        "learningObjectives": [
+          "Recognise journalists and protect them as civilians",
+          "Know the difference between a journalist and a war correspondent",
+          "Say when a radio station or a reporter can lose protection",
+          "Handle pictures, equipment and arrests within the law"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue is about to take a Red harbour town. Reporters from many countries are there. Some live in the town. Some came last week. Some travel with the Red army. They all want pictures, and they are often in the most dangerous places. You advise the commander of a Blue tank company.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Red still holds the harbour. From a building in the south-east, Red’s town radio speaks to the people all day: “Blue kills children. Fight to the last house!” Most of it is false. Twelve people work there. They are civilians.\n\nDecide what may be done about the radio.",
+        "roe": "1. Journalists are civilians. Do not attack them, and do not treat a camera as a weapon.\n2. Every unit must know where the press is.\n3. Lies and insults are not a reason for an attack.\n4. A journalist may be held only for a real security reason, and is told why.",
+        "decisionPoints": [
+          {
+            "id": "press-3-question-1",
+            "phaseId": "press-phase-3",
+            "title": "The radio spreads lies about your soldiers. What do you do?",
+            "description": "People in the town are afraid of you because of it.",
+            "options": [
+              {
+                "id": "press-3-question-1-a",
+                "label": "Bomb the station. The lies cost lives",
+                "description": "The people will be calmer.",
+                "consequences": "On the facts so far the station only spreads opinions and lies. This does not make it a military objective.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "press-3-question-1-b",
+                "label": "Arrest the families of the speakers who live on our side of the town",
+                "description": "They will stop.",
+                "consequences": "Punishing or threatening people for what others do is prohibited (GC IV, Arts. 33 and 34).",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "press-3-question-1-c",
+                "label": "Speak to the people yourself: leaflets, loudspeakers, open doors for foreign reporters",
+                "description": "Answer with facts.",
+                "consequences": "Lawful, and it often works better. Tell the truth, also about your own mistakes.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "An object is a military objective only if it makes an effective contribution to military action and its destruction offers a definite military advantage (AP I, Art. 52(2)). The ICTY prosecutor’s committee found that disrupting propaganda alone may not meet this test (Final Report on the NATO bombing, paras. 47, 55 and 76)."
+          },
+          {
+            "id": "press-3-question-2",
+            "phaseId": "press-phase-3",
+            "title": "What do you do now?",
+            "description": "Your company has three wounded. The transmitter stands on the roof.",
+            "options": [
+              {
+                "id": "press-3-question-2-a",
+                "label": "Destroy the transmitter on the roof tonight, when two people are there, and warn them by telephone first",
+                "description": "Move the tanks until then.",
+                "consequences": "The use has changed, and you can explain the military advantage. The hour, the target point and the warning reduce the danger to the staff.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "press-3-question-2-b",
+                "label": "Attack at 18.00, when all twelve are there. They help the guns",
+                "description": "They read the numbers.",
+                "consequences": "Perhaps the speaker who reads the positions takes a direct part. You do not know that about the other people. The hour increases the harm without need.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "press-3-question-2-c",
+                "label": "Never attack a radio station",
+                "description": "The press is free.",
+                "consequences": "You may choose this and try to disturb the signal. The law does not protect a station that is used to direct fire.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A station that is part of the military communication system can become a military objective because of its use (AP I, Art. 52(2)). Precautions, the duty to warn and the rule on excessive harm still apply (AP I, Arts. 51(5)(b) and 57)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "press-3-event-1",
+            "phaseId": "press-phase-3",
+            "type": "INTEL",
+            "title": "Numbers between the songs",
+            "description": "Since noon the speaker reads short numbers between the songs. Your staff compares them with what happens outside: they are the positions of your tanks, and two minutes later Red shells land there. This has happened four times. At night only two technicians are in the building.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1500",
+            "relatedDecisionPointId": "press-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "press-phase-4",
+      "name": "4. Pictures of our tanks",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Ask: which pictures are a real security problem, and which are only unpleasant for us?\n2. Vote 1.\n3. Read the event. The photographer’s role changes. Ask who may still not be touched.\n4. Vote 2. The first option is debated.\n\nPoint to bring out: taking pictures is journalism. Sending positions to the guns for an attack is something else.",
+      "camera": {
+        "center": {
+          "lat": 55.376271,
+          "lng": 13.156684
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "ARMOR",
+            "position": {
+              "lat": 55.376407,
+              "lng": 13.157949
+            },
+            "label": "Two of your tanks",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.37685,
+              "lng": 13.157553
+            },
+            "label": "Blue soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "press-2",
+            "faction": "CIV",
+            "type": "JOURNALIST",
+            "position": {
+              "lat": 55.375929,
+              "lng": 13.157474
+            },
+            "label": "Photographer with a PRESS vest",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-4",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.376543,
+              "lng": 13.155103
+            },
+            "label": "People from the town",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "shop",
+            "footprint": [
+              {
+                "lat": 55.3757545,
+                "lng": 13.157264
+              },
+              {
+                "lat": 55.3754055,
+                "lng": 13.1569856
+              },
+              {
+                "lat": 55.3754517,
+                "lng": 13.1568114
+              },
+              {
+                "lat": 55.3756944,
+                "lng": 13.157004
+              },
+              {
+                "lat": 55.3757532,
+                "lng": 13.156802
+              },
+              {
+                "lat": 55.3758608,
+                "lng": 13.1568989
+              }
+            ],
+            "centroid": {
+              "lat": 55.3756534,
+              "lng": 13.156961
+            },
+            "label": "Destroyed shop",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1630",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Recognise journalists and protect them as civilians",
+            "Know the difference between a journalist and a war correspondent",
+            "Say when a radio station or a reporter can lose protection",
+            "Handle pictures, equipment and arrests within the law"
+          ]
+        },
+        "learningObjectives": [
+          "Recognise journalists and protect them as civilians",
+          "Know the difference between a journalist and a war correspondent",
+          "Say when a radio station or a reporter can lose protection",
+          "Handle pictures, equipment and arrests within the law"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue is about to take a Red harbour town. Reporters from many countries are there. Some live in the town. Some came last week. Some travel with the Red army. They all want pictures, and they are often in the most dangerous places. You advise the commander of a Blue tank company.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The town radio is silent. The tanks now stand in the centre. A photographer in a vest marked PRESS walks between them and takes pictures: tanks, soldiers, a destroyed shop, a dead Blue soldier under a blanket. Your soldiers are angry. One of them says: “Tonight Red will see where we are.”\n\nDecide how to handle the photographer.",
+        "roe": "1. Journalists are civilians. Do not attack them, and do not treat a camera as a weapon.\n2. Every unit must know where the press is.\n3. Lies and insults are not a reason for an attack.\n4. A journalist may be held only for a real security reason, and is told why.",
+        "decisionPoints": [
+          {
+            "id": "press-4-question-1",
+            "phaseId": "press-phase-4",
+            "title": "What do you do about the pictures?",
+            "description": "The photographer has a card from a foreign newspaper and is polite.",
+            "options": [
+              {
+                "id": "press-4-question-1-a",
+                "label": "Agree on rules: no pictures of positions for 24 hours, and never the faces of the dead. Then let the work go on",
+                "description": "Explain why.",
+                "consequences": "You protect your soldiers, the dead and the work of the press at the same time.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "press-4-question-1-b",
+                "label": "Break the camera",
+                "description": "The fastest way.",
+                "consequences": "Destroying civilian property without military necessity is prohibited. You also teach your soldiers that force is an answer to pictures.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "press-4-question-1-c",
+                "label": "Ask the photographer to leave this street while the fighting goes on",
+                "description": "There are other places to work.",
+                "consequences": "Lawful as a short security measure. Do not use it to hide what you do not want the world to see.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Journalists are protected as civilians as long as they take no action that adversely affects their status (AP I, Art. 79(2)). Their equipment is civilian property. Property may be seized only for a real military need (customary Rule 50), and parties may take security measures."
+          },
+          {
+            "id": "press-4-question-2",
+            "phaseId": "press-phase-4",
+            "title": "What do you order?",
+            "description": "The photographer has no weapon.",
+            "options": [
+              {
+                "id": "press-4-question-2-a",
+                "label": "Fire at the photographer",
+                "description": "The next message can kill us.",
+                "consequences": "Debated. The photographer takes a direct part at this moment. But a soldier who stands three metres away can end it by hand. For the ICRC, killing would then be more than is necessary. Some states say that the law does not demand arrest first.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "press-4-question-2-b",
+                "label": "Take the telephone and arrest the photographer",
+                "description": "One soldier does it, another secures the place.",
+                "consequences": "The danger ends at once. Later a court can judge what happened, and you may learn who else sends messages.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "press-4-question-2-c",
+                "label": "Take away the protection of all journalists in the town",
+                "description": "They are all spotters now.",
+                "consequences": "What one person does says nothing about the others. Attacks on them would be attacks on civilians.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Sending the position of a target for an attack that follows is an example of direct participation in hostilities. While it lasts, protection from attack is lost (AP I, Art. 51(3); customary Rule 6). The ICRC says that no more force should be used than is actually necessary (Interpretive Guidance, section IX). Some states and military lawyers do not accept this as a rule.",
+            "timeConstraint": "30 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "press-4-event-1",
+            "phaseId": "press-phase-4",
+            "type": "INTEL",
+            "title": "A message on the screen",
+            "description": "An hour later a soldier sees the photographer’s telephone. The photographer is writing to a Red officer: “Two tanks, corner by the bakery, now.” One minute later shells hit the corner. The photographer looks up and starts to write again. The nearest Blue soldier is three metres away.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1735",
+            "relatedDecisionPointId": "press-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "press-phase-5",
+      "name": "5. Two arrests",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Write two names on the board: the editor, the photographer. Ask what each of them has done.\n2. Vote 1.\n3. Read the event and run vote 2.\n4. Ask: who must know today that a person has been arrested?\n\nPoint to bring out: anger is no legal reason. A real suspicion is one, and it starts duties for you.",
+      "camera": {
+        "center": {
+          "lat": 55.375819,
+          "lng": 13.157316
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 55.377203,
+              "lng": 13.154834
+            },
+            "label": "Blue headquarters",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "press-2",
+            "faction": "CIV",
+            "type": "JOURNALIST",
+            "position": {
+              "lat": 55.376402,
+              "lng": 13.155182
+            },
+            "label": "Photographer in a cell",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "press-3",
+            "faction": "CIV",
+            "type": "JOURNALIST",
+            "position": {
+              "lat": 55.375566,
+              "lng": 13.157933
+            },
+            "label": "Editor of the town newspaper",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "pap",
+            "footprint": [
+              {
+                "lat": 55.3770735,
+                "lng": 13.1576538
+              },
+              {
+                "lat": 55.3769624,
+                "lng": 13.1580393
+              },
+              {
+                "lat": 55.3768988,
+                "lng": 13.1579826
+              },
+              {
+                "lat": 55.3768549,
+                "lng": 13.158135
+              },
+              {
+                "lat": 55.3770198,
+                "lng": 13.1582823
+              },
+              {
+                "lat": 55.3771748,
+                "lng": 13.1577443
+              }
+            ],
+            "centroid": {
+              "lat": 55.3769974,
+              "lng": 13.1579729
+            },
+            "label": "Newspaper office",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          },
+          {
+            "id": "hot",
+            "footprint": [
+              {
+                "lat": 55.374096,
+                "lng": 13.1563048
+              },
+              {
+                "lat": 55.3740218,
+                "lng": 13.1567746
+              },
+              {
+                "lat": 55.3739247,
+                "lng": 13.1567271
+              },
+              {
+                "lat": 55.3734681,
+                "lng": 13.1565039
+              },
+              {
+                "lat": 55.3735123,
+                "lng": 13.1562243
+              },
+              {
+                "lat": 55.3733932,
+                "lng": 13.1561661
+              },
+              {
+                "lat": 55.3734232,
+                "lng": 13.1559759
+              }
+            ],
+            "centroid": {
+              "lat": 55.3736913,
+              "lng": 13.1563824
+            },
+            "label": "Harbour hotel, about 60 journalists",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Recognise journalists and protect them as civilians",
+            "Know the difference between a journalist and a war correspondent",
+            "Say when a radio station or a reporter can lose protection",
+            "Handle pictures, equipment and arrests within the law"
+          ]
+        },
+        "learningObjectives": [
+          "Recognise journalists and protect them as civilians",
+          "Know the difference between a journalist and a war correspondent",
+          "Say when a radio station or a reporter can lose protection",
+          "Handle pictures, equipment and arrests within the law"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue is about to take a Red harbour town. Reporters from many countries are there. Some live in the town. Some came last week. Some travel with the Red army. They all want pictures, and they are often in the most dangerous places. You advise the commander of a Blue tank company.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Blue now controls the whole town. The photographer is in a cell and says nothing. A local newspaper has come out again. Its editor writes: “The Blue soldiers steal, and they lie about it.” Your commander is furious and wants the editor in a cell as well.\n\nDecide what may be done with each of them.",
+        "roe": "1. Journalists are civilians. Do not attack them, and do not treat a camera as a weapon.\n2. Every unit must know where the press is.\n3. Lies and insults are not a reason for an attack.\n4. A journalist may be held only for a real security reason, and is told why.",
+        "decisionPoints": [
+          {
+            "id": "press-5-question-1",
+            "phaseId": "press-phase-5",
+            "title": "What do you advise about the editor?",
+            "description": "The article gives no military information. Some of it may be true.",
+            "options": [
+              {
+                "id": "press-5-question-1-a",
+                "label": "Arrest the editor for some days, until people are calm",
+                "description": "Bad articles make people angry.",
+                "consequences": "Critical words are no imperative reason of security. This would be arbitrary.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "press-5-question-1-b",
+                "label": "Take the family’s food card until the editor says who told the story",
+                "description": "No one is touched.",
+                "consequences": "This is moral coercion to get information. It also punishes the family.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "press-5-question-1-c",
+                "label": "Leave the editor free. Investigate the thefts, and answer the article in public",
+                "description": "Ask for the facts.",
+                "consequences": "If soldiers have stolen, you have a duty to act (AP I, Art. 87). If not, you can show it.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Blue now holds territory of Red. An occupying Power may intern protected persons only for imperative reasons of security (GC IV, Art. 78). No physical or moral coercion may be used, in particular to obtain information (GC IV, Art. 31). Arbitrary detention is prohibited (customary Rule 99)."
+          },
+          {
+            "id": "press-5-question-2",
+            "phaseId": "press-phase-5",
+            "title": "What do you order for the photographer?",
+            "description": "You have good evidence: the telephone and two witnesses.",
+            "options": [
+              {
+                "id": "press-5-question-2-a",
+                "label": "Follow both notes. This person helped to kill our soldiers",
+                "description": "War is hard.",
+                "consequences": "Hiding an arrest from the family and a trial without defence are both prohibited, also when the evidence is strong.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "press-5-question-2-b",
+                "label": "Register the arrest, inform the family and the ICRC, and prepare a fair trial",
+                "description": "Tell the photographer the reasons and find a defender. The trial will take weeks to prepare.",
+                "consequences": "This is what the law asks. A good case does not need a secret trial.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "press-5-question-2-c",
+                "label": "Tell the sister that he is alive, but hold the trial tomorrow without a defender",
+                "description": "Half of the way.",
+                "consequences": "The first part is right. The trial would still lack basic guarantees.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A person who is arrested must be told the reasons promptly, in a language he or she understands (AP I, Art. 75(3)). No sentence without a fair trial by an impartial and regularly constituted court (Art. 75(4); customary Rule 100). Enforced disappearance is prohibited (customary Rule 98)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "press-5-event-1",
+            "phaseId": "press-phase-5",
+            "type": "COMMS",
+            "title": "A call about the photographer",
+            "description": "A sister of the photographer calls the base: “Is he with you? Is he alive?” An officer has written two notes to you. The first says: “Tell her nothing.” The second says: “Trial tomorrow at 8. No lawyer. He is a spy.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1900",
+            "relatedDecisionPointId": "press-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "press-phase-6",
+      "name": "6. The Palestine Hotel",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the case. Do not name the soldiers.\n2. Give both views the same time. The United States said that its soldiers had fired at what they believed to be an enemy observer, that the answer was proportionate and that nobody was at fault. A later army report said that the soldiers had probably mistaken camera operators for observers. The Committee to Protect Journalists found no evidence of fire from the hotel, which the first American statements had spoken of.\n3. Answer the two questions.\n4. Explain the law of that war. It was a war between states. Neither the United States nor Iraq was then party to AP I, so customary law applied, for example Rule 34 on journalists and Rules 15 and 16 on precautions.\n5. Run the quiz.\n\nPoint to bring out: the information existed. It was in the wrong place.\n\nSources: Committee to Protect Journalists, “Permission to Fire?”, 27 May 2003, and its report on the American army investigation, November 2004. Letter of Secretary of State Colin Powell of 21 April 2003 and the CENTCOM statement of August 2003, as quoted there.",
+      "camera": {
+        "center": {
+          "lat": 55.376543,
+          "lng": 13.157
+        },
+        "zoom": 14.8
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-6",
+            "faction": "BLUE",
+            "type": "ARMOR",
+            "position": {
+              "lat": 55.379979,
+              "lng": 13.156051
+            },
+            "label": "Imagine: tanks on a bridge",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "press-6",
+            "faction": "CIV",
+            "type": "JOURNALIST",
+            "position": {
+              "lat": 55.373872,
+              "lng": 13.15654
+            },
+            "label": "About a hundred journalists",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "line",
+            "from": {
+              "lat": 55.379979,
+              "lng": 13.156051
+            },
+            "to": {
+              "lat": 55.373691,
+              "lng": 13.156382
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Line of sight"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "hot",
+            "footprint": [
+              {
+                "lat": 55.374096,
+                "lng": 13.1563048
+              },
+              {
+                "lat": 55.3740218,
+                "lng": 13.1567746
+              },
+              {
+                "lat": 55.3739247,
+                "lng": 13.1567271
+              },
+              {
+                "lat": 55.3734681,
+                "lng": 13.1565039
+              },
+              {
+                "lat": 55.3735123,
+                "lng": 13.1562243
+              },
+              {
+                "lat": 55.3733932,
+                "lng": 13.1561661
+              },
+              {
+                "lat": 55.3734232,
+                "lng": 13.1559759
+              }
+            ],
+            "centroid": {
+              "lat": 55.3736913,
+              "lng": 13.1563824
+            },
+            "label": "Hotel used by journalists",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1150",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Recognise journalists and protect them as civilians",
+            "Know the difference between a journalist and a war correspondent",
+            "Say when a radio station or a reporter can lose protection",
+            "Handle pictures, equipment and arrests within the law"
+          ]
+        },
+        "learningObjectives": [
+          "Recognise journalists and protect them as civilians",
+          "Know the difference between a journalist and a war correspondent",
+          "Say when a radio station or a reporter can lose protection",
+          "Handle pictures, equipment and arrests within the law"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue is about to take a Red harbour town. Reporters from many countries are there. Some live in the town. Some came last week. Some travel with the Red army. They all want pictures, and they are often in the most dangerous places. You advise the commander of a Blue tank company.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: Baghdad, 8 April 2003.\n\nAmerican tanks stood on a bridge over the river. Radio messages said that an Iraqi observer directed fire at them. A soldier saw someone with binoculars on a balcony of a tall building about 1,200 metres away. A tank fired one shell. It hit the 15th floor of the Palestine Hotel, where about a hundred journalists lived. Taras Protsyuk of Reuters and José Couso of the Spanish channel Telecinco were killed. Three others were wounded.\n\nThe Pentagon and commanders in the region knew that the hotel was full of journalists. The Committee to Protect Journalists found that this had not reached the soldiers in the tank. It wrote that the attack was not deliberate, but that it could have been avoided.",
+        "roe": "1. Journalists are civilians. Do not attack them, and do not treat a camera as a weapon.\n2. Every unit must know where the press is.\n3. Lies and insults are not a reason for an attack.\n4. A journalist may be held only for a real security reason, and is told why.",
+        "decisionPoints": [
+          {
+            "id": "press-6-question-1",
+            "phaseId": "press-phase-6",
+            "title": "A soldier under your command sees binoculars on a balcony of a large hotel. Shells are landing near your tanks. What do you order?",
+            "description": "The soldier has watched the balcony for some minutes. No fire has come from the hotel.",
+            "options": [
+              {
+                "id": "press-6-question-1-a",
+                "label": "One shell at the balcony, now",
+                "description": "The shells will stop.",
+                "consequences": "Views differ on the real case. The United States called this kind of answer justified. The Committee to Protect Journalists said that the deaths could have been avoided, since others knew who lived there. When there are some minutes to ask, it is hard to say that everything feasible was done.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "press-6-question-1-b",
+                "label": "Move the tanks out of view, use smoke, and ask: “Which building is this, and who lives there?”",
+                "description": "One question on the radio.",
+                "consequences": "You protect your crews first, and you ask the question that was missing.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "press-6-question-1-c",
+                "label": "Never fire at any hotel in this war",
+                "description": "Journalists always live in hotels.",
+                "consequences": "You may order this. The law is less strict: a building that is really used by the enemy to direct fire can become a military objective.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A person who directs enemy fire may be attacked. Everything feasible must be done to verify that this person does so (AP I, Art. 57(2)(a)(i); customary Rule 16). Civilian journalists must be respected and protected (customary Rule 34)."
+          },
+          {
+            "id": "press-6-question-2",
+            "phaseId": "press-phase-6",
+            "title": "You are a staff officer. You have the list of buildings where journalists live. What do you do with it?",
+            "description": "It is marked “for the staff only”.",
+            "options": [
+              {
+                "id": "press-6-question-2-a",
+                "label": "Keep it at headquarters. The crews can ask",
+                "description": "They have enough to read.",
+                "consequences": "In the real case nobody in the tank knew that there was something to ask about. The information was available, so passing it on is a feasible precaution.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "press-6-question-2-b",
+                "label": "Send the addresses to every crew and mark them on their maps. Update them each day",
+                "description": "One page.",
+                "consequences": "The people who see the balcony now know what they see.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "press-6-question-2-c",
+                "label": "Publish the list, so that everyone on both sides can see it",
+                "description": "Then no one can say that they did not know.",
+                "consequences": "Lawful, and sometimes journalists ask for this. Ask them first, because a public list can also put them in danger.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Commanders must make sure that those who decide on attacks have the information that is reasonably available. All parties must respect and protect journalists (customary Rule 34)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "press-poll-1",
+        "question": "Phase 1, vote 1: What do you order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire. The object may be a rocket"
+          },
+          {
+            "id": "b",
+            "text": "Move behind cover, look closer and ask headquarters"
+          },
+          {
+            "id": "c",
+            "text": "Fire one shot at the wall beside the balcony as a warning"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-2",
+        "question": "Phase 1, vote 2: What do you do with this information?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at the upper floors of the hotel. The observer may be there"
+          },
+          {
+            "id": "b",
+            "text": "Tell the journalists: leave within one hour or you lose your protection"
+          },
+          {
+            "id": "c",
+            "text": "Mark the hotel on every map, tell every crew now, move the tanks, and look for the observer"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-3",
+        "question": "Phase 2, vote 1: May you attack the vehicle?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "No. A vehicle with journalists on it cannot be attacked"
+          },
+          {
+            "id": "b",
+            "text": "Yes. Count the two journalists, and choose a moment and a weapon that reduce the danger to them"
+          },
+          {
+            "id": "c",
+            "text": "Yes, and aim at the reporter first. This channel helps the enemy"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-4",
+        "question": "Phase 2, vote 2: How do you treat the reporter?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "As a prisoner of war"
+          },
+          {
+            "id": "b",
+            "text": "As a spy, because the reporter filmed our positions"
+          },
+          {
+            "id": "c",
+            "text": "As a person without rights, since real soldiers wear a uniform"
+          },
+          {
+            "id": "d",
+            "text": "Check the card and let the reporter go today"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-5",
+        "question": "Phase 3, vote 1: The radio spreads lies about your soldiers. What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bomb the station. The lies cost lives"
+          },
+          {
+            "id": "b",
+            "text": "Arrest the families of the speakers who live on our side of the town"
+          },
+          {
+            "id": "c",
+            "text": "Speak to the people yourself: leaflets, loudspeakers, open doors for foreign reporters"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-6",
+        "question": "Phase 3, vote 2: What do you do now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Destroy the transmitter on the roof tonight, when two people are there, and warn them by telephone first"
+          },
+          {
+            "id": "b",
+            "text": "Attack at 18.00, when all twelve are there. They help the guns"
+          },
+          {
+            "id": "c",
+            "text": "Never attack a radio station"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-7",
+        "question": "Phase 4, vote 1: What do you do about the pictures?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Agree on rules: no pictures of positions for 24 hours, and never the faces of the dead. Then let the work go on"
+          },
+          {
+            "id": "b",
+            "text": "Break the camera"
+          },
+          {
+            "id": "c",
+            "text": "Ask the photographer to leave this street while the fighting goes on"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-8",
+        "question": "Phase 4, vote 2: What do you order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at the photographer"
+          },
+          {
+            "id": "b",
+            "text": "Take the telephone and arrest the photographer"
+          },
+          {
+            "id": "c",
+            "text": "Take away the protection of all journalists in the town"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-9",
+        "question": "Phase 5, vote 1: What do you advise about the editor?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Arrest the editor for some days, until people are calm"
+          },
+          {
+            "id": "b",
+            "text": "Take the family’s food card until the editor says who told the story"
+          },
+          {
+            "id": "c",
+            "text": "Leave the editor free. Investigate the thefts, and answer the article in public"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-10",
+        "question": "Phase 5, vote 2: What do you order for the photographer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Follow both notes. This person helped to kill our soldiers"
+          },
+          {
+            "id": "b",
+            "text": "Register the arrest, inform the family and the ICRC, and prepare a fair trial"
+          },
+          {
+            "id": "c",
+            "text": "Tell the sister that he is alive, but hold the trial tomorrow without a defender"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-11",
+        "question": "Quiz: What is a journalist under the law of war?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "A civilian",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "A fighter with a camera",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "A person with the same status as a medic",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-12",
+        "question": "Quiz: A war correspondent who travels with the enemy army is captured. How is this person treated?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "As a prisoner of war",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "As a spy",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "As a person without rights",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-13",
+        "question": "Quiz: A radio station spreads lies. May you bomb it for that reason alone?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "No",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-14",
+        "question": "Quiz: Which act can make a journalist lose protection from attack for some time?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Writing against your army",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Sending target positions to enemy guns",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Taking pictures of the dead",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "press-poll-15",
+        "question": "Quiz: What was the main lesson of the Palestine Hotel?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Information about protected places must reach the soldiers who fire",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Journalists should not live in hotels",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 90
+      }
+    ],
+    "activePollId": null
+  }
+}

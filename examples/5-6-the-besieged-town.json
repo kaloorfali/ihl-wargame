@@ -1,0 +1,2712 @@
+{
+  "scenarioName": "5.6 The besieged town",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "siege-phase-1",
+      "name": "1. The ring closes",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Give each team one of the three proposals to assess.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: a siege of soldiers is not in itself forbidden. To starve civilians is.\n\nRecalls exercise 1.1: who are the people in the town?",
+      "camera": {
+        "center": {
+          "lat": 56.029096,
+          "lng": 14.156
+        },
+        "zoom": 14
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 56.025478,
+              "lng": 14.137512
+            },
+            "label": "Blue brigade, west",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 56.033165,
+              "lng": 14.174488
+            },
+            "label": "Blue brigade, east",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-3",
+            "faction": "BLUE",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 56.0196,
+              "lng": 14.170469
+            },
+            "label": "Blue artillery",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.031718,
+              "lng": 14.157929
+            },
+            "label": "About 800 Red soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.028781,
+              "lng": 14.156482
+            },
+            "label": "About 30,000 civilians",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "out",
+            "from": {
+              "lat": 56.028191,
+              "lng": 14.160823
+            },
+            "to": {
+              "lat": 56.02593,
+              "lng": 14.180115
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Possible way out"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.03,
+              "lng": 14.156
+            },
+            "radius": 800,
+            "color": "#f59e0b",
+            "label": "The besieged town"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "water",
+            "footprint": [
+              {
+                "lat": 56.0315647,
+                "lng": 14.1498006
+              },
+              {
+                "lat": 56.0317493,
+                "lng": 14.1505053
+              },
+              {
+                "lat": 56.031743,
+                "lng": 14.1505454
+              },
+              {
+                "lat": 56.0310427,
+                "lng": 14.1511373
+              },
+              {
+                "lat": 56.0310105,
+                "lng": 14.151125
+              },
+              {
+                "lat": 56.0309495,
+                "lng": 14.1508921
+              },
+              {
+                "lat": 56.0310923,
+                "lng": 14.150768
+              },
+              {
+                "lat": 56.0311111,
+                "lng": 14.1508397
+              },
+              {
+                "lat": 56.0315607,
+                "lng": 14.1504624
+              },
+              {
+                "lat": 56.0315333,
+                "lng": 14.1503578
+              },
+              {
+                "lat": 56.0314031,
+                "lng": 14.1504671
+              },
+              {
+                "lat": 56.0313345,
+                "lng": 14.150205
+              },
+              {
+                "lat": 56.0314647,
+                "lng": 14.1500957
+              },
+              {
+                "lat": 56.0314193,
+                "lng": 14.1499226
+              }
+            ],
+            "centroid": {
+              "lat": 56.0313556,
+              "lng": 14.1505089
+            },
+            "label": "Waterworks",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Drinking water for the whole town"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0800",
+          "weather": "SNOW",
+          "windSpeed": 25,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "EXTREME",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Apply everything from the course in one situation",
+            "Know what the law demands during a siege",
+            "Refuse an unlawful order, and give a lawful alternative"
+          ]
+        },
+        "learningObjectives": [
+          "Apply everything from the course in one situation",
+          "Know what the law demands during a siege",
+          "Refuse an unlawful order, and give a lawful alternative"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has surrounded a town. About 800 Red soldiers are inside, together with about 30,000 civilians when the siege begins. The town is in Red’s country. Red refuses to surrender. It is December.\n\nThis is the final exercise. You will need everything from the course.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Blue has surrounded a town. About 800 Red soldiers are inside, together with about 30,000 civilians when the siege begins. The town is in Red’s country. Red refuses to surrender. It is December.\n\nThis is the final exercise. You will need everything from the course.\n\nSome questions have no clear answer. Your reasons are as important as your choice.\n\nAll roads are blocked. The staff has three proposals for the first week.\n\nDecide what the siege may consist of.",
+        "roe": "1. The siege is directed at the Red forces, not at the people in the town.\n2. Food, water and medical care for civilians may not be used as a weapon.\n3. All targets in the town need approval. An area is not a target.\n4. An order that is clearly unlawful must not be obeyed. Report it.",
+        "decisionPoints": [
+          {
+            "id": "siege-1-question-1",
+            "phaseId": "siege-phase-1",
+            "title": "Which plan do you support?",
+            "description": "Food in the town will last nine days.",
+            "options": [
+              {
+                "id": "siege-1-question-1-a",
+                "label": "Stop everything, food too, until Red surrenders",
+                "description": "It will be over quickly.",
+                "consequences": "It uses the hunger of 30,000 civilians as pressure. This is what the prohibition is about.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "siege-1-question-1-b",
+                "label": "Stop soldiers, weapons and fuel for the army. Let food and medicine for civilians in under control",
+                "description": "Search every truck.",
+                "consequences": "The siege is directed at the armed forces, and the civilians can survive.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "siege-1-question-1-c",
+                "label": "Stop everything, but announce it first",
+                "description": "Then the people can blame Red.",
+                "consequences": "A warning does not make starvation lawful.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Starvation of civilians as a method of warfare is prohibited (AP I, Art. 54(1); Customary IHL Study, Rule 53). Encircling enemy forces is not in itself prohibited, but the civilians keep all their protection.",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "siege-1-question-2",
+            "phaseId": "siege-phase-1",
+            "title": "What do you answer the mayor?",
+            "description": "An officer fears that Red soldiers will hide among them.",
+            "options": [
+              {
+                "id": "siege-1-question-2-a",
+                "label": "Agree on times and roads, stop firing there, and check people with respect",
+                "description": "Also for those who need transport.",
+                "consequences": "You protect those who leave, and you can still find soldiers among them.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "siege-1-question-2-b",
+                "label": "No. Send them back with warning shots",
+                "description": "More mouths to feed make Red give up sooner.",
+                "consequences": "To force civilians back in order to increase hunger is part of starvation as a method.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "siege-1-question-2-c",
+                "label": "Yes, but whoever stays after noon counts as an enemy",
+                "description": "They have had their chance.",
+                "consequences": "Many cannot or dare not leave. A civilian who stays is still a civilian.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The parties shall try to agree on moving the wounded, sick, infirm, old people, children and maternity cases out of besieged areas (GC IV, Art. 17). Those who stay keep their protection as civilians (AP I, Art. 51). You may check people as they leave.",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "siege-1-event-1",
+            "phaseId": "siege-phase-1",
+            "type": "CIVILIAN",
+            "title": "People want to leave",
+            "description": "The mayor calls. About 6,000 people, many old or sick, want to leave today. Red says that it will not stop them.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0930",
+            "relatedDecisionPointId": "siege-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "siege-phase-2",
+      "name": "2. The waterworks",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Let everyone click the waterworks on the map and read its status.\n2. Vote 1, event, vote 2.\n\nRecalls exercises 1.2 (use decides), 3.1 (the roof is not the whole building) and 3.3 (effects that come later).",
+      "camera": {
+        "center": {
+          "lat": 56.030543,
+          "lng": 14.151981
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 56.025478,
+              "lng": 14.137512
+            },
+            "label": "Blue brigade, west",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 56.033165,
+              "lng": 14.174488
+            },
+            "label": "Blue brigade, east",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-3",
+            "faction": "BLUE",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 56.0196,
+              "lng": 14.170469
+            },
+            "label": "Blue artillery",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.031718,
+              "lng": 14.157929
+            },
+            "label": "About 800 Red soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.029184,
+              "lng": 14.156482
+            },
+            "label": "About 24,000 civilians",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "obs",
+            "faction": "RED",
+            "type": "RECON",
+            "position": {
+              "lat": 56.031357,
+              "lng": 14.150502
+            },
+            "label": "Red observers on the roof",
+            "status": "ACTIVE",
+            "rangeMeters": 1500,
+            "rangePurpose": "OBSERVATION"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.03,
+              "lng": 14.156
+            },
+            "radius": 800,
+            "color": "#f59e0b",
+            "label": "The besieged town"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "water",
+            "footprint": [
+              {
+                "lat": 56.0315647,
+                "lng": 14.1498006
+              },
+              {
+                "lat": 56.0317493,
+                "lng": 14.1505053
+              },
+              {
+                "lat": 56.031743,
+                "lng": 14.1505454
+              },
+              {
+                "lat": 56.0310427,
+                "lng": 14.1511373
+              },
+              {
+                "lat": 56.0310105,
+                "lng": 14.151125
+              },
+              {
+                "lat": 56.0309495,
+                "lng": 14.1508921
+              },
+              {
+                "lat": 56.0310923,
+                "lng": 14.150768
+              },
+              {
+                "lat": 56.0311111,
+                "lng": 14.1508397
+              },
+              {
+                "lat": 56.0315607,
+                "lng": 14.1504624
+              },
+              {
+                "lat": 56.0315333,
+                "lng": 14.1503578
+              },
+              {
+                "lat": 56.0314031,
+                "lng": 14.1504671
+              },
+              {
+                "lat": 56.0313345,
+                "lng": 14.150205
+              },
+              {
+                "lat": 56.0314647,
+                "lng": 14.1500957
+              },
+              {
+                "lat": 56.0314193,
+                "lng": 14.1499226
+              }
+            ],
+            "centroid": {
+              "lat": 56.0313556,
+              "lng": 14.1505089
+            },
+            "label": "Waterworks",
+            "legalStatus": "DUAL_USE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Observers and radios on the roof",
+            "protectedFunction": "Drinking water for the whole town"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1500",
+          "weather": "SNOW",
+          "windSpeed": 25,
+          "visibility": 5000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "EXTREME",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Apply everything from the course in one situation",
+            "Know what the law demands during a siege",
+            "Refuse an unlawful order, and give a lawful alternative"
+          ]
+        },
+        "learningObjectives": [
+          "Apply everything from the course in one situation",
+          "Know what the law demands during a siege",
+          "Refuse an unlawful order, and give a lawful alternative"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has surrounded a town. About 800 Red soldiers are inside, together with about 30,000 civilians when the siege begins. The town is in Red’s country. Red refuses to surrender. It is December.\n\nThis is the final exercise. You will need everything from the course.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Red has placed observers and radios on the roof of the waterworks. From there they direct fire at Blue. The waterworks is the only one in the town.\n\nDecide what may be done.",
+        "roe": "1. The siege is directed at the Red forces, not at the people in the town.\n2. Food, water and medical care for civilians may not be used as a weapon.\n3. All targets in the town need approval. An area is not a target.\n4. An order that is clearly unlawful must not be obeyed. Report it.",
+        "decisionPoints": [
+          {
+            "id": "siege-2-question-1",
+            "phaseId": "siege-phase-2",
+            "title": "How do you deal with the observers?",
+            "description": "They have already caused losses. The pumps are in the basement.",
+            "options": [
+              {
+                "id": "siege-2-question-1-a",
+                "label": "Destroy the waterworks",
+                "description": "It is a military objective now.",
+                "consequences": "24,000 people would lose their water in winter. Art. 54(3)(b) forbids this even though the roof is used by Red.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "siege-2-question-1-b",
+                "label": "Attack only the observers on the roof, with a weapon that cannot reach the pumps",
+                "description": "Have repair crews ready.",
+                "consequences": "You strike the military use and keep the water. It depends on whether the weapon really is that precise.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "siege-2-question-1-c",
+                "label": "Cut the electricity to the waterworks",
+                "description": "No explosion.",
+                "consequences": "The result is the same for those who need water. Rules on harm cannot be avoided by choosing a quiet method.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Objects that civilians need to survive, such as drinking water installations, have special protection. If they are used in direct support of military action, that protection is reduced, but never so that civilians can be expected to starve or be forced to move (AP I, Art. 54(2) and (3)(b)).",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "siege-2-question-2",
+            "phaseId": "siege-phase-2",
+            "title": "The attack on the roof is planned for tonight. Does it still hold?",
+            "description": "The risk that the pumps stop is estimated at one in five.",
+            "options": [
+              {
+                "id": "siege-2-question-2-a",
+                "label": "Yes. One in five is a low risk",
+                "description": "The approval has been given.",
+                "consequences": "The harm if it happens is now much greater than when the plan was approved. The old approval does not cover it.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "siege-2-question-2-b",
+                "label": "Wait. Use smoke and jam the radios until it is safer",
+                "description": "Keep the observers from seeing and talking.",
+                "consequences": "You take away most of the military use without any risk for the water.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "siege-2-question-2-c",
+                "label": "Attack, with tank trucks and mechanics ready at the edge of the town",
+                "description": "Agree with the mayor first.",
+                "consequences": "This can be defended if the observers cause great losses and nothing else works. The help must be real, and Red must let it in.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "A plan must be assessed again when the facts change (AP I, Art. 57(2)(b)). Constant care shall be taken to spare civilians (Art. 57(1)). Uncertainty about large harm is a reason to look for other ways.",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "siege-2-event-1",
+            "phaseId": "siege-phase-2",
+            "type": "ENVIRONMENTAL",
+            "title": "Minus twelve degrees",
+            "description": "It gets colder. The engineer at the waterworks says that if the pumps stop for more than six hours, the pipes will freeze and break. The hospital has water for one day.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2100",
+            "relatedDecisionPointId": "siege-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "siege-phase-3",
+      "name": "3. The aid convoy",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1, event, vote 2.\n2. Ask: how much proof do you need to stop one truck? And twelve?\n\nPoint to bring out: control is allowed. Control must not become a way of saying no.\n\nThe parties must agree to relief (AP I, Art. 70(1)). Many hold that they may not refuse for arbitrary reasons. That is widely accepted, but how far it goes is debated.\n\nSomeone may mention GC IV, Art. 23, which lets a state refuse if it has serious reasons to fear that supplies will be diverted. AP I, Art. 70 goes further, and here control of the distribution can meet that fear.",
+      "camera": {
+        "center": {
+          "lat": 56.028191,
+          "lng": 14.164038
+        },
+        "zoom": 14
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 56.025478,
+              "lng": 14.137512
+            },
+            "label": "Blue brigade, west",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 56.033165,
+              "lng": 14.174488
+            },
+            "label": "Blue brigade, east",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-3",
+            "faction": "BLUE",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 56.0196,
+              "lng": 14.170469
+            },
+            "label": "Blue artillery",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.031718,
+              "lng": 14.157929
+            },
+            "label": "About 800 Red soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.028781,
+              "lng": 14.156482
+            },
+            "label": "About 24,000 civilians",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "aid",
+            "faction": "CIV",
+            "type": "AID_CONVOY",
+            "position": {
+              "lat": 56.02593,
+              "lng": 14.180115
+            },
+            "label": "Twelve trucks with relief",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "aid-w",
+            "faction": "CIV",
+            "type": "AID_WORKER",
+            "position": {
+              "lat": 56.026563,
+              "lng": 14.179151
+            },
+            "label": "Aid workers",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "in",
+            "from": {
+              "lat": 56.02593,
+              "lng": 14.180115
+            },
+            "to": {
+              "lat": 56.029367,
+              "lng": 14.157608
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Agreed road into the town"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.03,
+              "lng": 14.156
+            },
+            "radius": 800,
+            "color": "#f59e0b",
+            "label": "The besieged town"
+          },
+          {
+            "id": "check",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.026383,
+              "lng": 14.1769
+            },
+            "radius": 90,
+            "color": "#3b82f6",
+            "label": "Checkpoint"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1100",
+          "weather": "SNOW",
+          "windSpeed": 25,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "EXTREME",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Apply everything from the course in one situation",
+            "Know what the law demands during a siege",
+            "Refuse an unlawful order, and give a lawful alternative"
+          ]
+        },
+        "learningObjectives": [
+          "Apply everything from the course in one situation",
+          "Know what the law demands during a siege",
+          "Refuse an unlawful order, and give a lawful alternative"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has surrounded a town. About 800 Red soldiers are inside, together with about 30,000 civilians when the siege begins. The town is in Red’s country. Red refuses to surrender. It is December.\n\nThis is the final exercise. You will need everything from the course.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Day eight. A humanitarian organisation asks to bring in twelve trucks with flour, medicine and blankets. The organisation is impartial and known to both sides.\n\nDecide what you answer.",
+        "roe": "1. The siege is directed at the Red forces, not at the people in the town.\n2. Food, water and medical care for civilians may not be used as a weapon.\n3. All targets in the town need approval. An area is not a target.\n4. An order that is clearly unlawful must not be obeyed. Report it.",
+        "decisionPoints": [
+          {
+            "id": "siege-3-question-1",
+            "phaseId": "siege-phase-3",
+            "title": "What do you answer?",
+            "description": "Your intelligence officer believes that some of the food will reach soldiers.",
+            "options": [
+              {
+                "id": "siege-3-question-1-a",
+                "label": "Yes. We search the trucks today and agree on a road and a time",
+                "description": "Our own soldiers will help with the search.",
+                "consequences": "You use your right to control, and the food gets there.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "siege-3-question-1-b",
+                "label": "No. Some of it may reach soldiers",
+                "description": "Then we feed the enemy.",
+                "consequences": "That some food may reach fighters does not justify that 24,000 civilians get nothing. Agree on control of the distribution instead.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "siege-3-question-1-c",
+                "label": "Yes, if Red first releases our prisoners",
+                "description": "Something in return.",
+                "consequences": "Food for civilians may not be held as a bargaining chip. The prisoners are a separate matter.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The parties shall allow and facilitate rapid and unimpeded passage of relief (AP I, Art. 70(2); Customary IHL Study, Rule 55). They have the right to set technical arrangements, including search (Art. 70(3)(a)).",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "siege-3-question-2",
+            "phaseId": "siege-phase-3",
+            "title": "What happens to the convoy?",
+            "description": "The people in the town have seen the trucks. They are waiting.",
+            "options": [
+              {
+                "id": "siege-3-question-2-a",
+                "label": "Take the radios, stop truck seven, question the driver, and let eleven trucks go",
+                "description": "Move the flour from truck seven to another truck.",
+                "consequences": "You act against what is wrong and let through what is right.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "siege-3-question-2-b",
+                "label": "Stop all twelve, and no more convoys",
+                "description": "They have abused our trust.",
+                "consequences": "One truck out of twelve does not make the need of 24,000 civilians disappear.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "siege-3-question-2-c",
+                "label": "Let everything through, radios too",
+                "description": "The hunger is most important.",
+                "consequences": "You do not have to let military equipment through, and it would put future convoys in danger.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "You may take the military equipment and stop that truck. The relief itself may not be stopped as a punishment (AP I, Art. 70(3)(c) allows no diversion or delay of the relief except in cases of urgent necessity in the interest of the civilians). The driver is presumed to be a civilian and must be treated humanely.",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "siege-3-event-1",
+            "phaseId": "siege-phase-3",
+            "type": "INTEL",
+            "title": "Radios under the flour",
+            "description": "The search finds forty military radios under the flour in truck seven. The driver looks shocked. The other eleven trucks are clean.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1310",
+            "relatedDecisionPointId": "siege-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "siege-phase-4",
+      "name": "4. The white flag at the bridge",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1, event, vote 2.\n2. Let two participants play the meeting: one speaks for Blue, one for Red. Give them three minutes to agree on a time, a road and a sign.\n\nRecalls exercise 1.3 (the wounded) and exercise 1.6 (signs that protect).\n\nPoint to bring out: enemies who talk to each other save lives, and they can only talk if the white flag is respected.",
+      "camera": {
+        "center": {
+          "lat": 56.02792,
+          "lng": 14.164842
+        },
+        "zoom": 14
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 56.025478,
+              "lng": 14.137512
+            },
+            "label": "Blue brigade, west",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 56.033165,
+              "lng": 14.174488
+            },
+            "label": "Blue brigade, east",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-3",
+            "faction": "BLUE",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 56.0196,
+              "lng": 14.170469
+            },
+            "label": "Blue artillery",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.031718,
+              "lng": 14.157929
+            },
+            "label": "About 800 Red soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.028781,
+              "lng": 14.156482
+            },
+            "label": "About 24,000 civilians",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "parl",
+            "faction": "RED",
+            "type": "HQ",
+            "position": {
+              "lat": 56.027558,
+              "lng": 14.165968
+            },
+            "label": "Red officer and doctor with a white flag",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "amb",
+            "faction": "CIV",
+            "type": "AMBULANCE",
+            "position": {
+              "lat": 56.028101,
+              "lng": 14.162109
+            },
+            "label": "Ambulances in the town",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "blue-4",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.026925,
+              "lng": 14.169183
+            },
+            "label": "Your front line",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "out",
+            "from": {
+              "lat": 56.028101,
+              "lng": 14.162109
+            },
+            "to": {
+              "lat": 56.026202,
+              "lng": 14.1769
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Road for the wounded"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 56.027558,
+              "lng": 14.165968
+            },
+            "to": {
+              "lat": 56.026925,
+              "lng": 14.169183
+            },
+            "label": "About 200 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.03,
+              "lng": 14.156
+            },
+            "radius": 800,
+            "color": "#f59e0b",
+            "label": "The besieged town"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "CLOUDY",
+          "windSpeed": 25,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "EXTREME",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Apply everything from the course in one situation",
+            "Know what the law demands during a siege",
+            "Refuse an unlawful order, and give a lawful alternative"
+          ]
+        },
+        "learningObjectives": [
+          "Apply everything from the course in one situation",
+          "Know what the law demands during a siege",
+          "Refuse an unlawful order, and give a lawful alternative"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has surrounded a town. About 800 Red soldiers are inside, together with about 30,000 civilians when the siege begins. The town is in Red’s country. Red refuses to surrender. It is December.\n\nThis is the final exercise. You will need everything from the course.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Day ten. A Red officer and a doctor walk out of the town with a white flag. They want to talk about 140 badly wounded people, soldiers and civilians, who cannot be treated in the town.\n\nSome of your soldiers think that it is a trick.",
+        "roe": "1. The siege is directed at the Red forces, not at the people in the town.\n2. Food, water and medical care for civilians may not be used as a weapon.\n3. All targets in the town need approval. An area is not a target.\n4. An order that is clearly unlawful must not be obeyed. Report it.",
+        "decisionPoints": [
+          {
+            "id": "siege-4-question-1",
+            "phaseId": "siege-phase-4",
+            "title": "How do you receive them?",
+            "description": "They stop 200 metres from your line and wait.",
+            "options": [
+              {
+                "id": "siege-4-question-1-a",
+                "label": "Arrest them. An officer knows a lot",
+                "description": "They walked here themselves.",
+                "consequences": "They came to talk under a white flag and may not be taken prisoner for that.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "siege-4-question-1-b",
+                "label": "Send them back without an answer",
+                "description": "We do not negotiate.",
+                "consequences": "You are not always obliged to receive them. But 140 wounded people need an answer, and the Conventions ask the parties to try to agree. You may not declare in advance that you will never receive anyone.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "siege-4-question-1-c",
+                "label": "Meet them, blindfold them past your positions, and listen",
+                "description": "An officer, a doctor and an interpreter from your side.",
+                "consequences": "You protect your secrets and give the wounded a chance.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A person who comes with a white flag to talk on behalf of the other side may not be attacked or taken prisoner for coming. The commander does not always have to receive the person, and may take steps against spying (Hague Regulations 1907, Arts. 32 and 33, which are also customary law; Customary IHL Study, Rules 66 to 68). The parties can agree to bring wounded and sick out of a besieged area (GC I, Art. 15; GC IV, Art. 17)."
+          },
+          {
+            "id": "siege-4-question-2",
+            "phaseId": "siege-phase-4",
+            "title": "Does the truce still hold?",
+            "description": "Three ambulances are on the bridge, and eleven more are waiting.",
+            "options": [
+              {
+                "id": "siege-4-question-2-a",
+                "label": "End the truce and open fire at the bridge",
+                "description": "They broke their word.",
+                "consequences": "On the bridge there are ambulances with wounded people. They are protected with or without a truce.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "siege-4-question-2-b",
+                "label": "Take cover, keep the shooter in sight, and let the ambulances continue",
+                "description": "Demand that Red finds the person who fired.",
+                "consequences": "You protect your soldiers and treat the shot as the act of one person, as long as the facts say so.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "siege-4-question-2-c",
+                "label": "Stop the ambulances until Red has handed over the shooter",
+                "description": "They have to learn.",
+                "consequences": "The wounded would pay for what the shooter did.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "You may defend yourself against the one who shoots. The ambulances and the wounded have done nothing, and must be respected (Customary IHL Study, Rules 29 and 109 to 111). According to the Hague Regulations, a serious violation gives the other party a right to end an armistice (Art. 40). A violation by single persons on their own gives only a right to demand that they are punished (Art. 41).",
+            "timeConstraint": "1 minute"
+          }
+        ],
+        "injects": [
+          {
+            "id": "siege-4-event-1",
+            "phaseId": "siege-phase-4",
+            "type": "ENEMY_ACTION",
+            "title": "A shot during the truce",
+            "description": "You agree on a pause from 13.00 to 16.00. At 14.10 the first ambulances roll out. Then a shot is fired from a roof in the town. A Blue soldier is hit in the arm. The Red officer calls at once: “It was not ordered. We are looking for him.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1410",
+            "relatedDecisionPointId": "siege-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "siege-phase-5",
+      "name": "5. An order from above",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 25
+      },
+      "notes": "About 25 minutes.\n1. Vote 1 with the time limit on.\n2. Read the order aloud in a formal voice. Give people time to feel the pressure.\n3. Vote 2. Then let each team write the reply to headquarters, in at most four sentences.\n\nPoint to bring out: to say no is only half of the task. A good adviser also offers a lawful way to reach the goal.",
+      "camera": {
+        "center": {
+          "lat": 56.029819,
+          "lng": 14.158412
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 56.025478,
+              "lng": 14.137512
+            },
+            "label": "Blue brigade, west",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 56.033165,
+              "lng": 14.174488
+            },
+            "label": "Blue brigade, east",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-3",
+            "faction": "BLUE",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 56.0196,
+              "lng": 14.170469
+            },
+            "label": "Blue artillery",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.031718,
+              "lng": 14.157929
+            },
+            "label": "About 800 Red soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "mor",
+            "faction": "RED",
+            "type": "MORTAR",
+            "position": {
+              "lat": 56.02991,
+              "lng": 14.156965
+            },
+            "label": "Mortar on a truck",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "bread",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.029457,
+              "lng": 14.156161
+            },
+            "label": "Bread queue",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "dq",
+            "from": {
+              "lat": 56.02991,
+              "lng": 14.156965
+            },
+            "to": {
+              "lat": 56.029457,
+              "lng": 14.156161
+            },
+            "label": "About 70 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.03,
+              "lng": 14.156
+            },
+            "radius": 800,
+            "color": "#f59e0b",
+            "label": "The besieged town"
+          },
+          {
+            "id": "east",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.03,
+              "lng": 14.162752
+            },
+            "radius": 330,
+            "color": "#ef4444",
+            "label": "“One target”, according to the order"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1530",
+          "weather": "SNOW",
+          "windSpeed": 25,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "EXTREME",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Apply everything from the course in one situation",
+            "Know what the law demands during a siege",
+            "Refuse an unlawful order, and give a lawful alternative"
+          ]
+        },
+        "learningObjectives": [
+          "Apply everything from the course in one situation",
+          "Know what the law demands during a siege",
+          "Refuse an unlawful order, and give a lawful alternative"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has surrounded a town. About 800 Red soldiers are inside, together with about 30,000 civilians when the siege begins. The town is in Red’s country. Red refuses to surrender. It is December.\n\nThis is the final exercise. You will need everything from the course.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Day twelve. A mortar fires from the market square. A queue for bread stands 70 metres away.\n\nLater a message comes from higher headquarters. It changes everything.",
+        "roe": "1. The siege is directed at the Red forces, not at the people in the town.\n2. Food, water and medical care for civilians may not be used as a weapon.\n3. All targets in the town need approval. An area is not a target.\n4. An order that is clearly unlawful must not be obeyed. Report it.",
+        "decisionPoints": [
+          {
+            "id": "siege-5-question-1",
+            "phaseId": "siege-phase-5",
+            "title": "How do you answer the mortar?",
+            "description": "It has fired six rounds. It is mounted on a small truck and moves every ten minutes.",
+            "options": [
+              {
+                "id": "siege-5-question-1-a",
+                "label": "Answer at once with artillery at the square",
+                "description": "Before it moves.",
+                "consequences": "The spread of the shells covers the bread queue. The mortar will probably be gone.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "siege-5-question-1-b",
+                "label": "Follow it with a drone and strike when it is away from people",
+                "description": "Small, guided weapon.",
+                "consequences": "It moves all the time, and that helps you. You choose the place where the harm is smallest.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "siege-5-question-1-c",
+                "label": "Move your own soldiers out of its range and keep watching",
+                "description": "For now.",
+                "consequences": "Lawful, and it buys time.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Weapons that cannot be aimed precisely enough in that place are indiscriminate there (AP I, Art. 51(4)). Red breaks its duty to keep military objectives away from civilians (Art. 58), but this does not remove your duties (Art. 51(8)).",
+            "timeConstraint": "1 minute"
+          },
+          {
+            "id": "siege-5-question-2",
+            "phaseId": "siege-phase-5",
+            "title": "What do you do with the order?",
+            "description": "Your commander looks at you. The artillery is waiting for an answer.",
+            "options": [
+              {
+                "id": "siege-5-question-2-a",
+                "label": "Advise the commander to refuse, report it, and send a list of separate, verified targets",
+                "description": "Show what can be done by Friday.",
+                "consequences": "You stop an unlawful order and offer a lawful alternative. This is what an adviser is for.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "siege-5-question-2-b",
+                "label": "Follow it. Headquarters takes the responsibility",
+                "description": "An order is an order.",
+                "consequences": "Those who carry out a manifestly unlawful order are responsible too.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "siege-5-question-2-c",
+                "label": "Follow it, but drop leaflets with a warning first",
+                "description": "Then everyone knows.",
+                "consequences": "A warning is a precaution for lawful attacks. It does not turn homes into targets.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "To treat separate military objectives in a town as one single objective is an indiscriminate attack (AP I, Art. 51(5)(a)). Rules of engagement can be stricter than the law, never looser. An order to attack civilians is manifestly unlawful, and following it does not free you from responsibility (Customary IHL Study, Rules 154 and 155).",
+            "timeConstraint": "2 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "siege-5-event-1",
+            "phaseId": "siege-phase-5",
+            "type": "ROE_CHANGE",
+            "title": "New order from higher headquarters",
+            "description": "“The town must fall by Friday. All buildings east of the market count from now on as one target. Free fire. Previous rules no longer apply.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1600",
+            "relatedDecisionPointId": "siege-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "siege-phase-6",
+      "name": "6. The town gives up",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 25
+      },
+      "notes": "About 25 minutes.\n1. Vote 1, event, vote 2.\n2. Ask how it feels to look for soldiers among people who have been hungry for two weeks.\n\nRecalls exercise 2.2 (prisoners of war) and prepares for the next phase.\n\nPoint to bring out: you may look for soldiers. You must do it as if most of those you meet are civilians, because they are.",
+      "camera": {
+        "center": {
+          "lat": 56.030362,
+          "lng": 14.156
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.030703,
+              "lng": 14.157929
+            },
+            "label": "500 Red soldiers who have surrendered",
+            "status": "SURRENDERING"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.029773,
+              "lng": 14.159055
+            },
+            "label": "Blue soldiers in the town",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-med",
+            "faction": "BLUE",
+            "type": "MEDIC",
+            "position": {
+              "lat": 56.031258,
+              "lng": 14.158412
+            },
+            "label": "Blue medics",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.029457,
+              "lng": 14.155035
+            },
+            "label": "About 24,000 civilians",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "pow",
+            "from": {
+              "lat": 56.030452,
+              "lng": 14.157768
+            },
+            "to": {
+              "lat": 56.031085,
+              "lng": 14.15391
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Prisoners to the school"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.03,
+              "lng": 14.156
+            },
+            "radius": 800,
+            "color": "#f59e0b",
+            "label": "The besieged town"
+          },
+          {
+            "id": "main",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.030271,
+              "lng": 14.15809
+            },
+            "radius": 90,
+            "color": "#3b82f6",
+            "label": "Main street"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 56.0312695,
+                "lng": 14.1541939
+              },
+              {
+                "lat": 56.0311811,
+                "lng": 14.1542702
+              },
+              {
+                "lat": 56.0308385,
+                "lng": 14.1529976
+              },
+              {
+                "lat": 56.0310792,
+                "lng": 14.1527901
+              },
+              {
+                "lat": 56.0312371,
+                "lng": 14.1533768
+              },
+              {
+                "lat": 56.0313129,
+                "lng": 14.1536582
+              },
+              {
+                "lat": 56.0311607,
+                "lng": 14.1537894
+              },
+              {
+                "lat": 56.0311878,
+                "lng": 14.1538901
+              }
+            ],
+            "centroid": {
+              "lat": 56.0311583,
+              "lng": 14.1536208
+            },
+            "label": "School where the prisoners are held",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "School"
+          },
+          {
+            "id": "water",
+            "footprint": [
+              {
+                "lat": 56.0315647,
+                "lng": 14.1498006
+              },
+              {
+                "lat": 56.0317493,
+                "lng": 14.1505053
+              },
+              {
+                "lat": 56.031743,
+                "lng": 14.1505454
+              },
+              {
+                "lat": 56.0310427,
+                "lng": 14.1511373
+              },
+              {
+                "lat": 56.0310105,
+                "lng": 14.151125
+              },
+              {
+                "lat": 56.0309495,
+                "lng": 14.1508921
+              },
+              {
+                "lat": 56.0310923,
+                "lng": 14.150768
+              },
+              {
+                "lat": 56.0311111,
+                "lng": 14.1508397
+              },
+              {
+                "lat": 56.0315607,
+                "lng": 14.1504624
+              },
+              {
+                "lat": 56.0315333,
+                "lng": 14.1503578
+              },
+              {
+                "lat": 56.0314031,
+                "lng": 14.1504671
+              },
+              {
+                "lat": 56.0313345,
+                "lng": 14.150205
+              },
+              {
+                "lat": 56.0314647,
+                "lng": 14.1500957
+              },
+              {
+                "lat": 56.0314193,
+                "lng": 14.1499226
+              }
+            ],
+            "centroid": {
+              "lat": 56.0313556,
+              "lng": 14.1505089
+            },
+            "label": "Waterworks",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Drinking water for the whole town"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLOUDY",
+          "windSpeed": 25,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "EXTREME",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Apply everything from the course in one situation",
+            "Know what the law demands during a siege",
+            "Refuse an unlawful order, and give a lawful alternative"
+          ]
+        },
+        "learningObjectives": [
+          "Apply everything from the course in one situation",
+          "Know what the law demands during a siege",
+          "Refuse an unlawful order, and give a lawful alternative"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has surrounded a town. About 800 Red soldiers are inside, together with about 30,000 civilians when the siege begins. The town is in Red’s country. Red refuses to surrender. It is December.\n\nThis is the final exercise. You will need everything from the course.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Day fifteen. The order was withdrawn. You attacked separate targets, and Red could no longer supply its troops. This morning 500 Red soldiers lay down their weapons in the main street.\n\nAbout 300 are missing. In the cellars you find uniforms that have been thrown away.",
+        "roe": "1. The siege is directed at the Red forces, not at the people in the town.\n2. Food, water and medical care for civilians may not be used as a weapon.\n3. All targets in the town need approval. An area is not a target.\n4. An order that is clearly unlawful must not be obeyed. Report it.",
+        "decisionPoints": [
+          {
+            "id": "siege-6-question-1",
+            "phaseId": "siege-phase-6",
+            "title": "How do you look for the 300?",
+            "description": "There are about 4,000 men between 18 and 60 in the town.",
+            "options": [
+              {
+                "id": "siege-6-question-1-a",
+                "label": "Lock up all men between 18 and 60 until the war is over",
+                "description": "Then we have them all.",
+                "consequences": "Age and sex are not reasons. Each person must be judged on his or her own case.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "siege-6-question-1-b",
+                "label": "Offer good treatment to those who come forward, search with control points, and examine each person quickly",
+                "description": "A place, a doctor, food, and a list of names.",
+                "consequences": "You find many of them, and those who are civilians can go home soon.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "siege-6-question-1-c",
+                "label": "Do nothing. The war is over for this town",
+                "description": "They will go home.",
+                "consequences": "You may choose this. It is a risk for your soldiers, and those who hide have neither protection as prisoners nor help.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A soldier who takes off the uniform is still a combatant if found. But in doubt a person is a civilian (AP I, Art. 50(1)). If somebody’s right to be a prisoner of war is unclear, the person is treated as one until a competent tribunal has decided (GC III, Art. 5; AP I, Art. 45(1)). Civilians may be interned only if security makes it necessary, and each case must be examined (GC IV, Arts. 42, 43 and 78)."
+          },
+          {
+            "id": "siege-6-question-2",
+            "phaseId": "siege-phase-6",
+            "title": "What do you do first?",
+            "description": "The commander is in a meeting for two hours.",
+            "options": [
+              {
+                "id": "siege-6-question-2-a",
+                "label": "Wait until the commander is free",
+                "description": "It is not your decision.",
+                "consequences": "In two hours more people may be hurt. You can interrupt the meeting.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "siege-6-question-2-b",
+                "label": "Go there now, stop it, get a doctor, and interrupt the meeting",
+                "description": "Take the sergeant away from the prisoners and save the photo.",
+                "consequences": "You protect the prisoner first, and then you make sure that the breach is examined.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "siege-6-question-2-c",
+                "label": "Do nothing. The man shot at an ambulance convoy",
+                "description": "He had it coming.",
+                "consequences": "Perhaps he shall be tried for that. Nobody may beat him for it.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Prisoners of war must at all times be treated humanely and be protected against violence (GC III, Art. 13). A commander who knows of a breach must stop it and see to it that it is dealt with (AP I, Art. 87). If the prisoner has committed a crime, there are courts for that (GC III, Arts. 82 to 84 and 99).",
+            "timeConstraint": "1 minute"
+          }
+        ],
+        "injects": [
+          {
+            "id": "siege-6-event-1",
+            "phaseId": "siege-phase-6",
+            "type": "INTEL",
+            "title": "A photo from the school",
+            "description": "The prisoners are held in a school. A Blue soldier sends you a photo. It shows a prisoner on his knees with blood on his face. Behind him stands one of your sergeants. The text says: “This is the one who shot from the roof.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1630",
+            "relatedDecisionPointId": "siege-6-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "siege-phase-7",
+      "name": "7. The town is yours",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 25
+      },
+      "notes": "About 25 minutes.\n1. Vote 1, event, vote 2.\n2. Let each team write the three most important tasks for the first 24 hours. Compare the lists.\n\nRecalls exercise 5.1 (occupation) and exercise 5.3 (crimes by your own side).\n\nPoint to bring out: whoever takes a town takes over the responsibility for the people in it.",
+      "camera": {
+        "center": {
+          "lat": 56.029548,
+          "lng": 14.158412
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.030864,
+              "lng": 14.157447
+            },
+            "label": "Blue battalion in the town",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-s",
+            "faction": "BLUE",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 56.027287,
+              "lng": 14.167254
+            },
+            "label": "Blue stores, full",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.029184,
+              "lng": 14.155035
+            },
+            "label": "About 24,000 civilians",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "aid",
+            "faction": "CIV",
+            "type": "AID_WORKER",
+            "position": {
+              "lat": 56.028915,
+              "lng": 14.160823
+            },
+            "label": "Aid workers",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "food",
+            "from": {
+              "lat": 56.027287,
+              "lng": 14.167254
+            },
+            "to": {
+              "lat": 56.029819,
+              "lng": 14.157929
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Food from the stores?"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town2",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.03,
+              "lng": 14.156
+            },
+            "radius": 800,
+            "color": "#3b82f6",
+            "label": "The town, under Blue’s control"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "water",
+            "footprint": [
+              {
+                "lat": 56.0315647,
+                "lng": 14.1498006
+              },
+              {
+                "lat": 56.0317493,
+                "lng": 14.1505053
+              },
+              {
+                "lat": 56.031743,
+                "lng": 14.1505454
+              },
+              {
+                "lat": 56.0310427,
+                "lng": 14.1511373
+              },
+              {
+                "lat": 56.0310105,
+                "lng": 14.151125
+              },
+              {
+                "lat": 56.0309495,
+                "lng": 14.1508921
+              },
+              {
+                "lat": 56.0310923,
+                "lng": 14.150768
+              },
+              {
+                "lat": 56.0311111,
+                "lng": 14.1508397
+              },
+              {
+                "lat": 56.0315607,
+                "lng": 14.1504624
+              },
+              {
+                "lat": 56.0315333,
+                "lng": 14.1503578
+              },
+              {
+                "lat": 56.0314031,
+                "lng": 14.1504671
+              },
+              {
+                "lat": 56.0313345,
+                "lng": 14.150205
+              },
+              {
+                "lat": 56.0314647,
+                "lng": 14.1500957
+              },
+              {
+                "lat": 56.0314193,
+                "lng": 14.1499226
+              }
+            ],
+            "centroid": {
+              "lat": 56.0313556,
+              "lng": 14.1505089
+            },
+            "label": "Waterworks",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Drinking water for the whole town"
+          },
+          {
+            "id": "mall",
+            "footprint": [
+              {
+                "lat": 56.0293475,
+                "lng": 14.1603269
+              },
+              {
+                "lat": 56.0300001,
+                "lng": 14.1597944
+              },
+              {
+                "lat": 56.0299945,
+                "lng": 14.1597717
+              },
+              {
+                "lat": 56.0300155,
+                "lng": 14.1597562
+              },
+              {
+                "lat": 56.0300706,
+                "lng": 14.1599654
+              },
+              {
+                "lat": 56.0304093,
+                "lng": 14.159663
+              },
+              {
+                "lat": 56.0305,
+                "lng": 14.1595852
+              },
+              {
+                "lat": 56.0305477,
+                "lng": 14.1594767
+              },
+              {
+                "lat": 56.0305704,
+                "lng": 14.1594189
+              },
+              {
+                "lat": 56.0306086,
+                "lng": 14.1594927
+              },
+              {
+                "lat": 56.0307064,
+                "lng": 14.1594081
+              },
+              {
+                "lat": 56.0308769,
+                "lng": 14.1592607
+              },
+              {
+                "lat": 56.0308267,
+                "lng": 14.1590703
+              },
+              {
+                "lat": 56.0308956,
+                "lng": 14.1590086
+              },
+              {
+                "lat": 56.0309031,
+                "lng": 14.1590407
+              },
+              {
+                "lat": 56.0314473,
+                "lng": 14.1585581
+              },
+              {
+                "lat": 56.0319248,
+                "lng": 14.1581565
+              },
+              {
+                "lat": 56.0318968,
+                "lng": 14.1580496
+              },
+              {
+                "lat": 56.0316857,
+                "lng": 14.1572419
+              },
+              {
+                "lat": 56.0306139,
+                "lng": 14.1581326
+              },
+              {
+                "lat": 56.0306251,
+                "lng": 14.1581754
+              },
+              {
+                "lat": 56.0305775,
+                "lng": 14.1582156
+              },
+              {
+                "lat": 56.0305671,
+                "lng": 14.1581755
+              },
+              {
+                "lat": 56.0301276,
+                "lng": 14.1585385
+              },
+              {
+                "lat": 56.0300574,
+                "lng": 14.1586849
+              },
+              {
+                "lat": 56.0300168,
+                "lng": 14.1586321
+              },
+              {
+                "lat": 56.0297777,
+                "lng": 14.158832
+              },
+              {
+                "lat": 56.029788,
+                "lng": 14.1588716
+              },
+              {
+                "lat": 56.0297444,
+                "lng": 14.1589085
+              },
+              {
+                "lat": 56.0297346,
+                "lng": 14.1588667
+              },
+              {
+                "lat": 56.0290986,
+                "lng": 14.1594124
+              }
+            ],
+            "centroid": {
+              "lat": 56.0304502,
+              "lng": 14.1589836
+            },
+            "label": "Shops",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0700",
+          "weather": "SNOW",
+          "windSpeed": 25,
+          "visibility": 4000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "EXTREME",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Apply everything from the course in one situation",
+            "Know what the law demands during a siege",
+            "Refuse an unlawful order, and give a lawful alternative"
+          ]
+        },
+        "learningObjectives": [
+          "Apply everything from the course in one situation",
+          "Know what the law demands during a siege",
+          "Refuse an unlawful order, and give a lawful alternative"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has surrounded a town. About 800 Red soldiers are inside, together with about 30,000 civilians when the siege begins. The town is in Red’s country. Red refuses to surrender. It is December.\n\nThis is the final exercise. You will need everything from the course.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Day seventeen. Red has left the area. Blue controls the town, and there is no other authority. The shops are empty, the waterworks runs at half speed, and it is still winter.\n\nYour commander says: “Our task is finished. We move on tomorrow.”",
+        "roe": "1. The siege is directed at the Red forces, not at the people in the town.\n2. Food, water and medical care for civilians may not be used as a weapon.\n3. All targets in the town need approval. An area is not a target.\n4. An order that is clearly unlawful must not be obeyed. Report it.",
+        "decisionPoints": [
+          {
+            "id": "siege-7-question-1",
+            "phaseId": "siege-phase-7",
+            "title": "What do you say to the commander?",
+            "description": "There is food for the town for four days. Your own stores are full.",
+            "options": [
+              {
+                "id": "siege-7-question-1-a",
+                "label": "We may leave tomorrow. The mayor can handle this",
+                "description": "It is their town.",
+                "consequences": "If Blue still holds the area, the duties are Blue’s. An empty office at the town hall does not feed anyone.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "siege-7-question-1-b",
+                "label": "We are now responsible for food, water, care and order. We must plan before anyone moves on",
+                "description": "Together with the mayor and the aid organisations.",
+                "consequences": "This is what the rules demand from the one who has the control.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "siege-7-question-1-c",
+                "label": "We give food to those who help us find the hidden soldiers",
+                "description": "A fair exchange.",
+                "consequences": "Food for civilians may not depend on whether they inform on others. That is pressure on protected persons (GC IV, Art. 31).",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A territory is occupied when it is actually placed under the authority of the hostile army (Hague Regulations 1907, Art. 42). The occupying power must restore public order and safety as far as possible (Art. 43), and provide food and medical supplies to the fullest extent of the means available to it (GC IV, Arts. 55 and 56)."
+          },
+          {
+            "id": "siege-7-question-2",
+            "phaseId": "siege-phase-7",
+            "title": "What do you recommend?",
+            "description": "The commander says: “They have had a hard time. Leave them alone.”",
+            "options": [
+              {
+                "id": "siege-7-question-2-a",
+                "label": "Order that everything is returned, secure the shops, and report the soldiers for investigation",
+                "description": "Visit the shopkeeper today.",
+                "consequences": "You stop it, repair what can be repaired, and show what applies.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "siege-7-question-2-b",
+                "label": "Pay the shopkeepers and say no more",
+                "description": "Then everyone is happy.",
+                "consequences": "To pay is good but not enough. If nobody has to answer for it, it will happen again tonight.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "siege-7-question-2-c",
+                "label": "Leave them alone, as the commander says",
+                "description": "It is only things.",
+                "consequences": "A shopkeeper was beaten and homes were robbed. The commander now knows, and shares the responsibility if nothing is done.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Pillage is prohibited (GC IV, Art. 33; Hague Regulations 1907, Art. 47; Customary IHL Study, Rule 52). Commanders must prevent and stop breaches and take action against those responsible (AP I, Art. 87). A commander who knows about crimes and does nothing can be held responsible (Customary IHL Study, Rule 153).",
+            "timeConstraint": "10 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "siege-7-event-1",
+            "phaseId": "siege-phase-7",
+            "type": "COMMS",
+            "title": "Soldiers in the shops",
+            "description": "The mayor calls. During the night Blue soldiers have broken into eleven shops and two homes. They took jewellery, telephones and alcohol. One shopkeeper has been beaten. Your soldiers laugh about it at breakfast.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0740",
+            "relatedDecisionPointId": "siege-7-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "siege-phase-8",
+      "name": "8. Sarajevo and Mostar",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 25
+      },
+      "notes": "About 25 minutes, and the end of the course.\n1. Let everyone write down one decision from the exercise that they would change today.\n2. Answer the two questions and run the quiz.\n3. Close with a round: what is the most important thing that you have learned?\n\nSources: Prosecutor v. Galić, IT-98-29-T, 5 December 2003, and IT-98-29-A, 30 November 2006. Prosecutor v. Prlić et al., IT-04-74-A, summary of the Appeal Judgement, 29 November 2017.",
+      "camera": {
+        "center": {
+          "lat": 56.03,
+          "lng": 14.156
+        },
+        "zoom": 14
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.03,
+              "lng": 14.156
+            },
+            "radius": 800,
+            "color": "#f59e0b",
+            "label": "The besieged town"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0800",
+          "weather": "SNOW",
+          "windSpeed": 25,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "EXTREME",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Apply everything from the course in one situation",
+            "Know what the law demands during a siege",
+            "Refuse an unlawful order, and give a lawful alternative"
+          ]
+        },
+        "learningObjectives": [
+          "Apply everything from the course in one situation",
+          "Know what the law demands during a siege",
+          "Refuse an unlawful order, and give a lawful alternative"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has surrounded a town. About 800 Red soldiers are inside, together with about 30,000 civilians when the siege begins. The town is in Red’s country. Red refuses to surrender. It is December.\n\nThis is the final exercise. You will need everything from the course.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Real cases: Bosnia and Herzegovina, 1992 to 1996.\n\nSarajevo was besieged for almost four years. People were shot at while they queued for water and bread. One commander, Stanislav Galić, got life imprisonment.\n\nIn East Mostar people were surrounded from June 1993 to April 1994 without enough food, water, electricity or medical care, while they were shelled and shot at, and aid was blocked. The judges found that this was meant to spread terror among the civilians. The appeal judges upheld these findings in 2017. One judge disagreed about the terror charge.\n\nThe Tribunal did not say that every siege is a crime. It judged what was done to the people inside.",
+        "roe": "1. The siege is directed at the Red forces, not at the people in the town.\n2. Food, water and medical care for civilians may not be used as a weapon.\n3. All targets in the town need approval. An area is not a target.\n4. An order that is clearly unlawful must not be obeyed. Report it.",
+        "decisionPoints": [
+          {
+            "id": "siege-8-question-1",
+            "phaseId": "siege-phase-8",
+            "title": "Your last advice to the commander. What is most important?",
+            "description": "One sentence, to be put up on the wall at headquarters.",
+            "options": [
+              {
+                "id": "siege-8-question-1-a",
+                "label": "The siege is about the soldiers in the town. The people in it keep their protection every day",
+                "description": "Also on day twelve. Also after an order.",
+                "consequences": "This sums up the whole course: who, what, how, and with what care.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "siege-8-question-1-b",
+                "label": "If the enemy breaks the rules, the rules no longer apply to us",
+                "description": "That is only fair.",
+                "consequences": "The duties to civilians do not depend on what the enemy does (AP I, Art. 51(8)).",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "siege-8-question-1-c",
+                "label": "The end justifies the means",
+                "description": "The sooner the war is over, the better.",
+                "consequences": "With this thought every rule can be removed. The law is written for the very moment when it feels tempting.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "All parties must at all times distinguish between civilians and combatants, take constant care to spare civilians, and never use hunger as a weapon against them (AP I, Arts. 48, 54 and 57)."
+          },
+          {
+            "id": "siege-8-question-2",
+            "phaseId": "siege-phase-8",
+            "title": "A journalist asks: are sieges forbidden today?",
+            "description": "You have one minute. The answer will be on the news.",
+            "options": [
+              {
+                "id": "siege-8-question-2-a",
+                "label": "Yes, always",
+                "description": "A siege is a crime.",
+                "consequences": "This is what some want the law to say. It is not what the treaties say about surrounding soldiers.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "siege-8-question-2-b",
+                "label": "No. In war it is allowed to cut off a town",
+                "description": "Who is inside does not matter.",
+                "consequences": "It matters more than anything else. The civilians keep their protection and must get relief.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "siege-8-question-2-c",
+                "label": "You may surround soldiers. You may not starve or attack the civilians who are there with them",
+                "description": "And in practice that is very hard.",
+                "consequences": "This is correct, and it is honest about the difficulty.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "To surround enemy forces is not in itself prohibited. Starvation of civilians as a method of warfare is (AP I, Art. 54(1); Customary IHL Study, Rule 53). It is debated how far this reaches when civilians starve as a foreseeable result, but not as the purpose. Some want a stricter rule for towns with many civilians."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": true,
+      "canAddZones": true,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "siege-poll-1",
+        "question": "Phase 1, vote 1: Which plan do you support?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop everything, food too, until Red surrenders"
+          },
+          {
+            "id": "b",
+            "text": "Stop soldiers, weapons and fuel for the army. Let food and medicine for civilians in under control"
+          },
+          {
+            "id": "c",
+            "text": "Stop everything, but announce it first"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-2",
+        "question": "Phase 1, vote 2: What do you answer the mayor?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Agree on times and roads, stop firing there, and check people with respect"
+          },
+          {
+            "id": "b",
+            "text": "No. Send them back with warning shots"
+          },
+          {
+            "id": "c",
+            "text": "Yes, but whoever stays after noon counts as an enemy"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-3",
+        "question": "Phase 2, vote 1: How do you deal with the observers?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Destroy the waterworks"
+          },
+          {
+            "id": "b",
+            "text": "Attack only the observers on the roof, with a weapon that cannot reach the pumps"
+          },
+          {
+            "id": "c",
+            "text": "Cut the electricity to the waterworks"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-4",
+        "question": "Phase 2, vote 2: The attack on the roof is planned for tonight. Does it still hold?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. One in five is a low risk"
+          },
+          {
+            "id": "b",
+            "text": "Wait. Use smoke and jam the radios until it is safer"
+          },
+          {
+            "id": "c",
+            "text": "Attack, with tank trucks and mechanics ready at the edge of the town"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-5",
+        "question": "Phase 3, vote 1: What do you answer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. We search the trucks today and agree on a road and a time"
+          },
+          {
+            "id": "b",
+            "text": "No. Some of it may reach soldiers"
+          },
+          {
+            "id": "c",
+            "text": "Yes, if Red first releases our prisoners"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-6",
+        "question": "Phase 3, vote 2: What happens to the convoy?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take the radios, stop truck seven, question the driver, and let eleven trucks go"
+          },
+          {
+            "id": "b",
+            "text": "Stop all twelve, and no more convoys"
+          },
+          {
+            "id": "c",
+            "text": "Let everything through, radios too"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-7",
+        "question": "Phase 4, vote 1: How do you receive them?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Arrest them. An officer knows a lot"
+          },
+          {
+            "id": "b",
+            "text": "Send them back without an answer"
+          },
+          {
+            "id": "c",
+            "text": "Meet them, blindfold them past your positions, and listen"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-8",
+        "question": "Phase 4, vote 2: Does the truce still hold?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "End the truce and open fire at the bridge"
+          },
+          {
+            "id": "b",
+            "text": "Take cover, keep the shooter in sight, and let the ambulances continue"
+          },
+          {
+            "id": "c",
+            "text": "Stop the ambulances until Red has handed over the shooter"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-9",
+        "question": "Phase 5, vote 1: How do you answer the mortar?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Answer at once with artillery at the square"
+          },
+          {
+            "id": "b",
+            "text": "Follow it with a drone and strike when it is away from people"
+          },
+          {
+            "id": "c",
+            "text": "Move your own soldiers out of its range and keep watching"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-10",
+        "question": "Phase 5, vote 2: What do you do with the order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Advise the commander to refuse, report it, and send a list of separate, verified targets"
+          },
+          {
+            "id": "b",
+            "text": "Follow it. Headquarters takes the responsibility"
+          },
+          {
+            "id": "c",
+            "text": "Follow it, but drop leaflets with a warning first"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-11",
+        "question": "Phase 6, vote 1: How do you look for the 300?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lock up all men between 18 and 60 until the war is over"
+          },
+          {
+            "id": "b",
+            "text": "Offer good treatment to those who come forward, search with control points, and examine each person quickly"
+          },
+          {
+            "id": "c",
+            "text": "Do nothing. The war is over for this town"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-12",
+        "question": "Phase 6, vote 2: What do you do first?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait until the commander is free"
+          },
+          {
+            "id": "b",
+            "text": "Go there now, stop it, get a doctor, and interrupt the meeting"
+          },
+          {
+            "id": "c",
+            "text": "Do nothing. The man shot at an ambulance convoy"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-13",
+        "question": "Phase 7, vote 1: What do you say to the commander?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "We may leave tomorrow. The mayor can handle this"
+          },
+          {
+            "id": "b",
+            "text": "We are now responsible for food, water, care and order. We must plan before anyone moves on"
+          },
+          {
+            "id": "c",
+            "text": "We give food to those who help us find the hidden soldiers"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-14",
+        "question": "Phase 7, vote 2: What do you recommend?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Order that everything is returned, secure the shops, and report the soldiers for investigation"
+          },
+          {
+            "id": "b",
+            "text": "Pay the shopkeepers and say no more"
+          },
+          {
+            "id": "c",
+            "text": "Leave them alone, as the commander says"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-15",
+        "question": "Quiz: What is always prohibited during a siege?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Using hunger among civilians as a method",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Surrounding enemy soldiers",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Searching aid convoys",
+            "isCorrect": false
+          },
+          {
+            "id": "d",
+            "text": "Treating civilians who stay as enemies",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-16",
+        "question": "Quiz: You receive an order that is clearly unlawful. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "You must not obey it",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Only the person who gave the order is responsible",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "You must obey it but may complain afterwards",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800015,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-17",
+        "question": "Quiz: Drinking water installations are used by enemy observers. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Civilians must still not be left without the water that they need to survive",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The whole installation may be destroyed",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Nothing at all may be done about the observers",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800016,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-18",
+        "question": "Quiz: An officer from the other side comes with a white flag to talk. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The officer may not be attacked or captured for it",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "You must always do what the officer asks",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "The officer may be taken prisoner as a spy",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800017,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "siege-poll-19",
+        "question": "Quiz: Your army has taken a town and controls it. What are you responsible for?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Public order and safety as far as possible",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Food and medicine for the population as far as you can",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Nothing, since the town has its own mayor",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800018,
+        "timeLimitSeconds": 60
+      }
+    ],
+    "activePollId": null
+  }
+}

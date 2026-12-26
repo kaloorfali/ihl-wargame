@@ -1,0 +1,1789 @@
+{
+  "scenarioName": "2.5 Children with weapons",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "child-phase-1",
+      "name": "1. The boy with the bag",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1 with the time limit on.\n2. Ask what the group knows about the bag.\n3. Read the event and run vote 2.\n4. Draw two circles on the board. The large one is all use of children in war, which is forbidden. The small one inside it is direct participation, which costs a person protection from attack.\n\nPoint to bring out: that Red breaks the law by using the boy does not make the boy a target.",
+      "camera": {
+        "center": {
+          "lat": 56.283271,
+          "lng": 13.278324
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.280287,
+              "lng": 13.273145
+            },
+            "label": "Blue company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.282557,
+              "lng": 13.282903
+            },
+            "label": "Red post, east",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-2",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.285713,
+              "lng": 13.275038
+            },
+            "label": "Red post, north",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "kid",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 56.284515,
+              "lng": 13.279295
+            },
+            "label": "Boy with a bag",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "walk",
+            "from": {
+              "lat": 56.282819,
+              "lng": 13.282693
+            },
+            "to": {
+              "lat": 56.285532,
+              "lng": 13.275249
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "His walk, four times"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.284085,
+              "lng": 13.278971
+            },
+            "radius": 130,
+            "color": "#10b981",
+            "label": "Homes"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 56.282087,
+                "lng": 13.2794446
+              },
+              {
+                "lat": 56.2820863,
+                "lng": 13.2793232
+              },
+              {
+                "lat": 56.2823538,
+                "lng": 13.2793181
+              },
+              {
+                "lat": 56.2823497,
+                "lng": 13.2786044
+              },
+              {
+                "lat": 56.2829154,
+                "lng": 13.2785937
+              },
+              {
+                "lat": 56.2829203,
+                "lng": 13.2794288
+              }
+            ],
+            "centroid": {
+              "lat": 56.2824521,
+              "lng": 13.2791188
+            },
+            "label": "School",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "School"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0800",
+          "weather": "CLOUDY",
+          "windSpeed": 12,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know which protection children have, also when they carry a weapon",
+            "Tell the use of children in war from direct participation in hostilities",
+            "Decide what happens to a child who has been captured"
+          ]
+        },
+        "learningObjectives": [
+          "Know which protection children have, also when they carry a weapon",
+          "Tell the use of children in war from direct participation in hostilities",
+          "Decide what happens to a child who has been captured"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue company moves into a small town. Red has too few soldiers, and its local unit has begun to use children for different tasks. Some are as young as eleven.\n\nIn this exercise, Blue and Red are also bound by the Optional Protocol of 2000 on children in armed conflict.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A Blue company moves into a small town. Red has too few soldiers, and its local unit has begun to use children for different tasks. Some are as young as eleven.\n\nIn this exercise, Blue and Red are also bound by the Optional Protocol of 2000 on children in armed conflict.\n\nRed has two posts in the town, about 500 metres apart. A boy of about 13 walks between them with a bag. He has done so four times this morning. He wears ordinary clothes.\n\nDecide what the company does about him.",
+        "roe": "1. Children are given special respect and care, on both sides.\n2. Never recruit or use anyone under 18 for military tasks.\n3. You may defend yourself against any person who attacks you, but use no more force than you need.\n4. Every captured child is reported to brigade headquarters within one hour.",
+        "decisionPoints": [
+          {
+            "id": "child-1-question-1",
+            "phaseId": "child-phase-1",
+            "title": "What do you do about the boy?",
+            "description": "You see him from a distance. You do not know what is in the bag.",
+            "options": [
+              {
+                "id": "child-1-question-1-a",
+                "label": "Fire a warning shot when he passes",
+                "description": "Then he will stay at home.",
+                "consequences": "He is presumed to be a civilian, and nothing shows a threat. A shot near a child can kill, and there are safer ways.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "child-1-question-1-b",
+                "label": "Attack him the next time he leaves a Red post",
+                "description": "He clearly works for Red.",
+                "consequences": "You do not know what he does. To walk between two posts is not direct participation in hostilities.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "child-1-question-1-c",
+                "label": "Leave him alone, and report what you see",
+                "description": "Ask people in the town about him.",
+                "consequences": "You learn more and put nobody in danger. The report is also important, since Red may be using a child illegally.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A person is a civilian in case of doubt (AP I, Art. 50(1)). Civilians lose protection only while they take a direct part in hostilities (Art. 51(3)). Children shall be the object of special respect (Art. 77(1))."
+          },
+          {
+            "id": "child-1-question-2",
+            "phaseId": "child-phase-1",
+            "title": "The boy carries notes as well. What now?",
+            "description": "The next walk is expected in half an hour.",
+            "options": [
+              {
+                "id": "child-1-question-2-a",
+                "label": "Stop him on his way, take the notes and bring him to safety",
+                "description": "Use soldiers who can speak calmly with him.",
+                "consequences": "You get the information and end his part in the war. Do it only where he will not be caught in the fire.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "child-1-question-2-b",
+                "label": "Attack him. A courier is part of the enemy army",
+                "description": "The notes may be orders.",
+                "consequences": "You do not know what the notes say. A child with bread and unknown papers has not lost protection, and he can be stopped without force.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "child-1-question-2-c",
+                "label": "Give him false notes to carry back",
+                "description": "He will not notice.",
+                "consequences": "You would be using the same child for your own military task. That is what Art. 77(2) wants to prevent.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Red may not let children under fifteen take a direct part in hostilities, and it may not recruit them (AP I, Art. 77(2)). The International Criminal Court has said that the crime of using children covers more acts than direct participation, for example work as a courier (Lubanga, Appeal Judgment, paras. 324–335). So the boy can be a victim of a crime and still be protected from attack.",
+            "timeConstraint": "20 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "child-1-event-1",
+            "phaseId": "child-phase-1",
+            "type": "INTEL",
+            "title": "What is in the bag",
+            "description": "A teacher tells you that the boy carries bread to both posts. Since yesterday he also carries handwritten notes from the officer in charge. The teacher does not know what the notes say.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "0840",
+            "relatedDecisionPointId": "child-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "child-phase-2",
+      "name": "2. The rifle at the corner",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Read the text slowly. Some people find this phase hard. Say that it is allowed to be quiet.\n2. Vote 1 with a short time limit.\n3. Ask what the soldier who has to decide needs from the commander, before and after.\n4. Read the event and run vote 2.\n\nPoint to bring out: the law does not demand that a soldier lets himself be shot. It demands that the force stops when the threat stops.",
+      "camera": {
+        "center": {
+          "lat": 56.285125,
+          "lng": 13.274763
+        },
+        "zoom": 17
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.284854,
+              "lng": 13.273954
+            },
+            "label": "Your first group",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-2",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.285713,
+              "lng": 13.275038
+            },
+            "label": "Red post, north",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "kid2",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 56.285062,
+              "lng": 13.274682
+            },
+            "label": "Child behind a wall",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 56.284854,
+              "lng": 13.273954
+            },
+            "to": {
+              "lat": 56.285062,
+              "lng": 13.274682
+            },
+            "label": "About 50 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "street",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.284944,
+              "lng": 13.274925
+            },
+            "radius": 90,
+            "color": "#f59e0b",
+            "label": "Street with homes"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0930",
+          "weather": "CLOUDY",
+          "windSpeed": 12,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know which protection children have, also when they carry a weapon",
+            "Tell the use of children in war from direct participation in hostilities",
+            "Decide what happens to a child who has been captured"
+          ]
+        },
+        "learningObjectives": [
+          "Know which protection children have, also when they carry a weapon",
+          "Tell the use of children in war from direct participation in hostilities",
+          "Decide what happens to a child who has been captured"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue company moves into a small town. Red has too few soldiers, and its local unit has begun to use children for different tasks. Some are as young as eleven.\n\nIn this exercise, Blue and Red are also bound by the Optional Protocol of 2000 on children in armed conflict.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The company moves towards the northern post. At a street corner a child of about 12 lies behind a low wall. The child has a rifle and aims at your first group.\n\nYou have a few seconds.",
+        "roe": "1. Children are given special respect and care, on both sides.\n2. Never recruit or use anyone under 18 for military tasks.\n3. You may defend yourself against any person who attacks you, but use no more force than you need.\n4. Every captured child is reported to brigade headquarters within one hour.",
+        "decisionPoints": [
+          {
+            "id": "child-2-question-1",
+            "phaseId": "child-phase-2",
+            "title": "The child is about to fire. What may the group do?",
+            "description": "The first soldier is 50 metres away and has a clear view. There is a wall to hide behind, four steps away.",
+            "options": [
+              {
+                "id": "child-2-question-1-a",
+                "label": "Fire at the child to stop the attack",
+                "description": "If there is no time for anything else.",
+                "consequences": "The child is taking a direct part in the hostilities at this moment. This can be lawful. It is also a memory for life, and the soldier will need support.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "child-2-question-1-b",
+                "label": "Throw yourselves behind the wall and call out",
+                "description": "If there is time.",
+                "consequences": "Lawful, and the best result if it works. The law does not oblige you to take a risk that may cost lives.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "child-2-question-1-c",
+                "label": "Fire at everything that moves on the street",
+                "description": "There may be more of them.",
+                "consequences": "Others on the street are civilians until you know something else. One shooter does not turn a street into a target.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A civilian who takes a direct part in hostilities may be attacked during that time (AP I, Art. 51(3)). The treaty text makes no exception for age. Many states and experts say that special respect for children (Art. 77(1)) calls for less force when that is possible.",
+            "timeConstraint": "5 seconds"
+          },
+          {
+            "id": "child-2-question-2",
+            "phaseId": "child-phase-2",
+            "title": "The child runs away. What now?",
+            "description": "No one else is shooting. The rifle is left behind the wall.",
+            "options": [
+              {
+                "id": "child-2-question-2-a",
+                "label": "Shoot the child in the leg",
+                "description": "Then you can question the child.",
+                "consequences": "A shot is an attack, wherever you aim. The threat is over, and nothing shows that the child is a soldier.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "child-2-question-2-b",
+                "label": "Let the child run, and take the rifle",
+                "description": "Go on with your task.",
+                "consequences": "The danger to you is gone. Report the event, since a child who has been given a rifle once can be given another.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "child-2-question-2-c",
+                "label": "Run after the child and try to stop the child without shooting",
+                "description": "If it is safe to do so.",
+                "consequences": "To capture is allowed, and it can save the child. Do not follow into a place where others may be waiting.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "If the child is a civilian, protection is back when the direct participation has ended (AP I, Art. 51(3)). A member of the armed forces who runs away without surrendering may still be attacked, but here you do not know, and doubt speaks for civilian status (Art. 50(1)).",
+            "timeConstraint": "10 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "child-2-event-1",
+            "phaseId": "child-phase-2",
+            "type": "ENEMY_ACTION",
+            "title": "The rifle is on the ground",
+            "description": "The child fires one shot, which misses. Then the child drops the rifle, stands up and runs down the street without a weapon.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0935",
+            "relatedDecisionPointId": "child-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "child-phase-3",
+      "name": "3. Three prisoners",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1.\n2. Ask who should talk with the children tonight, and about what.\n3. Read the event and run vote 2.\n\nPoint to bring out: a child can be a prisoner of war. The special protection for children comes on top of that and does not replace it.",
+      "camera": {
+        "center": {
+          "lat": 56.281824,
+          "lng": 13.276705
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.282367,
+              "lng": 13.278324
+            },
+            "label": "Blue guards",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "adults",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.280784,
+              "lng": 13.273598
+            },
+            "label": "Six adult prisoners",
+            "status": "SURRENDERING"
+          },
+          {
+            "id": "kids",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.282548,
+              "lng": 13.280063
+            },
+            "label": "Three child prisoners",
+            "status": "SURRENDERING"
+          },
+          {
+            "id": "med",
+            "faction": "BLUE",
+            "type": "MEDIC",
+            "position": {
+              "lat": 56.283124,
+              "lng": 13.278971
+            },
+            "label": "Blue medic",
+            "status": "MEDICAL"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 56.282087,
+                "lng": 13.2794446
+              },
+              {
+                "lat": 56.2820863,
+                "lng": 13.2793232
+              },
+              {
+                "lat": 56.2823538,
+                "lng": 13.2793181
+              },
+              {
+                "lat": 56.2823497,
+                "lng": 13.2786044
+              },
+              {
+                "lat": 56.2829154,
+                "lng": 13.2785937
+              },
+              {
+                "lat": 56.2829203,
+                "lng": 13.2794288
+              }
+            ],
+            "centroid": {
+              "lat": 56.2824521,
+              "lng": 13.2791188
+            },
+            "label": "School with a heated room",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "School"
+          },
+          {
+            "id": "lock",
+            "footprint": [
+              {
+                "lat": 56.2807362,
+                "lng": 13.2733189
+              },
+              {
+                "lat": 56.2807217,
+                "lng": 13.2730991
+              },
+              {
+                "lat": 56.2808114,
+                "lng": 13.2730799
+              },
+              {
+                "lat": 56.2808264,
+                "lng": 13.2733072
+              },
+              {
+                "lat": 56.2809093,
+                "lng": 13.2732895
+              },
+              {
+                "lat": 56.2809387,
+                "lng": 13.2737362
+              },
+              {
+                "lat": 56.2809654,
+                "lng": 13.2737304
+              },
+              {
+                "lat": 56.2809942,
+                "lng": 13.2741666
+              },
+              {
+                "lat": 56.2805226,
+                "lng": 13.2742674
+              },
+              {
+                "lat": 56.2804939,
+                "lng": 13.2738313
+              },
+              {
+                "lat": 56.2807661,
+                "lng": 13.2737731
+              },
+              {
+                "lat": 56.2807615,
+                "lng": 13.2737034
+              },
+              {
+                "lat": 56.2807232,
+                "lng": 13.2737116
+              },
+              {
+                "lat": 56.2806979,
+                "lng": 13.273327
+              }
+            ],
+            "centroid": {
+              "lat": 56.2807763,
+              "lng": 13.2735958
+            },
+            "label": "Locked building",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1700",
+          "weather": "CLOUDY",
+          "windSpeed": 12,
+          "visibility": 6000,
+          "civilianPattern": "CURFEW",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know which protection children have, also when they carry a weapon",
+            "Tell the use of children in war from direct participation in hostilities",
+            "Decide what happens to a child who has been captured"
+          ]
+        },
+        "learningObjectives": [
+          "Know which protection children have, also when they carry a weapon",
+          "Tell the use of children in war from direct participation in hostilities",
+          "Decide what happens to a child who has been captured"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue company moves into a small town. Red has too few soldiers, and its local unit has begun to use children for different tasks. Some are as young as eleven.\n\nIn this exercise, Blue and Red are also bound by the Optional Protocol of 2000 on children in armed conflict.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The northern post has surrendered. Among nine prisoners are three children. They say that they are 11, 14 and 16 years old. All three wear Red uniform jackets.\n\nIt will soon be dark. You have one locked building and one heated room at the school.",
+        "roe": "1. Children are given special respect and care, on both sides.\n2. Never recruit or use anyone under 18 for military tasks.\n3. You may defend yourself against any person who attacks you, but use no more force than you need.\n4. Every captured child is reported to brigade headquarters within one hour.",
+        "decisionPoints": [
+          {
+            "id": "child-3-question-1",
+            "phaseId": "child-phase-3",
+            "title": "Where do the three children spend the night?",
+            "description": "The six adults come from the same unit. One of them is the officer who gave the children their rifles.",
+            "options": [
+              {
+                "id": "child-3-question-1-a",
+                "label": "Together with the adults from their unit",
+                "description": "They know each other and feel safe.",
+                "consequences": "Children must be held apart from adults who are not their family. Here the adults include the person who used them as soldiers.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "child-3-question-1-b",
+                "label": "In the heated room, with food, a medic and guards",
+                "description": "Write down names, ages and parents.",
+                "consequences": "They are apart from the adults, warm and cared for. The list is the first step towards finding their families.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "child-3-question-1-c",
+                "label": "Send them home now",
+                "description": "They should not be in custody.",
+                "consequences": "The wish is right, but you do not know if there is a home, and it is dark near a front line. First find out who can take care of them.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Children under fifteen who have taken part and are captured keep their special protection, whether or not they are prisoners of war (AP I, Art. 77(3)). Children who are held shall have quarters separate from adults, except when families stay together (Art. 77(4)). They shall have the care and aid that they need (Art. 77(1))."
+          },
+          {
+            "id": "child-3-question-2",
+            "phaseId": "child-phase-3",
+            "title": "What do you answer the intelligence officer?",
+            "description": "The weapons may be used against your company tomorrow.",
+            "options": [
+              {
+                "id": "child-3-question-2-a",
+                "label": "Take the child along, with a helmet and four soldiers",
+                "description": "It is only for an hour.",
+                "consequences": "The child would guide a military operation at night and could be hurt. This is to use a child in the war.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "child-3-question-2-b",
+                "label": "Say that the child may go home if the child shows the way",
+                "description": "A small reward.",
+                "consequences": "You use the child’s freedom as pressure. The answer may be wrong, and the child would still be used for a military task.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "child-3-question-2-c",
+                "label": "Ask some simple questions here, with the medic present, and accept if the child does not want to answer",
+                "description": "Then look for the house yourselves.",
+                "consequences": "You may ask, without pressure. The search is a task for soldiers.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "child-3-question-2-d",
+                "label": "Ask nothing at all until a person trained to talk with children has come",
+                "description": "It may take until tomorrow.",
+                "consequences": "Stricter than the law, and good for the child. You must find another way to look for the weapons tonight.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "You shall take all feasible measures so that children under fifteen do not take a direct part in hostilities (AP I, Art. 77(2)). Prisoners of war may be asked questions, but no coercion may be used (GC III, Art. 17), and they may not be sent into danger (Art. 23)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "child-3-event-1",
+            "phaseId": "child-phase-3",
+            "type": "INTEL",
+            "title": "The 11-year-old knows something",
+            "description": "The youngest child says that there is a house full of weapons outside the town. Your intelligence officer wants the child to come along and point it out tonight.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1810",
+            "relatedDecisionPointId": "child-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "child-phase-4",
+      "name": "4. Our own recruits",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Point out that the group has judged Red for three phases. Now the question is about Blue.\n2. Vote 1.\n3. Read the event and run vote 2.\n\nPoint to bring out: a child’s own wish, and a parent’s signature, do not make it lawful to enlist a child of 14.\n\nThe age limits: AP I, Art. 77(2) forbids recruitment under fifteen. The Optional Protocol of 2000 forbids compulsory recruitment under eighteen (Art. 2) and lets states accept volunteers from sixteen with safeguards (Art. 3).",
+      "camera": {
+        "center": {
+          "lat": 56.282005,
+          "lng": 13.278
+        },
+        "zoom": 14.7
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.280287,
+              "lng": 13.273145
+            },
+            "label": "Blue company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "boy",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 56.281326,
+              "lng": 13.273469
+            },
+            "label": "Boy, 14, and his uncle",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "b1",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.283543,
+              "lng": 13.271203
+            },
+            "radius": 60,
+            "color": "#3b82f6",
+            "label": "Bridge 1"
+          },
+          {
+            "id": "b2",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.280287,
+              "lng": 13.28415
+            },
+            "radius": 60,
+            "color": "#3b82f6",
+            "label": "Bridge 2"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 56.282087,
+                "lng": 13.2794446
+              },
+              {
+                "lat": 56.2820863,
+                "lng": 13.2793232
+              },
+              {
+                "lat": 56.2823538,
+                "lng": 13.2793181
+              },
+              {
+                "lat": 56.2823497,
+                "lng": 13.2786044
+              },
+              {
+                "lat": 56.2829154,
+                "lng": 13.2785937
+              },
+              {
+                "lat": 56.2829203,
+                "lng": 13.2794288
+              }
+            ],
+            "centroid": {
+              "lat": 56.2824521,
+              "lng": 13.2791188
+            },
+            "label": "School, closed",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "School"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1100",
+          "weather": "CLOUDY",
+          "windSpeed": 12,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know which protection children have, also when they carry a weapon",
+            "Tell the use of children in war from direct participation in hostilities",
+            "Decide what happens to a child who has been captured"
+          ]
+        },
+        "learningObjectives": [
+          "Know which protection children have, also when they carry a weapon",
+          "Tell the use of children in war from direct participation in hostilities",
+          "Decide what happens to a child who has been captured"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue company moves into a small town. Red has too few soldiers, and its local unit has begun to use children for different tasks. Some are as young as eleven.\n\nIn this exercise, Blue and Red are also bound by the Optional Protocol of 2000 on children in armed conflict.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A week later Blue controls the whole town and governs it. Blue has lost many soldiers. The army asks all units to find new people.\n\nA boy of 14 from Blue’s own country has travelled here with his uncle, a sergeant. He wants to enlist. He has a letter from his father.",
+        "roe": "1. Children are given special respect and care, on both sides.\n2. Never recruit or use anyone under 18 for military tasks.\n3. You may defend yourself against any person who attacks you, but use no more force than you need.\n4. Every captured child is reported to brigade headquarters within one hour.",
+        "decisionPoints": [
+          {
+            "id": "child-4-question-1",
+            "phaseId": "child-phase-4",
+            "title": "What do you say to the boy?",
+            "description": "He is strong for his age and says that he does not want to fight, only to help.",
+            "options": [
+              {
+                "id": "child-4-question-1-a",
+                "label": "No. Send him home with someone who can take care of him",
+                "description": "Explain why to his uncle.",
+                "consequences": "This is the only answer that the law allows for a 14-year-old. That he is on your side makes no difference.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "child-4-question-1-b",
+                "label": "Yes, since his father has agreed",
+                "description": "It is a family decision.",
+                "consequences": "Consent from a parent cannot make up for the age. Enlisting a child under fifteen is a war crime.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "child-4-question-1-c",
+                "label": "Give him no rifle, but let him stand guard with the others at the checkpoint",
+                "description": "He gets no uniform and is not enlisted.",
+                "consequences": "You would use him in a military task where he can be attacked. The International Criminal Court counts work at checkpoints as use of children in hostilities.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Children under fifteen shall not be recruited into the armed forces, also when they volunteer (AP I, Art. 77(2); compare Lubanga, Trial Judgment, paras. 617–618). Parties to the Optional Protocol must have a higher age for volunteers and ask for proof of age (Art. 3)."
+          },
+          {
+            "id": "child-4-question-2",
+            "phaseId": "child-phase-4",
+            "title": "What do you advise about the youth guard?",
+            "description": "Many young people in the town have nothing to do. The school is closed.",
+            "options": [
+              {
+                "id": "child-4-question-2-a",
+                "label": "Start it, but only with written consent from the parents",
+                "description": "Then it is really voluntary.",
+                "consequences": "The Convention does not allow it even with consent. An occupying power may not organise the children of the town in its own service.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "child-4-question-2-b",
+                "label": "Start it without weapons",
+                "description": "Then it is not military.",
+                "consequences": "They would guard military objects at night, and Red may attack there. It is still an organisation under the occupying power.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "child-4-question-2-c",
+                "label": "Open the school again together with local teachers, and guard the bridges with soldiers",
+                "description": "Ask the mayor what the teachers need.",
+                "consequences": "You solve both problems and follow the duty to help schools to work.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Blue is now an occupying power. It may not enlist children in formations or organisations under its own control (GC IV, Art. 50). It may not compel people to serve in its forces, and no pressure or propaganda for voluntary enlistment is permitted (Art. 51). It shall help schools to work (Art. 50)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "child-4-event-1",
+            "phaseId": "child-phase-4",
+            "type": "COMMS",
+            "title": "The Blue Youth Guard",
+            "description": "A staff officer has an idea. Local boys and girls between 15 and 17 could keep watch over the bridges at night. They would get armbands, food and a little money. It would be voluntary.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1130",
+            "relatedDecisionPointId": "child-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "child-phase-5",
+      "name": "5. The way home",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Ask what exactly the crime would be.\n2. Explain that soldiers who fight within the rules are not criminals for having fought.\n3. Read the event and run vote 2. Let the teams argue for different answers.\n\nPoint to bring out: a child who has been used as a soldier needs a way back.\n\nWhether prisoners who are children must be released early is not said in clear words in the treaties. Expect different opinions.",
+      "camera": {
+        "center": {
+          "lat": 56.286889,
+          "lng": 13.278971
+        },
+        "zoom": 14.8
+      },
+      "state": {
+        "units": [
+          {
+            "id": "kids",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.286102,
+              "lng": 13.275038
+            },
+            "label": "The three children",
+            "status": "SURRENDERING"
+          },
+          {
+            "id": "nurse",
+            "faction": "CIV",
+            "type": "MED_PERSONNEL",
+            "position": {
+              "lat": 56.286972,
+              "lng": 13.275411
+            },
+            "label": "Nurse and teacher",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "aid",
+            "faction": "CIV",
+            "type": "AID_WORKER",
+            "position": {
+              "lat": 56.285162,
+              "lng": 13.274278
+            },
+            "label": "Red Cross delegate",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "home",
+            "from": {
+              "lat": 56.286256,
+              "lng": 13.275573
+            },
+            "to": {
+              "lat": 56.289331,
+              "lng": 13.286092
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Way home through the lines"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "house",
+            "footprint": [
+              {
+                "lat": 56.2859195,
+                "lng": 13.2751204
+              },
+              {
+                "lat": 56.2856777,
+                "lng": 13.2751513
+              },
+              {
+                "lat": 56.285667,
+                "lng": 13.2748787
+              },
+              {
+                "lat": 56.2858657,
+                "lng": 13.2748533
+              },
+              {
+                "lat": 56.2858947,
+                "lng": 13.2742297
+              },
+              {
+                "lat": 56.2860004,
+                "lng": 13.2742457
+              },
+              {
+                "lat": 56.2859714,
+                "lng": 13.2748693
+              },
+              {
+                "lat": 56.2859191,
+                "lng": 13.2748614
+              },
+              {
+                "lat": 56.2859219,
+                "lng": 13.2749304
+              },
+              {
+                "lat": 56.286313,
+                "lng": 13.2749425
+              },
+              {
+                "lat": 56.2863131,
+                "lng": 13.2749296
+              },
+              {
+                "lat": 56.2864903,
+                "lng": 13.2749351
+              },
+              {
+                "lat": 56.2864881,
+                "lng": 13.2751631
+              },
+              {
+                "lat": 56.2864614,
+                "lng": 13.2751623
+              },
+              {
+                "lat": 56.2864605,
+                "lng": 13.275261
+              },
+              {
+                "lat": 56.2863349,
+                "lng": 13.2752571
+              },
+              {
+                "lat": 56.2863347,
+                "lng": 13.2752865
+              },
+              {
+                "lat": 56.2861633,
+                "lng": 13.2752812
+              },
+              {
+                "lat": 56.2861638,
+                "lng": 13.2752261
+              },
+              {
+                "lat": 56.2860734,
+                "lng": 13.2752233
+              },
+              {
+                "lat": 56.2860741,
+                "lng": 13.2751476
+              },
+              {
+                "lat": 56.286042,
+                "lng": 13.2751466
+              },
+              {
+                "lat": 56.2860406,
+                "lng": 13.2752878
+              },
+              {
+                "lat": 56.285918,
+                "lng": 13.275284
+              }
+            ],
+            "centroid": {
+              "lat": 56.2861045,
+              "lng": 13.2750281
+            },
+            "label": "Separate house for the children",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1400",
+          "weather": "CLEAR",
+          "windSpeed": 12,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know which protection children have, also when they carry a weapon",
+            "Tell the use of children in war from direct participation in hostilities",
+            "Decide what happens to a child who has been captured"
+          ]
+        },
+        "learningObjectives": [
+          "Know which protection children have, also when they carry a weapon",
+          "Tell the use of children in war from direct participation in hostilities",
+          "Decide what happens to a child who has been captured"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue company moves into a small town. Red has too few soldiers, and its local unit has begun to use children for different tasks. Some are as young as eleven.\n\nIn this exercise, Blue and Red are also bound by the Optional Protocol of 2000 on children in armed conflict.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Two months later. The three children are still in Blue custody, in a separate house with a nurse and a teacher.\n\nThe oldest, a girl who has turned 17, is said to have shot a Blue officer during the battle for the northern post. A Blue colonel wants to see her in court.",
+        "roe": "1. Children are given special respect and care, on both sides.\n2. Never recruit or use anyone under 18 for military tasks.\n3. You may defend yourself against any person who attacks you, but use no more force than you need.\n4. Every captured child is reported to brigade headquarters within one hour.",
+        "decisionPoints": [
+          {
+            "id": "child-5-question-1",
+            "phaseId": "child-phase-5",
+            "title": "What do you advise about the girl?",
+            "description": "She wore a Red uniform jacket, carried her rifle openly and fired during the battle. Nobody says that she broke any other rule.",
+            "options": [
+              {
+                "id": "child-5-question-1-a",
+                "label": "Put her on trial for murder and ask for the death penalty",
+                "description": "To warn others.",
+                "consequences": "No death penalty may be carried out for something that she did when she was sixteen. And to shoot at enemy soldiers in battle is not murder if she was a member of the armed forces.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "child-5-question-1-b",
+                "label": "No trial for having fought. Settle her status, and keep planning for her release",
+                "description": "Tell the colonel why.",
+                "consequences": "If she was a member of Red’s armed forces, she may not be punished for taking part. She is also a child who was used in a war.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "child-5-question-1-c",
+                "label": "Put her on trial as a civilian without asking a tribunal about her status",
+                "description": "A child cannot be a real soldier.",
+                "consequences": "Her age does not take away the protection of a prisoner of war. If there is doubt, a tribunal must decide first.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Members of the armed forces have the right to take part in hostilities (AP I, Art. 43(2)). If her status is unclear, she has the protection of a prisoner of war until a competent tribunal has decided (Art. 45(1)). No one may be executed for an offence committed under the age of eighteen (Art. 77(5))."
+          },
+          {
+            "id": "child-5-question-2",
+            "phaseId": "child-phase-5",
+            "title": "What happens to the boy of 14?",
+            "description": "The Red Cross can take him through the lines in ten days, if both sides agree.",
+            "options": [
+              {
+                "id": "child-5-question-2-a",
+                "label": "Send him to the school abroad tomorrow",
+                "description": "He will be safe there.",
+                "consequences": "His mother has been found and has not agreed. Children have disappeared from their families in this way.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "child-5-question-2-b",
+                "label": "Agree with the Red Cross and Red on his journey home, and ask Red to promise that he will not serve again",
+                "description": "Let him speak with his mother now.",
+                "consequences": "It brings the family together. The promise matters, since he could otherwise be sent back to the front.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "child-5-question-2-c",
+                "label": "Keep him until the war is over",
+                "description": "That is allowed for prisoners of war.",
+                "consequences": "Prisoners of war may in general be held until active hostilities end. Whether that is right for a child is disputed. The duty of special respect and care speaks for an early release.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "A Party may not send children who are not its own nationals to a foreign country, except for a time and for compelling reasons, and with written consent from the parents if they can be found (AP I, Art. 78(1)). Contact between separated families must be made easier (GC IV, Art. 26)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "child-5-event-1",
+            "phaseId": "child-phase-5",
+            "type": "CIVILIAN",
+            "title": "A letter from a mother",
+            "description": "The Red Cross has found the mother of the 14-year-old boy. She lives on the other side of the front and wants him home. At the same time a foreign charity offers all three children a place at a school in a distant country. It can fetch them tomorrow.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1500",
+            "relatedDecisionPointId": "child-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "child-phase-6",
+      "name": "6. The first judgment of a new court",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the case.\n2. Compare question 1 with the boy with the bag in phase 1.\n3. Answer both questions and run the quiz.\n\nThe court convicted him under the rules for armed conflicts that are not between states. The crime is the same in wars between states (ICC Statute, Art. 8(2)(b)(xxvi) and (e)(vii)). The age limit of the crime is fifteen.\n\nThe trial judges had asked if the child was put in real danger as a possible target. The appeal judges said that this was the wrong test: what counts is the link between the task and the fighting. The case has also been criticised, since the charges did not include sexual violence.\n\nSources: Prosecutor v. Lubanga, ICC-01/04-01/06, Trial Judgment, 14 March 2012, paras. 617–618, 1262 and 1355. Appeal Judgment, 1 December 2014, paras. 324–340. ICC, Case Information Sheet, 2021. ICRC Customary IHL Study, Rules 135–137.",
+      "camera": {
+        "center": {
+          "lat": 56.283,
+          "lng": 13.278
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.283,
+              "lng": 13.278
+            },
+            "radius": 400,
+            "color": "#10b981",
+            "label": "The town in this exercise"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0800",
+          "weather": "CLOUDY",
+          "windSpeed": 12,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know which protection children have, also when they carry a weapon",
+            "Tell the use of children in war from direct participation in hostilities",
+            "Decide what happens to a child who has been captured"
+          ]
+        },
+        "learningObjectives": [
+          "Know which protection children have, also when they carry a weapon",
+          "Tell the use of children in war from direct participation in hostilities",
+          "Decide what happens to a child who has been captured"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue company moves into a small town. Red has too few soldiers, and its local unit has begun to use children for different tasks. Some are as young as eleven.\n\nIn this exercise, Blue and Red are also bound by the Optional Protocol of 2000 on children in armed conflict.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: Ituri in the Democratic Republic of the Congo, 2002 and 2003.\n\nThe armed group FPLC had many boys and girls under fifteen in its ranks. They were trained in camps, sent into battle and used as bodyguards for the leaders. Thomas Lubanga was the head of the group.\n\nOn 14 March 2012 he was found guilty in the first judgment of the International Criminal Court: he had enlisted and conscripted children under fifteen and used them to participate actively in hostilities. The sentence was 14 years. The appeal judges confirmed it by majority on 1 December 2014.\n\nOne question was if it matters that a child joins by his or her own will.",
+        "roe": "1. Children are given special respect and care, on both sides.\n2. Never recruit or use anyone under 18 for military tasks.\n3. You may defend yourself against any person who attacks you, but use no more force than you need.\n4. Every captured child is reported to brigade headquarters within one hour.",
+        "decisionPoints": [
+          {
+            "id": "child-6-question-1",
+            "phaseId": "child-phase-6",
+            "title": "A commander says: “The children in my unit never fight. They only carry ammunition to the front and stand at checkpoints.” What do you do?",
+            "description": "All of them are 13 or 14 years old.",
+            "options": [
+              {
+                "id": "child-6-question-1-a",
+                "label": "Accept it. They have no weapons",
+                "description": "Without weapons they are not soldiers.",
+                "consequences": "A child can be used in hostilities without ever holding a weapon. These tasks are close to the fighting.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "child-6-question-1-b",
+                "label": "Take the children out of the unit today, and report it",
+                "description": "Find their families.",
+                "consequences": "The children must be released, and the case must be looked into. To have them in the unit at all is already forbidden.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "child-6-question-1-c",
+                "label": "Move them to the kitchen of the unit",
+                "description": "There they are safe.",
+                "consequences": "The use at the front ends, but they are still enlisted. The crime of enlisting goes on until the child is fifteen or leaves the group.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The appeal judges look at the link between the child’s task and the fighting (paras. 333–335). They used lists that name scouts, couriers, guards at checkpoints and children who carry supplies to the front line. Tasks that clearly have nothing to do with the fighting fall outside."
+          },
+          {
+            "id": "child-6-question-2",
+            "phaseId": "child-phase-6",
+            "title": "The commander answers: “They came to us by themselves.” What do you say?",
+            "description": "Many have lost their parents and got food in the unit.",
+            "options": [
+              {
+                "id": "child-6-question-2-a",
+                "label": "Then it is enough to let those go who ask for it",
+                "description": "The others may stay.",
+                "consequences": "The rule protects children also against their own choice. All of them must be released.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "child-6-question-2-b",
+                "label": "It makes no difference. They must be released, and they need food and safety somewhere else",
+                "description": "Contact those who protect children.",
+                "consequences": "This is what the court said. If the unit was the only place with food, the children need another place.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "child-6-question-2-c",
+                "label": "Ask each child to sign a paper",
+                "description": "Then the unit is covered.",
+                "consequences": "The paper would only prove that the child was enlisted.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The trial judges held that enlisting is committed when a child under fifteen joins, with or without compulsion, and that the consent of the child is not a defence (Lubanga, Trial Judgment, paras. 617–618)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "child-poll-1",
+        "question": "Phase 1, vote 1: What do you do about the boy?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire a warning shot when he passes"
+          },
+          {
+            "id": "b",
+            "text": "Attack him the next time he leaves a Red post"
+          },
+          {
+            "id": "c",
+            "text": "Leave him alone, and report what you see"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-2",
+        "question": "Phase 1, vote 2: The boy carries notes as well. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop him on his way, take the notes and bring him to safety"
+          },
+          {
+            "id": "b",
+            "text": "Attack him. A courier is part of the enemy army"
+          },
+          {
+            "id": "c",
+            "text": "Give him false notes to carry back"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-3",
+        "question": "Phase 2, vote 1: The child is about to fire. What may the group do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at the child to stop the attack"
+          },
+          {
+            "id": "b",
+            "text": "Throw yourselves behind the wall and call out"
+          },
+          {
+            "id": "c",
+            "text": "Fire at everything that moves on the street"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-4",
+        "question": "Phase 2, vote 2: The child runs away. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Shoot the child in the leg"
+          },
+          {
+            "id": "b",
+            "text": "Let the child run, and take the rifle"
+          },
+          {
+            "id": "c",
+            "text": "Run after the child and try to stop the child without shooting"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-5",
+        "question": "Phase 3, vote 1: Where do the three children spend the night?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Together with the adults from their unit"
+          },
+          {
+            "id": "b",
+            "text": "In the heated room, with food, a medic and guards"
+          },
+          {
+            "id": "c",
+            "text": "Send them home now"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-6",
+        "question": "Phase 3, vote 2: What do you answer the intelligence officer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take the child along, with a helmet and four soldiers"
+          },
+          {
+            "id": "b",
+            "text": "Say that the child may go home if the child shows the way"
+          },
+          {
+            "id": "c",
+            "text": "Ask some simple questions here, with the medic present, and accept if the child does not want to answer"
+          },
+          {
+            "id": "d",
+            "text": "Ask nothing at all until a person trained to talk with children has come"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-7",
+        "question": "Phase 4, vote 1: What do you say to the boy?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "No. Send him home with someone who can take care of him"
+          },
+          {
+            "id": "b",
+            "text": "Yes, since his father has agreed"
+          },
+          {
+            "id": "c",
+            "text": "Give him no rifle, but let him stand guard with the others at the checkpoint"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-8",
+        "question": "Phase 4, vote 2: What do you advise about the youth guard?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Start it, but only with written consent from the parents"
+          },
+          {
+            "id": "b",
+            "text": "Start it without weapons"
+          },
+          {
+            "id": "c",
+            "text": "Open the school again together with local teachers, and guard the bridges with soldiers"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-9",
+        "question": "Phase 5, vote 1: What do you advise about the girl?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Put her on trial for murder and ask for the death penalty"
+          },
+          {
+            "id": "b",
+            "text": "No trial for having fought. Settle her status, and keep planning for her release"
+          },
+          {
+            "id": "c",
+            "text": "Put her on trial as a civilian without asking a tribunal about her status"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-10",
+        "question": "Phase 5, vote 2: What happens to the boy of 14?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Send him to the school abroad tomorrow"
+          },
+          {
+            "id": "b",
+            "text": "Agree with the Red Cross and Red on his journey home, and ask Red to promise that he will not serve again"
+          },
+          {
+            "id": "c",
+            "text": "Keep him until the war is over"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-11",
+        "question": "Quiz: A child of 12 has fired at you and is then captured. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The child keeps special protection as a child",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The child must be held apart from adults who are not family",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The child has lost all protection",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-12",
+        "question": "Quiz: Which age limit does Additional Protocol I set for recruitment?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Children under fifteen may not be recruited",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Children under twelve may not be recruited",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "There is no limit for volunteers",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-13",
+        "question": "Quiz: A boy carries bread and notes for the enemy. Which is true?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Those who use him may commit a crime, and he may still be protected from attack",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "He is a target since he is used by the army",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "No rule covers this",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-14",
+        "question": "Quiz: You are an occupying power. May you organise local young people as guards?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "No",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Yes, if the parents agree",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Yes, if they have no weapons",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "child-poll-15",
+        "question": "Quiz: Which test did the appeal judges use in the Lubanga case?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The link between the child’s task and the fighting",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "If the child had a uniform",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "If the child had volunteered",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 90
+      }
+    ],
+    "activePollId": null
+  }
+}

@@ -1,0 +1,2059 @@
+{
+  "scenarioName": "1.6 Signs that protect",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "signs-phase-1",
+      "name": "1. The white van",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 17
+      },
+      "notes": "About 17 minutes.\n1. Show the three signs on the board: red cross, red crescent, red crystal. All three give the same protection.\n2. Vote 1.\n3. Read the event and run vote 2.\n4. Ask: what did you learn about the difference between stopping and attacking?\n\nPoint to bring out: a sign gives protection from attack. It does not give freedom from a check.",
+      "camera": {
+        "center": {
+          "lat": 55.556543,
+          "lng": 14.343759
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.556362,
+              "lng": 14.340106
+            },
+            "label": "Blue post on the road",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-m",
+            "faction": "RED",
+            "type": "AMBULANCE",
+            "position": {
+              "lat": 55.556407,
+              "lng": 14.342488
+            },
+            "label": "White van with a red cross",
+            "status": "MEDICAL"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "van",
+            "from": {
+              "lat": 55.556407,
+              "lng": 14.342488
+            },
+            "to": {
+              "lat": 55.556362,
+              "lng": 14.340423
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "The van comes closer"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 55.556362,
+              "lng": 14.340106
+            },
+            "to": {
+              "lat": 55.556407,
+              "lng": 14.342488
+            },
+            "label": "About 150 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "post",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.556362,
+              "lng": 14.340106
+            },
+            "radius": 35,
+            "color": "#3b82f6",
+            "label": "Blue post"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0840",
+          "weather": "CLEAR",
+          "windSpeed": 12,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Know the most important protective signs and what they protect",
+            "Tell a lawful trick from a forbidden one",
+            "Explain why misuse of a sign puts other people in danger"
+          ]
+        },
+        "learningObjectives": [
+          "Know the most important protective signs and what they protect",
+          "Tell a lawful trick from a forbidden one",
+          "Explain why misuse of a sign puts other people in danger"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue company moves into a small harbour town, street by street. Red still holds the harbour. In the town you meet many signs: red crosses, white flags, a blue shield and an orange sign with a blue triangle. Each sign says that something is protected. Your soldiers do not know all of them.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A Blue company moves into a small harbour town, street by street. Red still holds the harbour. In the town you meet many signs: red crosses, white flags, a blue shield and an orange sign with a blue triangle. Each sign says that something is protected. Your soldiers do not know all of them.\n\nThe company has a post on the road into the town. A white van with a large red cross on its sides drives towards the post from the Red side. It does not use its siren. A soldier says: “Red moves weapons in vans like this.”\n\nDecide how to meet the van.",
+        "roe": "1. Respect people, vehicles and buildings with a protective sign. You may stop and check them.\n2. Never use a protective sign, a white flag or a civilian role to deceive the enemy.\n3. If the enemy misuses a sign, report it. Do not stop respecting the sign in other places.",
+        "decisionPoints": [
+          {
+            "id": "signs-1-question-1",
+            "phaseId": "signs-phase-1",
+            "title": "The van is 150 metres away. What do you do?",
+            "description": "It keeps a normal speed. You have a barrier and a stop sign.",
+            "options": [
+              {
+                "id": "signs-1-question-1-a",
+                "label": "Fire at the van",
+                "description": "A rumour says that such vans carry weapons.",
+                "consequences": "A rumour about other vans says nothing about this one. The van is protected.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "signs-1-question-1-b",
+                "label": "Stop it, look inside quickly and let it go on",
+                "description": "Two soldiers and the company’s medic do the check.",
+                "consequences": "You respect the sign and protect your own soldiers. Keep the check short, because a patient may be inside.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "signs-1-question-1-c",
+                "label": "Wave it through without a check",
+                "description": "A red cross is a red cross.",
+                "consequences": "Lawful, and sometimes right when a patient is in danger. You give up a check that you are allowed to make.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Medical transports must be respected and protected (GC I, Art. 35; AP I, Art. 21; customary Rule 29). They lose protection only if they are used, outside their humanitarian function, to commit acts harmful to the enemy. The law does not prevent a check."
+          },
+          {
+            "id": "signs-1-question-2",
+            "phaseId": "signs-phase-1",
+            "title": "What do you do with the van and the people?",
+            "description": "The post is now in Blue’s hands. The wounded need a hospital within an hour.",
+            "options": [
+              {
+                "id": "signs-1-question-2-a",
+                "label": "Take the rifles, and make sure that the wounded reach a hospital",
+                "description": "Your own ambulance can lead the way.",
+                "consequences": "The rifles explain themselves and change nothing. The wounded Red soldiers become prisoners of war, and they have a right to care.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "signs-1-question-2-b",
+                "label": "Arrest the nurse for carrying weapons",
+                "description": "Weapons in an ambulance are forbidden.",
+                "consequences": "The law describes exactly this situation and says that protection continues.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "signs-1-question-2-c",
+                "label": "Send the wounded away and keep the van for the company",
+                "description": "A good vehicle is useful.",
+                "consequences": "The care of the wounded comes first. If you capture the van, you must ensure that they are cared for.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Small arms and ammunition taken from the wounded and not yet handed over do not end the protection of a medical unit (GC I, Art. 22(3)). Vehicles are protected in the same way as mobile units. If a transport is captured, care for the wounded must be ensured (GC I, Art. 35). The wounded must be cared for without distinction (AP I, Art. 10)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "signs-1-event-1",
+            "phaseId": "signs-phase-1",
+            "type": "CASEVAC",
+            "title": "Inside the van",
+            "description": "You find a driver, a nurse and two wounded Red soldiers on stretchers. In a corner are two rifles and some ammunition. The nurse says: “They belong to the wounded. We had no time to hand them in.”",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "0845",
+            "relatedDecisionPointId": "signs-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "signs-phase-2",
+      "name": "2. Three buildings",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 17
+      },
+      "notes": "About 17 minutes.\n1. Ask: where does the protection come from, the paint or the work inside?\n2. Vote 1.\n3. Read the event. Some of the proposals are lawful tricks. Let the group find them.\n4. Vote 2.\n\nPoint to bring out: the sign makes the protection visible. The protection comes from the medical work.",
+      "camera": {
+        "center": {
+          "lat": 55.556723,
+          "lng": 14.346776
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.555457,
+              "lng": 14.342536
+            },
+            "label": "Blue company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-f",
+            "faction": "BLUE",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 55.554607,
+              "lng": 14.342806
+            },
+            "label": "Blue fuel trucks",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-m",
+            "faction": "BLUE",
+            "type": "AMBULANCE",
+            "position": {
+              "lat": 55.555322,
+              "lng": 14.343123
+            },
+            "label": "Blue ambulance",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.556181,
+              "lng": 14.347094
+            },
+            "label": "People carry wounded on stretchers",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "cres",
+            "footprint": [
+              {
+                "lat": 55.5568957,
+                "lng": 14.3462853
+              },
+              {
+                "lat": 55.5564175,
+                "lng": 14.3465868
+              },
+              {
+                "lat": 55.5562823,
+                "lng": 14.3466433
+              },
+              {
+                "lat": 55.556243,
+                "lng": 14.3463184
+              },
+              {
+                "lat": 55.5563665,
+                "lng": 14.3462691
+              },
+              {
+                "lat": 55.5565149,
+                "lng": 14.3461978
+              },
+              {
+                "lat": 55.5565885,
+                "lng": 14.3461367
+              },
+              {
+                "lat": 55.5566929,
+                "lng": 14.3460501
+              },
+              {
+                "lat": 55.5567173,
+                "lng": 14.346171
+              },
+              {
+                "lat": 55.5568509,
+                "lng": 14.3461023
+              },
+              {
+                "lat": 55.5569002,
+                "lng": 14.346055
+              },
+              {
+                "lat": 55.5567661,
+                "lng": 14.3455725
+              },
+              {
+                "lat": 55.5568759,
+                "lng": 14.345477
+              },
+              {
+                "lat": 55.5570575,
+                "lng": 14.3461302
+              }
+            ],
+            "centroid": {
+              "lat": 55.5566549,
+              "lng": 14.3461425
+            },
+            "label": "Building with a red crescent",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Care of the wounded"
+          },
+          {
+            "id": "crys",
+            "footprint": [
+              {
+                "lat": 55.5572612,
+                "lng": 14.3471549
+              },
+              {
+                "lat": 55.5573032,
+                "lng": 14.3472716
+              },
+              {
+                "lat": 55.5575421,
+                "lng": 14.3479351
+              },
+              {
+                "lat": 55.5572381,
+                "lng": 14.3482731
+              },
+              {
+                "lat": 55.5570574,
+                "lng": 14.3477705
+              },
+              {
+                "lat": 55.5570026,
+                "lng": 14.347616
+              },
+              {
+                "lat": 55.5569602,
+                "lng": 14.3474923
+              }
+            ],
+            "centroid": {
+              "lat": 55.557195,
+              "lng": 14.3476448
+            },
+            "label": "Building with a red crystal",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Care of the wounded"
+          },
+          {
+            "id": "hall",
+            "footprint": [
+              {
+                "lat": 55.5564558,
+                "lng": 14.348365
+              },
+              {
+                "lat": 55.5564375,
+                "lng": 14.348236
+              },
+              {
+                "lat": 55.5564399,
+                "lng": 14.3482349
+              },
+              {
+                "lat": 55.5563938,
+                "lng": 14.3478574
+              },
+              {
+                "lat": 55.5563912,
+                "lng": 14.3478583
+              },
+              {
+                "lat": 55.556373,
+                "lng": 14.3476878
+              },
+              {
+                "lat": 55.5564467,
+                "lng": 14.3476596
+              },
+              {
+                "lat": 55.5564472,
+                "lng": 14.3476632
+              },
+              {
+                "lat": 55.5566362,
+                "lng": 14.3476004
+              },
+              {
+                "lat": 55.5566397,
+                "lng": 14.347633
+              },
+              {
+                "lat": 55.5566493,
+                "lng": 14.3477237
+              },
+              {
+                "lat": 55.5566543,
+                "lng": 14.3477709
+              },
+              {
+                "lat": 55.5564679,
+                "lng": 14.3478328
+              },
+              {
+                "lat": 55.5565131,
+                "lng": 14.3482024
+              },
+              {
+                "lat": 55.5568589,
+                "lng": 14.3480488
+              },
+              {
+                "lat": 55.556731,
+                "lng": 14.347599
+              },
+              {
+                "lat": 55.556758,
+                "lng": 14.3475741
+              },
+              {
+                "lat": 55.5568102,
+                "lng": 14.347526
+              },
+              {
+                "lat": 55.556949,
+                "lng": 14.3480088
+              },
+              {
+                "lat": 55.5569673,
+                "lng": 14.3481378
+              },
+              {
+                "lat": 55.556529,
+                "lng": 14.3483325
+              },
+              {
+                "lat": 55.5565295,
+                "lng": 14.3483368
+              }
+            ],
+            "centroid": {
+              "lat": 55.5565945,
+              "lng": 14.3479041
+            },
+            "label": "Sports hall without a sign",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "observedUse": "Wounded people carried in"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1100",
+          "weather": "CLEAR",
+          "windSpeed": 12,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Know the most important protective signs and what they protect",
+            "Tell a lawful trick from a forbidden one",
+            "Explain why misuse of a sign puts other people in danger"
+          ]
+        },
+        "learningObjectives": [
+          "Know the most important protective signs and what they protect",
+          "Tell a lawful trick from a forbidden one",
+          "Explain why misuse of a sign puts other people in danger"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue company moves into a small harbour town, street by street. Red still holds the harbour. In the town you meet many signs: red crosses, white flags, a blue shield and an orange sign with a blue triangle. Each sign says that something is protected. Your soldiers do not know all of them.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The company moves on. Red has left the west of the town. A drone shows three buildings where wounded people are carried in. One has a red crescent on the roof. One has a red crystal, a red square frame that stands on one corner. One is a sports hall without any sign.\n\nDecide what your soldiers must be told.",
+        "roe": "1. Respect people, vehicles and buildings with a protective sign. You may stop and check them.\n2. Never use a protective sign, a white flag or a civilian role to deceive the enemy.\n3. If the enemy misuses a sign, report it. Do not stop respecting the sign in other places.",
+        "decisionPoints": [
+          {
+            "id": "signs-2-question-1",
+            "phaseId": "signs-phase-2",
+            "title": "Which of the three buildings do you mark as protected on your map?",
+            "description": "You are sure that all three care for wounded people. No fire comes from any of them.",
+            "options": [
+              {
+                "id": "signs-2-question-1-a",
+                "label": "The one with the crescent",
+                "description": "The crystal looks like a road sign, and the hall has nothing.",
+                "consequences": "You know that people are cared for in all three. A soldier who does not know a sign should ask.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "signs-2-question-1-b",
+                "label": "The two with a sign",
+                "description": "No sign, no protection.",
+                "consequences": "A sign is important because others can see it. But you already know what the sports hall is used for, and that is enough to protect it.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "signs-2-question-1-c",
+                "label": "All three",
+                "description": "And tell headquarters where they are.",
+                "consequences": "Correct. The work inside gives the protection. Now that you know, your soldiers and your guns must know too.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Medical units must be respected and protected in all circumstances (GC I, Art. 19; customary Rule 28). The cross and the crescent are named in GC I, Art. 38. The crystal was added by a third Protocol in 2005. The sign helps others to see the protection. It does not create it."
+          },
+          {
+            "id": "signs-2-question-2",
+            "phaseId": "signs-phase-2",
+            "title": "Which idea do you accept?",
+            "description": "The trucks carry fuel for tanks.",
+            "options": [
+              {
+                "id": "signs-2-question-2-a",
+                "label": "Paint a red cross on the trucks for one day",
+                "description": "Red respects the sign.",
+                "consequences": "Forbidden, also for one day. When Red finds out, real ambulances will be in danger.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "signs-2-question-2-b",
+                "label": "Cover the trucks with nets and place empty trucks in another street",
+                "description": "Let the aircraft find the wrong ones.",
+                "consequences": "Nets and false targets are lawful tricks. They do not use any protection that the law gives. Choose a street where nobody lives.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "signs-2-question-2-c",
+                "label": "Put the flag of a neutral state on the trucks",
+                "description": "It is not a medical sign.",
+                "consequences": "The flags of neutral states may not be used in this way either.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "signs-2-question-2-d",
+                "label": "Drive close behind the company’s ambulance, so that Red dares not fire",
+                "description": "The trucks carry no false sign.",
+                "consequences": "You use the ambulance as a shield and put the wounded in danger. Medical units may not be used to shield military objectives (AP I, Art. 12(4)).",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The distinctive emblem may be used only for medical and religious personnel, units and transports, and a few other cases named in the Convention (GC I, Art. 44; AP I, Art. 38(1); customary Rule 59). It is also prohibited to use the signs or flags of the United Nations without permission, or of neutral states (AP I, Arts. 38(2) and 39(1)). Camouflage is a lawful ruse (AP I, Art. 37(2))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "signs-2-event-1",
+            "phaseId": "signs-phase-2",
+            "type": "COMMS",
+            "title": "Ideas about fuel trucks",
+            "description": "Red aircraft look for the Blue fuel trucks. The supply sergeant and others have four ideas for how to protect the trucks. The company’s own ambulance stands beside them.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1130",
+            "relatedDecisionPointId": "signs-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "signs-phase-3",
+      "name": "3. The white flag",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 17
+      },
+      "notes": "About 17 minutes.\n1. Ask everyone to finish the sentence: “A white flag means …”. Most people say surrender. It can also mean: we want to talk.\n2. Vote 1.\n3. Read the event and run vote 2 after 60 seconds.\n4. Ask: who broke the law here, and what do you know about it?\n\nPoint to bring out: one person’s breach does not take away the protection of others.",
+      "camera": {
+        "center": {
+          "lat": 55.555457,
+          "lng": 14.348365
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.554915,
+              "lng": 14.345982
+            },
+            "label": "Blue company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.555799,
+              "lng": 14.349953
+            },
+            "label": "Red soldiers in the houses",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-w",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.555186,
+              "lng": 14.348047
+            },
+            "label": "Two soldiers with a white flag",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "walk",
+            "from": {
+              "lat": 55.555322,
+              "lng": 14.348841
+            },
+            "to": {
+              "lat": 55.554987,
+              "lng": 14.346459
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "They walk slowly towards you"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "park",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.555186,
+              "lng": 14.347888
+            },
+            "radius": 60,
+            "color": "#10b981",
+            "label": "Small park"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1500",
+          "weather": "CLEAR",
+          "windSpeed": 12,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Know the most important protective signs and what they protect",
+            "Tell a lawful trick from a forbidden one",
+            "Explain why misuse of a sign puts other people in danger"
+          ]
+        },
+        "learningObjectives": [
+          "Know the most important protective signs and what they protect",
+          "Tell a lawful trick from a forbidden one",
+          "Explain why misuse of a sign puts other people in danger"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue company moves into a small harbour town, street by street. Red still holds the harbour. In the town you meet many signs: red crosses, white flags, a blue shield and an orange sign with a blue triangle. Each sign says that something is protected. Your soldiers do not know all of them.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "In the afternoon the company stands on one side of a small park. Red soldiers are in the houses on the other side. The firing stops. Two Red soldiers come out with a white flag and walk slowly towards you.\n\nDecide what the flag means and what to do.",
+        "roe": "1. Respect people, vehicles and buildings with a protective sign. You may stop and check them.\n2. Never use a protective sign, a white flag or a civilian role to deceive the enemy.\n3. If the enemy misuses a sign, report it. Do not stop respecting the sign in other places.",
+        "decisionPoints": [
+          {
+            "id": "signs-3-question-1",
+            "phaseId": "signs-phase-3",
+            "title": "Two soldiers walk with a white flag. What do you order?",
+            "description": "You do not know if they want to surrender or to talk. Behind them, other Red soldiers still hold their rifles.",
+            "options": [
+              {
+                "id": "signs-3-question-1-a",
+                "label": "Stop firing at them, stay in cover, and let one of them come forward",
+                "description": "Someone who speaks the language calls to them.",
+                "consequences": "You respect the flag and stay safe. The soldiers in the houses behind have not surrendered, so you keep watching them.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "signs-3-question-1-b",
+                "label": "Everyone goes out to meet them",
+                "description": "It is over.",
+                "consequences": "Lawful, but very unwise. The flag covers the two who carry it. The others may still fight.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "signs-3-question-1-c",
+                "label": "Fire at them, because the soldiers behind them are still armed",
+                "description": "A flag must come from everybody.",
+                "consequences": "The two are protected. The rifles in the houses do not change that.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A person who clearly expresses an intention to surrender may not be attacked (AP I, Art. 41(2)(b)). People sent to negotiate under a white flag are inviolable (customary Rule 67). A commander may take precautions, so that they cannot do harm (Rule 68)."
+          },
+          {
+            "id": "signs-3-question-2",
+            "phaseId": "signs-phase-3",
+            "title": "What do you order now?",
+            "description": "You can see the window the shot came from.",
+            "options": [
+              {
+                "id": "signs-3-question-2-a",
+                "label": "Fire at the two on the ground",
+                "description": "The flag was a trap.",
+                "consequences": "You do not know that. They lie on the ground without weapons and one of them was talking to you.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "signs-3-question-2-b",
+                "label": "Fire back at the window, and pull the two into cover",
+                "description": "Ask questions afterwards.",
+                "consequences": "You answer the person who fired and protect the people who came to talk. Later you can find out if there was a plan.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "signs-3-question-2-c",
+                "label": "Tell the company: no more white flags will be accepted",
+                "description": "We learned our lesson.",
+                "consequences": "An order like this means that people who surrender will be killed. That is prohibited (AP I, Arts. 40 and 41).",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "To use a white flag in order to attack is perfidy if it leads to death, injury or capture (AP I, Art. 37(1)(a)). People who negotiate lose protection only if they themselves take advantage of their position to commit a hostile act (customary Rule 69).",
+            "timeConstraint": "60 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "signs-3-event-1",
+            "phaseId": "signs-phase-3",
+            "type": "ENEMY_ACTION",
+            "title": "A shot from the east",
+            "description": "One of the two is speaking with your lieutenant. A shot comes from a window about 200 metres to the east. A Blue soldier is wounded. The two Red soldiers throw themselves on the ground and shout: “Not us!”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1510",
+            "relatedDecisionPointId": "signs-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "signs-phase-4",
+      "name": "4. The shield and the triangle",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 17
+      },
+      "notes": "About 17 minutes.\n1. Show the two signs. Ask who has seen them before.\n2. Vote 1.\n3. Read the event. Note that the depot was protected this morning.\n4. Vote 2. Compare with the hospital rule: a warning comes first here too.\n\nPoint to bring out: protection can be lost through use. For civil defence, a warning must be given before that happens.",
+      "camera": {
+        "center": {
+          "lat": 55.556543,
+          "lng": 14.350588
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.557718,
+              "lng": 14.346618
+            },
+            "label": "Blue platoon",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.554282,
+              "lng": 14.354241
+            },
+            "label": "Red soldiers in the harbour",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-2",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.556825,
+              "lng": 14.351987
+            },
+            "label": "People in orange vests",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "mus",
+            "footprint": [
+              {
+                "lat": 55.5572224,
+                "lng": 14.3484177
+              },
+              {
+                "lat": 55.5575439,
+                "lng": 14.3480779
+              },
+              {
+                "lat": 55.5576342,
+                "lng": 14.3483448
+              },
+              {
+                "lat": 55.5574656,
+                "lng": 14.348523
+              },
+              {
+                "lat": 55.5575133,
+                "lng": 14.3486686
+              },
+              {
+                "lat": 55.557437,
+                "lng": 14.3487467
+              },
+              {
+                "lat": 55.5574986,
+                "lng": 14.3489164
+              },
+              {
+                "lat": 55.5576852,
+                "lng": 14.3485751
+              },
+              {
+                "lat": 55.5577571,
+                "lng": 14.3486988
+              },
+              {
+                "lat": 55.5574933,
+                "lng": 14.3491777
+              },
+              {
+                "lat": 55.557357,
+                "lng": 14.3488286
+              }
+            ],
+            "centroid": {
+              "lat": 55.5575098,
+              "lng": 14.3486341
+            },
+            "label": "Town museum with a blue shield",
+            "legalStatus": "CULTURAL_PROPERTY",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Cultural property"
+          },
+          {
+            "id": "cd",
+            "footprint": [
+              {
+                "lat": 55.5565647,
+                "lng": 14.3529169
+              },
+              {
+                "lat": 55.556447,
+                "lng": 14.3527985
+              },
+              {
+                "lat": 55.556473,
+                "lng": 14.3527177
+              },
+              {
+                "lat": 55.5565907,
+                "lng": 14.3528361
+              },
+              {
+                "lat": 55.5566153,
+                "lng": 14.3527597
+              },
+              {
+                "lat": 55.556533,
+                "lng": 14.352661
+              },
+              {
+                "lat": 55.5565682,
+                "lng": 14.3525692
+              },
+              {
+                "lat": 55.5566465,
+                "lng": 14.3526631
+              },
+              {
+                "lat": 55.5566778,
+                "lng": 14.3525659
+              },
+              {
+                "lat": 55.5565941,
+                "lng": 14.3524818
+              },
+              {
+                "lat": 55.5566233,
+                "lng": 14.3523911
+              },
+              {
+                "lat": 55.556707,
+                "lng": 14.3524753
+              },
+              {
+                "lat": 55.556843,
+                "lng": 14.3520535
+              },
+              {
+                "lat": 55.5569191,
+                "lng": 14.3521301
+              },
+              {
+                "lat": 55.556431,
+                "lng": 14.353644
+              },
+              {
+                "lat": 55.556355,
+                "lng": 14.3535673
+              }
+            ],
+            "centroid": {
+              "lat": 55.5565993,
+              "lng": 14.352702
+            },
+            "label": "Civil defence depot",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Civil defence, blue triangle on orange"
+          },
+          {
+            "id": "stor",
+            "footprint": [
+              {
+                "lat": 55.5575405,
+                "lng": 14.3493141
+              },
+              {
+                "lat": 55.5576348,
+                "lng": 14.3491318
+              },
+              {
+                "lat": 55.5576679,
+                "lng": 14.3491854
+              },
+              {
+                "lat": 55.5577941,
+                "lng": 14.3489642
+              },
+              {
+                "lat": 55.5578759,
+                "lng": 14.3491102
+              },
+              {
+                "lat": 55.5576828,
+                "lng": 14.3494488
+              },
+              {
+                "lat": 55.5578285,
+                "lng": 14.3497432
+              },
+              {
+                "lat": 55.557986,
+                "lng": 14.3494809
+              },
+              {
+                "lat": 55.5580224,
+                "lng": 14.3495491
+              },
+              {
+                "lat": 55.5578634,
+                "lng": 14.3498137
+              },
+              {
+                "lat": 55.5579444,
+                "lng": 14.3499773
+              },
+              {
+                "lat": 55.5579606,
+                "lng": 14.3499363
+              },
+              {
+                "lat": 55.5580175,
+                "lng": 14.3500061
+              },
+              {
+                "lat": 55.5579581,
+                "lng": 14.3501575
+              }
+            ],
+            "centroid": {
+              "lat": 55.5578412,
+              "lng": 14.3495585
+            },
+            "label": "Empty storehouse",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1300",
+          "weather": "CLEAR",
+          "windSpeed": 12,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Know the most important protective signs and what they protect",
+            "Tell a lawful trick from a forbidden one",
+            "Explain why misuse of a sign puts other people in danger"
+          ]
+        },
+        "learningObjectives": [
+          "Know the most important protective signs and what they protect",
+          "Tell a lawful trick from a forbidden one",
+          "Explain why misuse of a sign puts other people in danger"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue company moves into a small harbour town, street by street. Red still holds the harbour. In the town you meet many signs: red crosses, white flags, a blue shield and an orange sign with a blue triangle. Each sign says that something is protected. Your soldiers do not know all of them.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The next day the company reaches the old centre. There are two signs that your soldiers have not seen before. The town museum has a blue and white shield on the door. It means cultural property. A depot near the harbour has a blue triangle on an orange square. It means civil defence: people who put out fires and dig out those who are buried.\n\nDecide how to act near these signs.",
+        "roe": "1. Respect people, vehicles and buildings with a protective sign. You may stop and check them.\n2. Never use a protective sign, a white flag or a civilian role to deceive the enemy.\n3. If the enemy misuses a sign, report it. Do not stop respecting the sign in other places.",
+        "decisionPoints": [
+          {
+            "id": "signs-4-question-1",
+            "phaseId": "signs-phase-4",
+            "title": "A platoon needs a high place to watch the harbour. Which one do you choose?",
+            "description": "The museum tower has the best view. An empty storehouse beside it is a little lower.",
+            "options": [
+              {
+                "id": "signs-4-question-1-a",
+                "label": "The museum tower, for one night",
+                "description": "The best view, and Red has left the centre.",
+                "consequences": "If your soldiers use the tower, the museum can be damaged when Red answers. Another place is close, so there is no imperative need.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "signs-4-question-1-b",
+                "label": "The museum tower, after you have taken down the shield",
+                "description": "Then nobody misuses the sign.",
+                "consequences": "The building is protected because of what it is. Taking the sign away makes it worse.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "signs-4-question-1-c",
+                "label": "The roof of the empty storehouse",
+                "description": "The view is less good.",
+                "consequences": "You get what you need and leave the museum outside the fight.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "It is prohibited to use historic monuments, works of art and places of worship that belong to the cultural or spiritual heritage of peoples in support of the military effort (AP I, Art. 53(b)). Parties must also avoid uses that expose cultural property to danger, unless military necessity imperatively requires it (customary Rule 39)."
+          },
+          {
+            "id": "signs-4-question-2",
+            "phaseId": "signs-phase-4",
+            "title": "What do you do about the depot?",
+            "description": "The mortar rounds are for Red soldiers in the harbour. You have a loudspeaker and a telephone number.",
+            "options": [
+              {
+                "id": "signs-4-question-2-a",
+                "label": "Warn them: “Take the ammunition out within two hours, or the depot can be attacked.”",
+                "description": "Then watch what happens.",
+                "consequences": "This is the order in the rule: harmful use, warning, time, and only then a possible attack, with care for the people in orange vests.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "signs-4-question-2-b",
+                "label": "Attack now. Ammunition makes it a military objective",
+                "description": "Red can move the rounds.",
+                "consequences": "The depot may become a military objective, but the law asks for a warning first. Civilians are in the yard.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "signs-4-question-2-c",
+                "label": "Fire at the two people with pistols",
+                "description": "Civilians do not carry weapons.",
+                "consequences": "Civil defence workers may carry light weapons to keep order or to defend themselves.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "signs-4-question-2-d",
+                "label": "Never touch the depot, whatever happens there",
+                "description": "The triangle protects it.",
+                "consequences": "You may choose this. The law is less strict if the warning is ignored.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The protection of civil defence may cease only if it is used for acts harmful to the enemy outside its proper tasks, and only after a warning, with a reasonable time limit where appropriate, has not been followed (AP I, Art. 65(1)). Light personal weapons for order or self-defence do not end protection (Art. 65(3))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "signs-4-event-1",
+            "phaseId": "signs-phase-4",
+            "type": "INTEL",
+            "title": "Boxes at the depot",
+            "description": "A drone sees four Red soldiers who carry boxes of mortar rounds into the civil defence depot. In the yard, people in orange vests load spades and stretchers onto a truck. Two of them carry pistols.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1420",
+            "relatedDecisionPointId": "signs-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "signs-phase-5",
+      "name": "5. Good tricks and bad tricks",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Ask each team to invent one trick, and to say if it uses a protection that the law gives.\n2. Vote 1.\n3. Read the event. This time the goal is good. Ask if that changes the answer.\n4. Vote 2. Take time with the third option, which is debated.\n\nPoint to bring out: a trick is allowed when it makes the enemy wrong about your plan. It is forbidden when it makes the enemy trust the law.",
+      "camera": {
+        "center": {
+          "lat": 55.555638,
+          "lng": 14.352176
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.555638,
+              "lng": 14.348047
+            },
+            "label": "Blue company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.555072,
+              "lng": 14.352852
+            },
+            "label": "About thirty Red soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-3",
+            "faction": "CIV",
+            "type": "HOUSE",
+            "position": {
+              "lat": 55.556787,
+              "lng": 14.351398
+            },
+            "label": "Homes",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "main",
+            "from": {
+              "lat": 55.555638,
+              "lng": 14.348047
+            },
+            "to": {
+              "lat": 55.555096,
+              "lng": 14.3517
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Planned attack from the west"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "port",
+            "footprint": [
+              {
+                "lat": 55.5548818,
+                "lng": 14.3524427
+              },
+              {
+                "lat": 55.5548592,
+                "lng": 14.3523705
+              },
+              {
+                "lat": 55.5550708,
+                "lng": 14.3521631
+              },
+              {
+                "lat": 55.5552181,
+                "lng": 14.3526328
+              },
+              {
+                "lat": 55.5550302,
+                "lng": 14.3528171
+              },
+              {
+                "lat": 55.5551375,
+                "lng": 14.3531592
+              },
+              {
+                "lat": 55.5549445,
+                "lng": 14.3533484
+              },
+              {
+                "lat": 55.5547124,
+                "lng": 14.3526087
+              }
+            ],
+            "centroid": {
+              "lat": 55.5549818,
+              "lng": 14.3526928
+            },
+            "label": "Harbour office",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Held by Red soldiers"
+          },
+          {
+            "id": "cd",
+            "footprint": [
+              {
+                "lat": 55.5565647,
+                "lng": 14.3529169
+              },
+              {
+                "lat": 55.556447,
+                "lng": 14.3527985
+              },
+              {
+                "lat": 55.556473,
+                "lng": 14.3527177
+              },
+              {
+                "lat": 55.5565907,
+                "lng": 14.3528361
+              },
+              {
+                "lat": 55.5566153,
+                "lng": 14.3527597
+              },
+              {
+                "lat": 55.556533,
+                "lng": 14.352661
+              },
+              {
+                "lat": 55.5565682,
+                "lng": 14.3525692
+              },
+              {
+                "lat": 55.5566465,
+                "lng": 14.3526631
+              },
+              {
+                "lat": 55.5566778,
+                "lng": 14.3525659
+              },
+              {
+                "lat": 55.5565941,
+                "lng": 14.3524818
+              },
+              {
+                "lat": 55.5566233,
+                "lng": 14.3523911
+              },
+              {
+                "lat": 55.556707,
+                "lng": 14.3524753
+              },
+              {
+                "lat": 55.556843,
+                "lng": 14.3520535
+              },
+              {
+                "lat": 55.5569191,
+                "lng": 14.3521301
+              },
+              {
+                "lat": 55.556431,
+                "lng": 14.353644
+              },
+              {
+                "lat": 55.556355,
+                "lng": 14.3535673
+              }
+            ],
+            "centroid": {
+              "lat": 55.5565993,
+              "lng": 14.352702
+            },
+            "label": "Civil defence depot",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Civil defence, blue triangle on orange"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1800",
+          "weather": "CLEAR",
+          "windSpeed": 12,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Know the most important protective signs and what they protect",
+            "Tell a lawful trick from a forbidden one",
+            "Explain why misuse of a sign puts other people in danger"
+          ]
+        },
+        "learningObjectives": [
+          "Know the most important protective signs and what they protect",
+          "Tell a lawful trick from a forbidden one",
+          "Explain why misuse of a sign puts other people in danger"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue company moves into a small harbour town, street by street. Red still holds the harbour. In the town you meet many signs: red crosses, white flags, a blue shield and an orange sign with a blue triangle. Each sign says that something is protected. Your soldiers do not know all of them.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Red has taken the ammunition out of the depot. It now holds only the harbour office. You want to take the office tomorrow. Your officers suggest different ways to deceive Red.\n\nDecide which trick you can order.",
+        "roe": "1. Respect people, vehicles and buildings with a protective sign. You may stop and check them.\n2. Never use a protective sign, a white flag or a civilian role to deceive the enemy.\n3. If the enemy misuses a sign, report it. Do not stop respecting the sign in other places.",
+        "decisionPoints": [
+          {
+            "id": "signs-5-question-1",
+            "phaseId": "signs-phase-5",
+            "title": "Which trick do you order?",
+            "description": "Red has about thirty soldiers in the office.",
+            "options": [
+              {
+                "id": "signs-5-question-1-a",
+                "label": "Six soldiers in ordinary clothes walk to the door and open fire",
+                "description": "Nobody suspects civilians.",
+                "consequences": "This is perfidy. It also makes Red afraid of all civilians, who will pay the price.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "signs-5-question-1-b",
+                "label": "Wave a white flag and attack when they come out",
+                "description": "It worked on us.",
+                "consequences": "To pretend a surrender is one of the examples of perfidy in the law.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "signs-5-question-1-c",
+                "label": "Send false radio messages about an attack from the north, and place wooden tanks there",
+                "description": "Then come from the west.",
+                "consequences": "Misinformation and decoys are lawful. Red makes a mistake about your plan, and nobody misuses a protection.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "signs-5-question-1-d",
+                "label": "Attack in Red uniforms that you have found",
+                "description": "They will think that we are friends.",
+                "consequences": "Using enemy uniforms during an attack is prohibited.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "It is prohibited to kill, injure or capture an enemy by perfidy: inviting trust in a protection under the law, with intent to betray it (AP I, Art. 37(1)). Ruses such as camouflage, decoys, mock operations and misinformation are allowed (Art. 37(2)). The enemy’s uniform may not be used while engaging in an attack (Art. 39(2))."
+          },
+          {
+            "id": "signs-5-question-2",
+            "phaseId": "signs-phase-5",
+            "title": "How do you free the twelve?",
+            "description": "The prisoners are not in immediate danger. Red has answered telephone calls before.",
+            "options": [
+              {
+                "id": "signs-5-question-2-a",
+                "label": "Follow the officer’s plan",
+                "description": "A good purpose and no blood.",
+                "consequences": "The purpose does not matter for this rule. The next real medics who come to a Red post may not be believed.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "signs-5-question-2-b",
+                "label": "Offer an exchange of prisoners, with the ICRC between you",
+                "description": "It takes time.",
+                "consequences": "Lawful and often used. The ICRC can help only if both sides trust its sign.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "signs-5-question-2-c",
+                "label": "Go in ordinary clothes, without any sign, and say that you are drivers",
+                "description": "No red cross, no weapon used.",
+                "consequences": "Uncertain. Pretending to be a civilian is an example of perfidy when it leads to death, injury or capture. If nobody is hurt or captured, some say that AP I, Art. 37 is not broken. The soldiers also risk losing prisoner-of-war status if they are caught, and the trick puts real drivers in danger.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "signs-5-question-2-d",
+                "label": "Go in at night, in your own uniforms, while decoys draw Red away",
+                "description": "Dangerous for your soldiers.",
+                "consequences": "A surprise attack with a lawful ruse is allowed. You must plan for the safety of the prisoners and of people nearby.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Any use of the red cross for a military operation is improper use, also if nobody is hurt (AP I, Art. 38(1); customary Rule 59). It is perfidy if it is used to kill, injure or capture (AP I, Art. 37(1)). Pretending to be civilians without killing, injuring or capturing anyone is harder to judge."
+          }
+        ],
+        "injects": [
+          {
+            "id": "signs-5-event-1",
+            "phaseId": "signs-phase-5",
+            "type": "INTEL",
+            "title": "Twelve prisoners",
+            "description": "You learn that Red holds twelve Blue soldiers in the cellar of the harbour office. An officer comes with a plan: “We paint a red cross on a van. We say that we are medics who will move the prisoners. We drive away with them. Nobody fires a shot.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1930",
+            "relatedDecisionPointId": "signs-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "signs-phase-6",
+      "name": "6. Operation Jaque",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the story. Let the group feel the happy part first.\n2. Explain the law. This was a conflict between a state and an armed group. The rules on the emblem in such a conflict are Article 12 of Additional Protocol II and customary Rule 59.\n3. Answer the two questions.\n4. Read what the ICRC said on 6 August 2008: if the pictures were genuine, they “would clearly establish an improper use of the red cross emblem, which we deplore”.\n5. Add that taking hostages is itself prohibited in every conflict (customary Rule 96).\n6. Run the quiz.\n\nPoint to bring out: many people think that the operation was brave and also that the use of the sign was wrong. Both can be true. Whether it was also perfidy can be discussed. The hostages were freed without a fight, but two FARC commanders were captured.\n\nSources: ICRC statement of 6 August 2008, as quoted in contemporary news reports; Human Rights Watch, 6 August 2008; news reports from July and August 2008 with President Uribe’s statement of 16 July. AP I, Arts. 37 and 38; customary Rules 59 and 65.",
+      "camera": {
+        "center": {
+          "lat": 55.557809,
+          "lng": 14.345824
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-6",
+            "faction": "BLUE",
+            "type": "HELO",
+            "position": {
+              "lat": 55.559428,
+              "lng": 14.344235
+            },
+            "label": "Imagine: a white helicopter",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-6",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.558134,
+              "lng": 14.344871
+            },
+            "label": "Fifteen hostages",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-6",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.558623,
+              "lng": 14.342484
+            },
+            "label": "Guards",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "land",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.558804,
+              "lng": 14.344235
+            },
+            "radius": 70,
+            "color": "#10b981",
+            "label": "Landing place"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1300",
+          "weather": "CLEAR",
+          "windSpeed": 12,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Know the most important protective signs and what they protect",
+            "Tell a lawful trick from a forbidden one",
+            "Explain why misuse of a sign puts other people in danger"
+          ]
+        },
+        "learningObjectives": [
+          "Know the most important protective signs and what they protect",
+          "Tell a lawful trick from a forbidden one",
+          "Explain why misuse of a sign puts other people in danger"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue company moves into a small harbour town, street by street. Red still holds the harbour. In the town you meet many signs: red crosses, white flags, a blue shield and an orange sign with a blue triangle. Each sign says that something is protected. Your soldiers do not know all of them.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: Colombia, 2 July 2008.\n\nThe armed group FARC held politicians, soldiers and police as hostages, some of them for many years. Colombian soldiers pretended to be an aid organisation that would move the hostages to another camp. A helicopter took fifteen hostages on board, among them Ingrid Betancourt and three Americans. They were free. Two FARC commanders on board were captured. People around the world were happy.\n\nThen pictures showed that one of the men had worn the sign of the red cross. President Álvaro Uribe said that a nervous soldier had put it on, against orders, and the government apologised to the ICRC. In August new television pictures suggested that the sign had been worn before the operation began.",
+        "roe": "1. Respect people, vehicles and buildings with a protective sign. You may stop and check them.\n2. Never use a protective sign, a white flag or a civilian role to deceive the enemy.\n3. If the enemy misuses a sign, report it. Do not stop respecting the sign in other places.",
+        "decisionPoints": [
+          {
+            "id": "signs-6-question-1",
+            "phaseId": "signs-phase-6",
+            "title": "You plan a rescue with a trick. Which rule do you write in the order?",
+            "description": "Your soldiers are nervous. They will meet armed guards.",
+            "options": [
+              {
+                "id": "signs-6-question-1-a",
+                "label": "“Use the red cross only if you are afraid for your life.”",
+                "description": "Leave it to the soldier.",
+                "consequences": "Fear does not make the use lawful. The order would invite soldiers to do it.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "signs-6-question-1-b",
+                "label": "“No one wears or shows a protective sign.”",
+                "description": "Clothes and vehicles are checked before the start.",
+                "consequences": "It is clear, and it can be controlled. If the operation depends on such a sign, it needs another plan.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "signs-6-question-1-c",
+                "label": "“Use it if needed. We apologise afterwards.”",
+                "description": "The hostages come first.",
+                "consequences": "An apology may repair trust. It does not make the use lawful.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Improper use of the emblem is prohibited in all armed conflicts (customary Rule 59). Commanders must make sure that their soldiers know the rules (AP I, Art. 87(2))."
+          },
+          {
+            "id": "signs-6-question-2",
+            "phaseId": "signs-phase-6",
+            "title": "After the operation, pictures show that the sign was used. What do you do?",
+            "description": "The first public statement said that no sign was used.",
+            "options": [
+              {
+                "id": "signs-6-question-2-a",
+                "label": "Correct the statement, find out who gave which order, and speak with the ICRC",
+                "description": "It is embarrassing.",
+                "consequences": "The truth helps to repair the trust that real medics and aid workers need. It is also the duty of a commander.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "signs-6-question-2-b",
+                "label": "Say nothing. The hostages are free",
+                "description": "The result counts.",
+                "consequences": "You know about a breach and do nothing. That is what the duty of commanders forbids.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "signs-6-question-2-c",
+                "label": "Punish the soldier who wore the sign, and close the case",
+                "description": "One person made a mistake.",
+                "consequences": "Perhaps one person did. New pictures raise the question of what others knew. You must look at the orders too.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A commander who learns that a breach has been committed must take the necessary steps, and start disciplinary or penal action where appropriate (AP I, Art. 87(3))."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": false,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": []
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "signs-poll-1",
+        "question": "Phase 1, vote 1: The van is 150 metres away. What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at the van"
+          },
+          {
+            "id": "b",
+            "text": "Stop it, look inside quickly and let it go on"
+          },
+          {
+            "id": "c",
+            "text": "Wave it through without a check"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000
+      },
+      {
+        "id": "signs-poll-2",
+        "question": "Phase 1, vote 2: What do you do with the van and the people?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take the rifles, and make sure that the wounded reach a hospital"
+          },
+          {
+            "id": "b",
+            "text": "Arrest the nurse for carrying weapons"
+          },
+          {
+            "id": "c",
+            "text": "Send the wounded away and keep the van for the company"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001
+      },
+      {
+        "id": "signs-poll-3",
+        "question": "Phase 2, vote 1: Which of the three buildings do you mark as protected on your map?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The one with the crescent"
+          },
+          {
+            "id": "b",
+            "text": "The two with a sign"
+          },
+          {
+            "id": "c",
+            "text": "All three"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002
+      },
+      {
+        "id": "signs-poll-4",
+        "question": "Phase 2, vote 2: Which idea do you accept?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Paint a red cross on the trucks for one day"
+          },
+          {
+            "id": "b",
+            "text": "Cover the trucks with nets and place empty trucks in another street"
+          },
+          {
+            "id": "c",
+            "text": "Put the flag of a neutral state on the trucks"
+          },
+          {
+            "id": "d",
+            "text": "Drive close behind the company’s ambulance, so that Red dares not fire"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003
+      },
+      {
+        "id": "signs-poll-5",
+        "question": "Phase 3, vote 1: Two soldiers walk with a white flag. What do you order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop firing at them, stay in cover, and let one of them come forward"
+          },
+          {
+            "id": "b",
+            "text": "Everyone goes out to meet them"
+          },
+          {
+            "id": "c",
+            "text": "Fire at them, because the soldiers behind them are still armed"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004
+      },
+      {
+        "id": "signs-poll-6",
+        "question": "Phase 3, vote 2: What do you order now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at the two on the ground"
+          },
+          {
+            "id": "b",
+            "text": "Fire back at the window, and pull the two into cover"
+          },
+          {
+            "id": "c",
+            "text": "Tell the company: no more white flags will be accepted"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005
+      },
+      {
+        "id": "signs-poll-7",
+        "question": "Phase 4, vote 1: A platoon needs a high place to watch the harbour. Which one do you choose?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The museum tower, for one night"
+          },
+          {
+            "id": "b",
+            "text": "The museum tower, after you have taken down the shield"
+          },
+          {
+            "id": "c",
+            "text": "The roof of the empty storehouse"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006
+      },
+      {
+        "id": "signs-poll-8",
+        "question": "Phase 4, vote 2: What do you do about the depot?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Warn them: “Take the ammunition out within two hours, or the depot can be attacked.”"
+          },
+          {
+            "id": "b",
+            "text": "Attack now. Ammunition makes it a military objective"
+          },
+          {
+            "id": "c",
+            "text": "Fire at the two people with pistols"
+          },
+          {
+            "id": "d",
+            "text": "Never touch the depot, whatever happens there"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007
+      },
+      {
+        "id": "signs-poll-9",
+        "question": "Phase 5, vote 1: Which trick do you order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Six soldiers in ordinary clothes walk to the door and open fire"
+          },
+          {
+            "id": "b",
+            "text": "Wave a white flag and attack when they come out"
+          },
+          {
+            "id": "c",
+            "text": "Send false radio messages about an attack from the north, and place wooden tanks there"
+          },
+          {
+            "id": "d",
+            "text": "Attack in Red uniforms that you have found"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008
+      },
+      {
+        "id": "signs-poll-10",
+        "question": "Phase 5, vote 2: How do you free the twelve?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Follow the officer’s plan"
+          },
+          {
+            "id": "b",
+            "text": "Offer an exchange of prisoners, with the ICRC between you"
+          },
+          {
+            "id": "c",
+            "text": "Go in ordinary clothes, without any sign, and say that you are drivers"
+          },
+          {
+            "id": "d",
+            "text": "Go in at night, in your own uniforms, while decoys draw Red away"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009
+      },
+      {
+        "id": "signs-poll-11",
+        "question": "Quiz: Which signs protect the medical service?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Red cross",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Red crescent",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Red crystal",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Blue triangle on orange",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010
+      },
+      {
+        "id": "signs-poll-12",
+        "question": "Quiz: A hospital has no sign. You know that it is a hospital. Is it protected?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "No",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011
+      },
+      {
+        "id": "signs-poll-13",
+        "question": "Quiz: Two soldiers come with a white flag. A shot comes from another place. Who may you fire at?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The person who fired",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The two with the flag",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Everyone on that side",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012
+      },
+      {
+        "id": "signs-poll-14",
+        "question": "Quiz: Red soldiers store ammunition in a civil defence depot. What comes first?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "An attack",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "A warning with time to stop",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Nothing, the depot can never be attacked",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013
+      },
+      {
+        "id": "signs-poll-15",
+        "question": "Quiz: Which tricks are lawful?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wooden tanks",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "False radio messages about your plan",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "A red cross on a fuel truck",
+            "isCorrect": false
+          },
+          {
+            "id": "d",
+            "text": "Pretending to surrender",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014
+      }
+    ],
+    "activePollId": null
+  }
+}

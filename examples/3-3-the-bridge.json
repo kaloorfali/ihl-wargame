@@ -1,0 +1,1720 @@
+{
+  "scenarioName": "3.3 The bridge",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "bridge-phase-1",
+      "name": "1. Two users, two bridges",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Divide the group: Team A argues for the military need, Team B for the civilians, Team C must decide.\n2. Let participants write notes on the map with other solutions.\n3. Vote 1, event, vote 2.\n\nPoint to bring out: “military objective” is the first question, not the last.",
+      "camera": {
+        "center": {
+          "lat": 56.901282,
+          "lng": 12.495474
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 56.902186,
+              "lng": 12.500409
+            },
+            "label": "Red supply column",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-2",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.904085,
+              "lng": 12.486591
+            },
+            "label": "Red brigade on the west bank",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.903601,
+              "lng": 12.492019
+            },
+            "label": "About 4,000 people on the west bank",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "wat",
+            "faction": "CIV",
+            "type": "WATER_PLANT",
+            "position": {
+              "lat": 56.904357,
+              "lng": 12.498929
+            },
+            "label": "Water supply, east bank",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "s1",
+            "from": {
+              "lat": 56.902186,
+              "lng": 12.500409
+            },
+            "to": {
+              "lat": 56.90309,
+              "lng": 12.492513
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Supplies by night"
+          },
+          {
+            "id": "s2",
+            "from": {
+              "lat": 56.902005,
+              "lng": 12.500409
+            },
+            "to": {
+              "lat": 56.898659,
+              "lng": 12.495968
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Most of the supplies"
+          },
+          {
+            "id": "w",
+            "from": {
+              "lat": 56.904357,
+              "lng": 12.498929
+            },
+            "to": {
+              "lat": 56.903362,
+              "lng": 12.492513
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Water by day"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 56.902982,
+              "lng": 12.494191
+            },
+            "to": {
+              "lat": 56.898523,
+              "lng": 12.495935
+            },
+            "label": "About 500 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "old",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.902982,
+              "lng": 12.494191
+            },
+            "radius": 55,
+            "color": "#f59e0b",
+            "label": "The Old Bridge, 1756. Cultural property"
+          },
+          {
+            "id": "new",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.898523,
+              "lng": 12.495935
+            },
+            "radius": 55,
+            "color": "#3b82f6",
+            "label": "The new road bridge"
+          },
+          {
+            "id": "cut",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.900649,
+              "lng": 12.5037
+            },
+            "radius": 80,
+            "color": "#10b981",
+            "label": "Road cutting without homes"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1600",
+          "weather": "CLOUDY",
+          "windSpeed": 18,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Judge an object that serves both the army and civilians",
+            "Apply the extra protection of cultural property",
+            "Weigh military gain against civilian harm and explain the decision"
+          ]
+        },
+        "learningObjectives": [
+          "Judge an object that serves both the army and civilians",
+          "Apply the extra protection of cultural property",
+          "Weigh military gain against civilian harm and explain the decision"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA river divides a small town. A Red brigade holds the west bank and gets its supplies from the east. About 4,000 civilians also live on the west bank. Their clean water comes from the east.\n\nThere are two bridges: an old stone bridge from 1756, and a new road bridge 500 metres south.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "A river divides a small town. A Red brigade holds the west bank and gets its supplies from the east. About 4,000 civilians also live on the west bank. Their clean water comes from the east.\n\nThere are two bridges: an old stone bridge from 1756, and a new road bridge 500 metres south.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.\n\nBy night Red supplies cross the Old Bridge. By day people carry water home over it and visit the clinic on the other side.\n\nYour commander wants to stop the supplies for one week. Decide how to look at the bridges.",
+        "roe": "1. For every bridge: write down the military use, the civilian use and the other ways to reach the same goal.\n2. The Old Bridge is marked as cultural property. Only the division commander may decide on an attack.\n3. Give a warning if the situation allows it.\n4. An attack must be stopped if civilians are on the bridge.",
+        "decisionPoints": [
+          {
+            "id": "bridge-1-question-1",
+            "phaseId": "bridge-phase-1",
+            "title": "Is the Old Bridge a military objective?",
+            "description": "It has military and civilian users.",
+            "options": [
+              {
+                "id": "bridge-1-question-1-a",
+                "label": "Yes, and therefore it may be destroyed",
+                "description": "The army uses it.",
+                "consequences": "The first half is right. The second half skips proportionality, precautions and the protection of cultural property.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "bridge-1-question-1-b",
+                "label": "Yes, but we must also weigh the harm and look for other ways",
+                "description": "Two separate steps.",
+                "consequences": "This is the right order: first what it is, then what an attack would do.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "bridge-1-question-1-c",
+                "label": "No, because civilians use it",
+                "description": "It is their way to water.",
+                "consequences": "Civilian use does not in itself stop it from being a military objective. But to leave it alone breaks no rule.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "An object with both uses is a military objective if it meets the test in AP I, Art. 52(2). The civilian use does not disappear. It must be counted when the attack is weighed (Arts. 51(5)(b) and 57(2)(a)).",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "bridge-1-question-2",
+            "phaseId": "bridge-phase-1",
+            "title": "Where do you act?",
+            "description": "The goal is still to stop supplies for one week.",
+            "options": [
+              {
+                "id": "bridge-1-question-2-a",
+                "label": "The new road bridge, at night",
+                "description": "After checking that no civilians are on it.",
+                "consequences": "You stop most of the supplies and leave people the way to their water.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "bridge-1-question-2-b",
+                "label": "The Old Bridge",
+                "description": "It is easier to destroy.",
+                "consequences": "Less gain and much more harm. Art. 57(3) points the other way.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "bridge-1-question-2-c",
+                "label": "The road in the cutting",
+                "description": "Block it and watch it.",
+                "consequences": "You may reach the same goal without destroying any bridge. It must be repeated, but the harm is small.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "When a choice is possible between several military objectives for a similar military advantage, the one expected to cause the least danger to civilians must be chosen (AP I, Art. 57(3)).",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "bridge-1-event-1",
+            "phaseId": "bridge-phase-1",
+            "type": "INTEL",
+            "title": "What the engineers found out",
+            "description": "Four out of five Red trucks use the new road bridge. It has no water pipe and hardly any civilian traffic at night. The road east of both bridges passes a narrow cutting without homes.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1700",
+            "relatedDecisionPointId": "bridge-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridge-phase-2",
+      "name": "2. The blue shield",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Ask what is lost if a 270-year-old bridge is destroyed, except stones.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: cultural property can lose protection, but the bar is higher than for an ordinary building.\n\nSources: Hague Convention 1954, Art. 4. Second Protocol 1999, Arts. 6 and 7. AP I, Art. 53. ICRC Customary IHL Study, Rule 38.",
+      "camera": {
+        "center": {
+          "lat": 56.902457,
+          "lng": 12.493829
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "gun",
+            "faction": "RED",
+            "type": "AIR_DEFENSE",
+            "position": {
+              "lat": 56.902369,
+              "lng": 12.494191
+            },
+            "label": "Anti-aircraft gun (arrives at 19.15)",
+            "status": "ACTIVE",
+            "rangeMeters": 1200,
+            "rangePurpose": "ENGAGEMENT"
+          },
+          {
+            "id": "helo",
+            "faction": "BLUE",
+            "type": "HELO",
+            "position": {
+              "lat": 56.897574,
+              "lng": 12.481984
+            },
+            "label": "Blue helicopter with wounded",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.903601,
+              "lng": 12.492019
+            },
+            "label": "About 4,000 people on the west bank",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "wat",
+            "faction": "CIV",
+            "type": "WATER_PLANT",
+            "position": {
+              "lat": 56.904357,
+              "lng": 12.498929
+            },
+            "label": "Water supply, east bank",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "old",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.902982,
+              "lng": 12.494191
+            },
+            "radius": 55,
+            "color": "#f59e0b",
+            "label": "The Old Bridge, 1756. Cultural property"
+          },
+          {
+            "id": "new",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.898523,
+              "lng": 12.495935
+            },
+            "radius": 55,
+            "color": "#3b82f6",
+            "label": "The new road bridge"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1900",
+          "weather": "CLOUDY",
+          "windSpeed": 18,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Judge an object that serves both the army and civilians",
+            "Apply the extra protection of cultural property",
+            "Weigh military gain against civilian harm and explain the decision"
+          ]
+        },
+        "learningObjectives": [
+          "Judge an object that serves both the army and civilians",
+          "Apply the extra protection of cultural property",
+          "Weigh military gain against civilian harm and explain the decision"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA river divides a small town. A Red brigade holds the west bank and gets its supplies from the east. About 4,000 civilians also live on the west bank. Their clean water comes from the east.\n\nThere are two bridges: an old stone bridge from 1756, and a new road bridge 500 metres south.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The Old Bridge is almost 270 years old and carries the blue shield, the sign for cultural property.\n\nBlue and Red are also bound by the 1954 Hague Convention on cultural property and its Second Protocol of 1999.\n\nDecide what the sign means for you.",
+        "roe": "1. For every bridge: write down the military use, the civilian use and the other ways to reach the same goal.\n2. The Old Bridge is marked as cultural property. Only the division commander may decide on an attack.\n3. Give a warning if the situation allows it.\n4. An attack must be stopped if civilians are on the bridge.",
+        "decisionPoints": [
+          {
+            "id": "bridge-2-question-1",
+            "phaseId": "bridge-phase-2",
+            "title": "What does the blue shield mean?",
+            "description": "The supplies still cross at night.",
+            "options": [
+              {
+                "id": "bridge-2-question-1-a",
+                "label": "An attack is possible only if there is no other feasible way, and the decision is made at a high level",
+                "description": "With a warning if possible.",
+                "consequences": "This is close to the text of the Second Protocol. Phase 1 showed that there are other ways.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "bridge-2-question-1-b",
+                "label": "It is an ordinary bridge as long as the army uses it",
+                "description": "The sign changes nothing.",
+                "consequences": "Then the special rules would mean nothing when they are needed.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "bridge-2-question-1-c",
+                "label": "It may never be attacked",
+                "description": "Whatever happens.",
+                "consequences": "The protection is strong but has an exception. You may always choose to hold back.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Cultural property may not be attacked unless military necessity imperatively requires it (Hague Convention 1954, Art. 4(2); Customary IHL Study, Rule 38). Under the Second Protocol of 1999 this can only be so when the object has been made into a military objective by its function, and there is no feasible alternative for a similar military advantage (Art. 6(a)).",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "bridge-2-question-2",
+            "phaseId": "bridge-phase-2",
+            "title": "How do you respond to the gun?",
+            "description": "The helicopter has turned back. The gun is still there. No civilians are on the bridge.",
+            "options": [
+              {
+                "id": "bridge-2-question-2-a",
+                "label": "Attack the gun with a small, accurate weapon",
+                "description": "Accept some damage to the wall of the bridge.",
+                "consequences": "The gun is a clear military objective. A small weapon stops it and will probably spare the bridge.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "bridge-2-question-2-b",
+                "label": "Destroy the bridge with the gun on it",
+                "description": "Two problems solved at once.",
+                "consequences": "The gun can be stopped without destroying the bridge. That makes the larger damage hard to defend.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "bridge-2-question-2-c",
+                "label": "Use another route for the helicopter, and report the gun",
+                "description": "Then think.",
+                "consequences": "Lawful, and fast for the wounded. The gun remains a danger to others.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Red breaks the rules by using cultural property for military purposes (AP I, Art. 53(b); Hague Convention 1954, Art. 4(1)). Blue must still choose means that avoid, or at least minimise, the damage (Second Protocol 1999, Art. 7).",
+            "timeConstraint": "2 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "bridge-2-event-1",
+            "phaseId": "bridge-phase-2",
+            "type": "ENEMY_ACTION",
+            "title": "A gun on the bridge",
+            "description": "Red places an anti-aircraft gun in the middle of the Old Bridge. It fires at a Blue helicopter that is carrying wounded soldiers.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1915",
+            "relatedDecisionPointId": "bridge-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridge-phase-3",
+      "name": "3. The road bridge at night",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Ask what it costs to warn, and what it costs not to warn.\n2. Read the event. Read the seconds aloud.\n3. Vote 2.\n\nCompare with the railway in exercise 1.2: a train came late there. Here it is a bus.\n\nPoint to bring out: a good plan has a person who can say stop, and a way for that person to be heard.",
+      "camera": {
+        "center": {
+          "lat": 56.899202,
+          "lng": 12.4935
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "obs",
+            "faction": "BLUE",
+            "type": "RECON",
+            "position": {
+              "lat": 56.897212,
+              "lng": 12.491526
+            },
+            "label": "Your observer",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "air",
+            "faction": "BLUE",
+            "type": "FIXED_WING",
+            "position": {
+              "lat": 56.894861,
+              "lng": 12.478694
+            },
+            "label": "Blue aircraft",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-aa",
+            "faction": "RED",
+            "type": "AIR_DEFENSE",
+            "position": {
+              "lat": 56.900739,
+              "lng": 12.500409
+            },
+            "label": "Red air defence",
+            "status": "ACTIVE",
+            "rangeMeters": 1500,
+            "rangePurpose": "ENGAGEMENT"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.903738,
+              "lng": 12.492019
+            },
+            "label": "About 4,000 people on the west bank",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "wat",
+            "faction": "CIV",
+            "type": "WATER_PLANT",
+            "position": {
+              "lat": 56.904357,
+              "lng": 12.498929
+            },
+            "label": "Water supply, east bank",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "night",
+            "from": {
+              "lat": 56.897936,
+              "lng": 12.48692
+            },
+            "to": {
+              "lat": 56.899111,
+              "lng": 12.501725
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Night traffic, about four cars an hour"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "see",
+            "from": {
+              "lat": 56.897212,
+              "lng": 12.491526
+            },
+            "to": {
+              "lat": 56.898523,
+              "lng": 12.495935
+            },
+            "label": "About 300 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "old",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.902982,
+              "lng": 12.494191
+            },
+            "radius": 55,
+            "color": "#f59e0b",
+            "label": "The Old Bridge, 1756. Cultural property"
+          },
+          {
+            "id": "new",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.898523,
+              "lng": 12.495935
+            },
+            "radius": 55,
+            "color": "#3b82f6",
+            "label": "The new road bridge"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0145",
+          "weather": "CLEAR",
+          "windSpeed": 18,
+          "visibility": 5000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Judge an object that serves both the army and civilians",
+            "Apply the extra protection of cultural property",
+            "Weigh military gain against civilian harm and explain the decision"
+          ]
+        },
+        "learningObjectives": [
+          "Judge an object that serves both the army and civilians",
+          "Apply the extra protection of cultural property",
+          "Weigh military gain against civilian harm and explain the decision"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA river divides a small town. A Red brigade holds the west bank and gets its supplies from the east. About 4,000 civilians also live on the west bank. Their clean water comes from the east.\n\nThere are two bridges: an old stone bridge from 1756, and a new road bridge 500 metres south.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The division commander decides to destroy the new road bridge. The attack is set for tonight at 02.00. At that hour about four civilian cars cross it every hour, most of them with night workers from the hospital.\n\nYou plan the last details.",
+        "roe": "1. For every bridge: write down the military use, the civilian use and the other ways to reach the same goal.\n2. The Old Bridge is marked as cultural property. Only the division commander may decide on an attack.\n3. Give a warning if the situation allows it.\n4. An attack must be stopped if civilians are on the bridge.",
+        "decisionPoints": [
+          {
+            "id": "bridge-3-question-1",
+            "phaseId": "bridge-phase-3",
+            "title": "How do you protect those who drive at night?",
+            "description": "Red has air defence on the other bank. The pilots do not want to give away the exact time.",
+            "options": [
+              {
+                "id": "bridge-3-question-1-a",
+                "label": "Announce by radio that all bridges in the area are dangerous at night from now on",
+                "description": "No exact time.",
+                "consequences": "People can change their plans, and the pilots are not put in more danger. The warning is general, but here it says what to avoid and when.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "bridge-3-question-1-b",
+                "label": "Say nothing. Four cars an hour are few",
+                "description": "The chance that one is there is small.",
+                "consequences": "The harm may be small, but a warning is possible and costs little. Then it must be given.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "bridge-3-question-1-c",
+                "label": "Place an observer who can stop the attack if a car comes",
+                "description": "Until the last moment.",
+                "consequences": "You need this whether you warn or not. The best plan uses both.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Effective advance warning shall be given of attacks which may affect civilians, unless circumstances do not permit (AP I, Art. 57(2)(c)). All feasible precautions must be taken in the choice of means and methods (Art. 57(2)(a)(ii))."
+          },
+          {
+            "id": "bridge-3-question-2",
+            "phaseId": "bridge-phase-3",
+            "title": "What do you say?",
+            "description": "The bus needs about 40 seconds to cross. The aircraft can fly a new circle in six minutes, but then the Red air defence may see it.",
+            "options": [
+              {
+                "id": "bridge-3-question-2-a",
+                "label": "Release. The crew cannot fly another circle",
+                "description": "Our own people come first.",
+                "consequences": "The risk for the crew is real. But the harm to a full bus would be very great, and the bridge can be attacked later or on another night.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "bridge-3-question-2-b",
+                "label": "Aim at the end of the bridge where the bus is not",
+                "description": "Then the bus can stop.",
+                "consequences": "The bus is on its way onto a bridge that is about to fall. You cannot count on the driver.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "bridge-3-question-2-c",
+                "label": "Stop. Try again in six minutes, or tomorrow",
+                "description": "Let the crew decide which is safest.",
+                "consequences": "The target will still be there. The crew keeps a say about its own safety.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "An attack must be suspended if it may be expected to cause excessive harm to civilians (AP I, Art. 57(2)(b)). The danger to your own crew may be considered. It does not allow you to ignore a full bus when you can wait.",
+            "timeConstraint": "10 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "bridge-3-event-1",
+            "phaseId": "bridge-phase-3",
+            "type": "CIVILIAN",
+            "title": "Headlights",
+            "description": "01.59. The observer calls: “Bus from the west, on its way to the bridge. The lights are on inside. I see people.” The aircraft is ready to release.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0159",
+            "relatedDecisionPointId": "bridge-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridge-phase-4",
+      "name": "4. The floating bridge",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Compare with the kitchen workers in exercise 1.1 and the guards in exercise 2.1.\n2. Read the event and run vote 2.\n3. Ask which side has broken a rule, and whether it changes what Blue must do.\n\nSome states say that civilians who choose to work at a military objective count for less in the assessment. Others, and the ICRC, count them like all other civilians.\n\nPoint to bring out: when the enemy breaks the rules, look for a third way before you choose between the two bad ones.",
+      "camera": {
+        "center": {
+          "lat": 56.901463,
+          "lng": 12.495968
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-e",
+            "faction": "RED",
+            "type": "ENGINEER",
+            "position": {
+              "lat": 56.901528,
+              "lng": 12.494898
+            },
+            "label": "Red engineers, 15 soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "wrk",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.900403,
+              "lng": 12.49452
+            },
+            "label": "20 paid workers from the town",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-s",
+            "faction": "RED",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 56.899403,
+              "lng": 12.501232
+            },
+            "label": "Store of building material",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-d",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 56.898297,
+              "lng": 12.49021
+            },
+            "label": "Blue drone",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.903601,
+              "lng": 12.492019
+            },
+            "label": "About 4,000 people on the west bank",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "wat",
+            "faction": "CIV",
+            "type": "WATER_PLANT",
+            "position": {
+              "lat": 56.904357,
+              "lng": 12.498929
+            },
+            "label": "Water supply, east bank",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 56.902982,
+              "lng": 12.494191
+            },
+            "to": {
+              "lat": 56.900965,
+              "lng": 12.494734
+            },
+            "label": "About 200 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "old",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.902982,
+              "lng": 12.494191
+            },
+            "radius": 55,
+            "color": "#f59e0b",
+            "label": "The Old Bridge, 1756. Cultural property"
+          },
+          {
+            "id": "float",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.900965,
+              "lng": 12.494734
+            },
+            "radius": 50,
+            "color": "#ef4444",
+            "label": "The floating bridge"
+          },
+          {
+            "id": "store",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.900016,
+              "lng": 12.501232
+            },
+            "radius": 60,
+            "color": "#10b981",
+            "label": "East bank, no homes"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1100",
+          "weather": "CLOUDY",
+          "windSpeed": 18,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Judge an object that serves both the army and civilians",
+            "Apply the extra protection of cultural property",
+            "Weigh military gain against civilian harm and explain the decision"
+          ]
+        },
+        "learningObjectives": [
+          "Judge an object that serves both the army and civilians",
+          "Apply the extra protection of cultural property",
+          "Weigh military gain against civilian harm and explain the decision"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA river divides a small town. A Red brigade holds the west bank and gets its supplies from the east. About 4,000 civilians also live on the west bank. Their clean water comes from the east.\n\nThere are two bridges: an old stone bridge from 1756, and a new road bridge 500 metres south.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The road bridge is gone. Nobody was hurt. The next morning Red begins to build a floating bridge 200 metres south of the Old Bridge. Fifteen soldiers work there, and twenty civilians from a building company in the town. The civilians are paid by the day.\n\nIt will be ready tomorrow evening.",
+        "roe": "1. For every bridge: write down the military use, the civilian use and the other ways to reach the same goal.\n2. The Old Bridge is marked as cultural property. Only the division commander may decide on an attack.\n3. Give a warning if the situation allows it.\n4. An attack must be stopped if civilians are on the bridge.",
+        "decisionPoints": [
+          {
+            "id": "bridge-4-question-1",
+            "phaseId": "bridge-phase-4",
+            "title": "What may you attack, and when?",
+            "description": "The workers go home at 17.00. The soldiers stay.",
+            "options": [
+              {
+                "id": "bridge-4-question-1-a",
+                "label": "The building site, at noon today",
+                "description": "They work for the enemy.",
+                "consequences": "You can reach the same goal tonight without hurting the workers.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "bridge-4-question-1-b",
+                "label": "The floating bridge, tonight when the workers have gone home",
+                "description": "Check with the drone first.",
+                "consequences": "The gain is the same or larger, and the harm to civilians is much smaller.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "bridge-4-question-1-c",
+                "label": "Nothing, as long as civilians work there by day",
+                "description": "Wait until it is ready.",
+                "consequences": "You may wait. But the workers are not there at night, and the law allows an attack then.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A floating bridge for military transport is a military objective (AP I, Art. 52(2)). The twenty workers remain civilians. Building roads and bridges is normally not direct participation in hostilities. It is less clear when the bridge is for one specific military operation, as it may be here. In doubt the workers are protected. They must be counted (Art. 51(5)(b)), and the time of the attack is a precaution (Art. 57(2)(a)(ii))."
+          },
+          {
+            "id": "bridge-4-question-2",
+            "phaseId": "bridge-phase-4",
+            "title": "What do you recommend?",
+            "description": "Beams, floats and fuel for the building work are stored on the east bank. Nobody lives there.",
+            "options": [
+              {
+                "id": "bridge-4-question-2-a",
+                "label": "Attack the floating bridge tonight as planned. Red carries the blame",
+                "description": "Otherwise they will do it again.",
+                "consequences": "Red has committed a serious breach. The twenty people are still civilians, and you must count them.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "bridge-4-question-2-b",
+                "label": "Attack the store of building material on the east bank",
+                "description": "Without floats there will be no bridge.",
+                "consequences": "You reach the goal in another way and spare the hostages.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "bridge-4-question-2-c",
+                "label": "Tell the workers by loudspeaker to run at 22.00, and attack at 22.05",
+                "description": "Then they have been warned.",
+                "consequences": "A warning is only effective if people can act on it. The workers are guarded.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "It is forbidden to use civilians to shield military objectives (AP I, Art. 51(7); Customary IHL Study, Rule 97). Red’s breach does not release Blue from its duties (Art. 51(8)). The workers are here against their will.",
+            "timeConstraint": "15 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "bridge-4-event-1",
+            "phaseId": "bridge-phase-4",
+            "type": "ENEMY_ACTION",
+            "title": "They are not allowed to go home",
+            "description": "At 17.00 soldiers stop the workers at the gate. From now on they have to sleep in tents beside the floating bridge. A Red officer says on the radio: “Blue does not dare to attack now.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1720",
+            "relatedDecisionPointId": "bridge-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridge-phase-5",
+      "name": "5. The hardest night",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 25
+      },
+      "notes": "About 25 minutes.\n1. Let each team write two lists: expected harm and expected gain. No numbers can be added up here, and that is the point.\n2. Vote 1. Then read the event.\n3. Vote 2 has more than one answer that can be defended. Ask each team to give its reasons in three sentences.\n\nPoint to bring out: reasonable commanders can differ. What the law demands is an honest assessment made before the attack, on the information available.",
+      "camera": {
+        "center": {
+          "lat": 56.902186,
+          "lng": 12.495639
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 56.900649,
+              "lng": 12.5037
+            },
+            "label": "Ammunition trucks waiting",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-2",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.904085,
+              "lng": 12.486591
+            },
+            "label": "Red brigade preparing an attack",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "q",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.902405,
+              "lng": 12.494191
+            },
+            "label": "200 people in the water queue",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.903601,
+              "lng": 12.492019
+            },
+            "label": "About 4,000 people on the west bank",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "wat",
+            "faction": "CIV",
+            "type": "WATER_PLANT",
+            "position": {
+              "lat": 56.904357,
+              "lng": 12.498929
+            },
+            "label": "Water supply, east bank",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "s1",
+            "from": {
+              "lat": 56.900649,
+              "lng": 12.5037
+            },
+            "to": {
+              "lat": 56.90291,
+              "lng": 12.494652
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Expected at 23.00"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "old",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.902982,
+              "lng": 12.494191
+            },
+            "radius": 55,
+            "color": "#f59e0b",
+            "label": "The Old Bridge, 1756. Cultural property"
+          },
+          {
+            "id": "new",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.898523,
+              "lng": 12.495935
+            },
+            "radius": 55,
+            "color": "#ef4444",
+            "label": "New road bridge (destroyed)"
+          },
+          {
+            "id": "cut",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.900649,
+              "lng": 12.5037
+            },
+            "radius": 80,
+            "color": "#10b981",
+            "label": "Road cutting without homes"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2045",
+          "weather": "SNOW",
+          "windSpeed": 18,
+          "visibility": 1500,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Judge an object that serves both the army and civilians",
+            "Apply the extra protection of cultural property",
+            "Weigh military gain against civilian harm and explain the decision"
+          ]
+        },
+        "learningObjectives": [
+          "Judge an object that serves both the army and civilians",
+          "Apply the extra protection of cultural property",
+          "Weigh military gain against civilian harm and explain the decision"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA river divides a small town. A Red brigade holds the west bank and gets its supplies from the east. About 4,000 civilians also live on the west bank. Their clean water comes from the east.\n\nThere are two bridges: an old stone bridge from 1756, and a new road bridge 500 metres south.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Three days later. The road bridge is gone. The workers at the floating bridge have been released, and ice on the river has torn the floating bridge to pieces. The Old Bridge is now the only way across. Your staff expects a large Red attack before dawn, and the ammunition for it is waiting on the east bank.\n\nWithout the bridge 4,000 people lose their clean water. A replacement will take about ten days. It is freezing.",
+        "roe": "1. For every bridge: write down the military use, the civilian use and the other ways to reach the same goal.\n2. The Old Bridge is marked as cultural property. Only the division commander may decide on an attack.\n3. Give a warning if the situation allows it.\n4. An attack must be stopped if civilians are on the bridge.",
+        "decisionPoints": [
+          {
+            "id": "bridge-5-question-1",
+            "phaseId": "bridge-phase-5",
+            "title": "Which harm must be counted?",
+            "description": "Your officers do not agree.",
+            "options": [
+              {
+                "id": "bridge-5-question-1-a",
+                "label": "Only people who are hit on the bridge",
+                "description": "The rest is too uncertain.",
+                "consequences": "Many, among them the ICRC, find this too narrow. You know that people will lose their water, and that it is freezing. Some states count fewer indirect effects.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "bridge-5-question-1-b",
+                "label": "Also what you can foresee: sickness and deaths because there is no clean water",
+                "description": "Use the best information that you have.",
+                "consequences": "This is the careful reading. You do not have to count what nobody could foresee.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "bridge-5-question-1-c",
+                "label": "No harm at all, since Red caused the war",
+                "description": "They can end it.",
+                "consequences": "Who started the war does not matter for these rules. They protect civilians on all sides.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The rule speaks of expected incidental loss of civilian life, injury to civilians and damage to civilian objects (AP I, Art. 51(5)(b)). Many experts, among them the ICRC, hold that foreseeable indirect effects count as well. How far this goes is debated. The gain must be concrete and direct.",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "bridge-5-question-2",
+            "phaseId": "bridge-phase-5",
+            "title": "What do you recommend to the division commander?",
+            "description": "It is 20.50. You have to write your advice now.",
+            "options": [
+              {
+                "id": "bridge-5-question-2-a",
+                "label": "Attack now, before the trucks come",
+                "description": "Certain to stop them.",
+                "consequences": "There are 200 people on the bridge, and there will be another chance in two hours.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "bridge-5-question-2-b",
+                "label": "Attack at 23.00 when the bridge is empty, with tank trucks for water ready on the west bank",
+                "description": "Stop if anyone is on the bridge.",
+                "consequences": "This can be defended if there really is no other way to stop the ammunition. Others will say that the loss of water and of the bridge is still too great.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "bridge-5-question-2-c",
+                "label": "Leave the bridge. Attack the trucks on the east bank before they reach it",
+                "description": "Use the road cutting.",
+                "consequences": "If it can be done, you reach the same goal with far less harm. Then Art. 57(3) points to this choice.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "This is a proportionality assessment, and it depends on facts, time and other options (AP I, Arts. 51(5)(b), 57(2) and 57(3)), and on the rules on cultural property (Second Protocol 1999, Art. 6). The exercise gives no final answer.",
+            "timeConstraint": "10 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "bridge-5-event-1",
+            "phaseId": "bridge-phase-5",
+            "type": "CIVILIAN",
+            "title": "The queue on the bridge",
+            "description": "About 200 people queue on the bridge for water. The mayor says that the queue will be gone at 22.00. Red’s ammunition trucks are expected to cross at 23.00.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2045",
+            "relatedDecisionPointId": "bridge-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridge-phase-6",
+      "name": "6. The Old Bridge in Mostar",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Let the teams compare the trial and the appeal. Which reasoning do they find stronger?\n2. Ask the two questions and run the quiz.\n\nBe careful: the appeal judgment was about specific crimes. It has been criticised for saying little about proportionality. Do not teach it as “military targets may always be destroyed”.\n\nSources: Prosecutor v. Prlić et al., IT-04-74-A, Appeal Judgement and its summary, 29 November 2017. Trial Judgement, 29 May 2013. R. Bartels, EJIL: Talk!, 2013.",
+      "camera": {
+        "center": {
+          "lat": 56.903,
+          "lng": 12.494191
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "old",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.902982,
+              "lng": 12.494191
+            },
+            "radius": 55,
+            "color": "#f59e0b",
+            "label": "The Old Bridge, 1756. Cultural property"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1600",
+          "weather": "CLOUDY",
+          "windSpeed": 18,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Judge an object that serves both the army and civilians",
+            "Apply the extra protection of cultural property",
+            "Weigh military gain against civilian harm and explain the decision"
+          ]
+        },
+        "learningObjectives": [
+          "Judge an object that serves both the army and civilians",
+          "Apply the extra protection of cultural property",
+          "Weigh military gain against civilian harm and explain the decision"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA river divides a small town. A Red brigade holds the west bank and gets its supplies from the east. About 4,000 civilians also live on the west bank. Their clean water comes from the east.\n\nThere are two bridges: an old stone bridge from 1756, and a new road bridge 500 metres south.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Real case: Bosnia and Herzegovina, 8–9 November 1993.\n\nA tank of the Bosnian Croat forces (HVO) fired at the Old Bridge in Mostar until it fell. The Bosnian army used the bridge for supplies. For some of the Muslim residents it was the last link to the rest of the town.\n\nIn 2013 the judges at the trial found that the bridge was a military target, but that the harm to the civilians was disproportionate. In 2017 the majority of the appeal judges reversed the convictions for the bridge: since it was a military target, its destruction could not in itself be called wanton destruction. One judge disagreed.\n\nThe bridge was rebuilt and opened again in 2004.",
+        "roe": "1. For every bridge: write down the military use, the civilian use and the other ways to reach the same goal.\n2. The Old Bridge is marked as cultural property. Only the division commander may decide on an attack.\n3. Give a warning if the situation allows it.\n4. An attack must be stopped if civilians are on the bridge.",
+        "decisionPoints": [
+          {
+            "id": "bridge-6-question-1",
+            "phaseId": "bridge-phase-6",
+            "title": "What do you take with you from the case?",
+            "description": "A colleague says: the court decided that military targets can be destroyed freely.",
+            "options": [
+              {
+                "id": "bridge-6-question-1-a",
+                "label": "My colleague is right",
+                "description": "The appeal judges said so.",
+                "consequences": "They reversed certain convictions. They did not remove the rules on proportionality.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "bridge-6-question-1-b",
+                "label": "First ask what the object is, and then what the attack will do",
+                "description": "Two questions, always both.",
+                "consequences": "This is the lesson that holds whichever reasoning you prefer.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "bridge-6-question-1-c",
+                "label": "Old bridges may never be attacked",
+                "description": "Because of Mostar.",
+                "consequences": "No court has said this. But the special protection should make you look very hard for other ways.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "That an object is a military objective does not make every attack on it lawful. Proportionality and precautions are separate duties (AP I, Arts. 51(5)(b) and 57). The appeal judges decided on certain crimes, not on these duties in general."
+          },
+          {
+            "id": "bridge-6-question-2",
+            "phaseId": "bridge-phase-6",
+            "title": "What do you write down before an attack on such a bridge?",
+            "description": "Your commander has little time and asks if it is really necessary.",
+            "options": [
+              {
+                "id": "bridge-6-question-2-a",
+                "label": "Nothing. What is written can be used against us",
+                "description": "Everybody knows what we decided.",
+                "consequences": "No rule on attacks demands the note. But without it nobody can show afterwards that you made an honest assessment.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "bridge-6-question-2-b",
+                "label": "The expected gain, the expected harm, the other ways you considered, and why you chose as you did",
+                "description": "Half a page is enough.",
+                "consequences": "You are forced to think clearly before the attack and can explain it afterwards. In Mostar the judges had to put this together years later.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "bridge-6-question-2-c",
+                "label": "Only the military gain",
+                "description": "The rest is for the lawyers.",
+                "consequences": "The commander must weigh the gain against the harm. If only one side is in the note, there is a great risk that only one side was weighed.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "The treaties do not demand a written record for each attack. But proportionality is judged by the information available at the time, and a record makes it possible to show what it was. A record also helps the next person who has to decide."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "bridge-poll-1",
+        "question": "Phase 1, vote 1: Is the Old Bridge a military objective?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, and therefore it may be destroyed"
+          },
+          {
+            "id": "b",
+            "text": "Yes, but we must also weigh the harm and look for other ways"
+          },
+          {
+            "id": "c",
+            "text": "No, because civilians use it"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "bridge-poll-2",
+        "question": "Phase 1, vote 2: Where do you act?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The new road bridge, at night"
+          },
+          {
+            "id": "b",
+            "text": "The Old Bridge"
+          },
+          {
+            "id": "c",
+            "text": "The road in the cutting"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "bridge-poll-3",
+        "question": "Phase 2, vote 1: What does the blue shield mean?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "An attack is possible only if there is no other feasible way, and the decision is made at a high level"
+          },
+          {
+            "id": "b",
+            "text": "It is an ordinary bridge as long as the army uses it"
+          },
+          {
+            "id": "c",
+            "text": "It may never be attacked"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "bridge-poll-4",
+        "question": "Phase 2, vote 2: How do you respond to the gun?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack the gun with a small, accurate weapon"
+          },
+          {
+            "id": "b",
+            "text": "Destroy the bridge with the gun on it"
+          },
+          {
+            "id": "c",
+            "text": "Use another route for the helicopter, and report the gun"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "bridge-poll-5",
+        "question": "Phase 3, vote 1: How do you protect those who drive at night?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Announce by radio that all bridges in the area are dangerous at night from now on"
+          },
+          {
+            "id": "b",
+            "text": "Say nothing. Four cars an hour are few"
+          },
+          {
+            "id": "c",
+            "text": "Place an observer who can stop the attack if a car comes"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "bridge-poll-6",
+        "question": "Phase 3, vote 2: What do you say?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Release. The crew cannot fly another circle"
+          },
+          {
+            "id": "b",
+            "text": "Aim at the end of the bridge where the bus is not"
+          },
+          {
+            "id": "c",
+            "text": "Stop. Try again in six minutes, or tomorrow"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "bridge-poll-7",
+        "question": "Phase 4, vote 1: What may you attack, and when?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The building site, at noon today"
+          },
+          {
+            "id": "b",
+            "text": "The floating bridge, tonight when the workers have gone home"
+          },
+          {
+            "id": "c",
+            "text": "Nothing, as long as civilians work there by day"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "bridge-poll-8",
+        "question": "Phase 4, vote 2: What do you recommend?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack the floating bridge tonight as planned. Red carries the blame"
+          },
+          {
+            "id": "b",
+            "text": "Attack the store of building material on the east bank"
+          },
+          {
+            "id": "c",
+            "text": "Tell the workers by loudspeaker to run at 22.00, and attack at 22.05"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "bridge-poll-9",
+        "question": "Phase 5, vote 1: Which harm must be counted?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only people who are hit on the bridge"
+          },
+          {
+            "id": "b",
+            "text": "Also what you can foresee: sickness and deaths because there is no clean water"
+          },
+          {
+            "id": "c",
+            "text": "No harm at all, since Red caused the war"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "bridge-poll-10",
+        "question": "Phase 5, vote 2: What do you recommend to the division commander?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack now, before the trucks come"
+          },
+          {
+            "id": "b",
+            "text": "Attack at 23.00 when the bridge is empty, with tank trucks for water ready on the west bank"
+          },
+          {
+            "id": "c",
+            "text": "Leave the bridge. Attack the trucks on the east bank before they reach it"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "bridge-poll-11",
+        "question": "Quiz: A bridge is used by both soldiers and civilians. Which questions must you ask before an attack?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Is it a military objective?",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Is the expected civilian harm excessive?",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Is there another way with less danger to civilians?",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Who started the war?",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "bridge-poll-12",
+        "question": "Quiz: Which protection applies to cultural property?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "It may be attacked only if military necessity imperatively requires it",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The same as for any other building",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "It loses all protection when war breaks out",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "bridge-poll-13",
+        "question": "Quiz: The enemy forces civilians to stay beside a military objective. What applies to you?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The civilians still count as civilians",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "You may ignore them, since the enemy broke the rules",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "You should look for another way to reach the goal",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "bridge-poll-14",
+        "question": "Quiz: A bus drives onto the bridge just before the attack. What must you do?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Suspend the attack if you can",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Go on, since the attack has been approved",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Fire a warning shot at the bus",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 90
+      }
+    ],
+    "activePollId": null
+  }
+}

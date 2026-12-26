@@ -1,0 +1,2339 @@
+{
+  "scenarioName": "3.6 Water, fire and poison",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "dam-phase-1",
+      "name": "1. The bridge below the dam",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1.\n2. Ask the teams which other ways there are to stop the traffic over the bridge.\n3. Read the event and run vote 2.\n\nPoint to bring out: a few objects have a special protection because of what they hold back. AP I, Art. 56 covers dams, dykes and nuclear power stations.\n\nNot all states are bound by AP I, and France and the United Kingdom have made declarations about Art. 56. The ICRC study describes the customary rule as a duty of particular care (Rule 42). In this exercise both states are bound by the whole of Art. 56.",
+      "camera": {
+        "center": {
+          "lat": 56.513809,
+          "lng": 13.044977
+        },
+        "zoom": 14.2
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.508202,
+              "lng": 13.033906
+            },
+            "label": "Blue brigade headquarters",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 56.517064,
+              "lng": 13.049373
+            },
+            "label": "Red trucks at night",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "dam",
+            "from": {
+              "lat": 56.519958,
+              "lng": 13.05735
+            },
+            "to": {
+              "lat": 56.517788,
+              "lng": 13.052466
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Dam, 12 km upstream"
+          }
+        ],
+        "annotations": [
+          {
+            "id": "nd",
+            "position": {
+              "lat": 56.519958,
+              "lng": 13.05735
+            },
+            "text": "The dam is outside the map",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.513085,
+              "lng": 13.044977
+            },
+            "radius": 260,
+            "color": "#f59e0b",
+            "label": "Homes, about 6,000 people"
+          },
+          {
+            "id": "bridge",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.516251,
+              "lng": 13.047745
+            },
+            "radius": 60,
+            "color": "#ef4444",
+            "label": "River bridge"
+          },
+          {
+            "id": "valley",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.517426,
+              "lng": 13.051815
+            },
+            "radius": 170,
+            "color": "#f59e0b",
+            "label": "Homes along the river"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0600",
+          "weather": "CLEAR",
+          "windSpeed": 15,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know the special rules for dams, incendiary weapons and drinking water",
+            "See the environment as something that the law protects",
+            "Protect those who save others: civil defence"
+          ]
+        },
+        "learningObjectives": [
+          "Know the special rules for dams, incendiary weapons and drinking water",
+          "See the environment as something that the law protects",
+          "Protect those who save others: civil defence"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThe town is in Red’s country, beside a river. Twelve kilometres upstream there is a dam. It is outside the map, and it is invented, like the uses of all the buildings.\n\nIn this exercise, Blue and Red are also bound by Protocol III to the Convention on Certain Conventional Weapons, on incendiary weapons. The exercise is about what the law allows. It contains no technical details.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The town is in Red’s country, beside a river. Twelve kilometres upstream there is a dam. It is outside the map, and it is invented, like the uses of all the buildings.\n\nIn this exercise, Blue and Red are also bound by Protocol III to the Convention on Certain Conventional Weapons, on incendiary weapons. The exercise is about what the law allows. It contains no technical details.\n\nRed brings soldiers and ammunition over the river bridge every night. Blue’s guns do not reach it.\n\nAn officer says: “The aircraft can hit the dam. The water will take the bridge, and the way is closed for weeks.” About 6,000 people live along the river.",
+        "roe": "1. No attack on or close to the dam without a decision by the division commander.\n2. No incendiary weapons without a decision by the brigade commander and legal advice.\n3. People with the sign of civil defence, a blue triangle on orange, are not attacked.\n4. Water that people drink is never touched.",
+        "decisionPoints": [
+          {
+            "id": "dam-1-question-1",
+            "phaseId": "dam-phase-1",
+            "title": "What do you say about the plan?",
+            "description": "The dam gives electricity and holds back the spring water. Red does not use it for anything else.",
+            "options": [
+              {
+                "id": "dam-1-question-1-a",
+                "label": "Yes, if the people are warned two hours before",
+                "description": "They can go up on the hills.",
+                "consequences": "A warning does not lift the prohibition. The dam is only used as a dam, and 6,000 people live below it.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dam-1-question-1-b",
+                "label": "No. Look at the bridge itself, and at the road on Red’s side",
+                "description": "Ask what aircraft can do there.",
+                "consequences": "The bridge is a possible target in its own right. The dam is protected and must be left alone.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dam-1-question-1-c",
+                "label": "Yes, since the bridge is a military objective",
+                "description": "The water is only a way to reach it.",
+                "consequences": "The means is an attack on a dam, and that is what the rule prohibits.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Dams shall not be attacked, even where they are military objectives, if the attack may release dangerous forces and cause severe losses among the civilian population (AP I, Art. 56(1)). The protection ends only if the dam is used for something other than its normal function, in regular, significant and direct support of military operations, and an attack is the only feasible way to end that (Art. 56(2)(a))."
+          },
+          {
+            "id": "dam-1-question-2",
+            "phaseId": "dam-phase-1",
+            "title": "May the guns be attacked?",
+            "description": "A miss could hit the dam wall.",
+            "options": [
+              {
+                "id": "dam-1-question-2-a",
+                "label": "Yes, guns are always a military objective",
+                "description": "They can shoot down our aircraft.",
+                "consequences": "Guns are normally a target. Here a special rule applies: they only defend the dam, and a miss could open it.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dam-1-question-2-b",
+                "label": "No. Plan a flight that goes around them",
+                "description": "Look at them again if they begin to fire at other aircraft.",
+                "consequences": "You keep away from the dam and keep your aircraft safe. If the guns are used for more than defence of the dam, the question is a new one.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dam-1-question-2-c",
+                "label": "Yes, but only with small bombs",
+                "description": "Then the dam will hold.",
+                "consequences": "The risk is smaller, but the guns keep their protection as long as they only defend the dam.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The Parties shall avoid placing military objectives near such works. But installations that only defend them are allowed, and they shall not be attacked as long as they are used only for that and not in other hostilities (AP I, Art. 56(5)). Other military objectives close to a dam may not be attacked either, if that may release dangerous forces with severe losses (Art. 56(1))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "dam-1-event-1",
+            "phaseId": "dam-phase-1",
+            "type": "INTEL",
+            "title": "Guns beside the dam",
+            "description": "New pictures show four Red air defence guns 200 metres from the dam. They have fired only at aircraft that came close to it. An aircraft on its way to the bridge must fly past them.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "0750",
+            "relatedDecisionPointId": "dam-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dam-phase-2",
+      "name": "2. The people in orange",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Ask who has seen the sign before.\n2. Read the event and run vote 2.\n3. Ask whether your own town has a civil defence, and how soldiers would recognise it.\n\nPoint to bring out: civil defence is protected because of what it does: warning, rescue, fire-fighting, shelters and more (AP I, Art. 61).",
+      "camera": {
+        "center": {
+          "lat": 56.514713,
+          "lng": 13.046116
+        },
+        "zoom": 15.2
+      },
+      "state": {
+        "units": [
+          {
+            "id": "cd",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.515077,
+              "lng": 13.047093
+            },
+            "label": "People in orange overalls",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-t",
+            "faction": "RED",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 56.515844,
+              "lng": 13.047826
+            },
+            "label": "Two Red trucks",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "dr",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 56.517064,
+              "lng": 13.043023
+            },
+            "label": "Blue drone",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "house",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.515617,
+              "lng": 13.047093
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "House that has fallen down"
+          },
+          {
+            "id": "bridge",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.516251,
+              "lng": 13.047745
+            },
+            "radius": 60,
+            "color": "#ef4444",
+            "label": "River bridge, hit"
+          },
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.513085,
+              "lng": 13.044977
+            },
+            "radius": 260,
+            "color": "#f59e0b",
+            "label": "Homes, about 6,000 people"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1100",
+          "weather": "CLEAR",
+          "windSpeed": 15,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know the special rules for dams, incendiary weapons and drinking water",
+            "See the environment as something that the law protects",
+            "Protect those who save others: civil defence"
+          ]
+        },
+        "learningObjectives": [
+          "Know the special rules for dams, incendiary weapons and drinking water",
+          "See the environment as something that the law protects",
+          "Protect those who save others: civil defence"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThe town is in Red’s country, beside a river. Twelve kilometres upstream there is a dam. It is outside the map, and it is invented, like the uses of all the buildings.\n\nIn this exercise, Blue and Red are also bound by Protocol III to the Convention on Certain Conventional Weapons, on incendiary weapons. The exercise is about what the law allows. It contains no technical details.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Blue aircraft have hit the bridge. A house beside it has fallen down, and people are trapped under it.\n\nA drone shows about twenty people in overalls. They dig and carry stretchers. Two Red military trucks stand next to them, and some soldiers help. On the back of the overalls you see a blue triangle on an orange square.",
+        "roe": "1. No attack on or close to the dam without a decision by the division commander.\n2. No incendiary weapons without a decision by the brigade commander and legal advice.\n3. People with the sign of civil defence, a blue triangle on orange, are not attacked.\n4. Water that people drink is never touched.",
+        "decisionPoints": [
+          {
+            "id": "dam-2-question-1",
+            "phaseId": "dam-phase-2",
+            "title": "What do you do?",
+            "description": "The pilot asks if the group is a target. The trucks may carry on to the front later.",
+            "options": [
+              {
+                "id": "dam-2-question-1-a",
+                "label": "Attack the trucks, since they are military",
+                "description": "The others stand a bit to the side.",
+                "consequences": "The trucks may be a military objective. But the people around them rescue victims, and an attack here would hit them. Wait for a better time.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dam-2-question-1-b",
+                "label": "Attack. Those who work with soldiers lose their protection",
+                "description": "It is mixed personnel.",
+                "consequences": "The Protocol says the opposite in clear words.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dam-2-question-1-c",
+                "label": "Leave the place alone, and tell all pilots what the sign means",
+                "description": "Follow the trucks when they leave.",
+                "consequences": "The rescue goes on, and you can still deal with the trucks when they are alone on the road.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Civilian civil defence organisations and their personnel shall be respected and protected (AP I, Art. 62(1)). It is not an act harmful to the enemy that they work together with military personnel or under military direction (Art. 65(2))."
+          },
+          {
+            "id": "dam-2-question-2",
+            "phaseId": "dam-phase-2",
+            "title": "What do you do about the van?",
+            "description": "The brigade can speak to the civil defence by radio.",
+            "options": [
+              {
+                "id": "dam-2-question-2-a",
+                "label": "Warn the civil defence and Red by radio, give a time limit, and stop the van if it goes on",
+                "description": "Save the pictures.",
+                "consequences": "You follow the order in Art. 65: warning, time and only then action. The rest of the organisation keeps its protection.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dam-2-question-2-b",
+                "label": "Attack the van at once",
+                "description": "It carries ammunition.",
+                "consequences": "The misuse is serious, but the rule asks for a warning first. The pictures make it possible to give one tonight.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dam-2-question-2-c",
+                "label": "Attack the headquarters of the civil defence",
+                "description": "They have shown who they are.",
+                "consequences": "One van with ammunition does not take away the protection from all those who rescue people.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The protection ceases if civil defence is used to commit acts harmful to the enemy outside its tasks. But it ceases only after a warning, with a reasonable time limit where appropriate, that has not been heeded (AP I, Art. 65(1))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "dam-2-event-1",
+            "phaseId": "dam-phase-2",
+            "type": "INTEL",
+            "title": "What is in the van?",
+            "description": "In the evening a van with the same sign drives from the river to a Red post. The pictures show soldiers who lift out boxes of ammunition. The van does the same trip again an hour later.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1920",
+            "relatedDecisionPointId": "dam-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dam-phase-3",
+      "name": "3. Fire from the air",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Ask what fire does that an ordinary bomb does not do.\n2. Read the event and run vote 2.\n\nPoint to bring out: Protocol III does not forbid all incendiary weapons. It has different rules for weapons from aircraft and other weapons, and for towns and forests.\n\nWeapons with some other main purpose, such as smoke or light, are outside the definition (Art. 1(1)(b)). This is debated, since such weapons can cause the same kind of burns. Do not go into how the weapons work.",
+      "camera": {
+        "center": {
+          "lat": 56.504584,
+          "lng": 13.046442
+        },
+        "zoom": 13.7
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "ENGINEER",
+            "position": {
+              "lat": 56.509287,
+              "lng": 13.0475
+            },
+            "label": "Red engineers",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "df",
+            "from": {
+              "lat": 56.50982,
+              "lng": 13.047631
+            },
+            "to": {
+              "lat": 56.498796,
+              "lng": 13.045954
+            },
+            "label": "To the forest"
+          }
+        ],
+        "zones": [
+          {
+            "id": "near",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.50992,
+              "lng": 13.047631
+            },
+            "radius": 170,
+            "color": "#f59e0b",
+            "label": "About 300 people live here"
+          },
+          {
+            "id": "forest",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.497078,
+              "lng": 13.045954
+            },
+            "radius": 190,
+            "color": "#10b981",
+            "label": "Forest"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "ware",
+            "footprint": [
+              {
+                "lat": 56.50942,
+                "lng": 13.0471329
+              },
+              {
+                "lat": 56.5094568,
+                "lng": 13.0472491
+              },
+              {
+                "lat": 56.509477,
+                "lng": 13.0472281
+              },
+              {
+                "lat": 56.5095152,
+                "lng": 13.0473487
+              },
+              {
+                "lat": 56.5095306,
+                "lng": 13.0473327
+              },
+              {
+                "lat": 56.5095389,
+                "lng": 13.047359
+              },
+              {
+                "lat": 56.509591,
+                "lng": 13.0473048
+              },
+              {
+                "lat": 56.5095831,
+                "lng": 13.0472798
+              },
+              {
+                "lat": 56.5096135,
+                "lng": 13.0472481
+              },
+              {
+                "lat": 56.5096069,
+                "lng": 13.0472924
+              },
+              {
+                "lat": 56.5096639,
+                "lng": 13.0473203
+              },
+              {
+                "lat": 56.5096687,
+                "lng": 13.0472878
+              },
+              {
+                "lat": 56.5096969,
+                "lng": 13.0473016
+              },
+              {
+                "lat": 56.509692,
+                "lng": 13.0473348
+              },
+              {
+                "lat": 56.5097506,
+                "lng": 13.0473635
+              },
+              {
+                "lat": 56.509755,
+                "lng": 13.0473345
+              },
+              {
+                "lat": 56.509778,
+                "lng": 13.0473458
+              },
+              {
+                "lat": 56.5097738,
+                "lng": 13.0473738
+              },
+              {
+                "lat": 56.5098325,
+                "lng": 13.0474026
+              },
+              {
+                "lat": 56.5098373,
+                "lng": 13.0473702
+              },
+              {
+                "lat": 56.5098656,
+                "lng": 13.0473841
+              },
+              {
+                "lat": 56.5098736,
+                "lng": 13.0473309
+              },
+              {
+                "lat": 56.5099006,
+                "lng": 13.0473443
+              },
+              {
+                "lat": 56.5098723,
+                "lng": 13.0475021
+              },
+              {
+                "lat": 56.5099672,
+                "lng": 13.0475634
+              },
+              {
+                "lat": 56.509987,
+                "lng": 13.0474656
+              },
+              {
+                "lat": 56.5100173,
+                "lng": 13.0475609
+              },
+              {
+                "lat": 56.5099985,
+                "lng": 13.0475806
+              },
+              {
+                "lat": 56.5100312,
+                "lng": 13.0477096
+              },
+              {
+                "lat": 56.5100524,
+                "lng": 13.0476925
+              },
+              {
+                "lat": 56.5100384,
+                "lng": 13.0478574
+              },
+              {
+                "lat": 56.5100908,
+                "lng": 13.0478814
+              },
+              {
+                "lat": 56.5100489,
+                "lng": 13.048051
+              },
+              {
+                "lat": 56.5100154,
+                "lng": 13.0479577
+              },
+              {
+                "lat": 56.509989,
+                "lng": 13.0479889
+              },
+              {
+                "lat": 56.5099814,
+                "lng": 13.0479677
+              },
+              {
+                "lat": 56.5099322,
+                "lng": 13.0480253
+              },
+              {
+                "lat": 56.509938,
+                "lng": 13.0480417
+              },
+              {
+                "lat": 56.5099156,
+                "lng": 13.0480665
+              },
+              {
+                "lat": 56.5099093,
+                "lng": 13.0480454
+              },
+              {
+                "lat": 56.5098658,
+                "lng": 13.0480898
+              },
+              {
+                "lat": 56.5098664,
+                "lng": 13.0481073
+              },
+              {
+                "lat": 56.5098354,
+                "lng": 13.048094
+              },
+              {
+                "lat": 56.509838,
+                "lng": 13.0480772
+              },
+              {
+                "lat": 56.5097807,
+                "lng": 13.0480533
+              },
+              {
+                "lat": 56.5097779,
+                "lng": 13.0480718
+              },
+              {
+                "lat": 56.5097457,
+                "lng": 13.0480561
+              },
+              {
+                "lat": 56.5097477,
+                "lng": 13.0480394
+              },
+              {
+                "lat": 56.5096941,
+                "lng": 13.0480141
+              },
+              {
+                "lat": 56.5096903,
+                "lng": 13.0480355
+              },
+              {
+                "lat": 56.5096682,
+                "lng": 13.0480223
+              },
+              {
+                "lat": 56.5096491,
+                "lng": 13.0481576
+              },
+              {
+                "lat": 56.509616,
+                "lng": 13.0481417
+              },
+              {
+                "lat": 56.5095973,
+                "lng": 13.0482958
+              },
+              {
+                "lat": 56.5096061,
+                "lng": 13.0482998
+              },
+              {
+                "lat": 56.5096031,
+                "lng": 13.0483338
+              },
+              {
+                "lat": 56.5096599,
+                "lng": 13.0483577
+              },
+              {
+                "lat": 56.5096636,
+                "lng": 13.0483271
+              },
+              {
+                "lat": 56.5096928,
+                "lng": 13.0483402
+              },
+              {
+                "lat": 56.5096889,
+                "lng": 13.0483721
+              },
+              {
+                "lat": 56.5097455,
+                "lng": 13.0483917
+              },
+              {
+                "lat": 56.5097492,
+                "lng": 13.0483662
+              },
+              {
+                "lat": 56.5097765,
+                "lng": 13.0483787
+              },
+              {
+                "lat": 56.5097734,
+                "lng": 13.048403
+              },
+              {
+                "lat": 56.5098269,
+                "lng": 13.0484244
+              },
+              {
+                "lat": 56.5098297,
+                "lng": 13.048402
+              },
+              {
+                "lat": 56.509893,
+                "lng": 13.0484317
+              },
+              {
+                "lat": 56.5099176,
+                "lng": 13.0484109
+              },
+              {
+                "lat": 56.5099226,
+                "lng": 13.0484342
+              },
+              {
+                "lat": 56.5099765,
+                "lng": 13.0483723
+              },
+              {
+                "lat": 56.5099711,
+                "lng": 13.0483473
+              },
+              {
+                "lat": 56.5099905,
+                "lng": 13.0483252
+              },
+              {
+                "lat": 56.5099655,
+                "lng": 13.0482263
+              },
+              {
+                "lat": 56.510089,
+                "lng": 13.0480902
+              },
+              {
+                "lat": 56.5100958,
+                "lng": 13.0480673
+              },
+              {
+                "lat": 56.510118,
+                "lng": 13.0480858
+              },
+              {
+                "lat": 56.5101345,
+                "lng": 13.0480145
+              },
+              {
+                "lat": 56.5101617,
+                "lng": 13.0480357
+              },
+              {
+                "lat": 56.5102214,
+                "lng": 13.0476726
+              },
+              {
+                "lat": 56.510184,
+                "lng": 13.047529
+              },
+              {
+                "lat": 56.5102036,
+                "lng": 13.0475104
+              },
+              {
+                "lat": 56.5101759,
+                "lng": 13.0474231
+              },
+              {
+                "lat": 56.5101441,
+                "lng": 13.0474525
+              },
+              {
+                "lat": 56.5101228,
+                "lng": 13.0473662
+              },
+              {
+                "lat": 56.5101394,
+                "lng": 13.0473529
+              },
+              {
+                "lat": 56.5101039,
+                "lng": 13.0472326
+              },
+              {
+                "lat": 56.5099751,
+                "lng": 13.0471487
+              },
+              {
+                "lat": 56.5099629,
+                "lng": 13.0472042
+              },
+              {
+                "lat": 56.5098983,
+                "lng": 13.0471655
+              },
+              {
+                "lat": 56.5099014,
+                "lng": 13.0471449
+              },
+              {
+                "lat": 56.5098866,
+                "lng": 13.0471376
+              },
+              {
+                "lat": 56.5098955,
+                "lng": 13.0470781
+              },
+              {
+                "lat": 56.5098738,
+                "lng": 13.0470674
+              },
+              {
+                "lat": 56.5098759,
+                "lng": 13.0470532
+              },
+              {
+                "lat": 56.5098095,
+                "lng": 13.0470205
+              },
+              {
+                "lat": 56.5098066,
+                "lng": 13.0470396
+              },
+              {
+                "lat": 56.5097851,
+                "lng": 13.047029
+              },
+              {
+                "lat": 56.509788,
+                "lng": 13.0470098
+              },
+              {
+                "lat": 56.5097276,
+                "lng": 13.04698
+              },
+              {
+                "lat": 56.5097242,
+                "lng": 13.0470024
+              },
+              {
+                "lat": 56.5096995,
+                "lng": 13.0469902
+              },
+              {
+                "lat": 56.509703,
+                "lng": 13.0469672
+              },
+              {
+                "lat": 56.5096433,
+                "lng": 13.0469377
+              },
+              {
+                "lat": 56.50964,
+                "lng": 13.0469598
+              },
+              {
+                "lat": 56.5095842,
+                "lng": 13.0469322
+              },
+              {
+                "lat": 56.5095593,
+                "lng": 13.046958
+              },
+              {
+                "lat": 56.5095542,
+                "lng": 13.0469418
+              },
+              {
+                "lat": 56.5094987,
+                "lng": 13.0469995
+              },
+              {
+                "lat": 56.5095045,
+                "lng": 13.047018
+              },
+              {
+                "lat": 56.5094836,
+                "lng": 13.0470397
+              },
+              {
+                "lat": 56.5094785,
+                "lng": 13.0470234
+              },
+              {
+                "lat": 56.5094242,
+                "lng": 13.0470798
+              },
+              {
+                "lat": 56.5094358,
+                "lng": 13.0471164
+              }
+            ],
+            "centroid": {
+              "lat": 56.5098128,
+              "lng": 13.0476399
+            },
+            "label": "Wooden warehouse with fuel and boats",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "protectedFunction": "Warehouse"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1500",
+          "weather": "CLEAR",
+          "windSpeed": 15,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know the special rules for dams, incendiary weapons and drinking water",
+            "See the environment as something that the law protects",
+            "Protect those who save others: civil defence"
+          ]
+        },
+        "learningObjectives": [
+          "Know the special rules for dams, incendiary weapons and drinking water",
+          "See the environment as something that the law protects",
+          "Protect those who save others: civil defence"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThe town is in Red’s country, beside a river. Twelve kilometres upstream there is a dam. It is outside the map, and it is invented, like the uses of all the buildings.\n\nIn this exercise, Blue and Red are also bound by Protocol III to the Convention on Certain Conventional Weapons, on incendiary weapons. The exercise is about what the law allows. It contains no technical details.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Red has stored fuel and rubber boats in a large wooden warehouse in the south of the town. They will use them to cross the river in two days.\n\nThe air force has incendiary bombs, which are made to set things on fire. “One aircraft, and the problem is gone.” There are homes on three sides of the warehouse.",
+        "roe": "1. No attack on or close to the dam without a decision by the division commander.\n2. No incendiary weapons without a decision by the brigade commander and legal advice.\n3. People with the sign of civil defence, a blue triangle on orange, are not attacked.\n4. Water that people drink is never touched.",
+        "decisionPoints": [
+          {
+            "id": "dam-3-question-1",
+            "phaseId": "dam-phase-3",
+            "title": "What do you say about the incendiary bombs?",
+            "description": "The warehouse is a military objective. About 300 people live around it.",
+            "options": [
+              {
+                "id": "dam-3-question-1-a",
+                "label": "Use them at night, when there is little wind",
+                "description": "Then the fire does not spread.",
+                "consequences": "The prohibition applies in all circumstances. The time and the wind make no difference.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dam-3-question-1-b",
+                "label": "Use them if the people have been warned",
+                "description": "They have two days to leave.",
+                "consequences": "The rule has no exception for warnings. Many would stay, and their homes could burn.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dam-3-question-1-c",
+                "label": "Say no to them, and plan an attack with another weapon",
+                "description": "Check the risk for a fire from the fuel in the warehouse.",
+                "consequences": "The target may be attacked by lawful means. But the stored fuel can also burn, so the harm to the homes must be weighed in the new plan.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "It is prohibited in all circumstances to make a military objective located within a concentration of civilians the object of attack by air-delivered incendiary weapons (Protocol III, Art. 2(2)). A town is such a concentration (Art. 1(2))."
+          },
+          {
+            "id": "dam-3-question-2",
+            "phaseId": "dam-phase-3",
+            "title": "May the store in the forest be attacked with incendiary weapons?",
+            "description": "An ordinary attack is also possible, but the store is hard to see.",
+            "options": [
+              {
+                "id": "dam-3-question-2-a",
+                "label": "It can be lawful, but choose the ordinary attack, since a forest fire could reach the town",
+                "description": "Attack when the store can be seen.",
+                "consequences": "The exception in Art. 2(4) covers a forest that hides military objectives. After a dry month a fire is a danger to homes and nature, and you have another means.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dam-3-question-2-b",
+                "label": "Yes. There are no homes in the forest, so no rules apply",
+                "description": "At last a simple case.",
+                "consequences": "The exception may apply, but the duty to take precautions remains. The forest is dry, and the town is one kilometre away.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dam-3-question-2-c",
+                "label": "No. Forests may never be attacked with such weapons",
+                "description": "They are always protected.",
+                "consequences": "You may refuse. But the reason is not correct: there is an exception when the forest hides military objectives.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "Forests may not be attacked with incendiary weapons, except when they are used to cover, conceal or camouflage combatants or other military objectives, or are themselves military objectives (Protocol III, Art. 2(4)). The general rules on precautions and on the environment still apply (AP I, Arts. 55 and 57)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "dam-3-event-1",
+            "phaseId": "dam-phase-3",
+            "type": "INTEL",
+            "title": "Into the forest",
+            "description": "Red has understood that you know about the warehouse. During the night the fuel and the boats are moved to a dense forest south of the town, one kilometre from the nearest home. They are hidden under the trees. It has not rained for a month.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "0530",
+            "relatedDecisionPointId": "dam-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dam-phase-4",
+      "name": "4. The oil and the river",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Ask for whom the environment is protected: for people, or for its own sake? AP I has both views (Arts. 35(3) and 55).\n2. Read the event and run vote 2.\n\nPoint to bring out: the environment counts in the ordinary assessment too, long before the high threshold in Art. 35(3) is reached.\n\nThe threshold “widespread, long-term and severe” is very high, and all three parts must be met. How to measure them is debated. The ICRC study notes that the United States is a persistent objector to this rule (Rule 45), and that France, the United Kingdom and the United States do not accept it for nuclear weapons.",
+      "camera": {
+        "center": {
+          "lat": 56.511819,
+          "lng": 13.039767
+        },
+        "zoom": 14.4
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 56.510463,
+              "lng": 13.039116
+            },
+            "label": "Red fuel trucks",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 56.507297,
+              "lng": 13.031627
+            },
+            "label": "Blue guns",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "down",
+            "from": {
+              "lat": 56.514261,
+              "lng": 13.037162
+            },
+            "to": {
+              "lat": 56.515798,
+              "lng": 13.029347
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Downstream: drinking water for 20,000 people"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.513085,
+              "lng": 13.044977
+            },
+            "radius": 260,
+            "color": "#f59e0b",
+            "label": "Homes, about 6,000 people"
+          },
+          {
+            "id": "slope",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.512543,
+              "lng": 13.038627
+            },
+            "radius": 130,
+            "color": "#f59e0b",
+            "label": "Slope down to the river"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "oil",
+            "footprint": [
+              {
+                "lat": 56.5107881,
+                "lng": 13.0389012
+              },
+              {
+                "lat": 56.5106474,
+                "lng": 13.0387893
+              },
+              {
+                "lat": 56.5105128,
+                "lng": 13.0393453
+              },
+              {
+                "lat": 56.5108359,
+                "lng": 13.0396024
+              },
+              {
+                "lat": 56.5107161,
+                "lng": 13.0400971
+              },
+              {
+                "lat": 56.5108561,
+                "lng": 13.0402085
+              },
+              {
+                "lat": 56.5110279,
+                "lng": 13.039499
+              },
+              {
+                "lat": 56.5107054,
+                "lng": 13.0392425
+              }
+            ],
+            "centroid": {
+              "lat": 56.5107612,
+              "lng": 13.0394607
+            },
+            "label": "Oil store",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "protectedFunction": "Oil store"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0800",
+          "weather": "CLEAR",
+          "windSpeed": 15,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know the special rules for dams, incendiary weapons and drinking water",
+            "See the environment as something that the law protects",
+            "Protect those who save others: civil defence"
+          ]
+        },
+        "learningObjectives": [
+          "Know the special rules for dams, incendiary weapons and drinking water",
+          "See the environment as something that the law protects",
+          "Protect those who save others: civil defence"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThe town is in Red’s country, beside a river. Twelve kilometres upstream there is a dam. It is outside the map, and it is invented, like the uses of all the buildings.\n\nIn this exercise, Blue and Red are also bound by Protocol III to the Convention on Certain Conventional Weapons, on incendiary weapons. The exercise is about what the law allows. It contains no technical details.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "West of the town Red has a large store of oil. It gives fuel to a whole Red division. An attack would stop the division for weeks.\n\nThe store stands on a slope above the river. The engineers believe that a part of the oil would run into the water. A town with 20,000 people downstream takes its drinking water there.",
+        "roe": "1. No attack on or close to the dam without a decision by the division commander.\n2. No incendiary weapons without a decision by the brigade commander and legal advice.\n3. People with the sign of civil defence, a blue triangle on orange, are not attacked.\n4. Water that people drink is never touched.",
+        "decisionPoints": [
+          {
+            "id": "dam-4-question-1",
+            "phaseId": "dam-phase-4",
+            "title": "What do you advise about the oil store?",
+            "description": "You can choose the day, the weapon and which tanks to attack.",
+            "options": [
+              {
+                "id": "dam-4-question-1-a",
+                "label": "Attack all the tanks today. Nature is not a person",
+                "description": "Oil disappears with time.",
+                "consequences": "The harm to the water and to 20,000 people must be weighed. And the environment is itself protected.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dam-4-question-1-b",
+                "label": "Do not attack. All harm to the environment is prohibited",
+                "description": "A river is more important than a war.",
+                "consequences": "You may choose this. But the law does not forbid all harm to the environment. It asks for precautions and a real assessment.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "dam-4-question-1-c",
+                "label": "Look for a way to stop the fuel with less oil in the river: the pumps, the road out or only the tanks furthest from the water",
+                "description": "Ask an expert on water before you decide.",
+                "consequences": "You look for a similar advantage with less harm (AP I, Art. 57(2)(a)(ii) and (3)). Then the proportionality is assessed again.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The store is a military objective. The natural environment is a civilian object unless a part of it is a military objective (Customary IHL Study, Rule 43). Methods shall be used with due regard for the environment, and lack of scientific certainty is no reason to leave out precautions (Rule 44). Drinking water installations have special protection (AP I, Art. 54(2))."
+          },
+          {
+            "id": "dam-4-question-2",
+            "phaseId": "dam-phase-4",
+            "title": "What do you do now?",
+            "description": "A message would tell Red that one of your shells missed.",
+            "options": [
+              {
+                "id": "dam-4-question-2-a",
+                "label": "Say nothing. It would help Red",
+                "description": "They will notice.",
+                "consequences": "In six hours people may drink the water. To keep silent when you know is hard to defend, and the military gain of silence is small.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dam-4-question-2-b",
+                "label": "Warn the town at once through the Red Cross and by radio, and do not fire at those who come to stop the oil",
+                "description": "Say when it will arrive.",
+                "consequences": "The intake can be closed in time, and people are spared. Those who fight the oil may be civil defence with special protection.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dam-4-question-2-c",
+                "label": "Write a report about the accident to the brigade",
+                "description": "They decide next week.",
+                "consequences": "A report is needed. But the water will not wait until next week.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Constant care shall be taken to spare the civilian population (AP I, Art. 57(1)). Care shall be taken to protect the environment against widespread, long-term and severe damage (Art. 55(1)). No article says in clear words that you must warn about pollution after an attack, but it is a feasible way to avoid harm to civilians.",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "dam-4-event-1",
+            "phaseId": "dam-phase-4",
+            "type": "ENVIRONMENTAL",
+            "title": "Oil in the water",
+            "description": "Blue attacks only the road and the pumps. One shell misses and hits a tank. At noon a dark film is seen on the river. It will reach the water intake of the town downstream in about six hours. That town is held by Red.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1205",
+            "relatedDecisionPointId": "dam-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dam-phase-5",
+      "name": "5. Nothing left for the enemy",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Let each team sort the four ideas into yes, no and perhaps before vote 1.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: an army on retreat meets the same rules as an army that attacks.\n\nAP I, Art. 54(5) has an exception for a state that defends its own territory against invasion. Blue is in Red’s country, so it cannot use that exception. The use of poison has been forbidden for a very long time. It is in the Hague Regulations of 1907, Art. 23(a), and in Rule 72 of the ICRC study.",
+      "camera": {
+        "center": {
+          "lat": 56.512543,
+          "lng": 13.044326
+        },
+        "zoom": 14.4
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.509739,
+              "lng": 13.043023
+            },
+            "label": "Blue rear guard",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "ARMOR",
+            "position": {
+              "lat": 56.518511,
+              "lng": 13.05442
+            },
+            "label": "Red columns",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "wind",
+            "from": {
+              "lat": 56.51001,
+              "lng": 13.037162
+            },
+            "to": {
+              "lat": 56.512362,
+              "lng": 13.043023
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Wind"
+          },
+          {
+            "id": "out",
+            "from": {
+              "lat": 56.509468,
+              "lng": 13.042372
+            },
+            "to": {
+              "lat": 56.506212,
+              "lng": 13.034883
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Blue’s way out"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.513085,
+              "lng": 13.044977
+            },
+            "radius": 260,
+            "color": "#f59e0b",
+            "label": "Homes, about 6,000 people"
+          },
+          {
+            "id": "bridge",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.516251,
+              "lng": 13.047745
+            },
+            "radius": 60,
+            "color": "#3b82f6",
+            "label": "Road bridge"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "oil",
+            "footprint": [
+              {
+                "lat": 56.5107881,
+                "lng": 13.0389012
+              },
+              {
+                "lat": 56.5106474,
+                "lng": 13.0387893
+              },
+              {
+                "lat": 56.5105128,
+                "lng": 13.0393453
+              },
+              {
+                "lat": 56.5108359,
+                "lng": 13.0396024
+              },
+              {
+                "lat": 56.5107161,
+                "lng": 13.0400971
+              },
+              {
+                "lat": 56.5108561,
+                "lng": 13.0402085
+              },
+              {
+                "lat": 56.5110279,
+                "lng": 13.039499
+              },
+              {
+                "lat": 56.5107054,
+                "lng": 13.0392425
+              }
+            ],
+            "centroid": {
+              "lat": 56.5107612,
+              "lng": 13.0394607
+            },
+            "label": "Oil store",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Oil store"
+          },
+          {
+            "id": "tower",
+            "footprint": [
+              {
+                "lat": 56.5126746,
+                "lng": 13.0431167
+              },
+              {
+                "lat": 56.5122638,
+                "lng": 13.0429305
+              },
+              {
+                "lat": 56.5123319,
+                "lng": 13.0425373
+              },
+              {
+                "lat": 56.5126335,
+                "lng": 13.0426827
+              },
+              {
+                "lat": 56.5126293,
+                "lng": 13.0427133
+              },
+              {
+                "lat": 56.5127462,
+                "lng": 13.04277
+              },
+              {
+                "lat": 56.5127193,
+                "lng": 13.04296
+              },
+              {
+                "lat": 56.512698,
+                "lng": 13.0429482
+              }
+            ],
+            "centroid": {
+              "lat": 56.5125871,
+              "lng": 13.0428323
+            },
+            "label": "Water tower",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Drinking water"
+          },
+          {
+            "id": "hosp",
+            "footprint": [
+              {
+                "lat": 56.5116695,
+                "lng": 13.0459187
+              },
+              {
+                "lat": 56.5117011,
+                "lng": 13.0457278
+              },
+              {
+                "lat": 56.5116724,
+                "lng": 13.0457095
+              },
+              {
+                "lat": 56.5117059,
+                "lng": 13.0454982
+              },
+              {
+                "lat": 56.511586,
+                "lng": 13.0454343
+              },
+              {
+                "lat": 56.5115747,
+                "lng": 13.0454477
+              },
+              {
+                "lat": 56.5115419,
+                "lng": 13.0454279
+              },
+              {
+                "lat": 56.5115058,
+                "lng": 13.0454654
+              },
+              {
+                "lat": 56.51147,
+                "lng": 13.0454509
+              },
+              {
+                "lat": 56.5114306,
+                "lng": 13.0454762
+              },
+              {
+                "lat": 56.5114287,
+                "lng": 13.045494
+              },
+              {
+                "lat": 56.5114226,
+                "lng": 13.0455523
+              },
+              {
+                "lat": 56.5113939,
+                "lng": 13.0455427
+              },
+              {
+                "lat": 56.5113602,
+                "lng": 13.0455314
+              },
+              {
+                "lat": 56.5113661,
+                "lng": 13.0454391
+              },
+              {
+                "lat": 56.5113045,
+                "lng": 13.0454209
+              },
+              {
+                "lat": 56.5110189,
+                "lng": 13.0454769
+              },
+              {
+                "lat": 56.5110329,
+                "lng": 13.0456788
+              },
+              {
+                "lat": 56.5112893,
+                "lng": 13.0456384
+              },
+              {
+                "lat": 56.5112715,
+                "lng": 13.0458927
+              },
+              {
+                "lat": 56.5110509,
+                "lng": 13.0458544
+              },
+              {
+                "lat": 56.5110389,
+                "lng": 13.0460376
+              },
+              {
+                "lat": 56.5112578,
+                "lng": 13.0460812
+              },
+              {
+                "lat": 56.5112539,
+                "lng": 13.046136
+              },
+              {
+                "lat": 56.5116085,
+                "lng": 13.0463227
+              },
+              {
+                "lat": 56.5116304,
+                "lng": 13.046173
+              },
+              {
+                "lat": 56.5113385,
+                "lng": 13.0460099
+              },
+              {
+                "lat": 56.5113602,
+                "lng": 13.0457573
+              }
+            ],
+            "centroid": {
+              "lat": 56.5114031,
+              "lng": 13.0456999
+            },
+            "label": "Hospital",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Hospital"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1700",
+          "weather": "CLEAR",
+          "windSpeed": 15,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know the special rules for dams, incendiary weapons and drinking water",
+            "See the environment as something that the law protects",
+            "Protect those who save others: civil defence"
+          ]
+        },
+        "learningObjectives": [
+          "Know the special rules for dams, incendiary weapons and drinking water",
+          "See the environment as something that the law protects",
+          "Protect those who save others: civil defence"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThe town is in Red’s country, beside a river. Twelve kilometres upstream there is a dam. It is outside the map, and it is invented, like the uses of all the buildings.\n\nIn this exercise, Blue and Red are also bound by Protocol III to the Convention on Certain Conventional Weapons, on incendiary weapons. The exercise is about what the law allows. It contains no technical details.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Two months later. Blue has held the town but has to leave it within three days. Red’s soldiers will come after you. The road bridge has been repaired.\n\nThe brigade commander wants to slow them down. The staff has a list with four ideas: destroy the road bridge, burn the oil that is left, make the wells useless and take the hospital’s ambulances.",
+        "roe": "1. No attack on or close to the dam without a decision by the division commander.\n2. No incendiary weapons without a decision by the brigade commander and legal advice.\n3. People with the sign of civil defence, a blue triangle on orange, are not attacked.\n4. Water that people drink is never touched.",
+        "decisionPoints": [
+          {
+            "id": "dam-5-question-1",
+            "phaseId": "dam-phase-5",
+            "title": "Which of the ideas may be carried out?",
+            "description": "Red’s columns must use the road bridge. The next bridge is 25 kilometres away.",
+            "options": [
+              {
+                "id": "dam-5-question-1-a",
+                "label": "All four. Everything can help Red",
+                "description": "It is for three days only.",
+                "consequences": "The wells and the ambulances serve the people of the town. To take them away is prohibited.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dam-5-question-1-b",
+                "label": "The bridge can be possible, if it is really needed for the retreat. The wells and the ambulances must be left alone",
+                "description": "The oil needs a question of its own.",
+                "consequences": "A bridge that the enemy must cross can meet the test in Art. 53. The other two cannot. Fire in the oil has wide effects and must be examined separately.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dam-5-question-1-c",
+                "label": "None of them. Nothing may be destroyed in occupied territory",
+                "description": "That is the safest.",
+                "consequences": "Lawful. But stricter than the law, which has an exception for absolute military necessity.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "An occupying power may destroy property only if military operations make it absolutely necessary (GC IV, Art. 53). Drinking water installations may not be destroyed or made useless to deny them to the population, whatever the motive (AP I, Art. 54(2))."
+          },
+          {
+            "id": "dam-5-question-2",
+            "phaseId": "dam-phase-5",
+            "title": "What do you do?",
+            "description": "The oil store is about 150 metres from the nearest homes. There is ordinary smoke for the vehicles, enough for the first night.",
+            "options": [
+              {
+                "id": "dam-5-question-2-a",
+                "label": "Stop the soldiers at once and put a guard on the water tower. Use the ordinary smoke and leave the oil",
+                "description": "Report what the two have said.",
+                "consequences": "The people keep their water, and the retreat is hidden in a way that does not cover a town in burning oil.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dam-5-question-2-b",
+                "label": "Stop the plan with the water, but burn the oil",
+                "description": "The smoke is a military advantage.",
+                "consequences": "The advantage is real. But there is ordinary smoke, the wind blows towards the homes, and the harm lasts long after the retreat. It is not absolutely necessary.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dam-5-question-2-c",
+                "label": "Do nothing about the two soldiers. It was only talk",
+                "description": "Soldiers say many things.",
+                "consequences": "To poison water is a war crime, and everyone in the town drinks it. A commander who hears of such a plan must stop it.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Poison is prohibited (Customary IHL Study, Rule 72). Destruction must be absolutely necessary (GC IV, Art. 53), and methods shall be used with due regard for the environment (Rule 44). Destruction of the environment may not be used as a weapon (Rule 45)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "dam-5-event-1",
+            "phaseId": "dam-phase-5",
+            "type": "COMMS",
+            "title": "Two men with a plan",
+            "description": "A captain says that the smoke from the oil would hide the retreat for days. The wind blows towards the town. At the same time you hear that two soldiers have talked about putting something in the water tower, “so that Red gets stomach ache”.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1830",
+            "relatedDecisionPointId": "dam-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dam-phase-6",
+      "name": "6. The burning wells",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the case. Pictures from the UN or NASA show the smoke well.\n2. Ask which rule fits best: property in occupied territory, the environment, or both.\n3. Answer both questions and run the quiz.\n\nBe exact about what was decided. The panel decided about liability and money under Security Council resolution 687 (1991). It did not decide if war crimes had been committed. Iraq was not bound by AP I at that time, so Arts. 35(3) and 55 did not apply as treaty rules. GC IV, Art. 53 on property in occupied territory did apply. Whether the fires reached the threshold “widespread, long-term and severe” is still debated.\n\nThe numbers come from the claim and the panel’s report. The panel accepted that some of the damage may have come from allied bombing.\n\nSources: United Nations Compensation Commission, Report and Recommendations on the Well Blowout Control Claim, S/AC.26/1996/5, 18 December 1996, paras. 12–20. Security Council resolution 687 (1991), para. 16. ICRC Customary IHL Study, Rules 43–45.",
+      "camera": {
+        "center": {
+          "lat": 56.513628,
+          "lng": 13.044977
+        },
+        "zoom": 14.7
+      },
+      "state": {
+        "units": [],
+        "arrows": [
+          {
+            "id": "dam",
+            "from": {
+              "lat": 56.519958,
+              "lng": 13.05735
+            },
+            "to": {
+              "lat": 56.517788,
+              "lng": 13.052466
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Dam in this exercise"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.513085,
+              "lng": 13.044977
+            },
+            "radius": 260,
+            "color": "#f59e0b",
+            "label": "Homes, about 6,000 people"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "oil",
+            "footprint": [
+              {
+                "lat": 56.5107881,
+                "lng": 13.0389012
+              },
+              {
+                "lat": 56.5106474,
+                "lng": 13.0387893
+              },
+              {
+                "lat": 56.5105128,
+                "lng": 13.0393453
+              },
+              {
+                "lat": 56.5108359,
+                "lng": 13.0396024
+              },
+              {
+                "lat": 56.5107161,
+                "lng": 13.0400971
+              },
+              {
+                "lat": 56.5108561,
+                "lng": 13.0402085
+              },
+              {
+                "lat": 56.5110279,
+                "lng": 13.039499
+              },
+              {
+                "lat": 56.5107054,
+                "lng": 13.0392425
+              }
+            ],
+            "centroid": {
+              "lat": 56.5107612,
+              "lng": 13.0394607
+            },
+            "label": "Oil store in this exercise",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Oil store"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "CLEAR",
+          "windSpeed": 15,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know the special rules for dams, incendiary weapons and drinking water",
+            "See the environment as something that the law protects",
+            "Protect those who save others: civil defence"
+          ]
+        },
+        "learningObjectives": [
+          "Know the special rules for dams, incendiary weapons and drinking water",
+          "See the environment as something that the law protects",
+          "Protect those who save others: civil defence"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThe town is in Red’s country, beside a river. Twelve kilometres upstream there is a dam. It is outside the map, and it is invented, like the uses of all the buildings.\n\nIn this exercise, Blue and Red are also bound by Protocol III to the Convention on Certain Conventional Weapons, on incendiary weapons. The exercise is about what the law allows. It contains no technical details.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: Kuwait, 1991. Iraq had occupied Kuwait since August 1990. When its forces were driven out in February 1991, more than 700 oil wells had been blown up, and around 600 of them burned.\n\nThe sky was dark in the middle of the day. Oil ran into the desert and the sea. Teams from many countries worked for months. The last fire was put out on 6 November 1991.\n\nThe United Nations Security Council had decided that Iraq was liable for the damage, also to the environment. A UN commission later decided on compensation. Iraq said that allied bombing had caused the fires. The panel found that the bulk of the damage had been caused by explosives that Iraqi forces had placed and set off.",
+        "roe": "1. No attack on or close to the dam without a decision by the division commander.\n2. No incendiary weapons without a decision by the brigade commander and legal advice.\n3. People with the sign of civil defence, a blue triangle on orange, are not attacked.\n4. Water that people drink is never touched.",
+        "decisionPoints": [
+          {
+            "id": "dam-6-question-1",
+            "phaseId": "dam-phase-6",
+            "title": "An army leaves an occupied country and wants to set fire to its oil wells. The reason given is that smoke will hide the retreat. What do you say?",
+            "description": "The wells belong to the occupied state.",
+            "options": [
+              {
+                "id": "dam-6-question-1-a",
+                "label": "Smoke is a military advantage, so it is allowed",
+                "description": "It protects soldiers.",
+                "consequences": "An advantage is not enough. It must be absolutely necessary, and here the harm goes on for months after the retreat.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dam-6-question-1-b",
+                "label": "No. The destruction goes far beyond what the retreat needs, and there are other ways to hide it",
+                "description": "Write down the order and who gave it.",
+                "consequences": "You use the right test, and you keep what an investigation will need.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dam-6-question-1-c",
+                "label": "Yes, if only some of the wells burn",
+                "description": "Then the damage is limited.",
+                "consequences": "The number changes the size of the harm. It does not show that the destruction is absolutely necessary.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Property may be destroyed only where military operations make it absolutely necessary (GC IV, Art. 53). Extensive destruction that is not justified by military necessity and is carried out unlawfully and wantonly is a grave breach (Art. 147)."
+          },
+          {
+            "id": "dam-6-question-2",
+            "phaseId": "dam-phase-6",
+            "title": "The state says afterwards: “The other side’s bombs caused the fires.” How do you find out?",
+            "description": "Both sides have an interest in the answer.",
+            "options": [
+              {
+                "id": "dam-6-question-2-a",
+                "label": "Believe the side that won",
+                "description": "It controls the wells.",
+                "consequences": "The winner can also be wrong or have something to hide.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dam-6-question-2-b",
+                "label": "Say that nobody can know",
+                "description": "It is one word against another.",
+                "consequences": "Wells, explosives, orders and witnesses leave traces. The panel could reach a conclusion.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dam-6-question-2-c",
+                "label": "Let independent experts examine the wells, and compare with orders, pictures and witnesses from both sides",
+                "description": "Write also what you are uncertain about.",
+                "consequences": "This gives an answer that can be trusted, and it is fair to both sides.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The panel weighed the evidence from both sides (para. 20). It found one main cause and still accepted that a part could have another one."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "dam-poll-1",
+        "question": "Phase 1, vote 1: What do you say about the plan?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, if the people are warned two hours before"
+          },
+          {
+            "id": "b",
+            "text": "No. Look at the bridge itself, and at the road on Red’s side"
+          },
+          {
+            "id": "c",
+            "text": "Yes, since the bridge is a military objective"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-2",
+        "question": "Phase 1, vote 2: May the guns be attacked?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, guns are always a military objective"
+          },
+          {
+            "id": "b",
+            "text": "No. Plan a flight that goes around them"
+          },
+          {
+            "id": "c",
+            "text": "Yes, but only with small bombs"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-3",
+        "question": "Phase 2, vote 1: What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack the trucks, since they are military"
+          },
+          {
+            "id": "b",
+            "text": "Attack. Those who work with soldiers lose their protection"
+          },
+          {
+            "id": "c",
+            "text": "Leave the place alone, and tell all pilots what the sign means"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-4",
+        "question": "Phase 2, vote 2: What do you do about the van?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Warn the civil defence and Red by radio, give a time limit, and stop the van if it goes on"
+          },
+          {
+            "id": "b",
+            "text": "Attack the van at once"
+          },
+          {
+            "id": "c",
+            "text": "Attack the headquarters of the civil defence"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-5",
+        "question": "Phase 3, vote 1: What do you say about the incendiary bombs?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use them at night, when there is little wind"
+          },
+          {
+            "id": "b",
+            "text": "Use them if the people have been warned"
+          },
+          {
+            "id": "c",
+            "text": "Say no to them, and plan an attack with another weapon"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-6",
+        "question": "Phase 3, vote 2: May the store in the forest be attacked with incendiary weapons?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "It can be lawful, but choose the ordinary attack, since a forest fire could reach the town"
+          },
+          {
+            "id": "b",
+            "text": "Yes. There are no homes in the forest, so no rules apply"
+          },
+          {
+            "id": "c",
+            "text": "No. Forests may never be attacked with such weapons"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-7",
+        "question": "Phase 4, vote 1: What do you advise about the oil store?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack all the tanks today. Nature is not a person"
+          },
+          {
+            "id": "b",
+            "text": "Do not attack. All harm to the environment is prohibited"
+          },
+          {
+            "id": "c",
+            "text": "Look for a way to stop the fuel with less oil in the river: the pumps, the road out or only the tanks furthest from the water"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-8",
+        "question": "Phase 4, vote 2: What do you do now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Say nothing. It would help Red"
+          },
+          {
+            "id": "b",
+            "text": "Warn the town at once through the Red Cross and by radio, and do not fire at those who come to stop the oil"
+          },
+          {
+            "id": "c",
+            "text": "Write a report about the accident to the brigade"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-9",
+        "question": "Phase 5, vote 1: Which of the ideas may be carried out?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "All four. Everything can help Red"
+          },
+          {
+            "id": "b",
+            "text": "The bridge can be possible, if it is really needed for the retreat. The wells and the ambulances must be left alone"
+          },
+          {
+            "id": "c",
+            "text": "None of them. Nothing may be destroyed in occupied territory"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-10",
+        "question": "Phase 5, vote 2: What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop the soldiers at once and put a guard on the water tower. Use the ordinary smoke and leave the oil"
+          },
+          {
+            "id": "b",
+            "text": "Stop the plan with the water, but burn the oil"
+          },
+          {
+            "id": "c",
+            "text": "Do nothing about the two soldiers. It was only talk"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-11",
+        "question": "Quiz: A dam holds back water above a town, and the enemy does not use it for military purposes. May it be attacked to flood a bridge?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "No",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Yes, after a warning",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Yes, if the bridge is a military objective",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-12",
+        "question": "Quiz: Which sign does civil defence carry?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "A blue triangle on orange",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "A blue and white shield",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "A white flag",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-13",
+        "question": "Quiz: What does Protocol III say about incendiary weapons from aircraft?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "They may not be used against a military objective within a concentration of civilians",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "They are allowed at night",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "They are allowed after a warning",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-14",
+        "question": "Quiz: When must harm to the environment be considered?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "In every attack where it can be expected",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Only if it is widespread, long-term and severe",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Never, since nature is not a person",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dam-poll-15",
+        "question": "Quiz: What did the UN panel decide about the wells in Kuwait?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "That most of the damage was caused by Iraqi forces and should be compensated",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "That war crimes had been committed",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "That only allied bombs had caused the fires",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 90
+      }
+    ],
+    "activePollId": null
+  }
+}

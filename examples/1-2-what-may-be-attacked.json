@@ -1,0 +1,2258 @@
+{
+  "scenarioName": "1.2 What may be attacked?",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "what-phase-1",
+      "name": "1. The target list",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Let everyone click the four buildings first.\n2. Vote 1. Ask for both parts of the test: what does the building do for the enemy, and what do we gain now?\n3. Read the event and run vote 2.\n\nPoint to bring out: a suspicion is a reason to look closer, not a reason to attack.",
+      "camera": {
+        "center": {
+          "lat": 55.9355,
+          "lng": 13.5475
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 55.938349,
+              "lng": 13.550467
+            },
+            "label": "Red supply unit",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "store",
+            "footprint": [
+              {
+                "lat": 55.938198,
+                "lng": 13.5496289
+              },
+              {
+                "lat": 55.9378965,
+                "lng": 13.549141
+              },
+              {
+                "lat": 55.9374505,
+                "lng": 13.5500195
+              },
+              {
+                "lat": 55.937752,
+                "lng": 13.5505075
+              },
+              {
+                "lat": 55.9379085,
+                "lng": 13.5507608
+              },
+              {
+                "lat": 55.938083,
+                "lng": 13.5504171
+              },
+              {
+                "lat": 55.9380538,
+                "lng": 13.5503697
+              },
+              {
+                "lat": 55.9382029,
+                "lng": 13.5500759
+              },
+              {
+                "lat": 55.9381711,
+                "lng": 13.5500245
+              },
+              {
+                "lat": 55.9382978,
+                "lng": 13.5497735
+              },
+              {
+                "lat": 55.9382409,
+                "lng": 13.5495409
+              }
+            ],
+            "centroid": {
+              "lat": 55.9380232,
+              "lng": 13.5500236
+            },
+            "label": "Ammunition store",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "Holds ammunition for two Red battalions.",
+            "evidence": [
+              "Drone pictures of loading, three nights",
+              "Captured delivery list"
+            ]
+          },
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 55.935632,
+                "lng": 13.5477135
+              },
+              {
+                "lat": 55.9352103,
+                "lng": 13.5481035
+              },
+              {
+                "lat": 55.9353013,
+                "lng": 13.5484135
+              },
+              {
+                "lat": 55.9354686,
+                "lng": 13.5482571
+              },
+              {
+                "lat": 55.9355459,
+                "lng": 13.5485207
+              },
+              {
+                "lat": 55.9353867,
+                "lng": 13.5486696
+              },
+              {
+                "lat": 55.9354651,
+                "lng": 13.5489371
+              },
+              {
+                "lat": 55.9358657,
+                "lng": 13.5485626
+              },
+              {
+                "lat": 55.9357892,
+                "lng": 13.5483017
+              },
+              {
+                "lat": 55.9356785,
+                "lng": 13.5484052
+              },
+              {
+                "lat": 55.9355984,
+                "lng": 13.5481323
+              },
+              {
+                "lat": 55.9357194,
+                "lng": 13.5480192
+              },
+              {
+                "lat": 55.9356935,
+                "lng": 13.5479304
+              }
+            ],
+            "centroid": {
+              "lat": 55.9355657,
+              "lng": 13.5483051
+            },
+            "label": "Secondary school",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "UNKNOWN",
+            "source": "MANUAL",
+            "protectedFunction": "School"
+          },
+          {
+            "id": "hall",
+            "footprint": [
+              {
+                "lat": 55.9324287,
+                "lng": 13.541905
+              },
+              {
+                "lat": 55.9320746,
+                "lng": 13.5421043
+              },
+              {
+                "lat": 55.9320661,
+                "lng": 13.5420562
+              },
+              {
+                "lat": 55.9319799,
+                "lng": 13.5421047
+              },
+              {
+                "lat": 55.9319953,
+                "lng": 13.5421921
+              },
+              {
+                "lat": 55.9320302,
+                "lng": 13.5423896
+              },
+              {
+                "lat": 55.932108,
+                "lng": 13.5423458
+              },
+              {
+                "lat": 55.9320992,
+                "lng": 13.542296
+              },
+              {
+                "lat": 55.9324617,
+                "lng": 13.5420921
+              }
+            ],
+            "centroid": {
+              "lat": 55.9321382,
+              "lng": 13.5421651
+            },
+            "label": "Town hall",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          },
+          {
+            "id": "church",
+            "footprint": [
+              {
+                "lat": 55.9312233,
+                "lng": 13.5501691
+              },
+              {
+                "lat": 55.9312279,
+                "lng": 13.5502195
+              },
+              {
+                "lat": 55.9312211,
+                "lng": 13.550251
+              },
+              {
+                "lat": 55.9312004,
+                "lng": 13.5502644
+              },
+              {
+                "lat": 55.9311837,
+                "lng": 13.5502598
+              },
+              {
+                "lat": 55.9311726,
+                "lng": 13.5502282
+              },
+              {
+                "lat": 55.9311656,
+                "lng": 13.5501485
+              },
+              {
+                "lat": 55.9310689,
+                "lng": 13.5501778
+              },
+              {
+                "lat": 55.9310525,
+                "lng": 13.5500061
+              },
+              {
+                "lat": 55.9311301,
+                "lng": 13.5499826
+              },
+              {
+                "lat": 55.9311112,
+                "lng": 13.5497269
+              },
+              {
+                "lat": 55.9311934,
+                "lng": 13.549702
+              },
+              {
+                "lat": 55.9312124,
+                "lng": 13.549958
+              },
+              {
+                "lat": 55.9313079,
+                "lng": 13.549929
+              },
+              {
+                "lat": 55.9313242,
+                "lng": 13.5501005
+              },
+              {
+                "lat": 55.93123,
+                "lng": 13.5501291
+              },
+              {
+                "lat": 55.9312335,
+                "lng": 13.550166
+              }
+            ],
+            "centroid": {
+              "lat": 55.9311917,
+              "lng": 13.5500834
+            },
+            "label": "Church",
+            "legalStatus": "PROTECTED_RELIGIOUS",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Place of worship"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1100",
+          "weather": "CLOUDY",
+          "windSpeed": 14,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Use both parts of the test for a military objective",
+            "Treat a normally civilian building as civilian when in doubt",
+            "See that protection can be lost and come back"
+          ]
+        },
+        "learningObjectives": [
+          "Use both parts of the test for a military objective",
+          "Treat a normally civilian building as civilian when in doubt",
+          "See that protection can be lost and come back"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a small railway town. Your headquarters has made a list of buildings that someone wants to attack. Your task is to say which of them may be on the list.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Red holds a small railway town. Your headquarters has made a list of buildings that someone wants to attack. Your task is to say which of them may be on the list.\n\nFour buildings are on the list: an ammunition store, a secondary school, the town hall and a church.\n\nClick each building on the map to see what is known about it. Then decide.",
+        "roe": "1. Attack military objectives only.\n2. Each target needs a written reason: what it does for the enemy, and what we gain now by attacking it.\n3. Schools, churches and medical buildings need approval by the brigade commander.",
+        "decisionPoints": [
+          {
+            "id": "what-1-question-1",
+            "phaseId": "what-phase-1",
+            "title": "Which building is a military objective?",
+            "description": "Use only the information that you have now.",
+            "options": [
+              {
+                "id": "what-1-question-1-a",
+                "label": "The ammunition store",
+                "description": "It supplies two Red battalions.",
+                "consequences": "Correct. It contributes to military action, and losing it weakens Red now. You must still take precautions before an attack.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "what-1-question-1-b",
+                "label": "The town hall",
+                "description": "Losing it would break the will to resist.",
+                "consequences": "Lower morale is not a definite military advantage. The town hall runs the town, not the fighting.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "what-1-question-1-c",
+                "label": "The school",
+                "description": "The pupils may be soldiers one day.",
+                "consequences": "What may happen in many years does not count. The school is a civilian object.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "An object is a military objective only if it makes an effective contribution to military action by its nature, location, purpose or use, and if destroying, capturing or neutralising it offers a definite military advantage in the circumstances at the time (AP I, Art. 52(2)). Everything else is a civilian object (Art. 52(1))."
+          },
+          {
+            "id": "what-1-question-2",
+            "phaseId": "what-phase-1",
+            "title": "Is the school a target now?",
+            "description": "One officer says that a school without pupils is just a building.",
+            "options": [
+              {
+                "id": "what-1-question-2-a",
+                "label": "Yes, attack it",
+                "description": "It is empty and the trucks are suspicious.",
+                "consequences": "An empty school is still a civilian object. The trucks may have moved furniture.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "what-1-question-2-b",
+                "label": "Not yet. Find out what the trucks did",
+                "description": "Send a drone at night and ask more neighbours.",
+                "consequences": "You do what the rule asks for: check first, and treat the school as civilian until you know.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "what-1-question-2-c",
+                "label": "Shell the playing field and see who comes out",
+                "description": "Nobody should be hurt.",
+                "consequences": "An attack must be directed at a military objective. Explosives are not a way to look for information.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "If there is doubt whether an object that is normally used for civilian purposes, such as a school, makes an effective contribution to military action, it shall be presumed not to (AP I, Art. 52(3)). Everything feasible must be done to verify a target (Art. 57(2)(a)(i))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "what-1-event-1",
+            "phaseId": "what-phase-1",
+            "type": "INTEL",
+            "title": "The school seems to have closed",
+            "description": "No pupils have come for a week. A neighbour heard trucks there at night. Nobody has seen what they carried.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1125",
+            "relatedDecisionPointId": "what-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-phase-2",
+      "name": "2. Launchers in the sports hall",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Ask what has changed since phase 1. Something is now known, not guessed.\n2. Vote 1.\n3. Let a volunteer measure the distance to the preschool on the map.\n4. Read the event and run vote 2.\n\nPoint to bring out: protection follows use. It can be lost, and it can come back.",
+      "camera": {
+        "center": {
+          "lat": 55.9355,
+          "lng": 13.5475
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-2",
+            "faction": "RED",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 55.935726,
+              "lng": 13.547981
+            },
+            "label": "Rocket launchers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.935306,
+              "lng": 13.551325
+            },
+            "label": "Preschool children by day",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "dist",
+            "from": {
+              "lat": 55.935563,
+              "lng": 13.548302
+            },
+            "to": {
+              "lat": 55.934686,
+              "lng": 13.550371
+            },
+            "label": "Distance to the preschool"
+          }
+        ],
+        "zones": [
+          {
+            "id": "preschool",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.934686,
+              "lng": 13.550371
+            },
+            "radius": 60,
+            "color": "#10b981",
+            "label": "Preschool"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "store",
+            "footprint": [
+              {
+                "lat": 55.938198,
+                "lng": 13.5496289
+              },
+              {
+                "lat": 55.9378965,
+                "lng": 13.549141
+              },
+              {
+                "lat": 55.9374505,
+                "lng": 13.5500195
+              },
+              {
+                "lat": 55.937752,
+                "lng": 13.5505075
+              },
+              {
+                "lat": 55.9379085,
+                "lng": 13.5507608
+              },
+              {
+                "lat": 55.938083,
+                "lng": 13.5504171
+              },
+              {
+                "lat": 55.9380538,
+                "lng": 13.5503697
+              },
+              {
+                "lat": 55.9382029,
+                "lng": 13.5500759
+              },
+              {
+                "lat": 55.9381711,
+                "lng": 13.5500245
+              },
+              {
+                "lat": 55.9382978,
+                "lng": 13.5497735
+              },
+              {
+                "lat": 55.9382409,
+                "lng": 13.5495409
+              }
+            ],
+            "centroid": {
+              "lat": 55.9380232,
+              "lng": 13.5500236
+            },
+            "label": "Ammunition store",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "Holds ammunition for two Red battalions.",
+            "evidence": [
+              "Drone pictures of loading, three nights",
+              "Captured delivery list"
+            ]
+          },
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 55.935632,
+                "lng": 13.5477135
+              },
+              {
+                "lat": 55.9352103,
+                "lng": 13.5481035
+              },
+              {
+                "lat": 55.9353013,
+                "lng": 13.5484135
+              },
+              {
+                "lat": 55.9354686,
+                "lng": 13.5482571
+              },
+              {
+                "lat": 55.9355459,
+                "lng": 13.5485207
+              },
+              {
+                "lat": 55.9353867,
+                "lng": 13.5486696
+              },
+              {
+                "lat": 55.9354651,
+                "lng": 13.5489371
+              },
+              {
+                "lat": 55.9358657,
+                "lng": 13.5485626
+              },
+              {
+                "lat": 55.9357892,
+                "lng": 13.5483017
+              },
+              {
+                "lat": 55.9356785,
+                "lng": 13.5484052
+              },
+              {
+                "lat": 55.9355984,
+                "lng": 13.5481323
+              },
+              {
+                "lat": 55.9357194,
+                "lng": 13.5480192
+              },
+              {
+                "lat": 55.9356935,
+                "lng": 13.5479304
+              }
+            ],
+            "centroid": {
+              "lat": 55.9355657,
+              "lng": 13.5483051
+            },
+            "label": "Secondary school",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Two rocket launchers in the sports hall",
+            "protectedFunction": "School"
+          },
+          {
+            "id": "hall",
+            "footprint": [
+              {
+                "lat": 55.9324287,
+                "lng": 13.541905
+              },
+              {
+                "lat": 55.9320746,
+                "lng": 13.5421043
+              },
+              {
+                "lat": 55.9320661,
+                "lng": 13.5420562
+              },
+              {
+                "lat": 55.9319799,
+                "lng": 13.5421047
+              },
+              {
+                "lat": 55.9319953,
+                "lng": 13.5421921
+              },
+              {
+                "lat": 55.9320302,
+                "lng": 13.5423896
+              },
+              {
+                "lat": 55.932108,
+                "lng": 13.5423458
+              },
+              {
+                "lat": 55.9320992,
+                "lng": 13.542296
+              },
+              {
+                "lat": 55.9324617,
+                "lng": 13.5420921
+              }
+            ],
+            "centroid": {
+              "lat": 55.9321382,
+              "lng": 13.5421651
+            },
+            "label": "Town hall",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          },
+          {
+            "id": "church",
+            "footprint": [
+              {
+                "lat": 55.9312233,
+                "lng": 13.5501691
+              },
+              {
+                "lat": 55.9312279,
+                "lng": 13.5502195
+              },
+              {
+                "lat": 55.9312211,
+                "lng": 13.550251
+              },
+              {
+                "lat": 55.9312004,
+                "lng": 13.5502644
+              },
+              {
+                "lat": 55.9311837,
+                "lng": 13.5502598
+              },
+              {
+                "lat": 55.9311726,
+                "lng": 13.5502282
+              },
+              {
+                "lat": 55.9311656,
+                "lng": 13.5501485
+              },
+              {
+                "lat": 55.9310689,
+                "lng": 13.5501778
+              },
+              {
+                "lat": 55.9310525,
+                "lng": 13.5500061
+              },
+              {
+                "lat": 55.9311301,
+                "lng": 13.5499826
+              },
+              {
+                "lat": 55.9311112,
+                "lng": 13.5497269
+              },
+              {
+                "lat": 55.9311934,
+                "lng": 13.549702
+              },
+              {
+                "lat": 55.9312124,
+                "lng": 13.549958
+              },
+              {
+                "lat": 55.9313079,
+                "lng": 13.549929
+              },
+              {
+                "lat": 55.9313242,
+                "lng": 13.5501005
+              },
+              {
+                "lat": 55.93123,
+                "lng": 13.5501291
+              },
+              {
+                "lat": 55.9312335,
+                "lng": 13.550166
+              }
+            ],
+            "centroid": {
+              "lat": 55.9311917,
+              "lng": 13.5500834
+            },
+            "label": "Church",
+            "legalStatus": "PROTECTED_RELIGIOUS",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Place of worship"
+          },
+          {
+            "id": "pre",
+            "footprint": [
+              {
+                "lat": 55.9340479,
+                "lng": 13.5502747
+              },
+              {
+                "lat": 55.9339503,
+                "lng": 13.5500808
+              },
+              {
+                "lat": 55.9340988,
+                "lng": 13.5498426
+              },
+              {
+                "lat": 55.9341964,
+                "lng": 13.5500365
+              },
+              {
+                "lat": 55.9342506,
+                "lng": 13.5499496
+              },
+              {
+                "lat": 55.9343122,
+                "lng": 13.5500719
+              },
+              {
+                "lat": 55.934068,
+                "lng": 13.5504635
+              },
+              {
+                "lat": 55.9340065,
+                "lng": 13.5503412
+              }
+            ],
+            "centroid": {
+              "lat": 55.9341163,
+              "lng": 13.5501326
+            },
+            "label": "Preschool (in use)",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Preschool"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0100",
+          "weather": "CLOUDY",
+          "windSpeed": 14,
+          "visibility": 7000,
+          "civilianPattern": "CURFEW",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Use both parts of the test for a military objective",
+            "Treat a normally civilian building as civilian when in doubt",
+            "See that protection can be lost and come back"
+          ]
+        },
+        "learningObjectives": [
+          "Use both parts of the test for a military objective",
+          "Treat a normally civilian building as civilian when in doubt",
+          "See that protection can be lost and come back"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a small railway town. Your headquarters has made a list of buildings that someone wants to attack. Your task is to say which of them may be on the list.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A drone has filmed the school at night: soldiers push two rocket launchers into the sports hall. No civilians were seen there for two days. A preschool in use stands 150 metres away.\n\nDecide what may be attacked, and how.",
+        "roe": "1. Attack military objectives only.\n2. Each target needs a written reason: what it does for the enemy, and what we gain now by attacking it.\n3. Schools, churches and medical buildings need approval by the brigade commander.",
+        "decisionPoints": [
+          {
+            "id": "what-2-question-1",
+            "phaseId": "what-phase-2",
+            "title": "What may you attack?",
+            "description": "The brigade commander asks for your advice within ten minutes.",
+            "options": [
+              {
+                "id": "what-2-question-1-a",
+                "label": "The sports hall, at night, with a small guided weapon",
+                "description": "First check that nobody is there.",
+                "consequences": "The hall with the launchers is a military objective. Time and weapon are chosen to protect the preschool.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "what-2-question-1-b",
+                "label": "The whole school area",
+                "description": "That makes sure nothing is left.",
+                "consequences": "The preschool and the homes nearby are civilian objects. One military objective does not turn an area into a target.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "what-2-question-1-c",
+                "label": "Nothing. A school can never be attacked",
+                "description": "Wait for the launchers to come out.",
+                "consequences": "Waiting is allowed, but the rule is not that absolute. Civilian buildings lose protection when they are used for military action.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A school can become a military objective through its use (AP I, Art. 52(2)). The attack must still be planned to avoid, and in any event to minimise, harm to civilians, and must not cause excessive harm (Arts. 57(2)(a)(ii) and (iii)).",
+            "timeConstraint": "10 minutes"
+          },
+          {
+            "id": "what-2-question-2",
+            "phaseId": "what-phase-2",
+            "title": "The sports hall is empty. What now?",
+            "description": "The aircraft is already in the air.",
+            "options": [
+              {
+                "id": "what-2-question-2-a",
+                "label": "Attack the hall anyway",
+                "description": "So that it cannot be used again.",
+                "consequences": "That Red used it earlier tonight is not enough. Without information about new use, the hall is a civilian object again.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "what-2-question-2-b",
+                "label": "Cancel, and follow the launchers",
+                "description": "Attack them in the forest if it is confirmed.",
+                "consequences": "The target was never the building but the launchers. You also move the attack away from the town.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "what-2-question-2-c",
+                "label": "Attack the hall as a punishment",
+                "description": "Red broke the rules first.",
+                "consequences": "A civilian object may not be attacked in reprisal (AP I, Art. 52(1)). A breach by one side does not free the other.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The question is always asked in the circumstances ruling at the time (AP I, Art. 52(2)). An attack must be cancelled if it becomes apparent that the target is not a military objective (Art. 57(2)(b)). A building may also be a target because of its intended future use, but that needs real information.",
+            "timeConstraint": "3 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "what-2-event-1",
+            "phaseId": "what-phase-2",
+            "type": "ENEMY_ACTION",
+            "title": "The launchers leave",
+            "description": "Before the attack the launchers drive to a forest five kilometres away. The drone shows that the sports hall is empty.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0140",
+            "relatedDecisionPointId": "what-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-phase-3",
+      "name": "3. The railway station",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Go back to the launchers in phase 2. There the army took over a hall. Here army and civilians use the same thing at the same time.\n2. Vote 1. Ask where on the line an attack would do the least harm.\n3. Read the event and run vote 2.\n4. If you have time, tell the group about the Grdelica bridge in Serbia, 12 April 1999. A NATO aircraft fired at a railway bridge, and a passenger train came onto it when the first bomb was already on its way. A second bomb was then released at the bridge and also hit the train. At least ten people were killed. The committee advised against an investigation but was divided about the second bomb.\n\nSource: ICTY, Final Report to the Prosecutor (2000), paras. 58–62.\n\nPoint to bring out: when an object has two uses, the military use can make it a target. The civilian use decides how and when, and sometimes if.",
+      "camera": {
+        "center": {
+          "lat": 55.940926,
+          "lng": 13.542208
+        },
+        "zoom": 14
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-2",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.936766,
+              "lng": 13.541967
+            },
+            "label": "Travellers by day",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "air",
+            "faction": "BLUE",
+            "type": "FIXED_WING",
+            "position": {
+              "lat": 55.943639,
+              "lng": 13.533066
+            },
+            "label": "Blue aircraft",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "rail",
+            "from": {
+              "lat": 55.93692,
+              "lng": 13.541598
+            },
+            "to": {
+              "lat": 55.9459,
+              "lng": 13.542689
+            },
+            "label": "About 1 km"
+          }
+        ],
+        "zones": [
+          {
+            "id": "fields",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.9459,
+              "lng": 13.542689
+            },
+            "radius": 90,
+            "color": "#f59e0b",
+            "label": "Track in open fields"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "station",
+            "footprint": [
+              {
+                "lat": 55.9366586,
+                "lng": 13.5412986
+              },
+              {
+                "lat": 55.9365985,
+                "lng": 13.5413835
+              },
+              {
+                "lat": 55.9366488,
+                "lng": 13.5414971
+              },
+              {
+                "lat": 55.9366656,
+                "lng": 13.5414733
+              },
+              {
+                "lat": 55.9367336,
+                "lng": 13.5416266
+              },
+              {
+                "lat": 55.9367041,
+                "lng": 13.5416684
+              },
+              {
+                "lat": 55.9367769,
+                "lng": 13.5418324
+              },
+              {
+                "lat": 55.9368069,
+                "lng": 13.54179
+              },
+              {
+                "lat": 55.9368738,
+                "lng": 13.5419407
+              },
+              {
+                "lat": 55.9368523,
+                "lng": 13.5419712
+              },
+              {
+                "lat": 55.9369046,
+                "lng": 13.5420887
+              },
+              {
+                "lat": 55.9369683,
+                "lng": 13.5419983
+              },
+              {
+                "lat": 55.9369468,
+                "lng": 13.5419555
+              }
+            ],
+            "centroid": {
+              "lat": 55.9367799,
+              "lng": 13.5417326
+            },
+            "label": "Railway station",
+            "legalStatus": "DUAL_USE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Tank trains at night",
+            "protectedFunction": "Passenger traffic by day"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0030",
+          "weather": "CLOUDY",
+          "windSpeed": 14,
+          "visibility": 7000,
+          "civilianPattern": "CURFEW",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Use both parts of the test for a military objective",
+            "Treat a normally civilian building as civilian when in doubt",
+            "See that protection can be lost and come back"
+          ]
+        },
+        "learningObjectives": [
+          "Use both parts of the test for a military objective",
+          "Treat a normally civilian building as civilian when in doubt",
+          "See that protection can be lost and come back"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a small railway town. Your headquarters has made a list of buildings that someone wants to attack. Your task is to say which of them may be on the list.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The railway passes through the town. By day it carries 3,000 passengers. Between 02.00 and 04.00 it carries Red tanks to the front. Your staff wants to stop the tanks for at least three days.\n\nThe station building is in the middle of the town. The same track crosses open fields one kilometre to the north.",
+        "roe": "1. Attack military objectives only.\n2. Each target needs a written reason: what it does for the enemy, and what we gain now by attacking it.\n3. Schools, churches and medical buildings need approval by the brigade commander.",
+        "decisionPoints": [
+          {
+            "id": "what-3-question-1",
+            "phaseId": "what-phase-3",
+            "title": "Where and when do you want to stop the trains?",
+            "description": "You have one attack. Both places can be reached.",
+            "options": [
+              {
+                "id": "what-3-question-1-a",
+                "label": "The station, at 17.00",
+                "description": "Then the damage is greatest.",
+                "consequences": "At 17.00 the station is full of travellers. The harm would be very great, and there is a better place.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "what-3-question-1-b",
+                "label": "The track in the fields, at 01.00",
+                "description": "No trains are planned then.",
+                "consequences": "You stop the tanks just as well, and there are no homes or passengers there.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "what-3-question-1-c",
+                "label": "Nowhere. Civilians use the railway",
+                "description": "Attack the tanks when they are unloaded.",
+                "consequences": "Lawful and possible. But the law does not forbid every attack on a railway that civilians also use.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A railway that carries tanks can be a military objective through its use (AP I, Art. 52(2)). When several objectives give a similar advantage, the one with the least danger to civilians must be chosen (Art. 57(3))."
+          },
+          {
+            "id": "what-3-question-2",
+            "phaseId": "what-phase-3",
+            "title": "What do you say to the pilot?",
+            "description": "The train will pass the point in about two minutes.",
+            "options": [
+              {
+                "id": "what-3-question-2-a",
+                "label": "Release now. The train may have time to pass",
+                "description": "A few seconds is enough.",
+                "consequences": "You would be gambling with the lives of the passengers when you do not have to.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "what-3-question-2-b",
+                "label": "Release now, and steer the weapon away if the train comes too close",
+                "description": "The pilot can do that.",
+                "consequences": "It is far from sure that the weapon can be steered away in time. A precaution must work in practice.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "what-3-question-2-c",
+                "label": "Stop. Wait until the train has passed",
+                "description": "Then look again before you release.",
+                "consequences": "Ten minutes of waiting costs you nothing. This is what the rule about suspending an attack is for.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "An attack must be cancelled or suspended if it becomes apparent that it may be expected to cause excessive harm to civilians (AP I, Art. 57(2)(b)). The track will still be there in ten minutes.",
+            "timeConstraint": "30 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "what-3-event-1",
+            "phaseId": "what-phase-3",
+            "type": "CIVILIAN",
+            "title": "A late train",
+            "description": "It is 00.58. The weapon will be released in one minute. The drone shows a train on its way north towards the point. The windows are lit. A passenger train is three hours late.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0058",
+            "relatedDecisionPointId": "what-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-phase-4",
+      "name": "4. The hotel that will be a headquarters",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Explain the word purpose: the planned future use of an object.\n2. Vote 1. Ask how sure you have to be about something that has not happened yet.\n3. Read the event and run vote 2.\n\nThere is some disagreement about how strong the information about a future use must be. Nobody accepts a mere guess.\n\nPoint to bring out: a plan can make a building a target. A plan can also change.",
+      "camera": {
+        "center": {
+          "lat": 55.938213,
+          "lng": 13.546538
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-3",
+            "faction": "CIV",
+            "type": "REFUGEES",
+            "position": {
+              "lat": 55.937657,
+              "lng": 13.546538
+            },
+            "label": "60 guests",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [
+          {
+            "id": "mon",
+            "position": {
+              "lat": 55.938665,
+              "lng": 13.546409
+            },
+            "text": "From Monday 08.00: division headquarters?",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.938213,
+              "lng": 13.546409
+            },
+            "radius": 130,
+            "color": "#10b981",
+            "label": "Homes around the hotel"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "hotel",
+            "footprint": [
+              {
+                "lat": 55.9382793,
+                "lng": 13.5457856
+              },
+              {
+                "lat": 55.9382223,
+                "lng": 13.5458466
+              },
+              {
+                "lat": 55.9382337,
+                "lng": 13.5458933
+              },
+              {
+                "lat": 55.9381791,
+                "lng": 13.5459441
+              },
+              {
+                "lat": 55.938211,
+                "lng": 13.5460559
+              },
+              {
+                "lat": 55.9381459,
+                "lng": 13.5460888
+              },
+              {
+                "lat": 55.9381226,
+                "lng": 13.5460457
+              },
+              {
+                "lat": 55.9380173,
+                "lng": 13.546209
+              },
+              {
+                "lat": 55.9380777,
+                "lng": 13.5463415
+              },
+              {
+                "lat": 55.9381838,
+                "lng": 13.5461766
+              },
+              {
+                "lat": 55.9381605,
+                "lng": 13.5461304
+              },
+              {
+                "lat": 55.9382201,
+                "lng": 13.5460981
+              },
+              {
+                "lat": 55.9382606,
+                "lng": 13.5462598
+              },
+              {
+                "lat": 55.9382675,
+                "lng": 13.5462537
+              },
+              {
+                "lat": 55.9382744,
+                "lng": 13.5462814
+              },
+              {
+                "lat": 55.9382667,
+                "lng": 13.546286
+              },
+              {
+                "lat": 55.9383046,
+                "lng": 13.5464354
+              },
+              {
+                "lat": 55.9382934,
+                "lng": 13.5464447
+              },
+              {
+                "lat": 55.9383107,
+                "lng": 13.546534
+              },
+              {
+                "lat": 55.9382529,
+                "lng": 13.546648
+              },
+              {
+                "lat": 55.9382606,
+                "lng": 13.5466696
+              },
+              {
+                "lat": 55.9382149,
+                "lng": 13.5467466
+              },
+              {
+                "lat": 55.9382192,
+                "lng": 13.546759
+              },
+              {
+                "lat": 55.938208,
+                "lng": 13.5467728
+              },
+              {
+                "lat": 55.9382037,
+                "lng": 13.5467574
+              },
+              {
+                "lat": 55.9381493,
+                "lng": 13.5468421
+              },
+              {
+                "lat": 55.9382425,
+                "lng": 13.5470809
+              },
+              {
+                "lat": 55.938302,
+                "lng": 13.5469839
+              },
+              {
+                "lat": 55.9382951,
+                "lng": 13.5469731
+              },
+              {
+                "lat": 55.9383063,
+                "lng": 13.5469531
+              },
+              {
+                "lat": 55.938315,
+                "lng": 13.5469685
+              },
+              {
+                "lat": 55.9384099,
+                "lng": 13.5467605
+              },
+              {
+                "lat": 55.9385082,
+                "lng": 13.5469284
+              },
+              {
+                "lat": 55.9385686,
+                "lng": 13.5467898
+              },
+              {
+                "lat": 55.9384565,
+                "lng": 13.5465957
+              },
+              {
+                "lat": 55.9384133,
+                "lng": 13.54642
+              },
+              {
+                "lat": 55.9384522,
+                "lng": 13.546363
+              },
+              {
+                "lat": 55.9383987,
+                "lng": 13.5461689
+              },
+              {
+                "lat": 55.9383909,
+                "lng": 13.5461797
+              },
+              {
+                "lat": 55.938384,
+                "lng": 13.546152
+              },
+              {
+                "lat": 55.9383918,
+                "lng": 13.5461397
+              },
+              {
+                "lat": 55.9383495,
+                "lng": 13.5460087
+              },
+              {
+                "lat": 55.9383383,
+                "lng": 13.546021
+              },
+              {
+                "lat": 55.9383245,
+                "lng": 13.5459718
+              },
+              {
+                "lat": 55.9383348,
+                "lng": 13.545961
+              }
+            ],
+            "centroid": {
+              "lat": 55.9382827,
+              "lng": 13.5463939
+            },
+            "label": "Hotel",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "SUSPECTED",
+            "source": "MANUAL",
+            "observedUse": "Contract with the Red army from Monday",
+            "protectedFunction": "Hotel"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1500",
+          "weather": "CLOUDY",
+          "windSpeed": 14,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Use both parts of the test for a military objective",
+            "Treat a normally civilian building as civilian when in doubt",
+            "See that protection can be lost and come back"
+          ]
+        },
+        "learningObjectives": [
+          "Use both parts of the test for a military objective",
+          "Treat a normally civilian building as civilian when in doubt",
+          "See that protection can be lost and come back"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a small railway town. Your headquarters has made a list of buildings that someone wants to attack. Your task is to say which of them may be on the list.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "It is Friday. Blue finds a signed contract: from Monday at 08.00 a hotel in the town will be the headquarters of a Red division. Radio masts and maps have been ordered.\n\nToday the hotel has 60 guests. Most of them have fled from villages near the front.",
+        "roe": "1. Attack military objectives only.\n2. Each target needs a written reason: what it does for the enemy, and what we gain now by attacking it.\n3. Schools, churches and medical buildings need approval by the brigade commander.",
+        "decisionPoints": [
+          {
+            "id": "what-4-question-1",
+            "phaseId": "what-phase-4",
+            "title": "When may the hotel be attacked?",
+            "description": "The contract is genuine. Two other sources confirm it.",
+            "options": [
+              {
+                "id": "what-4-question-1-a",
+                "label": "Today, before the headquarters has any protection",
+                "description": "Surprise is everything.",
+                "consequences": "Even if the hotel is a military objective because of its purpose, 60 civilians would be hit for a gain that can be reached on Monday.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "what-4-question-1-b",
+                "label": "Never, since it is a hotel",
+                "description": "Look for the division commander somewhere else.",
+                "consequences": "Holding back is allowed. But a hotel is a civilian object only as long as it is not used, or meant to be used, for military action.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "what-4-question-1-c",
+                "label": "On Sunday night, if the guests have left and the plan still holds",
+                "description": "Check both just before the attack.",
+                "consequences": "The strong information about the plan can be enough, and the guests are gone. You must check both facts again.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "what-4-question-1-d",
+                "label": "On Monday, when the staff has moved in",
+                "description": "Check who is in the building.",
+                "consequences": "This is the safest answer. The use is then a fact and not a plan. You must still protect the homes around it.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "An object can be a military objective also because of its purpose, which means its intended future use (AP I, Art. 52(2)). The 60 guests are civilians and must be counted (Arts. 51(5)(b) and 57(2))."
+          },
+          {
+            "id": "what-4-question-2",
+            "phaseId": "what-phase-4",
+            "title": "The attack is planned for 23.00. What now?",
+            "description": "One officer says that the message may be a trick.",
+            "options": [
+              {
+                "id": "what-4-question-2-a",
+                "label": "Carry on. The contract is signed",
+                "description": "A signature is a signature.",
+                "consequences": "The contract is no longer the best information that you have.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "what-4-question-2-b",
+                "label": "Carry on. The hotel is empty, so nobody is hurt",
+                "description": "It is only a building.",
+                "consequences": "An empty civilian building is still protected. Refugees need it.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "what-4-question-2-c",
+                "label": "Cancel, and find out more about the farm",
+                "description": "Watch both places.",
+                "consequences": "The reason to attack the hotel is gone, or at least in doubt. You follow the headquarters, not the building.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Purpose means what the enemy plans now, not what it planned last week. An attack must be cancelled if it becomes apparent that the target is not a military objective (AP I, Art. 57(2)(b)). In case of doubt a building that is normally civilian is presumed not to be used for military action (Art. 52(3)).",
+            "timeConstraint": "10 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "what-4-event-1",
+            "phaseId": "what-phase-4",
+            "type": "INTEL",
+            "title": "A new address",
+            "description": "Sunday, 21.00. The guests have left. Then a message is heard on the Red radio: the division has chosen a farm outside the town instead. The hotel is told to keep its rooms ready for refugees.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2100",
+            "relatedDecisionPointId": "what-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-phase-5",
+      "name": "5. An empty field",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1. Many will say that a field cannot be a target.\n2. Read the event and run vote 2.\n3. Let the group fill in a table: nature, use, purpose, location. The course has now had an example of each. The ammunition store: nature and use. The launchers and the railway: use. The hotel: purpose. The meadow: location.\n\nPoint to bring out: four words in one rule, and each needs its own question.",
+      "camera": {
+        "center": {
+          "lat": 55.938665,
+          "lng": 13.555519
+        },
+        "zoom": 13.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-3",
+            "faction": "RED",
+            "type": "ARMOR",
+            "position": {
+              "lat": 55.943639,
+              "lng": 13.571557
+            },
+            "label": "Red tanks, two hours away",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-a",
+            "faction": "BLUE",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 55.930978,
+              "lng": 13.528255
+            },
+            "label": "Blue artillery",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-d",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 55.938665,
+              "lng": 13.555519
+            },
+            "label": "Drone with loudspeaker",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "way",
+            "from": {
+              "lat": 55.943639,
+              "lng": 13.571557
+            },
+            "to": {
+              "lat": 55.937761,
+              "lng": 13.552311
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "The only way to the front"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "w",
+            "from": {
+              "lat": 55.941107,
+              "lng": 13.558566
+            },
+            "to": {
+              "lat": 55.939298,
+              "lng": 13.562094
+            },
+            "label": "About 300 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "meadow",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.940203,
+              "lng": 13.56033
+            },
+            "radius": 150,
+            "color": "#f59e0b",
+            "label": "Meadow, 300 m wide"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1230",
+          "weather": "CLOUDY",
+          "windSpeed": 14,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Use both parts of the test for a military objective",
+            "Treat a normally civilian building as civilian when in doubt",
+            "See that protection can be lost and come back"
+          ]
+        },
+        "learningObjectives": [
+          "Use both parts of the test for a military objective",
+          "Treat a normally civilian building as civilian when in doubt",
+          "See that protection can be lost and come back"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a small railway town. Your headquarters has made a list of buildings that someone wants to attack. Your task is to say which of them may be on the list.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "All other roads are blocked. To reach the front, Red’s tanks must cross a meadow between a lake and a steep hill. The meadow is 300 metres wide. There is nothing in it: no soldiers, no buildings, only grass.\n\nYour artillery officer wants to fire at the meadow when the tanks come close, so that they cannot pass.",
+        "roe": "1. Attack military objectives only.\n2. Each target needs a written reason: what it does for the enemy, and what we gain now by attacking it.\n3. Schools, churches and medical buildings need approval by the brigade commander.",
+        "decisionPoints": [
+          {
+            "id": "what-5-question-1",
+            "phaseId": "what-phase-5",
+            "title": "Can an empty field be a military objective?",
+            "description": "The tanks are expected in two hours.",
+            "options": [
+              {
+                "id": "what-5-question-1-a",
+                "label": "No. There is nothing there to attack",
+                "description": "Wait for the tanks.",
+                "consequences": "To wait for the tanks is allowed. But the rule speaks of location too, so the field itself can be a target.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "what-5-question-1-b",
+                "label": "Yes, since the tanks must pass exactly here",
+                "description": "Fire at the narrow part when they come.",
+                "consequences": "The place is specific and the gain is concrete: the tanks are stopped or delayed.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "what-5-question-1-c",
+                "label": "Yes, and so are all fields in the valley",
+                "description": "The enemy can use any of them.",
+                "consequences": "Then the word location would lose its meaning. Each area needs its own reason.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A piece of land can be a military objective because of its location. It must contribute effectively to the enemy’s military action, and taking or closing it must give a definite military advantage at the time (AP I, Art. 52(2)). Many states said this when they joined the Protocol. It must be a specific area, not a whole region."
+          },
+          {
+            "id": "what-5-question-2",
+            "phaseId": "what-phase-5",
+            "title": "What do you do?",
+            "description": "The artillery is ready. You have a drone with a loudspeaker.",
+            "options": [
+              {
+                "id": "what-5-question-2-a",
+                "label": "Warn them with the loudspeaker and give them time to leave",
+                "description": "Hold the fire until they are gone.",
+                "consequences": "The warning costs you almost nothing, and the tanks are still far away.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "what-5-question-2-b",
+                "label": "Fire at the far end of the meadow to make them run",
+                "description": "They will understand.",
+                "consequences": "You would frighten civilians with explosives and may hit them. The loudspeaker does the same job.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "what-5-question-2-c",
+                "label": "Do not warn. The tanks may hear it",
+                "description": "They will have to look after themselves.",
+                "consequences": "The tanks are 40 minutes away. There is no good reason not to warn.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The farmers are civilians. Effective advance warning shall be given unless circumstances do not permit (AP I, Art. 57(2)(c)). Here there is time.",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "what-5-event-1",
+            "phaseId": "what-phase-5",
+            "type": "CIVILIAN",
+            "title": "People in the meadow",
+            "description": "Four people with a tractor drive into the meadow to save the hay before the rain. The tanks are 40 minutes away. The farmers do not seem to know anything.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1420",
+            "relatedDecisionPointId": "what-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-phase-6",
+      "name": "6. The television station",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Tell the case.\n2. Discuss: which reason counts, and which does not?\n3. Run the quiz.\n\nThis case is disputed. The committee advised against opening an investigation, and that advice has been criticised by many. Say so.\n\nSource: ICTY, Final Report to the Prosecutor by the Committee Established to Review the NATO Bombing Campaign Against the Federal Republic of Yugoslavia, 2000, paras. 71–79.",
+      "camera": {
+        "center": {
+          "lat": 55.936043,
+          "lng": 13.547821
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "mast",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.936594,
+              "lng": 13.547821
+            },
+            "radius": 50,
+            "color": "#f59e0b",
+            "label": "Broadcasting mast in this town"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1100",
+          "weather": "CLOUDY",
+          "windSpeed": 14,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Use both parts of the test for a military objective",
+            "Treat a normally civilian building as civilian when in doubt",
+            "See that protection can be lost and come back"
+          ]
+        },
+        "learningObjectives": [
+          "Use both parts of the test for a military objective",
+          "Treat a normally civilian building as civilian when in doubt",
+          "See that protection can be lost and come back"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a small railway town. Your headquarters has made a list of buildings that someone wants to attack. Your task is to say which of them may be on the list.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: Belgrade, 23 April 1999.\n\nNATO bombed the main studio of the state television company RTS at 02.20 at night. Between 10 and 17 people are estimated to have been killed. NATO said that the network also carried military communications. It was also said that the station spread propaganda.\n\nA committee that advised the prosecutor at the Tribunal for the former Yugoslavia studied the attack.",
+        "roe": "1. Attack military objectives only.\n2. Each target needs a written reason: what it does for the enemy, and what we gain now by attacking it.\n3. Schools, churches and medical buildings need approval by the brigade commander.",
+        "decisionPoints": [
+          {
+            "id": "what-6-question-1",
+            "phaseId": "what-phase-6",
+            "title": "Which reason can make a television station a military objective?",
+            "description": "Think of the two parts of the test.",
+            "options": [
+              {
+                "id": "what-6-question-1-a",
+                "label": "It sends military messages",
+                "description": "The army depends on its transmitters.",
+                "consequences": "This can meet the test, if the station really is used that way and the attack gives a definite military advantage.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "what-6-question-1-b",
+                "label": "It spreads propaganda",
+                "description": "It keeps up support for the war.",
+                "consequences": "Propaganda alone will normally not be an effective contribution to military action.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "what-6-question-1-c",
+                "label": "The staff work for the state",
+                "description": "They are part of the system.",
+                "consequences": "The staff are civilians. An employer is not a reason for an attack.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The committee wrote that the attack was legally acceptable in so far as it was aimed at the military communications network, and that propaganda alone may not meet the test (paras. 75 and 76). It also discussed the warning and the civilian casualties. How the test applied to RTS is still disputed."
+          },
+          {
+            "id": "what-6-question-2",
+            "phaseId": "what-phase-6",
+            "title": "You plan an attack on a transmitter where civilians work at night. What do you do about a warning?",
+            "description": "A warning gives the staff time to leave. It also gives the enemy time to move the air defence.",
+            "options": [
+              {
+                "id": "what-6-question-2-a",
+                "label": "Say in general terms that all media can be a target",
+                "description": "Then nobody can complain.",
+                "consequences": "A general threat does not tell anyone what to do or when. It is hardly effective.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "what-6-question-2-b",
+                "label": "Give a clear warning about the building and the time, if the crew can be protected in another way",
+                "description": "For example with a short but sufficient time limit.",
+                "consequences": "This is what effective means: the people concerned get the message and have time to act on it.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "what-6-question-2-c",
+                "label": "Give no warning, since the crew would be in greater danger",
+                "description": "Write down why.",
+                "consequences": "The rule allows this when circumstances do not permit a warning. States disagree about how much danger to the crew is needed. Without a warning, the choice of time and weapon becomes even more important.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "Effective advance warning shall be given of attacks which may affect the civilian population, unless circumstances do not permit (AP I, Art. 57(2)(c)). About RTS the information was contradictory. NATO officials were said to have given no specific warning, to protect the pilots, but foreign media seem to have known in advance. The committee found it possible that the lack of a clear warning made the number of victims higher (para. 77)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": false,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": []
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "what-poll-1",
+        "question": "Phase 1, vote 1: Which building is a military objective?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The ammunition store"
+          },
+          {
+            "id": "b",
+            "text": "The town hall"
+          },
+          {
+            "id": "c",
+            "text": "The school"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000
+      },
+      {
+        "id": "what-poll-2",
+        "question": "Phase 1, vote 2: Is the school a target now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, attack it"
+          },
+          {
+            "id": "b",
+            "text": "Not yet. Find out what the trucks did"
+          },
+          {
+            "id": "c",
+            "text": "Shell the playing field and see who comes out"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001
+      },
+      {
+        "id": "what-poll-3",
+        "question": "Phase 2, vote 1: What may you attack?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The sports hall, at night, with a small guided weapon"
+          },
+          {
+            "id": "b",
+            "text": "The whole school area"
+          },
+          {
+            "id": "c",
+            "text": "Nothing. A school can never be attacked"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002
+      },
+      {
+        "id": "what-poll-4",
+        "question": "Phase 2, vote 2: The sports hall is empty. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack the hall anyway"
+          },
+          {
+            "id": "b",
+            "text": "Cancel, and follow the launchers"
+          },
+          {
+            "id": "c",
+            "text": "Attack the hall as a punishment"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003
+      },
+      {
+        "id": "what-poll-5",
+        "question": "Phase 3, vote 1: Where and when do you want to stop the trains?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The station, at 17.00"
+          },
+          {
+            "id": "b",
+            "text": "The track in the fields, at 01.00"
+          },
+          {
+            "id": "c",
+            "text": "Nowhere. Civilians use the railway"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004
+      },
+      {
+        "id": "what-poll-6",
+        "question": "Phase 3, vote 2: What do you say to the pilot?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Release now. The train may have time to pass"
+          },
+          {
+            "id": "b",
+            "text": "Release now, and steer the weapon away if the train comes too close"
+          },
+          {
+            "id": "c",
+            "text": "Stop. Wait until the train has passed"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005
+      },
+      {
+        "id": "what-poll-7",
+        "question": "Phase 4, vote 1: When may the hotel be attacked?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Today, before the headquarters has any protection"
+          },
+          {
+            "id": "b",
+            "text": "Never, since it is a hotel"
+          },
+          {
+            "id": "c",
+            "text": "On Sunday night, if the guests have left and the plan still holds"
+          },
+          {
+            "id": "d",
+            "text": "On Monday, when the staff has moved in"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006
+      },
+      {
+        "id": "what-poll-8",
+        "question": "Phase 4, vote 2: The attack is planned for 23.00. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Carry on. The contract is signed"
+          },
+          {
+            "id": "b",
+            "text": "Carry on. The hotel is empty, so nobody is hurt"
+          },
+          {
+            "id": "c",
+            "text": "Cancel, and find out more about the farm"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007
+      },
+      {
+        "id": "what-poll-9",
+        "question": "Phase 5, vote 1: Can an empty field be a military objective?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "No. There is nothing there to attack"
+          },
+          {
+            "id": "b",
+            "text": "Yes, since the tanks must pass exactly here"
+          },
+          {
+            "id": "c",
+            "text": "Yes, and so are all fields in the valley"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008
+      },
+      {
+        "id": "what-poll-10",
+        "question": "Phase 5, vote 2: What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Warn them with the loudspeaker and give them time to leave"
+          },
+          {
+            "id": "b",
+            "text": "Fire at the far end of the meadow to make them run"
+          },
+          {
+            "id": "c",
+            "text": "Do not warn. The tanks may hear it"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009
+      },
+      {
+        "id": "what-poll-11",
+        "question": "Quiz: A building is a military objective only if …",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "it contributes effectively to military action",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "it belongs to the state",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "attacking it gives a definite military advantage now",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "it is empty of people",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010
+      },
+      {
+        "id": "what-poll-12",
+        "question": "Quiz: You are unsure whether a school is used by the enemy army. What do you presume?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "That it is not used by the army",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "That it is used by the army",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Nothing. It is up to the pilot",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011
+      },
+      {
+        "id": "what-poll-13",
+        "question": "Quiz: Which words describe how an object can become a military objective?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nature",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Location",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Purpose",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Use",
+            "isCorrect": true
+          },
+          {
+            "id": "e",
+            "text": "Value",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012
+      },
+      {
+        "id": "what-poll-14",
+        "question": "Quiz: A railway carries tanks at night and passengers by day. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "It can be a military objective, but the passengers must be protected",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "It can never be attacked",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "It can be attacked at any time",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013
+      },
+      {
+        "id": "what-poll-15",
+        "question": "Quiz: A hotel will become a headquarters next week. What do you need before you treat it as a target?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Strong information that the plan is real and still applies",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "A feeling that it is likely",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Nothing more. The plan is enough, even if it is changed",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014
+      }
+    ],
+    "activePollId": null
+  }
+}

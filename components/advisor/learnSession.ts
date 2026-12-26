@@ -93,8 +93,9 @@ export const buildScenarioLearnSession = (slide: Slide): LearnSessionState | nul
     return {
         schemaVersion: 1,
         status: 'active',
-        title: `${slideLabel} Guided Exercise`,
-        summary: `Work through the decision cards for ${slideLabel} and debrief each choice against IHL constraints.`,
+        title: slideLabel,
+        // The situation is what the questions are about, so it stands above them.
+        summary: slide.state.operationalNotes?.trim() || 'Read each question and choose what you would do. The reasons follow after your answer.',
         objectives: objectives.length > 0 ? objectives : ['Distinction', 'Proportionality', 'Precautions'],
         currentCardIndex: 0,
         cards,

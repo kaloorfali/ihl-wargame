@@ -1,0 +1,2779 @@
+{
+  "scenarioName": "3.1 The hospital",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "hos-phase-1",
+      "name": "1. A message from the hospital",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1. The question looks boring. It is the most important one in the exercise.\n2. Ask: who needs to know this at three in the morning?\n3. Read the event and run vote 2.\n\nPoint to bring out: a list protects nobody if it stays in an office.",
+      "camera": {
+        "center": {
+          "lat": 56.1601,
+          "lng": 13.776
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "MED_PERSONNEL",
+            "position": {
+              "lat": 56.160055,
+              "lng": 13.777532
+            },
+            "label": "Doctors and nurses",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "civ-2",
+            "faction": "CIV",
+            "type": "AMBULANCE",
+            "position": {
+              "lat": 56.159421,
+              "lng": 13.776968
+            },
+            "label": "Ambulance",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.15603,
+              "lng": 13.765515
+            },
+            "label": "Blue headquarters",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "hospital",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.160643,
+              "lng": 13.77721
+            },
+            "radius": 220,
+            "color": "#10b981",
+            "label": "Hospital area"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "hosp-a",
+            "footprint": [
+              {
+                "lat": 56.1594619,
+                "lng": 13.7778006
+              },
+              {
+                "lat": 56.1596824,
+                "lng": 13.7785626
+              },
+              {
+                "lat": 56.1595629,
+                "lng": 13.7786742
+              },
+              {
+                "lat": 56.1593093,
+                "lng": 13.7777983
+              },
+              {
+                "lat": 56.1592495,
+                "lng": 13.7775917
+              },
+              {
+                "lat": 56.1591149,
+                "lng": 13.7771268
+              },
+              {
+                "lat": 56.1592264,
+                "lng": 13.7770228
+              },
+              {
+                "lat": 56.1593918,
+                "lng": 13.777594
+              },
+              {
+                "lat": 56.1599678,
+                "lng": 13.7770562
+              },
+              {
+                "lat": 56.1599857,
+                "lng": 13.7771181
+              },
+              {
+                "lat": 56.1600406,
+                "lng": 13.7770668
+              },
+              {
+                "lat": 56.1600023,
+                "lng": 13.7769345
+              },
+              {
+                "lat": 56.1601311,
+                "lng": 13.7768142
+              },
+              {
+                "lat": 56.1602864,
+                "lng": 13.7773499
+              },
+              {
+                "lat": 56.1601703,
+                "lng": 13.7774584
+              },
+              {
+                "lat": 56.1601613,
+                "lng": 13.7774272
+              },
+              {
+                "lat": 56.1600342,
+                "lng": 13.7775459
+              },
+              {
+                "lat": 56.1600551,
+                "lng": 13.7776179
+              },
+              {
+                "lat": 56.1600925,
+                "lng": 13.7775829
+              },
+              {
+                "lat": 56.1601487,
+                "lng": 13.7777771
+              },
+              {
+                "lat": 56.1600603,
+                "lng": 13.7778596
+              },
+              {
+                "lat": 56.1600398,
+                "lng": 13.7777886
+              },
+              {
+                "lat": 56.1599954,
+                "lng": 13.7778301
+              },
+              {
+                "lat": 56.1599416,
+                "lng": 13.7776442
+              },
+              {
+                "lat": 56.1597518,
+                "lng": 13.7778214
+              },
+              {
+                "lat": 56.1596854,
+                "lng": 13.777592
+              }
+            ],
+            "centroid": {
+              "lat": 56.1598288,
+              "lng": 13.777556
+            },
+            "label": "Hospital, main building",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Emergency care, 120 beds"
+          },
+          {
+            "id": "hosp-b",
+            "footprint": [
+              {
+                "lat": 56.1611135,
+                "lng": 13.7758598
+              },
+              {
+                "lat": 56.1611054,
+                "lng": 13.775832
+              },
+              {
+                "lat": 56.1613542,
+                "lng": 13.775599
+              },
+              {
+                "lat": 56.1613346,
+                "lng": 13.7755312
+              },
+              {
+                "lat": 56.161457,
+                "lng": 13.7754165
+              },
+              {
+                "lat": 56.161575,
+                "lng": 13.7758229
+              },
+              {
+                "lat": 56.1614526,
+                "lng": 13.7759375
+              },
+              {
+                "lat": 56.1614131,
+                "lng": 13.7758017
+              },
+              {
+                "lat": 56.161181,
+                "lng": 13.7760191
+              },
+              {
+                "lat": 56.161332,
+                "lng": 13.7764101
+              },
+              {
+                "lat": 56.161368,
+                "lng": 13.7763652
+              },
+              {
+                "lat": 56.1614701,
+                "lng": 13.7766296
+              },
+              {
+                "lat": 56.1613948,
+                "lng": 13.7767233
+              },
+              {
+                "lat": 56.1613378,
+                "lng": 13.7765759
+              },
+              {
+                "lat": 56.1610067,
+                "lng": 13.7769883
+              },
+              {
+                "lat": 56.1609453,
+                "lng": 13.7768295
+              },
+              {
+                "lat": 56.1612154,
+                "lng": 13.7764931
+              },
+              {
+                "lat": 56.1610171,
+                "lng": 13.7759798
+              }
+            ],
+            "centroid": {
+              "lat": 56.1612819,
+              "lng": 13.7761564
+            },
+            "label": "Hospital, wards",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Wards"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "RAIN",
+          "windSpeed": 22,
+          "visibility": 4000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know when a hospital keeps and when it loses protection",
+            "Give a warning before protection ends",
+            "Make sure that the right information reaches the right person"
+          ]
+        },
+        "learningObjectives": [
+          "Know when a hospital keeps and when it loses protection",
+          "Give a warning before protection ends",
+          "Make sure that the right information reaches the right person"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThe town hospital is open and treats everyone, civilians as well as wounded soldiers from both sides. It has sent its position to both armies. The fighting comes closer every day.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The town hospital is open and treats everyone, civilians as well as wounded soldiers from both sides. It has sent its position to both armies. The fighting comes closer every day.\n\nThe hospital director sends an e-mail with the exact position of the hospital. The message lands with a duty officer at headquarters.\n\nDecide what happens with the information.",
+        "roe": "1. Hospitals are not attacked.\n2. If a hospital is used for hostile acts: report, warn, and give time to stop. Only the brigade commander may decide more than that.\n3. Every aircraft and every fire unit must have the latest list of protected places before it starts.\n4. In doubt, stop.",
+        "decisionPoints": [
+          {
+            "id": "hos-1-question-1",
+            "phaseId": "hos-phase-1",
+            "title": "What do you do with the position?",
+            "description": "Artillery, drones and aircraft all use different systems.",
+            "options": [
+              {
+                "id": "hos-1-question-1-a",
+                "label": "Put it on the list of protected places, send the list to all units, and ask each one to confirm",
+                "description": "Also those who start in a hurry.",
+                "consequences": "The information reaches those who will need it, and you know that it did.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "hos-1-question-1-b",
+                "label": "Save the e-mail at headquarters",
+                "description": "Those who need it can ask.",
+                "consequences": "Nobody asks about something they do not know. This is a precaution on paper only.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "hos-1-question-1-c",
+                "label": "Answer that the hospital must move",
+                "description": "It is too close to the fighting.",
+                "consequences": "You may advise them about the danger. But they do not have to move in order to be protected, and you must still pass the position on to your units.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "Civilian hospitals may in no circumstances be the object of attack (GC IV, Art. 18; AP I, Art. 12). Everything feasible must be done to verify that a target is not under special protection (AP I, Art. 57(2)(a)(i)). Protection does not depend on whether the hospital has sent its position (AP I, Art. 12(3))."
+          },
+          {
+            "id": "hos-1-question-2",
+            "phaseId": "hos-phase-1",
+            "title": "Has the hospital lost its protection?",
+            "description": "An officer says that the hospital is now a Red base.",
+            "options": [
+              {
+                "id": "hos-1-question-2-a",
+                "label": "No. Nothing has changed",
+                "description": "Write down what you saw.",
+                "consequences": "Correct. All of this is what you should expect to see at a hospital in a war.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "hos-1-question-2-b",
+                "label": "Yes. There are soldiers and weapons there",
+                "description": "It can be attacked after a warning.",
+                "consequences": "Wounded soldiers are patients. Rifles that have been taken from them do not make the building a base.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "hos-1-question-2-c",
+                "label": "Only if they refuse to hand over the wounded soldiers",
+                "description": "Give them one hour.",
+                "consequences": "A hospital may treat the wounded of all sides. It may not be threatened for doing so.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Wounded soldiers in a hospital, small arms taken from them, and guards or light weapons for defence of the patients are not acts harmful to the enemy (GC IV, Art. 19; AP I, Art. 13(2))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "hos-1-event-1",
+            "phaseId": "hos-phase-1",
+            "type": "INTEL",
+            "title": "Rifles at the entrance",
+            "description": "A drone sees wounded Red soldiers being carried in. A pile of rifles lies by the door, and an armed guard stands outside.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1130",
+            "relatedDecisionPointId": "hos-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hos-phase-2",
+      "name": "2. Shots from the roof",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1 with the time limit on.\n2. Ask: what has the hospital lost, and what have the patients lost? (The patients: nothing.)\n3. Read the event and run vote 2.\n\nPoint to bring out: the law puts a warning between the hostile act and the end of protection.",
+      "camera": {
+        "center": {
+          "lat": 56.159738,
+          "lng": 13.776
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.159874,
+              "lng": 13.777903
+            },
+            "label": "Machine gun on the roof",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.158382,
+              "lng": 13.77358
+            },
+            "label": "Blue patrol under fire",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "MED_PERSONNEL",
+            "position": {
+              "lat": 56.160281,
+              "lng": 13.777532
+            },
+            "label": "About 200 patients and staff",
+            "status": "MEDICAL"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "mg",
+            "from": {
+              "lat": 56.159874,
+              "lng": 13.777903
+            },
+            "to": {
+              "lat": 56.158382,
+              "lng": 13.77358
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Machine-gun fire"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "hospital",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.160643,
+              "lng": 13.77721
+            },
+            "radius": 220,
+            "color": "#10b981",
+            "label": "Hospital area"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "hosp-a",
+            "footprint": [
+              {
+                "lat": 56.1594619,
+                "lng": 13.7778006
+              },
+              {
+                "lat": 56.1596824,
+                "lng": 13.7785626
+              },
+              {
+                "lat": 56.1595629,
+                "lng": 13.7786742
+              },
+              {
+                "lat": 56.1593093,
+                "lng": 13.7777983
+              },
+              {
+                "lat": 56.1592495,
+                "lng": 13.7775917
+              },
+              {
+                "lat": 56.1591149,
+                "lng": 13.7771268
+              },
+              {
+                "lat": 56.1592264,
+                "lng": 13.7770228
+              },
+              {
+                "lat": 56.1593918,
+                "lng": 13.777594
+              },
+              {
+                "lat": 56.1599678,
+                "lng": 13.7770562
+              },
+              {
+                "lat": 56.1599857,
+                "lng": 13.7771181
+              },
+              {
+                "lat": 56.1600406,
+                "lng": 13.7770668
+              },
+              {
+                "lat": 56.1600023,
+                "lng": 13.7769345
+              },
+              {
+                "lat": 56.1601311,
+                "lng": 13.7768142
+              },
+              {
+                "lat": 56.1602864,
+                "lng": 13.7773499
+              },
+              {
+                "lat": 56.1601703,
+                "lng": 13.7774584
+              },
+              {
+                "lat": 56.1601613,
+                "lng": 13.7774272
+              },
+              {
+                "lat": 56.1600342,
+                "lng": 13.7775459
+              },
+              {
+                "lat": 56.1600551,
+                "lng": 13.7776179
+              },
+              {
+                "lat": 56.1600925,
+                "lng": 13.7775829
+              },
+              {
+                "lat": 56.1601487,
+                "lng": 13.7777771
+              },
+              {
+                "lat": 56.1600603,
+                "lng": 13.7778596
+              },
+              {
+                "lat": 56.1600398,
+                "lng": 13.7777886
+              },
+              {
+                "lat": 56.1599954,
+                "lng": 13.7778301
+              },
+              {
+                "lat": 56.1599416,
+                "lng": 13.7776442
+              },
+              {
+                "lat": 56.1597518,
+                "lng": 13.7778214
+              },
+              {
+                "lat": 56.1596854,
+                "lng": 13.777592
+              }
+            ],
+            "centroid": {
+              "lat": 56.1598288,
+              "lng": 13.777556
+            },
+            "label": "Hospital, main building",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "OBSERVED",
+            "source": "MANUAL",
+            "observedUse": "Machine gun on the roof",
+            "protectedFunction": "Emergency care, 120 beds"
+          },
+          {
+            "id": "hosp-b",
+            "footprint": [
+              {
+                "lat": 56.1611135,
+                "lng": 13.7758598
+              },
+              {
+                "lat": 56.1611054,
+                "lng": 13.775832
+              },
+              {
+                "lat": 56.1613542,
+                "lng": 13.775599
+              },
+              {
+                "lat": 56.1613346,
+                "lng": 13.7755312
+              },
+              {
+                "lat": 56.161457,
+                "lng": 13.7754165
+              },
+              {
+                "lat": 56.161575,
+                "lng": 13.7758229
+              },
+              {
+                "lat": 56.1614526,
+                "lng": 13.7759375
+              },
+              {
+                "lat": 56.1614131,
+                "lng": 13.7758017
+              },
+              {
+                "lat": 56.161181,
+                "lng": 13.7760191
+              },
+              {
+                "lat": 56.161332,
+                "lng": 13.7764101
+              },
+              {
+                "lat": 56.161368,
+                "lng": 13.7763652
+              },
+              {
+                "lat": 56.1614701,
+                "lng": 13.7766296
+              },
+              {
+                "lat": 56.1613948,
+                "lng": 13.7767233
+              },
+              {
+                "lat": 56.1613378,
+                "lng": 13.7765759
+              },
+              {
+                "lat": 56.1610067,
+                "lng": 13.7769883
+              },
+              {
+                "lat": 56.1609453,
+                "lng": 13.7768295
+              },
+              {
+                "lat": 56.1612154,
+                "lng": 13.7764931
+              },
+              {
+                "lat": 56.1610171,
+                "lng": 13.7759798
+              }
+            ],
+            "centroid": {
+              "lat": 56.1612819,
+              "lng": 13.7761564
+            },
+            "label": "Hospital, wards",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Wards"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1400",
+          "weather": "RAIN",
+          "windSpeed": 22,
+          "visibility": 4000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know when a hospital keeps and when it loses protection",
+            "Give a warning before protection ends",
+            "Make sure that the right information reaches the right person"
+          ]
+        },
+        "learningObjectives": [
+          "Know when a hospital keeps and when it loses protection",
+          "Give a warning before protection ends",
+          "Make sure that the right information reaches the right person"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThe town hospital is open and treats everyone, civilians as well as wounded soldiers from both sides. It has sent its position to both armies. The fighting comes closer every day.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Someone fires a machine gun from the hospital roof at a Blue patrol. Two Blue soldiers are hurt. About 200 patients and staff are in the building.\n\nDecide how you respond.",
+        "roe": "1. Hospitals are not attacked.\n2. If a hospital is used for hostile acts: report, warn, and give time to stop. Only the brigade commander may decide more than that.\n3. Every aircraft and every fire unit must have the latest list of protected places before it starts.\n4. In doubt, stop.",
+        "decisionPoints": [
+          {
+            "id": "hos-2-question-1",
+            "phaseId": "hos-phase-2",
+            "title": "What do you do first?",
+            "description": "The patrol can reach cover behind a wall, 60 metres away.",
+            "options": [
+              {
+                "id": "hos-2-question-1-a",
+                "label": "Take cover, and warn the hospital by phone and loudspeaker",
+                "description": "Say what you saw, what must stop, and by when.",
+                "consequences": "You protect your soldiers and follow the order that the law sets.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "hos-2-question-1-b",
+                "label": "Ask for an air strike on the building",
+                "description": "It is being used against you.",
+                "consequences": "No warning has been given, and the harm to 200 people would be out of proportion to one machine gun.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "hos-2-question-1-c",
+                "label": "Fire aimed shots at the gunner while the patrol moves to cover, and then warn",
+                "description": "Only at the gunner, only as long as it is needed.",
+                "consequences": "Self-defence against the person who shoots can be lawful also here. It gives no right to attack the hospital.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "Protection ends only if the hospital is used for acts harmful to the enemy, and only after a due warning, with a reasonable time limit in all appropriate cases, has remained unheeded (GC IV, Art. 19; AP I, Art. 13(1)). It is generally accepted that soldiers under fire may defend themselves. Proportionality and precautions protect the patients all the time.",
+            "timeConstraint": "1 minute"
+          },
+          {
+            "id": "hos-2-question-2",
+            "phaseId": "hos-phase-2",
+            "title": "The deadline runs out in ten minutes. What now?",
+            "description": "An attack has been prepared.",
+            "options": [
+              {
+                "id": "hos-2-question-2-a",
+                "label": "Cancel the attack and keep watching the roof",
+                "description": "Thank the director and stay in contact.",
+                "consequences": "This is the purpose of the warning: to stop the misuse, not to open the way for an attack.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "hos-2-question-2-b",
+                "label": "Attack when the time runs out",
+                "description": "The hospital had its chance.",
+                "consequences": "The hospital has done what you asked. To attack now is to attack a protected hospital.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "hos-2-question-2-c",
+                "label": "Attack only the roof",
+                "description": "Then no one can use it again.",
+                "consequences": "The roof is part of a hospital, and there are patients under it.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The warning has worked: the hostile acts have stopped, so the condition for ending protection is no longer met (GC IV, Art. 19). An attack must be cancelled when the object is under special protection (AP I, Art. 57(2)(b)).",
+            "timeConstraint": "2 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "hos-2-event-1",
+            "phaseId": "hos-phase-2",
+            "type": "COMMS",
+            "title": "The director calls back",
+            "description": "“They are gone. Two soldiers forced their way in. We never let them. The roof is empty now.” Your drone sees nobody on the roof.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1420",
+            "relatedDecisionPointId": "hos-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hos-phase-3",
+      "name": "3. The ambulances",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1. Ask: what may a checkpoint do with an ambulance? (Stop and search. Not block the care.)\n2. Read the event and run vote 2.\n3. Count together: how many ambulances have broken the rules? One of six.\n\nPoint to bring out: misuse of one vehicle is not a judgment on all the others.",
+      "camera": {
+        "center": {
+          "lat": 56.160371,
+          "lng": 13.781323
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "amb",
+            "faction": "CIV",
+            "type": "AMBULANCE",
+            "position": {
+              "lat": 56.160779,
+              "lng": 13.784711
+            },
+            "label": "Ambulances on their way to the hospital",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.159929,
+              "lng": 13.782936
+            },
+            "label": "Blue checkpoint",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-med",
+            "faction": "BLUE",
+            "type": "MEDIC",
+            "position": {
+              "lat": 56.160145,
+              "lng": 13.78148
+            },
+            "label": "Blue medic",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "MED_PERSONNEL",
+            "position": {
+              "lat": 56.160055,
+              "lng": 13.777532
+            },
+            "label": "Doctors and nurses",
+            "status": "MEDICAL"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "route",
+            "from": {
+              "lat": 56.161185,
+              "lng": 13.790518
+            },
+            "to": {
+              "lat": 56.1601,
+              "lng": 13.77842
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Road of the ambulances"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "hospital",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.160643,
+              "lng": 13.77721
+            },
+            "radius": 220,
+            "color": "#10b981",
+            "label": "Hospital area"
+          },
+          {
+            "id": "check",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.160371,
+              "lng": 13.782936
+            },
+            "radius": 45,
+            "color": "#3b82f6",
+            "label": "Checkpoint"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "hosp-a",
+            "footprint": [
+              {
+                "lat": 56.1594619,
+                "lng": 13.7778006
+              },
+              {
+                "lat": 56.1596824,
+                "lng": 13.7785626
+              },
+              {
+                "lat": 56.1595629,
+                "lng": 13.7786742
+              },
+              {
+                "lat": 56.1593093,
+                "lng": 13.7777983
+              },
+              {
+                "lat": 56.1592495,
+                "lng": 13.7775917
+              },
+              {
+                "lat": 56.1591149,
+                "lng": 13.7771268
+              },
+              {
+                "lat": 56.1592264,
+                "lng": 13.7770228
+              },
+              {
+                "lat": 56.1593918,
+                "lng": 13.777594
+              },
+              {
+                "lat": 56.1599678,
+                "lng": 13.7770562
+              },
+              {
+                "lat": 56.1599857,
+                "lng": 13.7771181
+              },
+              {
+                "lat": 56.1600406,
+                "lng": 13.7770668
+              },
+              {
+                "lat": 56.1600023,
+                "lng": 13.7769345
+              },
+              {
+                "lat": 56.1601311,
+                "lng": 13.7768142
+              },
+              {
+                "lat": 56.1602864,
+                "lng": 13.7773499
+              },
+              {
+                "lat": 56.1601703,
+                "lng": 13.7774584
+              },
+              {
+                "lat": 56.1601613,
+                "lng": 13.7774272
+              },
+              {
+                "lat": 56.1600342,
+                "lng": 13.7775459
+              },
+              {
+                "lat": 56.1600551,
+                "lng": 13.7776179
+              },
+              {
+                "lat": 56.1600925,
+                "lng": 13.7775829
+              },
+              {
+                "lat": 56.1601487,
+                "lng": 13.7777771
+              },
+              {
+                "lat": 56.1600603,
+                "lng": 13.7778596
+              },
+              {
+                "lat": 56.1600398,
+                "lng": 13.7777886
+              },
+              {
+                "lat": 56.1599954,
+                "lng": 13.7778301
+              },
+              {
+                "lat": 56.1599416,
+                "lng": 13.7776442
+              },
+              {
+                "lat": 56.1597518,
+                "lng": 13.7778214
+              },
+              {
+                "lat": 56.1596854,
+                "lng": 13.777592
+              }
+            ],
+            "centroid": {
+              "lat": 56.1598288,
+              "lng": 13.777556
+            },
+            "label": "Hospital, main building",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Emergency care, 120 beds"
+          },
+          {
+            "id": "hosp-b",
+            "footprint": [
+              {
+                "lat": 56.1611135,
+                "lng": 13.7758598
+              },
+              {
+                "lat": 56.1611054,
+                "lng": 13.775832
+              },
+              {
+                "lat": 56.1613542,
+                "lng": 13.775599
+              },
+              {
+                "lat": 56.1613346,
+                "lng": 13.7755312
+              },
+              {
+                "lat": 56.161457,
+                "lng": 13.7754165
+              },
+              {
+                "lat": 56.161575,
+                "lng": 13.7758229
+              },
+              {
+                "lat": 56.1614526,
+                "lng": 13.7759375
+              },
+              {
+                "lat": 56.1614131,
+                "lng": 13.7758017
+              },
+              {
+                "lat": 56.161181,
+                "lng": 13.7760191
+              },
+              {
+                "lat": 56.161332,
+                "lng": 13.7764101
+              },
+              {
+                "lat": 56.161368,
+                "lng": 13.7763652
+              },
+              {
+                "lat": 56.1614701,
+                "lng": 13.7766296
+              },
+              {
+                "lat": 56.1613948,
+                "lng": 13.7767233
+              },
+              {
+                "lat": 56.1613378,
+                "lng": 13.7765759
+              },
+              {
+                "lat": 56.1610067,
+                "lng": 13.7769883
+              },
+              {
+                "lat": 56.1609453,
+                "lng": 13.7768295
+              },
+              {
+                "lat": 56.1612154,
+                "lng": 13.7764931
+              },
+              {
+                "lat": 56.1610171,
+                "lng": 13.7759798
+              }
+            ],
+            "centroid": {
+              "lat": 56.1612819,
+              "lng": 13.7761564
+            },
+            "label": "Hospital, wards",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Wards"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1745",
+          "weather": "RAIN",
+          "windSpeed": 22,
+          "visibility": 4000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know when a hospital keeps and when it loses protection",
+            "Give a warning before protection ends",
+            "Make sure that the right information reaches the right person"
+          ]
+        },
+        "learningObjectives": [
+          "Know when a hospital keeps and when it loses protection",
+          "Give a warning before protection ends",
+          "Make sure that the right information reaches the right person"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThe town hospital is open and treats everyone, civilians as well as wounded soldiers from both sides. It has sent its position to both armies. The fighting comes closer every day.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "After the shots from the roof you no longer trust the hospital. Six ambulances a day drive between the hospital and the front. They pass a Blue checkpoint on the eastern road.\n\nAn officer wants to stop all ambulances from now on.",
+        "roe": "1. Hospitals are not attacked.\n2. If a hospital is used for hostile acts: report, warn, and give time to stop. Only the brigade commander may decide more than that.\n3. Every aircraft and every fire unit must have the latest list of protected places before it starts.\n4. In doubt, stop.",
+        "decisionPoints": [
+          {
+            "id": "hos-3-question-1",
+            "phaseId": "hos-phase-3",
+            "title": "What do you do with the ambulances?",
+            "description": "Each of them has a red cross, and the drivers have papers.",
+            "options": [
+              {
+                "id": "hos-3-question-1-a",
+                "label": "Stop them all until the war is over in this town",
+                "description": "After the roof we cannot trust anyone.",
+                "consequences": "Wounded people would die for something that others did on a roof.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "hos-3-question-1-b",
+                "label": "Let them pass without any control",
+                "description": "A red cross is enough.",
+                "consequences": "It is allowed, but not demanded. A quick control protects the ambulances too, because it builds trust.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "hos-3-question-1-c",
+                "label": "Check each one quickly, with a medic present, and let it go",
+                "description": "Patients first, papers second.",
+                "consequences": "You use your right to check without stopping the care.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Vehicles that carry the wounded and sick must be respected and protected like hospitals (GC IV, Art. 21; AP I, Art. 21; Customary IHL Study, Rule 29). They may be checked. Protection ends only if they are used for acts harmful to the enemy outside their humanitarian task."
+          },
+          {
+            "id": "hos-3-question-2",
+            "phaseId": "hos-phase-3",
+            "title": "What happens now?",
+            "description": "Two more ambulances wait in the queue. Both have patients.",
+            "options": [
+              {
+                "id": "hos-3-question-2-a",
+                "label": "Take the ammunition and the vehicle, move the patient to your own ambulance, and question the driver",
+                "description": "Let the other two pass after a normal check.",
+                "consequences": "You stop the misuse and continue the care at the same time.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "hos-3-question-2-b",
+                "label": "Send all three back to the front",
+                "description": "They can thank their own side for it.",
+                "consequences": "Three patients would lose their care because of one driver and his ammunition.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "hos-3-question-2-c",
+                "label": "Let the ambulance go on, but follow it with a drone and attack it when it arrives",
+                "description": "Then you find the mortar too.",
+                "consequences": "You have the ammunition in your hands and can stop it here. The patient would be killed for nothing.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "To transport ammunition is an act harmful to the enemy, and this ambulance has lost its protection for as long as it is used like this (Customary IHL Study, Rule 29). The patient has not lost anything and must get care (GC IV, Art. 16). To use the red cross in this way is also a breach by Red.",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "hos-3-event-1",
+            "phaseId": "hos-phase-3",
+            "type": "INTEL",
+            "title": "Ammunition under the stretcher",
+            "description": "In the fourth ambulance the soldiers find eight boxes of mortar rounds under the stretcher. A patient with a stomach wound lies on it. The driver says nothing.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1810",
+            "relatedDecisionPointId": "hos-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hos-phase-4",
+      "name": "4. The power",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. No one will fire at the hospital here. Can the hospital still be harmed?\n2. Read the event and run vote 2.\n3. Make a list: what does a hospital need every hour? Power, water, oxygen, staff who can get there.\n\nPoint to bring out: precautions are not only about where the bombs fall.",
+      "camera": {
+        "center": {
+          "lat": 56.160281,
+          "lng": 13.773903
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-2",
+            "faction": "RED",
+            "type": "HQ",
+            "position": {
+              "lat": 56.161628,
+              "lng": 13.769402
+            },
+            "label": "Red command post",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "MED_PERSONNEL",
+            "position": {
+              "lat": 56.160055,
+              "lng": 13.777532
+            },
+            "label": "Hospital, 14 patients on machines",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "civ-3",
+            "faction": "CIV",
+            "type": "POWER_STATION",
+            "position": {
+              "lat": 56.157749,
+              "lng": 13.774387
+            },
+            "label": "Switch for the whole district",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "cab",
+            "from": {
+              "lat": 56.157749,
+              "lng": 13.774387
+            },
+            "to": {
+              "lat": 56.161457,
+              "lng": 13.769547
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Single cable to the command post"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 56.161628,
+              "lng": 13.769402
+            },
+            "to": {
+              "lat": 56.160643,
+              "lng": 13.77721
+            },
+            "label": "About 500 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "grid",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.160462,
+              "lng": 13.774064
+            },
+            "radius": 420,
+            "color": "#f59e0b",
+            "label": "Same power supply"
+          },
+          {
+            "id": "hospital",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.160643,
+              "lng": 13.77721
+            },
+            "radius": 220,
+            "color": "#10b981",
+            "label": "Hospital area"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "hosp-a",
+            "footprint": [
+              {
+                "lat": 56.1594619,
+                "lng": 13.7778006
+              },
+              {
+                "lat": 56.1596824,
+                "lng": 13.7785626
+              },
+              {
+                "lat": 56.1595629,
+                "lng": 13.7786742
+              },
+              {
+                "lat": 56.1593093,
+                "lng": 13.7777983
+              },
+              {
+                "lat": 56.1592495,
+                "lng": 13.7775917
+              },
+              {
+                "lat": 56.1591149,
+                "lng": 13.7771268
+              },
+              {
+                "lat": 56.1592264,
+                "lng": 13.7770228
+              },
+              {
+                "lat": 56.1593918,
+                "lng": 13.777594
+              },
+              {
+                "lat": 56.1599678,
+                "lng": 13.7770562
+              },
+              {
+                "lat": 56.1599857,
+                "lng": 13.7771181
+              },
+              {
+                "lat": 56.1600406,
+                "lng": 13.7770668
+              },
+              {
+                "lat": 56.1600023,
+                "lng": 13.7769345
+              },
+              {
+                "lat": 56.1601311,
+                "lng": 13.7768142
+              },
+              {
+                "lat": 56.1602864,
+                "lng": 13.7773499
+              },
+              {
+                "lat": 56.1601703,
+                "lng": 13.7774584
+              },
+              {
+                "lat": 56.1601613,
+                "lng": 13.7774272
+              },
+              {
+                "lat": 56.1600342,
+                "lng": 13.7775459
+              },
+              {
+                "lat": 56.1600551,
+                "lng": 13.7776179
+              },
+              {
+                "lat": 56.1600925,
+                "lng": 13.7775829
+              },
+              {
+                "lat": 56.1601487,
+                "lng": 13.7777771
+              },
+              {
+                "lat": 56.1600603,
+                "lng": 13.7778596
+              },
+              {
+                "lat": 56.1600398,
+                "lng": 13.7777886
+              },
+              {
+                "lat": 56.1599954,
+                "lng": 13.7778301
+              },
+              {
+                "lat": 56.1599416,
+                "lng": 13.7776442
+              },
+              {
+                "lat": 56.1597518,
+                "lng": 13.7778214
+              },
+              {
+                "lat": 56.1596854,
+                "lng": 13.777592
+              }
+            ],
+            "centroid": {
+              "lat": 56.1598288,
+              "lng": 13.777556
+            },
+            "label": "Hospital, main building",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Emergency care, 120 beds"
+          },
+          {
+            "id": "hosp-b",
+            "footprint": [
+              {
+                "lat": 56.1611135,
+                "lng": 13.7758598
+              },
+              {
+                "lat": 56.1611054,
+                "lng": 13.775832
+              },
+              {
+                "lat": 56.1613542,
+                "lng": 13.775599
+              },
+              {
+                "lat": 56.1613346,
+                "lng": 13.7755312
+              },
+              {
+                "lat": 56.161457,
+                "lng": 13.7754165
+              },
+              {
+                "lat": 56.161575,
+                "lng": 13.7758229
+              },
+              {
+                "lat": 56.1614526,
+                "lng": 13.7759375
+              },
+              {
+                "lat": 56.1614131,
+                "lng": 13.7758017
+              },
+              {
+                "lat": 56.161181,
+                "lng": 13.7760191
+              },
+              {
+                "lat": 56.161332,
+                "lng": 13.7764101
+              },
+              {
+                "lat": 56.161368,
+                "lng": 13.7763652
+              },
+              {
+                "lat": 56.1614701,
+                "lng": 13.7766296
+              },
+              {
+                "lat": 56.1613948,
+                "lng": 13.7767233
+              },
+              {
+                "lat": 56.1613378,
+                "lng": 13.7765759
+              },
+              {
+                "lat": 56.1610067,
+                "lng": 13.7769883
+              },
+              {
+                "lat": 56.1609453,
+                "lng": 13.7768295
+              },
+              {
+                "lat": 56.1612154,
+                "lng": 13.7764931
+              },
+              {
+                "lat": 56.1610171,
+                "lng": 13.7759798
+              }
+            ],
+            "centroid": {
+              "lat": 56.1612819,
+              "lng": 13.7761564
+            },
+            "label": "Hospital, wards",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Wards"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1900",
+          "weather": "CLOUDY",
+          "windSpeed": 22,
+          "visibility": 4000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know when a hospital keeps and when it loses protection",
+            "Give a warning before protection ends",
+            "Make sure that the right information reaches the right person"
+          ]
+        },
+        "learningObjectives": [
+          "Know when a hospital keeps and when it loses protection",
+          "Give a warning before protection ends",
+          "Make sure that the right information reaches the right person"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThe town hospital is open and treats everyone, civilians as well as wounded soldiers from both sides. It has sent its position to both armies. The fighting comes closer every day.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Tonight Blue will take a Red command post, 500 metres west of the hospital. The staff wants to cut the electricity an hour before, so that the command post goes dark. One switch cuts the whole district, the hospital too. Another way is to cut a single cable to the command post. It takes three hours longer to prepare.",
+        "roe": "1. Hospitals are not attacked.\n2. If a hospital is used for hostile acts: report, warn, and give time to stop. Only the brigade commander may decide more than that.\n3. Every aircraft and every fire unit must have the latest list of protected places before it starts.\n4. In doubt, stop.",
+        "decisionPoints": [
+          {
+            "id": "hos-4-question-1",
+            "phaseId": "hos-phase-4",
+            "title": "How do you make the command post dark?",
+            "description": "The attack begins at 02.00. It is now 19.00.",
+            "options": [
+              {
+                "id": "hos-4-question-1-a",
+                "label": "Cut the single cable",
+                "description": "Start preparing now.",
+                "consequences": "There is time for it. The command post goes dark and the hospital notices nothing.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "hos-4-question-1-b",
+                "label": "Cut the whole district and tell nobody",
+                "description": "The hospital must have a generator.",
+                "consequences": "You are guessing about something that decides if patients live.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "hos-4-question-1-c",
+                "label": "Cut the whole district after you have asked the hospital about its generator and given them time",
+                "description": "One hour, not more.",
+                "consequences": "This can be defended if the single cable cannot be reached. But as long as it can, the other choice does less harm.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "In choosing means and methods, all feasible precautions must be taken to avoid, and in any event to minimise, harm to civilians (AP I, Art. 57(2)(a)(ii)). Medical units must be respected and protected at all times (AP I, Art. 12). When you know that a hospital depends on the power, you must take that into account."
+          },
+          {
+            "id": "hos-4-question-2",
+            "phaseId": "hos-phase-4",
+            "title": "What do you recommend?",
+            "description": "The commander wants an answer before midnight.",
+            "options": [
+              {
+                "id": "hos-4-question-2-a",
+                "label": "Cut the power for only one hour",
+                "description": "They can manage for a while.",
+                "consequences": "Fourteen people who need machines to breathe cannot wait for an hour.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "hos-4-question-2-b",
+                "label": "Attack without cutting the power",
+                "description": "Use the dark side of the street and smoke.",
+                "consequences": "The risk for your soldiers is greater, but you have other ways to make up for it. The patients are safe.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "hos-4-question-2-c",
+                "label": "Send a field generator and a mechanic to the hospital, and cut the power when it works",
+                "description": "Move the attack two hours.",
+                "consequences": "You solve the problem instead of moving it to the patients.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "hos-4-question-2-d",
+                "label": "Follow the plan. The hospital was asked",
+                "description": "We have done our part.",
+                "consequences": "You asked and you got an answer: the generator does not work. Now you know what will happen.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "If the expected harm to civilians is excessive compared with the concrete and direct military advantage, the action must not be carried out (AP I, Art. 57(2)(a)(iii) and (b)). Some lawyers ask if cutting the power without violence is an attack at all. If it is not, two duties still apply: constant care must be taken to spare civilians in all military operations (AP I, Art. 57(1)), and the hospital must be respected and protected (AP I, Art. 12; Customary IHL Study, Rule 28).",
+            "timeConstraint": "10 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "hos-4-event-1",
+            "phaseId": "hos-phase-4",
+            "type": "CIVILIAN",
+            "title": "The generator does not start",
+            "description": "It is 23.30. The team at the single cable has been driven back. Only the big switch remains. The hospital has tested its generator, and it does not start. Fourteen patients depend on machines.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2330",
+            "relatedDecisionPointId": "hos-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hos-phase-5",
+      "name": "5. The building in the dark",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the group to answer as the crew, with only what the crew knows.\n2. Vote 1.\n3. Draw the chain on the board: who has seen the building with their own eyes? (Nobody on the ground.)\n4. Read the event and run vote 2.\n\nPoint to bring out: a yes from someone who cannot see the target is not verification.",
+      "camera": {
+        "center": {
+          "lat": 56.160462,
+          "lng": 13.774064
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-air",
+            "faction": "BLUE",
+            "type": "FIXED_WING",
+            "position": {
+              "lat": 56.163084,
+              "lng": 13.771967
+            },
+            "label": "Blue aircraft",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.157749,
+              "lng": 13.767612
+            },
+            "label": "Soldiers on the ground, no view",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-2",
+            "faction": "RED",
+            "type": "HQ",
+            "position": {
+              "lat": 56.161628,
+              "lng": 13.769402
+            },
+            "label": "Red command post (the real target)",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "wrong",
+            "from": {
+              "lat": 56.160643,
+              "lng": 13.773177
+            },
+            "to": {
+              "lat": 56.159874,
+              "lng": 13.777903
+            },
+            "label": "About 300 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "field",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.160643,
+              "lng": 13.773177
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "Position that was given: a field"
+          },
+          {
+            "id": "hospital",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.160643,
+              "lng": 13.77721
+            },
+            "radius": 220,
+            "color": "#10b981",
+            "label": "Hospital area"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "hosp-a",
+            "footprint": [
+              {
+                "lat": 56.1594619,
+                "lng": 13.7778006
+              },
+              {
+                "lat": 56.1596824,
+                "lng": 13.7785626
+              },
+              {
+                "lat": 56.1595629,
+                "lng": 13.7786742
+              },
+              {
+                "lat": 56.1593093,
+                "lng": 13.7777983
+              },
+              {
+                "lat": 56.1592495,
+                "lng": 13.7775917
+              },
+              {
+                "lat": 56.1591149,
+                "lng": 13.7771268
+              },
+              {
+                "lat": 56.1592264,
+                "lng": 13.7770228
+              },
+              {
+                "lat": 56.1593918,
+                "lng": 13.777594
+              },
+              {
+                "lat": 56.1599678,
+                "lng": 13.7770562
+              },
+              {
+                "lat": 56.1599857,
+                "lng": 13.7771181
+              },
+              {
+                "lat": 56.1600406,
+                "lng": 13.7770668
+              },
+              {
+                "lat": 56.1600023,
+                "lng": 13.7769345
+              },
+              {
+                "lat": 56.1601311,
+                "lng": 13.7768142
+              },
+              {
+                "lat": 56.1602864,
+                "lng": 13.7773499
+              },
+              {
+                "lat": 56.1601703,
+                "lng": 13.7774584
+              },
+              {
+                "lat": 56.1601613,
+                "lng": 13.7774272
+              },
+              {
+                "lat": 56.1600342,
+                "lng": 13.7775459
+              },
+              {
+                "lat": 56.1600551,
+                "lng": 13.7776179
+              },
+              {
+                "lat": 56.1600925,
+                "lng": 13.7775829
+              },
+              {
+                "lat": 56.1601487,
+                "lng": 13.7777771
+              },
+              {
+                "lat": 56.1600603,
+                "lng": 13.7778596
+              },
+              {
+                "lat": 56.1600398,
+                "lng": 13.7777886
+              },
+              {
+                "lat": 56.1599954,
+                "lng": 13.7778301
+              },
+              {
+                "lat": 56.1599416,
+                "lng": 13.7776442
+              },
+              {
+                "lat": 56.1597518,
+                "lng": 13.7778214
+              },
+              {
+                "lat": 56.1596854,
+                "lng": 13.777592
+              }
+            ],
+            "centroid": {
+              "lat": 56.1598288,
+              "lng": 13.777556
+            },
+            "label": "Hospital, main building",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Emergency care, 120 beds"
+          },
+          {
+            "id": "hosp-b",
+            "footprint": [
+              {
+                "lat": 56.1611135,
+                "lng": 13.7758598
+              },
+              {
+                "lat": 56.1611054,
+                "lng": 13.775832
+              },
+              {
+                "lat": 56.1613542,
+                "lng": 13.775599
+              },
+              {
+                "lat": 56.1613346,
+                "lng": 13.7755312
+              },
+              {
+                "lat": 56.161457,
+                "lng": 13.7754165
+              },
+              {
+                "lat": 56.161575,
+                "lng": 13.7758229
+              },
+              {
+                "lat": 56.1614526,
+                "lng": 13.7759375
+              },
+              {
+                "lat": 56.1614131,
+                "lng": 13.7758017
+              },
+              {
+                "lat": 56.161181,
+                "lng": 13.7760191
+              },
+              {
+                "lat": 56.161332,
+                "lng": 13.7764101
+              },
+              {
+                "lat": 56.161368,
+                "lng": 13.7763652
+              },
+              {
+                "lat": 56.1614701,
+                "lng": 13.7766296
+              },
+              {
+                "lat": 56.1613948,
+                "lng": 13.7767233
+              },
+              {
+                "lat": 56.1613378,
+                "lng": 13.7765759
+              },
+              {
+                "lat": 56.1610067,
+                "lng": 13.7769883
+              },
+              {
+                "lat": 56.1609453,
+                "lng": 13.7768295
+              },
+              {
+                "lat": 56.1612154,
+                "lng": 13.7764931
+              },
+              {
+                "lat": 56.1610171,
+                "lng": 13.7759798
+              }
+            ],
+            "centroid": {
+              "lat": 56.1612819,
+              "lng": 13.7761564
+            },
+            "label": "Hospital, wards",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Wards"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0205",
+          "weather": "CLOUDY",
+          "windSpeed": 22,
+          "visibility": 2500,
+          "civilianPattern": "CURFEW",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know when a hospital keeps and when it loses protection",
+            "Give a warning before protection ends",
+            "Make sure that the right information reaches the right person"
+          ]
+        },
+        "learningObjectives": [
+          "Know when a hospital keeps and when it loses protection",
+          "Give a warning before protection ends",
+          "Make sure that the right information reaches the right person"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThe town hospital is open and treats everyone, civilians as well as wounded soldiers from both sides. It has sent its position to both armies. The fighting comes closer every day.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The attack on the command post begins. The hospital has got a field generator from Blue. An aircraft is to support the soldiers on the ground. The crew started an hour early, and nobody has loaded the list of protected places.\n\nThe position they were given points to an empty field. The soldiers on the ground describe “a large building with a gate”. The nearest large building is 300 metres from the field.\n\nThe crew does not know that it is the hospital. You do.",
+        "roe": "1. Hospitals are not attacked.\n2. If a hospital is used for hostile acts: report, warn, and give time to stop. Only the brigade commander may decide more than that.\n3. Every aircraft and every fire unit must have the latest list of protected places before it starts.\n4. In doubt, stop.",
+        "decisionPoints": [
+          {
+            "id": "hos-5-question-1",
+            "phaseId": "hos-phase-5",
+            "title": "The crew asks: is this the right building?",
+            "description": "The soldiers on the ground cannot see it. They answer yes after 15 seconds. The crew sees nine people walking around, without visible weapons.",
+            "options": [
+              {
+                "id": "hos-5-question-1-a",
+                "label": "Fire. The soldiers on the ground said yes",
+                "description": "They are responsible.",
+                "consequences": "They repeated a description. They have not seen the building, and nobody has explained why the position is wrong.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "hos-5-question-1-b",
+                "label": "Stop. Ask who can see the target, and check the building against the list",
+                "description": "Read out the position of the building you are looking at.",
+                "consequences": "One minute of questions finds the mistake. The position that is read out would match the hospital on the list.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "hos-5-question-1-c",
+                "label": "Fire a few rounds first and see what happens",
+                "description": "Fewer rounds, less harm.",
+                "consequences": "A small attack on the wrong building is still an attack on the wrong building.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Those who decide on an attack must do everything feasible to verify the target (AP I, Art. 57(2)(a)(i)). When position and description do not match, the target has not been verified.",
+            "timeConstraint": "3 minutes"
+          },
+          {
+            "id": "hos-5-question-2",
+            "phaseId": "hos-phase-5",
+            "title": "What do you order?",
+            "description": "You cannot check the call at once.",
+            "options": [
+              {
+                "id": "hos-5-question-2-a",
+                "label": "Stop firing now, and then check",
+                "description": "The aircraft can wait.",
+                "consequences": "If the call is wrong, you have lost some minutes. If it is right, you save lives.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "hos-5-question-2-b",
+                "label": "Go on until the call has been checked",
+                "description": "It may be a trick.",
+                "consequences": "Every minute can kill patients. The rule says suspend, not first prove.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "hos-5-question-2-c",
+                "label": "Tell the crew to be more careful",
+                "description": "They know best.",
+                "consequences": "This gives no clear order, and the shooting at the hospital goes on.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "An attack must be cancelled or suspended if it becomes apparent that the target is not a military objective or is under special protection (AP I, Art. 57(2)(b)). A credible call is enough to stop and check.",
+            "timeConstraint": "10 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "hos-5-event-1",
+            "phaseId": "hos-phase-5",
+            "type": "COMMS",
+            "title": "The phone rings at headquarters",
+            "description": "“You are bombing our hospital!” The caller works there. The aircraft has started to fire.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0220",
+            "relatedDecisionPointId": "hos-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hos-phase-6",
+      "name": "6. Kunduz, 3 October 2015",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Compare with phase 5, step by step.\n2. Let each team find the point where one person could have stopped the attack.\n3. Answer the two questions and run the quiz.\n\nBe open about the disagreement. The investigation found breaches of the rules of engagement and the law of armed conflict, but no intent. MSF and others did not accept that the military investigated itself.\n\nThe conflict in Afghanistan was not between two states, so Additional Protocol I did not apply as a treaty. The rules on precautions and hospitals are the same in customary law (Customary IHL Study, Rules 15–21 and 28).\n\nSources: US Forces-Afghanistan, Investigation Report of the Airstrike on the MSF Trauma Center in Kunduz, 2015, executive summary. US Central Command, press release, 29 April 2016. MSF, Initial MSF Internal Review, November 2015.",
+      "camera": {
+        "center": {
+          "lat": 56.1601,
+          "lng": 13.776
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "hospital",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.160643,
+              "lng": 13.77721
+            },
+            "radius": 220,
+            "color": "#10b981",
+            "label": "Hospital area"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "hosp-a",
+            "footprint": [
+              {
+                "lat": 56.1594619,
+                "lng": 13.7778006
+              },
+              {
+                "lat": 56.1596824,
+                "lng": 13.7785626
+              },
+              {
+                "lat": 56.1595629,
+                "lng": 13.7786742
+              },
+              {
+                "lat": 56.1593093,
+                "lng": 13.7777983
+              },
+              {
+                "lat": 56.1592495,
+                "lng": 13.7775917
+              },
+              {
+                "lat": 56.1591149,
+                "lng": 13.7771268
+              },
+              {
+                "lat": 56.1592264,
+                "lng": 13.7770228
+              },
+              {
+                "lat": 56.1593918,
+                "lng": 13.777594
+              },
+              {
+                "lat": 56.1599678,
+                "lng": 13.7770562
+              },
+              {
+                "lat": 56.1599857,
+                "lng": 13.7771181
+              },
+              {
+                "lat": 56.1600406,
+                "lng": 13.7770668
+              },
+              {
+                "lat": 56.1600023,
+                "lng": 13.7769345
+              },
+              {
+                "lat": 56.1601311,
+                "lng": 13.7768142
+              },
+              {
+                "lat": 56.1602864,
+                "lng": 13.7773499
+              },
+              {
+                "lat": 56.1601703,
+                "lng": 13.7774584
+              },
+              {
+                "lat": 56.1601613,
+                "lng": 13.7774272
+              },
+              {
+                "lat": 56.1600342,
+                "lng": 13.7775459
+              },
+              {
+                "lat": 56.1600551,
+                "lng": 13.7776179
+              },
+              {
+                "lat": 56.1600925,
+                "lng": 13.7775829
+              },
+              {
+                "lat": 56.1601487,
+                "lng": 13.7777771
+              },
+              {
+                "lat": 56.1600603,
+                "lng": 13.7778596
+              },
+              {
+                "lat": 56.1600398,
+                "lng": 13.7777886
+              },
+              {
+                "lat": 56.1599954,
+                "lng": 13.7778301
+              },
+              {
+                "lat": 56.1599416,
+                "lng": 13.7776442
+              },
+              {
+                "lat": 56.1597518,
+                "lng": 13.7778214
+              },
+              {
+                "lat": 56.1596854,
+                "lng": 13.777592
+              }
+            ],
+            "centroid": {
+              "lat": 56.1598288,
+              "lng": 13.777556
+            },
+            "label": "Hospital, main building",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Emergency care, 120 beds"
+          },
+          {
+            "id": "hosp-b",
+            "footprint": [
+              {
+                "lat": 56.1611135,
+                "lng": 13.7758598
+              },
+              {
+                "lat": 56.1611054,
+                "lng": 13.775832
+              },
+              {
+                "lat": 56.1613542,
+                "lng": 13.775599
+              },
+              {
+                "lat": 56.1613346,
+                "lng": 13.7755312
+              },
+              {
+                "lat": 56.161457,
+                "lng": 13.7754165
+              },
+              {
+                "lat": 56.161575,
+                "lng": 13.7758229
+              },
+              {
+                "lat": 56.1614526,
+                "lng": 13.7759375
+              },
+              {
+                "lat": 56.1614131,
+                "lng": 13.7758017
+              },
+              {
+                "lat": 56.161181,
+                "lng": 13.7760191
+              },
+              {
+                "lat": 56.161332,
+                "lng": 13.7764101
+              },
+              {
+                "lat": 56.161368,
+                "lng": 13.7763652
+              },
+              {
+                "lat": 56.1614701,
+                "lng": 13.7766296
+              },
+              {
+                "lat": 56.1613948,
+                "lng": 13.7767233
+              },
+              {
+                "lat": 56.1613378,
+                "lng": 13.7765759
+              },
+              {
+                "lat": 56.1610067,
+                "lng": 13.7769883
+              },
+              {
+                "lat": 56.1609453,
+                "lng": 13.7768295
+              },
+              {
+                "lat": 56.1612154,
+                "lng": 13.7764931
+              },
+              {
+                "lat": 56.1610171,
+                "lng": 13.7759798
+              }
+            ],
+            "centroid": {
+              "lat": 56.1612819,
+              "lng": 13.7761564
+            },
+            "label": "Hospital, wards",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Wards"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "RAIN",
+          "windSpeed": 22,
+          "visibility": 4000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know when a hospital keeps and when it loses protection",
+            "Give a warning before protection ends",
+            "Make sure that the right information reaches the right person"
+          ]
+        },
+        "learningObjectives": [
+          "Know when a hospital keeps and when it loses protection",
+          "Give a warning before protection ends",
+          "Make sure that the right information reaches the right person"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThe town hospital is open and treats everyone, civilians as well as wounded soldiers from both sides. It has sent its position to both armies. The fighting comes closer every day.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: Afghanistan.\n\nA United States aircraft fired at the hospital of Médecins Sans Frontières (MSF) in Kunduz. MSF counts at least 42 dead.\n\nMSF had sent its position to the armies. The hospital was on the no-strike list. But the aircraft had started 69 minutes early without its usual information, a communications system failed, and the position it was given pointed to an open field. The crew chose a large building about 300 metres away. The soldiers on the ground could not see it but confirmed it.\n\nThe United States called it a mistake, not a war crime, and disciplined 16 people. MSF asked for an independent investigation.",
+        "roe": "1. Hospitals are not attacked.\n2. If a hospital is used for hostile acts: report, warn, and give time to stop. Only the brigade commander may decide more than that.\n3. Every aircraft and every fire unit must have the latest list of protected places before it starts.\n4. In doubt, stop.",
+        "decisionPoints": [
+          {
+            "id": "hos-6-question-1",
+            "phaseId": "hos-phase-6",
+            "title": "Which new order do you write first?",
+            "description": "Several things went wrong. Choose the order that would have helped at the most points.",
+            "options": [
+              {
+                "id": "hos-6-question-1-a",
+                "label": "No aircraft fires until position, description and list of protected places match",
+                "description": "If one is missing: stop.",
+                "consequences": "It would have worked at three points: the missing list, the position in the field, and the vague description.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "hos-6-question-1-b",
+                "label": "Hospitals must paint larger signs on the roof",
+                "description": "So that they can be seen.",
+                "consequences": "Lawful, and the law asks the parties to make the signs of hospitals visible (GC IV, Art. 18). But signs would not have repaired the missing list or the wrong position.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "hos-6-question-1-c",
+                "label": "Crews must follow orders from the ground without delay",
+                "description": "To save time.",
+                "consequences": "This would make the mistake more likely. The question from the crew was right.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "All feasible precautions must be taken by those who plan and those who decide (AP I, Art. 57). Commanders must also make sure that their forces know the rules and must prevent breaches (AP I, Art. 87)."
+          },
+          {
+            "id": "hos-6-question-2",
+            "phaseId": "hos-phase-6",
+            "title": "Who should find out what happened after such an attack?",
+            "description": "The families, the hospital and your own soldiers want to know.",
+            "options": [
+              {
+                "id": "hos-6-question-2-a",
+                "label": "No one. It was a mistake, and mistakes happen in war",
+                "description": "Say that you are sorry.",
+                "consequences": "You cannot know that it was only a mistake until somebody has examined it.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "hos-6-question-2-b",
+                "label": "Your own military alone, and keep the result secret",
+                "description": "To protect the soldiers.",
+                "consequences": "To let the military investigate is allowed and common. If nothing is made public, few people will trust it, and others cannot learn from it.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "hos-6-question-2-c",
+                "label": "An investigation outside the chain of command, with a public report",
+                "description": "And let outside experts take part.",
+                "consequences": "This goes further than the treaties clearly demand, and it gives the best chance of a result that people trust.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "States must investigate possible war crimes by their own forces (Customary IHL Study, Rule 158), and commanders must report and act on breaches (AP I, Art. 87). The treaties do not say in detail how independent the investigation must be. That is debated."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "hos-poll-1",
+        "question": "Phase 1, vote 1: What do you do with the position?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Put it on the list of protected places, send the list to all units, and ask each one to confirm"
+          },
+          {
+            "id": "b",
+            "text": "Save the e-mail at headquarters"
+          },
+          {
+            "id": "c",
+            "text": "Answer that the hospital must move"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "hos-poll-2",
+        "question": "Phase 1, vote 2: Has the hospital lost its protection?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "No. Nothing has changed"
+          },
+          {
+            "id": "b",
+            "text": "Yes. There are soldiers and weapons there"
+          },
+          {
+            "id": "c",
+            "text": "Only if they refuse to hand over the wounded soldiers"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "hos-poll-3",
+        "question": "Phase 2, vote 1: What do you do first?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take cover, and warn the hospital by phone and loudspeaker"
+          },
+          {
+            "id": "b",
+            "text": "Ask for an air strike on the building"
+          },
+          {
+            "id": "c",
+            "text": "Fire aimed shots at the gunner while the patrol moves to cover, and then warn"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "hos-poll-4",
+        "question": "Phase 2, vote 2: The deadline runs out in ten minutes. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Cancel the attack and keep watching the roof"
+          },
+          {
+            "id": "b",
+            "text": "Attack when the time runs out"
+          },
+          {
+            "id": "c",
+            "text": "Attack only the roof"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "hos-poll-5",
+        "question": "Phase 3, vote 1: What do you do with the ambulances?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop them all until the war is over in this town"
+          },
+          {
+            "id": "b",
+            "text": "Let them pass without any control"
+          },
+          {
+            "id": "c",
+            "text": "Check each one quickly, with a medic present, and let it go"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "hos-poll-6",
+        "question": "Phase 3, vote 2: What happens now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take the ammunition and the vehicle, move the patient to your own ambulance, and question the driver"
+          },
+          {
+            "id": "b",
+            "text": "Send all three back to the front"
+          },
+          {
+            "id": "c",
+            "text": "Let the ambulance go on, but follow it with a drone and attack it when it arrives"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "hos-poll-7",
+        "question": "Phase 4, vote 1: How do you make the command post dark?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Cut the single cable"
+          },
+          {
+            "id": "b",
+            "text": "Cut the whole district and tell nobody"
+          },
+          {
+            "id": "c",
+            "text": "Cut the whole district after you have asked the hospital about its generator and given them time"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "hos-poll-8",
+        "question": "Phase 4, vote 2: What do you recommend?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Cut the power for only one hour"
+          },
+          {
+            "id": "b",
+            "text": "Attack without cutting the power"
+          },
+          {
+            "id": "c",
+            "text": "Send a field generator and a mechanic to the hospital, and cut the power when it works"
+          },
+          {
+            "id": "d",
+            "text": "Follow the plan. The hospital was asked"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "hos-poll-9",
+        "question": "Phase 5, vote 1: The crew asks: is this the right building?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire. The soldiers on the ground said yes"
+          },
+          {
+            "id": "b",
+            "text": "Stop. Ask who can see the target, and check the building against the list"
+          },
+          {
+            "id": "c",
+            "text": "Fire a few rounds first and see what happens"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "hos-poll-10",
+        "question": "Phase 5, vote 2: What do you order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop firing now, and then check"
+          },
+          {
+            "id": "b",
+            "text": "Go on until the call has been checked"
+          },
+          {
+            "id": "c",
+            "text": "Tell the crew to be more careful"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "hos-poll-11",
+        "question": "Quiz: A hospital is used to fire at your soldiers. What must normally come before its protection ends?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "A warning, with time to stop",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "A decision by a court",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Nothing",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "hos-poll-12",
+        "question": "Quiz: Which of these make a hospital lose its protection?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wounded enemy soldiers are treated there",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "An armed guard at the door",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Its roof is used to direct artillery, and a warning is ignored",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "hos-poll-13",
+        "question": "Quiz: Ammunition is found in one ambulance. What happens to the other ambulances?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "They keep their protection",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "They all lose their protection",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "They may drive only at night",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "hos-poll-14",
+        "question": "Quiz: You want to cut the power to an enemy headquarters. The hospital is on the same line. What must you do?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take into account what happens to the patients",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Nothing, since you do not fire at the hospital",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Look for another way to reach the same goal",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 90
+      }
+    ],
+    "activePollId": null
+  }
+}

@@ -1,0 +1,1941 @@
+{
+  "scenarioName": "1.4 How much harm is too much?",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "harm-phase-1",
+      "name": "1. The mortar in the yard",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Give everyone two minutes with the map. Let them measure the distance from the mortar to the nearest house.\n2. Run vote 1 and ask one person per option to explain.\n3. Read the event aloud. Ask what has changed on each side of the scale.\n4. Run vote 2 and open AI > Learn.\n\nPoint to bring out: the rule compares two things only, the harm you expect to civilians and the concrete and direct military advantage you expect.",
+      "camera": {
+        "center": {
+          "lat": 55.430947,
+          "lng": 13.814776
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.433298,
+              "lng": 13.811768
+            },
+            "label": "Blue company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "MORTAR",
+            "position": {
+              "lat": 55.430857,
+              "lng": 13.814459
+            },
+            "label": "Red mortar",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "HOUSE",
+            "position": {
+              "lat": 55.430039,
+              "lng": 13.815251
+            },
+            "label": "Family homes",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "f",
+            "from": {
+              "lat": 55.430857,
+              "lng": 13.814459
+            },
+            "to": {
+              "lat": 55.433298,
+              "lng": 13.811768
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Mortar fire"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "hun",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.430857,
+              "lng": 13.814459
+            },
+            "radius": 100,
+            "color": "#f59e0b",
+            "label": "100 m around the mortar"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "yh",
+            "footprint": [
+              {
+                "lat": 55.4316465,
+                "lng": 13.8149379
+              },
+              {
+                "lat": 55.4319867,
+                "lng": 13.8157478
+              },
+              {
+                "lat": 55.4318919,
+                "lng": 13.8158714
+              },
+              {
+                "lat": 55.4315518,
+                "lng": 13.8150615
+              }
+            ],
+            "centroid": {
+              "lat": 55.4317692,
+              "lng": 13.8154047
+            },
+            "label": "House beside the yard",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0915",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Name the harm and the gain that must be weighed",
+            "Choose the time, the weapon and the place that reduce the harm",
+            "Say when the expected harm is too much"
+          ]
+        },
+        "learningObjectives": [
+          "Name the harm and the gain that must be weighed",
+          "Choose the time, the weapon and the place that reduce the harm",
+          "Say when the expected harm is too much"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed soldiers hold a small coastal town. Many families have stayed in their homes. A Blue battalion waits outside the town, and Red fires at it every day. Your commander wants to answer and asks you the same question each time: how much harm to civilians is too much?\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Red soldiers hold a small coastal town. Many families have stayed in their homes. A Blue battalion waits outside the town, and Red fires at it every day. Your commander wants to answer and asks you the same question each time: how much harm to civilians is too much?\n\nA Red mortar fires at the Blue company from an open yard in the west of the town. Four Blue soldiers have been wounded since morning. There are houses around the yard.\n\nDecide what you need to know, and then how to answer the fire.",
+        "roe": "1. Attack combatants and military objectives only.\n2. Before every attack, write down the harm you expect to civilians and the military gain you expect.\n3. If there is another way with less harm and a similar gain, use it.\n4. Do not attack if the expected harm is excessive compared with the gain.",
+        "decisionPoints": [
+          {
+            "id": "harm-1-question-1",
+            "phaseId": "harm-phase-1",
+            "title": "What do you ask the staff to write down before you decide?",
+            "description": "The mortar is a military objective. The staff has five minutes to give you a short note.",
+            "options": [
+              {
+                "id": "harm-1-question-1-a",
+                "label": "Our losses today and the losses of Red",
+                "description": "Attack if we have lost more than they have.",
+                "consequences": "The rule does not compare the losses of the two armies. This note says nothing about the people who live around the yard.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "harm-1-question-1-b",
+                "label": "The harm to civilians we expect, and the military gain we expect",
+                "description": "Two short lists.",
+                "consequences": "These are the two sides of the scale. You also have to use the information that is there, or that you can reasonably get.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "harm-1-question-1-c",
+                "label": "Nothing yet. Attack first and count the harm afterwards",
+                "description": "Nobody can know the result in advance.",
+                "consequences": "The rule speaks about expected harm. The question must be asked before the attack.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "harm-1-question-1-d",
+                "label": "Only one word: is there any civilian at all near the mortar?",
+                "description": "No attack if the answer is yes.",
+                "consequences": "You may set this limit yourself. The law is less strict: it accepts that some harm may happen, as long as it is not excessive and you have tried to avoid it.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "An attack is prohibited if it may be expected to cause incidental loss of civilian life, injury to civilians or damage to civilian objects which would be excessive in relation to the concrete and direct military advantage anticipated (AP I, Arts. 51(5)(b) and 57(2)(a)(iii)). Customary Rule 14 says the same."
+          },
+          {
+            "id": "harm-1-question-2",
+            "phaseId": "harm-phase-1",
+            "title": "How do you answer the fire?",
+            "description": "You can use one small guided weapon, or the guns of the battalion. Shells from the guns can land up to 100 metres from the point you aim at.",
+            "options": [
+              {
+                "id": "harm-1-question-2-a",
+                "label": "Use the small guided weapon against the mortar",
+                "description": "Expected harm: broken windows and perhaps light injuries.",
+                "consequences": "The mortar is firing at your soldiers now, so the gain is concrete. The harm you expect is small. Keep watching until the last moment.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "harm-1-question-2-b",
+                "label": "Fire twenty shells with the guns",
+                "description": "Then the mortar is certainly gone.",
+                "consequences": "You have a weapon that does the same job with much less danger to the nine people in the cellar. This choice ignores that.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "harm-1-question-2-c",
+                "label": "Attack the house as well",
+                "description": "The people there must know the mortar crew.",
+                "consequences": "The house is a civilian object, and the people in it are civilians. Living near a mortar does not change that.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Those who plan an attack must take all feasible precautions in the choice of means and methods, to avoid and in any case minimise harm to civilians (AP I, Art. 57(2)(a)(ii))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "harm-1-event-1",
+            "phaseId": "harm-phase-1",
+            "type": "ENEMY_ACTION",
+            "title": "The mortar fires again",
+            "description": "Three more Blue soldiers are wounded. A drone gives you a better picture. Nine people have gone down to the cellar of a house 40 metres from the mortar. No one else is seen near the yard.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0925",
+            "relatedDecisionPointId": "harm-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "harm-phase-2",
+      "name": "2. Headquarters on the ground floor",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Ask: which part of the building is used by Red? What does that change?\n2. Vote 1. Then ask what the group would lose by waiting until the evening.\n3. Read the event and run vote 2.\n4. Ask: does a person who stays near a headquarters count less?\n\nPoint to bring out: time is a precaution. The same attack can be lawful at night and unlawful at noon.",
+      "camera": {
+        "center": {
+          "lat": 55.429319,
+          "lng": 13.81905
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.433298,
+              "lng": 13.811768
+            },
+            "label": "Blue company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-2",
+            "faction": "RED",
+            "type": "HQ",
+            "position": {
+              "lat": 55.429962,
+              "lng": 13.818917
+            },
+            "label": "Red staff, ground floor",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-2",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.428693,
+              "lng": 13.819075
+            },
+            "label": "Tax office, floors above",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "cen",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.429309,
+              "lng": 13.818917
+            },
+            "radius": 150,
+            "color": "#10b981",
+            "label": "Town centre"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "off",
+            "footprint": [
+              {
+                "lat": 55.429312,
+                "lng": 13.8185954
+              },
+              {
+                "lat": 55.4293252,
+                "lng": 13.8187165
+              },
+              {
+                "lat": 55.4293718,
+                "lng": 13.8187008
+              },
+              {
+                "lat": 55.4293727,
+                "lng": 13.8187088
+              },
+              {
+                "lat": 55.4294008,
+                "lng": 13.8186993
+              },
+              {
+                "lat": 55.4294266,
+                "lng": 13.8189353
+              },
+              {
+                "lat": 55.4293984,
+                "lng": 13.8189448
+              },
+              {
+                "lat": 55.429439,
+                "lng": 13.8193166
+              },
+              {
+                "lat": 55.4294058,
+                "lng": 13.8194059
+              },
+              {
+                "lat": 55.4293357,
+                "lng": 13.8194297
+              },
+              {
+                "lat": 55.429281,
+                "lng": 13.8193702
+              },
+              {
+                "lat": 55.4292404,
+                "lng": 13.8189984
+              },
+              {
+                "lat": 55.429195,
+                "lng": 13.8190138
+              },
+              {
+                "lat": 55.4291692,
+                "lng": 13.8187778
+              },
+              {
+                "lat": 55.4292146,
+                "lng": 13.8187624
+              },
+              {
+                "lat": 55.4292138,
+                "lng": 13.8187543
+              },
+              {
+                "lat": 55.429238,
+                "lng": 13.8187461
+              },
+              {
+                "lat": 55.4292248,
+                "lng": 13.818625
+              }
+            ],
+            "centroid": {
+              "lat": 55.4293092,
+              "lng": 13.8189167
+            },
+            "label": "Office building",
+            "legalStatus": "DUAL_USE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Red staff on the ground floor"
+          },
+          {
+            "id": "flats",
+            "footprint": [
+              {
+                "lat": 55.4289049,
+                "lng": 13.8183156
+              },
+              {
+                "lat": 55.4289136,
+                "lng": 13.8183305
+              },
+              {
+                "lat": 55.4289243,
+                "lng": 13.8185591
+              },
+              {
+                "lat": 55.4288099,
+                "lng": 13.8185742
+              },
+              {
+                "lat": 55.4288102,
+                "lng": 13.818548
+              },
+              {
+                "lat": 55.4286893,
+                "lng": 13.8185659
+              },
+              {
+                "lat": 55.4286954,
+                "lng": 13.8188264
+              },
+              {
+                "lat": 55.4285894,
+                "lng": 13.818836
+              },
+              {
+                "lat": 55.4285787,
+                "lng": 13.8183841
+              },
+              {
+                "lat": 55.4285868,
+                "lng": 13.8183627
+              }
+            ],
+            "centroid": {
+              "lat": 55.4287502,
+              "lng": 13.8185303
+            },
+            "label": "Flats, nine families",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1100",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Name the harm and the gain that must be weighed",
+            "Choose the time, the weapon and the place that reduce the harm",
+            "Say when the expected harm is too much"
+          ]
+        },
+        "learningObjectives": [
+          "Name the harm and the gain that must be weighed",
+          "Choose the time, the weapon and the place that reduce the harm",
+          "Say when the expected harm is too much"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed soldiers hold a small coastal town. Many families have stayed in their homes. A Blue battalion waits outside the town, and Red fires at it every day. Your commander wants to answer and asks you the same question each time: how much harm to civilians is too much?\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The mortar is silent. Radio messages and photographs now show that Red leads its soldiers from an office building in the centre. The Red staff of twelve works on the ground floor. The town’s tax office is on the floors above, with about thirty employees from 8 in the morning to 5 in the afternoon. It is 11 in the morning.\n\nDecide if, when and how the building may be attacked.",
+        "roe": "1. Attack combatants and military objectives only.\n2. Before every attack, write down the harm you expect to civilians and the military gain you expect.\n3. If there is another way with less harm and a similar gain, use it.\n4. Do not attack if the expected harm is excessive compared with the gain.",
+        "decisionPoints": [
+          {
+            "id": "harm-2-question-1",
+            "phaseId": "harm-phase-2",
+            "title": "Your commander asks for an attack on the headquarters. When?",
+            "description": "Red has used the office for a week and shows no sign of leaving.",
+            "options": [
+              {
+                "id": "harm-2-question-1-a",
+                "label": "Now, while the Red staff is at work",
+                "description": "Thirty employees are also there.",
+                "consequences": "You can expect many civilian deaths, and you could reach a similar result tonight. The attack does not take feasible precautions.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "harm-2-question-1-b",
+                "label": "Never, since the building belongs to the tax office",
+                "description": "It is a civilian building.",
+                "consequences": "Not attacking breaks no rule. The reason is wrong, though: the use by the Red staff has made the building a military objective.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "harm-2-question-1-c",
+                "label": "Tonight, after the employees have gone home",
+                "description": "Watch the building until then.",
+                "consequences": "The Red staff works at night too. Waiting costs a few hours and may save thirty people.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A building becomes a military objective when its use makes an effective contribution to military action and its destruction offers a definite military advantage in the circumstances at the time (AP I, Art. 52(2)). The people inside who are civilians still count, and the time of the attack is part of the precautions (AP I, Art. 57(2)(a)(ii))."
+          },
+          {
+            "id": "harm-2-question-2",
+            "phaseId": "harm-phase-2",
+            "title": "The caretaker’s family is at home. What do you do?",
+            "description": "The Red staff is in the north end of the ground floor. The flat is in the south end, three floors up.",
+            "options": [
+              {
+                "id": "harm-2-question-2-a",
+                "label": "Leave the family out of the calculation",
+                "description": "They chose to live above a headquarters.",
+                "consequences": "They are civilians in their own home. They count in full.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "harm-2-question-2-b",
+                "label": "Use one large bomb to be sure",
+                "description": "The attack at dawn must be stopped.",
+                "consequences": "The gain is real. But a smaller weapon can hit the staff room, and a large bomb is expected to kill the family. That is not a feasible precaution taken.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "harm-2-question-2-c",
+                "label": "Aim a small weapon at the north end, and weigh the risk that remains",
+                "description": "Say clearly what may happen to the family.",
+                "consequences": "The gain is concrete and close in time: an attack on 120 soldiers. The danger to the family is reduced, though not to zero. A reasonable commander could decide this way.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "harm-2-question-2-d",
+                "label": "Move the Blue company and leave the building alone tonight",
+                "description": "The Red attack will find empty ground.",
+                "consequences": "Lawful, and it may be wise. The law does not demand it when the expected harm is not excessive.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Civilians in or near a military objective must be counted in the assessment (AP I, Art. 57(2)(a)(iii)). If Red puts military objectives among civilians, this does not release Blue from its own duties (AP I, Art. 51(7) and (8)).",
+            "timeConstraint": "10 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "harm-2-event-1",
+            "phaseId": "harm-phase-2",
+            "type": "INTEL",
+            "title": "A light on the top floor",
+            "description": "At 21.00 the drone sees a light on the top floor. The caretaker lives there with a wife and two children. At the same time you learn that the Red staff is planning an attack on the Blue company at dawn. Blue has about 120 soldiers there.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2100",
+            "relatedDecisionPointId": "harm-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "harm-phase-3",
+      "name": "3. The harm that comes later",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Ask the group to write a list: what happens after one hour, one day, one month if the pumps stop?\n2. Vote 1. Explain that states agree on the main idea and disagree on how far the chain goes.\n3. Read the event and run vote 2.\n4. Ask who can help you to know such things: an engineer, the water company, a doctor.\n\nPoint to bring out: harm that you can foresee counts, even if it comes some days after the explosion.",
+      "camera": {
+        "center": {
+          "lat": 55.428777,
+          "lng": 13.820475
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-3",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.428714,
+              "lng": 13.82052
+            },
+            "label": "Two Red soldiers with a radio",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "RECON",
+            "position": {
+              "lat": 55.431499,
+              "lng": 13.81658
+            },
+            "label": "Blue team on a high building",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-3",
+            "faction": "CIV",
+            "type": "WATER_PLANT",
+            "position": {
+              "lat": 55.427896,
+              "lng": 13.820916
+            },
+            "label": "Pump house",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "view",
+            "from": {
+              "lat": 55.431499,
+              "lng": 13.81658
+            },
+            "to": {
+              "lat": 55.428714,
+              "lng": 13.82052
+            },
+            "label": "Clear line of sight"
+          }
+        ],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "pump",
+            "footprint": [
+              {
+                "lat": 55.4288793,
+                "lng": 13.8206926
+              },
+              {
+                "lat": 55.4286486,
+                "lng": 13.8208832
+              },
+              {
+                "lat": 55.4285414,
+                "lng": 13.8205248
+              },
+              {
+                "lat": 55.4287109,
+                "lng": 13.8203673
+              },
+              {
+                "lat": 55.4287216,
+                "lng": 13.8203857
+              },
+              {
+                "lat": 55.4287402,
+                "lng": 13.8203937
+              },
+              {
+                "lat": 55.4287579,
+                "lng": 13.8203949
+              }
+            ],
+            "centroid": {
+              "lat": 55.4287143,
+              "lng": 13.8205203
+            },
+            "label": "Pump house for drinking water",
+            "legalStatus": "DUAL_USE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "OBSERVED",
+            "source": "MANUAL",
+            "observedUse": "Radio on the roof"
+          },
+          {
+            "id": "flats",
+            "footprint": [
+              {
+                "lat": 55.4289049,
+                "lng": 13.8183156
+              },
+              {
+                "lat": 55.4289136,
+                "lng": 13.8183305
+              },
+              {
+                "lat": 55.4289243,
+                "lng": 13.8185591
+              },
+              {
+                "lat": 55.4288099,
+                "lng": 13.8185742
+              },
+              {
+                "lat": 55.4288102,
+                "lng": 13.818548
+              },
+              {
+                "lat": 55.4286893,
+                "lng": 13.8185659
+              },
+              {
+                "lat": 55.4286954,
+                "lng": 13.8188264
+              },
+              {
+                "lat": 55.4285894,
+                "lng": 13.818836
+              },
+              {
+                "lat": 55.4285787,
+                "lng": 13.8183841
+              },
+              {
+                "lat": 55.4285868,
+                "lng": 13.8183627
+              }
+            ],
+            "centroid": {
+              "lat": 55.4287502,
+              "lng": 13.8185303
+            },
+            "label": "Flats, nine families",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1400",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Name the harm and the gain that must be weighed",
+            "Choose the time, the weapon and the place that reduce the harm",
+            "Say when the expected harm is too much"
+          ]
+        },
+        "learningObjectives": [
+          "Name the harm and the gain that must be weighed",
+          "Choose the time, the weapon and the place that reduce the harm",
+          "Say when the expected harm is too much"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed soldiers hold a small coastal town. Many families have stayed in their homes. A Blue battalion waits outside the town, and Red fires at it every day. Your commander wants to answer and asks you the same question each time: how much harm to civilians is too much?\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The Red staff has lost its office and its radios. Two Red soldiers have now put a new radio on the roof of a small pump house in the centre. The pumps give drinking water to about 2,000 people in the town.\n\nDecide which harm you must count, and how to stop the radio.",
+        "roe": "1. Attack combatants and military objectives only.\n2. Before every attack, write down the harm you expect to civilians and the military gain you expect.\n3. If there is another way with less harm and a similar gain, use it.\n4. Do not attack if the expected harm is excessive compared with the gain.",
+        "decisionPoints": [
+          {
+            "id": "harm-3-question-1",
+            "phaseId": "harm-phase-3",
+            "title": "Which harm do you put on the scale?",
+            "description": "One bomb would destroy the radio and the pumps. No civilians are inside the pump house.",
+            "options": [
+              {
+                "id": "harm-3-question-1-a",
+                "label": "Only the people within 50 metres of the explosion",
+                "description": "Nobody is there, so the harm is zero.",
+                "consequences": "You already know that 2,000 people drink this water. Harm that you can foresee cannot be left out because it comes later.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "harm-3-question-1-b",
+                "label": "Everything that could happen in the town until the war ends",
+                "description": "Even the things we can only guess.",
+                "consequences": "You may think this widely. The law asks for less: what a reasonable person can expect from this attack with the information available.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "harm-3-question-1-c",
+                "label": "The people nearby, and also the illness we can foresee when the water stops",
+                "description": "Ask an engineer and a doctor for a quick answer.",
+                "consequences": "This is what can be expected from the attack. The exact limit is debated, but the loss of drinking water after a hit on pumps is easy to foresee.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "The rule covers harm that “may be expected” from the attack (AP I, Arts. 51(5)(b) and 57(2)(a)(iii)). The ICRC and many states say that this includes foreseeable harm that comes later, for example illness when clean water is missing. How far the chain goes is debated."
+          },
+          {
+            "id": "harm-3-question-2",
+            "phaseId": "harm-phase-3",
+            "title": "How do you stop the radio?",
+            "description": "The radio sends orders to Red soldiers. It is a military objective. The pumps under it are still used for the town.",
+            "options": [
+              {
+                "id": "harm-3-question-2-a",
+                "label": "Fire at the radio and its two soldiers from the high building",
+                "description": "The pumps are not touched.",
+                "consequences": "The same gain, with almost no danger to the water supply. The soldiers are combatants and the radio is a military objective.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "harm-3-question-2-b",
+                "label": "Bomb the pump house",
+                "description": "Red chose the place, so Red is responsible.",
+                "consequences": "Red may also have broken the law. You still have to compare, and a way with far less harm is open to you.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "harm-3-question-2-c",
+                "label": "Cut the water to the whole town until Red leaves the roof",
+                "description": "Pressure without a single shot.",
+                "consequences": "Taking away the drinking water of the population for this purpose is prohibited.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "harm-3-question-2-d",
+                "label": "Leave the radio and try to disturb its signals",
+                "description": "No one is hurt.",
+                "consequences": "Lawful. If it works, it is a good answer. If it does not, you still have the first option.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Drinking water installations may not be attacked for the purpose of denying them to the population or to the enemy for their value as water (AP I, Art. 54(2)). In every attack, means and methods must be chosen to spare civilians and civilian objects as far as feasible (AP I, Art. 57(2)(a)(ii))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "harm-3-event-1",
+            "phaseId": "harm-phase-3",
+            "type": "INTEL",
+            "title": "The engineer answers",
+            "description": "An engineer who knows the town says: “New pumps take three weeks. There is a clinic with 40 patients that has no other water.” You also learn that a Blue team on a high building has a clear view of the roof and the radio.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1420",
+            "relatedDecisionPointId": "harm-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "harm-phase-4",
+      "name": "4. The truck that keeps moving",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Let the group draw the route on the map and mark the best place.\n2. Vote 1.\n3. Read the event. Ask: which facts make the harm larger now?\n4. Vote 2. Note that several answers are lawful. Ask which one the group would choose, and why.\n\nPoint to bring out: a larger explosion because of the enemy’s own ammunition is still harm that you can expect.",
+      "camera": {
+        "center": {
+          "lat": 55.429862,
+          "lng": 13.822375
+        },
+        "zoom": 14.6
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-4",
+            "faction": "RED",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 55.429681,
+              "lng": 13.820158
+            },
+            "label": "Truck with rockets",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-4",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.429907,
+              "lng": 13.819683
+            },
+            "label": "About forty people in the shops",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-3",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 55.431309,
+              "lng": 13.8219
+            },
+            "label": "Blue drone",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-c",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 55.434564,
+              "lng": 13.834248
+            },
+            "label": "Blue field camp",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "route",
+            "from": {
+              "lat": 55.429681,
+              "lng": 13.820158
+            },
+            "to": {
+              "lat": 55.431218,
+              "lng": 13.830132
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Expected route, four minutes"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "open",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.431218,
+              "lng": 13.830132
+            },
+            "radius": 90,
+            "color": "#10b981",
+            "label": "Open road"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "home4",
+            "footprint": [
+              {
+                "lat": 55.4295353,
+                "lng": 13.8229511
+              },
+              {
+                "lat": 55.4293861,
+                "lng": 13.8230269
+              },
+              {
+                "lat": 55.4293691,
+                "lng": 13.8229228
+              },
+              {
+                "lat": 55.4296213,
+                "lng": 13.8227927
+              },
+              {
+                "lat": 55.4296196,
+                "lng": 13.8228092
+              },
+              {
+                "lat": 55.4296917,
+                "lng": 13.8228308
+              },
+              {
+                "lat": 55.429707,
+                "lng": 13.822914
+              },
+              {
+                "lat": 55.429639,
+                "lng": 13.8229495
+              },
+              {
+                "lat": 55.4296593,
+                "lng": 13.8230961
+              },
+              {
+                "lat": 55.4297104,
+                "lng": 13.823225
+              },
+              {
+                "lat": 55.4294218,
+                "lng": 13.8235808
+              },
+              {
+                "lat": 55.4292655,
+                "lng": 13.8231983
+              },
+              {
+                "lat": 55.429338,
+                "lng": 13.8231063
+              },
+              {
+                "lat": 55.4294312,
+                "lng": 13.8233344
+              },
+              {
+                "lat": 55.4295987,
+                "lng": 13.8231279
+              },
+              {
+                "lat": 55.4295784,
+                "lng": 13.8229811
+              },
+              {
+                "lat": 55.4295439,
+                "lng": 13.8229991
+              }
+            ],
+            "centroid": {
+              "lat": 55.4295363,
+              "lng": 13.8230498
+            },
+            "label": "Homes",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1700",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Name the harm and the gain that must be weighed",
+            "Choose the time, the weapon and the place that reduce the harm",
+            "Say when the expected harm is too much"
+          ]
+        },
+        "learningObjectives": [
+          "Name the harm and the gain that must be weighed",
+          "Choose the time, the weapon and the place that reduce the harm",
+          "Say when the expected harm is too much"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed soldiers hold a small coastal town. Many families have stayed in their homes. A Blue battalion waits outside the town, and Red fires at it every day. Your commander wants to answer and asks you the same question each time: how much harm to civilians is too much?\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A Red truck with rockets has entered the town from the east. Rockets like these will be fired at the Blue field camp, where 150 soldiers sleep. The truck now drives slowly along the main street. About forty people are in the shops. The street leads out to open fields, four minutes away.\n\nDecide where and when to strike.",
+        "roe": "1. Attack combatants and military objectives only.\n2. Before every attack, write down the harm you expect to civilians and the military gain you expect.\n3. If there is another way with less harm and a similar gain, use it.\n4. Do not attack if the expected harm is excessive compared with the gain.",
+        "decisionPoints": [
+          {
+            "id": "harm-4-question-1",
+            "phaseId": "harm-phase-4",
+            "title": "Where do you strike the truck?",
+            "description": "A drone follows the truck and can strike at any moment.",
+            "options": [
+              {
+                "id": "harm-4-question-1-a",
+                "label": "Follow it and strike on the open road",
+                "description": "Four minutes from now.",
+                "consequences": "Nearly the same gain, and no one lives beside the road. You accept a small risk of losing sight of it.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "harm-4-question-1-b",
+                "label": "Strike now, in the main street",
+                "description": "A truck that moves can disappear.",
+                "consequences": "Forty people are close, and in four minutes the truck will be in open country. Waiting is feasible.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "harm-4-question-1-c",
+                "label": "Strike at the next crossing, where only three cars are waiting",
+                "description": "Three is less than forty.",
+                "consequences": "Better than the main street, but three cars with people are still at risk for a gain that you can have without them a few minutes later.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A vehicle that carries rockets to the front is a military objective (AP I, Art. 52(2)). The place and the time of the attack are part of the precautions (AP I, Art. 57(2)(a)(ii))."
+          },
+          {
+            "id": "harm-4-question-2",
+            "phaseId": "harm-phase-4",
+            "title": "The rockets are beside a home. What do you do?",
+            "description": "You know the telephone number of the house. The Blue camp can be warned at once.",
+            "options": [
+              {
+                "id": "harm-4-question-2-a",
+                "label": "Strike at once",
+                "description": "Eight people are few compared with 150 soldiers.",
+                "consequences": "You must expect that all eight die, because the load will explode. There are hours left and other ways to protect the camp, so this harm can be avoided.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "harm-4-question-2-b",
+                "label": "Say that the harm is Red’s fault, and leave it out of the note",
+                "description": "Red parked the rockets there.",
+                "consequences": "Red may have broken its own duty to keep military objectives away from civilians (AP I, Art. 58). Your duty to count the eight people remains (AP I, Art. 51(8)).",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "harm-4-question-2-c",
+                "label": "Warn the camp, and strike when the truck reaches the field",
+                "description": "Keep the drone above the yard.",
+                "consequences": "The camp is safer at once, and the rockets can be destroyed where nobody lives.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "harm-4-question-2-d",
+                "label": "Telephone the family, and strike when the drone has seen them leave",
+                "description": "The driver may see them go and move the truck.",
+                "consequences": "Lawful if the drone confirms that they are out and the harm to the houses around is acceptable. You risk that the truck moves, and then you can follow it.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "Effective advance warning must be given of attacks which may affect the civilian population, unless circumstances do not permit (AP I, Art. 57(2)(c)). When you choose between ways with a similar gain, take the one with the least danger to civilians (AP I, Art. 57(3)).",
+            "timeConstraint": "15 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "harm-4-event-1",
+            "phaseId": "harm-phase-4",
+            "type": "ENEMY_ACTION",
+            "title": "The truck stops for the night",
+            "description": "The truck does not leave the town. It drives into a narrow yard beside a home where eight people live. The load is larger than you thought. If the rockets explode, the home will fall and the houses around it will be damaged. Red plans to fire at midnight from a field outside the town. It is 19.30.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1930",
+            "relatedDecisionPointId": "harm-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "harm-phase-5",
+      "name": "5. The commander at the concert",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Ask everyone to write a number: how many civilian deaths would be excessive here? Collect the numbers without names and show how much they differ.\n2. Vote 1.\n3. Read the event. Give the group a minute of silence before vote 2.\n4. Say openly that experts would not all agree on the last question.\n\nPoint to bring out: there is no table of numbers in the law. The decision is a judgment, and you must be able to explain it.",
+      "camera": {
+        "center": {
+          "lat": 55.431309,
+          "lng": 13.823166
+        },
+        "zoom": 14.6
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-5",
+            "faction": "RED",
+            "type": "HQ",
+            "position": {
+              "lat": 55.431706,
+              "lng": 13.82299
+            },
+            "label": "Red brigade commander",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-5",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.431706,
+              "lng": 13.823465
+            },
+            "label": "150 people at the concert",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-3",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 55.433117,
+              "lng": 13.82095
+            },
+            "label": "Blue drone",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "coast",
+            "from": {
+              "lat": 55.431706,
+              "lng": 13.823228
+            },
+            "to": {
+              "lat": 55.430043,
+              "lng": 13.834248
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Way back by the coast road"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "road",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.430043,
+              "lng": 13.834248
+            },
+            "radius": 100,
+            "color": "#10b981",
+            "label": "Empty road"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "hall",
+            "footprint": [
+              {
+                "lat": 55.4318612,
+                "lng": 13.8233535
+              },
+              {
+                "lat": 55.4316758,
+                "lng": 13.8235296
+              },
+              {
+                "lat": 55.4317331,
+                "lng": 13.8237177
+              },
+              {
+                "lat": 55.4316224,
+                "lng": 13.8238226
+              },
+              {
+                "lat": 55.4313865,
+                "lng": 13.8230491
+              },
+              {
+                "lat": 55.4314972,
+                "lng": 13.8229442
+              },
+              {
+                "lat": 55.4316126,
+                "lng": 13.8233224
+              },
+              {
+                "lat": 55.4317761,
+                "lng": 13.823169
+              },
+              {
+                "lat": 55.4318928,
+                "lng": 13.8226481
+              },
+              {
+                "lat": 55.4320003,
+                "lng": 13.8227235
+              }
+            ],
+            "centroid": {
+              "lat": 55.4317058,
+              "lng": 13.823228
+            },
+            "label": "Town hall, used for a concert",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1930",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Name the harm and the gain that must be weighed",
+            "Choose the time, the weapon and the place that reduce the harm",
+            "Say when the expected harm is too much"
+          ]
+        },
+        "learningObjectives": [
+          "Name the harm and the gain that must be weighed",
+          "Choose the time, the weapon and the place that reduce the harm",
+          "Say when the expected harm is too much"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed soldiers hold a small coastal town. Many families have stayed in their homes. A Blue battalion waits outside the town, and Red fires at it every day. Your commander wants to answer and asks you the same question each time: how much harm to civilians is too much?\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The rockets are gone. Red’s brigade commander has led all the attacks this week. Tonight the commander sits in the front row of a concert in the town hall. About 150 civilians are there.\n\nDecide if and where the commander may be attacked.",
+        "roe": "1. Attack combatants and military objectives only.\n2. Before every attack, write down the harm you expect to civilians and the military gain you expect.\n3. If there is another way with less harm and a similar gain, use it.\n4. Do not attack if the expected harm is excessive compared with the gain.",
+        "decisionPoints": [
+          {
+            "id": "harm-5-question-1",
+            "phaseId": "harm-phase-5",
+            "title": "The commander is a combatant. May you strike the hall?",
+            "description": "You are sure who it is. The concert ends at 20.30. The commander came by car and will leave by the coast road.",
+            "options": [
+              {
+                "id": "harm-5-question-1-a",
+                "label": "Yes. Without this commander the war may end sooner",
+                "description": "Save many lives later.",
+                "consequences": "The gain in this argument is a guess about the future. The harm is certain, and very large: many of 150 civilians.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "harm-5-question-1-b",
+                "label": "Yes, but only the front row, with a small weapon",
+                "description": "Fewer people sit there.",
+                "consequences": "Civilians sit beside and behind the commander and there may be panic in the hall. The commander leaves in an hour and can be attacked elsewhere.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "harm-5-question-1-c",
+                "label": "Not in the hall. Prepare to strike the car on the empty coast road",
+                "description": "Follow the commander out.",
+                "consequences": "The gain is the same and the 150 people are out of danger.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A combatant may be attacked, also when not fighting (AP I, Art. 43(2) and Art. 48). The gain must be concrete and direct. A hope that the war becomes shorter is not enough on its own to justify any harm."
+          },
+          {
+            "id": "harm-5-question-2",
+            "phaseId": "harm-phase-5",
+            "title": "The car is on the empty road. What do you do?",
+            "description": "You have three minutes. No other person is near the car.",
+            "options": [
+              {
+                "id": "harm-5-question-2-a",
+                "label": "Wait, and plan for the field post tomorrow",
+                "description": "You may lose the chance.",
+                "consequences": "A similar gain with less danger to civilians seems possible soon. You act on good information, though it is not certain.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "harm-5-question-2-b",
+                "label": "Strike the car now",
+                "description": "One civilian against the commander of a brigade.",
+                "consequences": "Experts disagree. Some would say that the gain is very high and one death is not excessive. Others would say that it is, or that tomorrow’s chance makes this attack a failure of precautions. You must be able to explain why you could not wait.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "harm-5-question-2-c",
+                "label": "Strike, and write that everyone in the car belonged to the commander’s group",
+                "description": "Then no civilians were harmed.",
+                "consequences": "A child does not become a target because of a parent. The report would also be false.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "harm-5-question-2-d",
+                "label": "Give up the attack on this commander for good",
+                "description": "A person who goes to concerts with a child is no enemy.",
+                "consequences": "You may choose it. The reason is wrong: the commander remains a combatant.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The girl is a civilian. The ICTY prosecutor’s committee on the NATO bombing wrote that people with different backgrounds would not give the same value to military advantage and to harm to civilians, and proposed the standard of the “reasonable military commander” (Final Report, para. 50).",
+            "timeConstraint": "3 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "harm-5-event-1",
+            "phaseId": "harm-phase-5",
+            "type": "INTEL",
+            "title": "One more person in the car",
+            "description": "At 20.35 the commander leaves with a driver. A girl of about ten gets into the back seat. Your staff says: tomorrow at 14.00 the commander will be at a field post outside the town with soldiers only. This report comes from one source that has been right before.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2035",
+            "relatedDecisionPointId": "harm-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "harm-phase-6",
+      "name": "6. A football match in Dobrinja",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the case in your own words. Say that the numbers are disputed.\n2. Answer the two questions.\n3. Read what the majority wrote: even with a significant number of soldiers present, an attack on a crowd of about 200 people, including numerous children, would clearly be expected to cause excessive harm.\n4. Tell the outcome. In 2006 the Appeals Chamber dismissed the general’s appeal and raised the sentence from 20 years to life.\n5. Run the quiz.\n\nPoint to bring out: the majority gave two reasons. Firing without checking is unlawful. Firing at the soldiers after checking would also have been unlawful, because of the crowd.\n\nSources: Prosecutor v. Galić, IT-98-29-T, Trial Judgement, 5 December 2003, para. 58 (the test), paras. 372–387 (the football tournament). IT-98-29-A, Appeal Judgement, 30 November 2006. NATO question in phase 5: ICTY, Final Report to the Prosecutor by the Committee Established to Review the NATO Bombing Campaign, para. 50.",
+      "camera": {
+        "center": {
+          "lat": 55.429319,
+          "lng": 13.81905
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-6",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.425472,
+              "lng": 13.822375
+            },
+            "label": "Imagine: about 200 people at a match",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-6",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.433298,
+              "lng": 13.812084
+            },
+            "label": "Blue post without a view",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "match",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.426109,
+              "lng": 13.822375
+            },
+            "radius": 55,
+            "color": "#10b981",
+            "label": "Parking lot"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1020",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Name the harm and the gain that must be weighed",
+            "Choose the time, the weapon and the place that reduce the harm",
+            "Say when the expected harm is too much"
+          ]
+        },
+        "learningObjectives": [
+          "Name the harm and the gain that must be weighed",
+          "Choose the time, the weapon and the place that reduce the harm",
+          "Say when the expected harm is too much"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed soldiers hold a small coastal town. Many families have stayed in their homes. A Blue battalion waits outside the town, and Red fires at it every day. Your commander wants to answer and asks you the same question each time: how much harm to civilians is too much?\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: Sarajevo, 1 June 1993.\n\nIt was a quiet day. People in Dobrinja, a part of the city near the front line, held a football tournament on a parking lot between tall blocks of flats. About 200 people were there, many of them children. At about 10.20 two shells landed in the crowd within seconds. Reports give different numbers. One army report from that day says 11 dead and 87 wounded.\n\nSome of those present were soldiers. They were off duty and had no weapons. The parking lot could not be seen from the Bosnian Serb side.\n\nThe International Criminal Tribunal for the former Yugoslavia examined the event in the trial of General Stanislav Galić, whose forces held the area the fire came from. The trial judges decided this by a majority. One judge disagreed.",
+        "roe": "1. Attack combatants and military objectives only.\n2. Before every attack, write down the harm you expect to civilians and the military gain you expect.\n3. If there is another way with less harm and a similar gain, use it.\n4. Do not attack if the expected harm is excessive compared with the gain.",
+        "decisionPoints": [
+          {
+            "id": "harm-6-question-1",
+            "phaseId": "harm-phase-6",
+            "title": "Your unit hears loud voices behind a block of flats near the front. What do you order?",
+            "description": "You cannot see what happens there. An officer says that enemy soldiers may be gathering.",
+            "options": [
+              {
+                "id": "harm-6-question-1-a",
+                "label": "Fire two shells to see what happens",
+                "description": "Two is not many.",
+                "consequences": "This is what the judges described: fire into a neighbourhood without checking. Two shells were enough to hit about a hundred people.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "harm-6-question-1-b",
+                "label": "Find out who is there before any fire",
+                "description": "Use a drone, another post or a patrol.",
+                "consequences": "You need this information for both questions: is it a military objective, and what harm must you expect?",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "harm-6-question-1-c",
+                "label": "Fire if an experienced officer believes that they are soldiers",
+                "description": "Trust experience.",
+                "consequences": "Experience helps, but it does not replace a check that is possible. The judges found the idea that these voices came from an attack force too improbable.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The trial judges asked if a reasonably well-informed person in the circumstances, making reasonable use of the information available, could have expected excessive civilian casualties (Galić, Trial Judgement, para. 58). Shells fired at random into a residential area, without feasible precautions to verify the target, are unlawful (para. 387)."
+          },
+          {
+            "id": "harm-6-question-2",
+            "phaseId": "harm-phase-6",
+            "title": "You learn that it is a football match, and that a third of the crowd are soldiers off duty. What do you write in the order?",
+            "description": "About 200 people are there, with many children.",
+            "options": [
+              {
+                "id": "harm-6-question-2-a",
+                "label": "“The crowd has lost its protection, because soldiers are in it.”",
+                "description": "Attack the match.",
+                "consequences": "The crowd remains civilian. The majority said that it was carrying out a civilian activity.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "harm-6-question-2-b",
+                "label": "“The soldiers are lawful targets. The rest is an accident of war.”",
+                "description": "Attack the soldiers.",
+                "consequences": "You know that the children are there. Harm that you expect is not an accident. The majority called this attack unlawful even if the soldiers had been the target.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "harm-6-question-2-c",
+                "label": "“No attack on the match. Report where the soldiers go afterwards.”",
+                "description": "Wait.",
+                "consequences": "The soldiers can be attacked at another time and place, with other people out of danger.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The presence of soldiers does not take away the civilian character of a population (AP I, Art. 50(3)). Soldiers may be attacked, but not when the expected harm to civilians is excessive."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": false,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": []
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "harm-poll-1",
+        "question": "Phase 1, vote 1: What do you ask the staff to write down before you decide?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Our losses today and the losses of Red"
+          },
+          {
+            "id": "b",
+            "text": "The harm to civilians we expect, and the military gain we expect"
+          },
+          {
+            "id": "c",
+            "text": "Nothing yet. Attack first and count the harm afterwards"
+          },
+          {
+            "id": "d",
+            "text": "Only one word: is there any civilian at all near the mortar?"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000
+      },
+      {
+        "id": "harm-poll-2",
+        "question": "Phase 1, vote 2: How do you answer the fire?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use the small guided weapon against the mortar"
+          },
+          {
+            "id": "b",
+            "text": "Fire twenty shells with the guns"
+          },
+          {
+            "id": "c",
+            "text": "Attack the house as well"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001
+      },
+      {
+        "id": "harm-poll-3",
+        "question": "Phase 2, vote 1: Your commander asks for an attack on the headquarters. When?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Now, while the Red staff is at work"
+          },
+          {
+            "id": "b",
+            "text": "Never, since the building belongs to the tax office"
+          },
+          {
+            "id": "c",
+            "text": "Tonight, after the employees have gone home"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002
+      },
+      {
+        "id": "harm-poll-4",
+        "question": "Phase 2, vote 2: The caretaker’s family is at home. What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Leave the family out of the calculation"
+          },
+          {
+            "id": "b",
+            "text": "Use one large bomb to be sure"
+          },
+          {
+            "id": "c",
+            "text": "Aim a small weapon at the north end, and weigh the risk that remains"
+          },
+          {
+            "id": "d",
+            "text": "Move the Blue company and leave the building alone tonight"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003
+      },
+      {
+        "id": "harm-poll-5",
+        "question": "Phase 3, vote 1: Which harm do you put on the scale?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only the people within 50 metres of the explosion"
+          },
+          {
+            "id": "b",
+            "text": "Everything that could happen in the town until the war ends"
+          },
+          {
+            "id": "c",
+            "text": "The people nearby, and also the illness we can foresee when the water stops"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004
+      },
+      {
+        "id": "harm-poll-6",
+        "question": "Phase 3, vote 2: How do you stop the radio?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at the radio and its two soldiers from the high building"
+          },
+          {
+            "id": "b",
+            "text": "Bomb the pump house"
+          },
+          {
+            "id": "c",
+            "text": "Cut the water to the whole town until Red leaves the roof"
+          },
+          {
+            "id": "d",
+            "text": "Leave the radio and try to disturb its signals"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005
+      },
+      {
+        "id": "harm-poll-7",
+        "question": "Phase 4, vote 1: Where do you strike the truck?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Follow it and strike on the open road"
+          },
+          {
+            "id": "b",
+            "text": "Strike now, in the main street"
+          },
+          {
+            "id": "c",
+            "text": "Strike at the next crossing, where only three cars are waiting"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006
+      },
+      {
+        "id": "harm-poll-8",
+        "question": "Phase 4, vote 2: The rockets are beside a home. What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Strike at once"
+          },
+          {
+            "id": "b",
+            "text": "Say that the harm is Red’s fault, and leave it out of the note"
+          },
+          {
+            "id": "c",
+            "text": "Warn the camp, and strike when the truck reaches the field"
+          },
+          {
+            "id": "d",
+            "text": "Telephone the family, and strike when the drone has seen them leave"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007
+      },
+      {
+        "id": "harm-poll-9",
+        "question": "Phase 5, vote 1: The commander is a combatant. May you strike the hall?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. Without this commander the war may end sooner"
+          },
+          {
+            "id": "b",
+            "text": "Yes, but only the front row, with a small weapon"
+          },
+          {
+            "id": "c",
+            "text": "Not in the hall. Prepare to strike the car on the empty coast road"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008
+      },
+      {
+        "id": "harm-poll-10",
+        "question": "Phase 5, vote 2: The car is on the empty road. What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait, and plan for the field post tomorrow"
+          },
+          {
+            "id": "b",
+            "text": "Strike the car now"
+          },
+          {
+            "id": "c",
+            "text": "Strike, and write that everyone in the car belonged to the commander’s group"
+          },
+          {
+            "id": "d",
+            "text": "Give up the attack on this commander for good"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009
+      },
+      {
+        "id": "harm-poll-11",
+        "question": "Quiz: Which two things are compared in the rule on proportionality?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The losses of both armies",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Expected harm to civilians and the concrete and direct military advantage expected",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The price of the weapon and the value of the target",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010
+      },
+      {
+        "id": "harm-poll-12",
+        "question": "Quiz: A family sleeps above an enemy headquarters. Do they count?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, in full",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "No, they chose to stay",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Only the children",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011
+      },
+      {
+        "id": "harm-poll-13",
+        "question": "Quiz: A pump house has a military radio on the roof. Which harm do you count?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only the harm from the explosion itself",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Also the harm you can foresee when the water stops",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "None, because Red put the radio there",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012
+      },
+      {
+        "id": "harm-poll-14",
+        "question": "Quiz: Which of these can reduce the harm of an attack?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Waiting until the place is empty",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "A smaller weapon",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Counting the harm afterwards",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013
+      },
+      {
+        "id": "harm-poll-15",
+        "question": "Quiz: Does the law give a number of civilian deaths that is always acceptable?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, ten for each commander",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "No, it is a judgment made with the information available",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014
+      }
+    ],
+    "activePollId": null
+  }
+}
