@@ -13,10 +13,10 @@
       "notes": "About 18 minutes.\n1. Give everyone two minutes with the map. Let them measure the distance from the mortar to the nearest house.\n2. Run vote 1 and ask one person per option to explain.\n3. Read the event aloud. Ask what has changed on each side of the scale.\n4. Run vote 2 and open AI > Learn.\n\nPoint to bring out: the rule compares two things only, the harm you expect to civilians and the concrete and direct military advantage you expect.",
       "camera": {
         "center": {
-          "lat": 55.430947,
-          "lng": 13.814776
+          "lat": 55.431739,
+          "lng": 13.813695
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [
@@ -47,8 +47,8 @@
             "faction": "CIV",
             "type": "HOUSE",
             "position": {
-              "lat": 55.430039,
-              "lng": 13.815251
+              "lat": 55.430465,
+              "lng": 13.815621
             },
             "label": "Family homes",
             "status": "ACTIVE"
@@ -236,8 +236,8 @@
       "notes": "About 18 minutes.\n1. Ask: which part of the building is used by Red? What does that change?\n2. Vote 1. Then ask what the group would lose by waiting until the evening.\n3. Read the event and run vote 2.\n4. Ask: does a person who stays near a headquarters count less?\n\nPoint to bring out: time is a precaution. The same attack can be lawful at night and unlawful at noon.",
       "camera": {
         "center": {
-          "lat": 55.429319,
-          "lng": 13.81905
+          "lat": 55.430809,
+          "lng": 13.816135
         },
         "zoom": 15
       },
@@ -556,10 +556,10 @@
       "notes": "About 18 minutes.\n1. Ask the group to write a list: what happens after one hour, one day, one month if the pumps stop?\n2. Vote 1. Explain that states agree on the main idea and disagree on how far the chain goes.\n3. Read the event and run vote 2.\n4. Ask who can help you to know such things: an engineer, the water company, a doctor.\n\nPoint to bring out: harm that you can foresee counts, even if it comes some days after the explosion.",
       "camera": {
         "center": {
-          "lat": 55.428777,
-          "lng": 13.820475
+          "lat": 55.429865,
+          "lng": 13.818574
         },
-        "zoom": 15
+        "zoom": 15.6
       },
       "state": {
         "units": [
@@ -590,7 +590,7 @@
             "faction": "CIV",
             "type": "WATER_PLANT",
             "position": {
-              "lat": 55.427896,
+              "lat": 55.428231,
               "lng": 13.820916
             },
             "label": "Pump house",
@@ -832,8 +832,8 @@
       "notes": "About 18 minutes.\n1. Let the group draw the route on the map and mark the best place.\n2. Vote 1.\n3. Read the event. Ask: which facts make the harm larger now?\n4. Vote 2. Note that several answers are lawful. Ask which one the group would choose, and why.\n\nPoint to bring out: a larger explosion because of the enemy’s own ammunition is still harm that you can expect.",
       "camera": {
         "center": {
-          "lat": 55.429862,
-          "lng": 13.822375
+          "lat": 55.432123,
+          "lng": 13.826195
         },
         "zoom": 14.6
       },
@@ -855,7 +855,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 55.429907,
+              "lat": 55.430748,
               "lng": 13.819683
             },
             "label": "About forty people in the shops",
@@ -866,7 +866,7 @@
             "faction": "BLUE",
             "type": "DRONE",
             "position": {
-              "lat": 55.431309,
+              "lat": 55.431762,
               "lng": 13.8219
             },
             "label": "Blue drone",
@@ -1090,7 +1090,7 @@
                 "legalAssessment": "LIKELY_LAWFUL"
               }
             ],
-            "legalImplications": "Effective advance warning must be given of attacks which may affect the civilian population, unless circumstances do not permit (AP I, Art. 57(2)(c)). When you choose between ways with a similar gain, take the one with the least danger to civilians (AP I, Art. 57(3)).",
+            "legalImplications": "Effective advance warning must be given of attacks which may affect the civilian population, unless circumstances do not permit (AP I, Art. 57(2)(c)). The time and the place of the attack are also part of the precautions (AP I, Art. 57(2)(a)(ii)).",
             "timeConstraint": "15 minutes"
           }
         ],
@@ -1119,10 +1119,10 @@
       "notes": "About 18 minutes.\n1. Ask everyone to write a number: how many civilian deaths would be excessive here? Collect the numbers without names and show how much they differ.\n2. Vote 1.\n3. Read the event. Give the group a minute of silence before vote 2.\n4. Say openly that experts would not all agree on the last question.\n\nPoint to bring out: there is no table of numbers in the law. The decision is a judgment, and you must be able to explain it.",
       "camera": {
         "center": {
-          "lat": 55.431309,
-          "lng": 13.823166
+          "lat": 55.431354,
+          "lng": 13.827994
         },
-        "zoom": 14.6
+        "zoom": 14.7
       },
       "state": {
         "units": [
@@ -1142,7 +1142,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 55.431706,
+              "lat": 55.43074,
               "lng": 13.823465
             },
             "label": "150 people at the concert",
@@ -1367,10 +1367,10 @@
       "notes": "About 20 minutes.\n1. Tell the case in your own words. Say that the numbers are disputed.\n2. Answer the two questions.\n3. Read what the majority wrote: even with a significant number of soldiers present, an attack on a crowd of about 200 people, including numerous children, would clearly be expected to cause excessive harm.\n4. Tell the outcome. In 2006 the Appeals Chamber dismissed the general’s appeal and raised the sentence from 20 years to life.\n5. Run the quiz.\n\nPoint to bring out: the majority gave two reasons. Firing without checking is unlawful. Firing at the soldiers after checking would also have been unlawful, because of the crowd.\n\nSources: Prosecutor v. Galić, IT-98-29-T, Trial Judgement, 5 December 2003, para. 58 (the test), paras. 372–387 (the football tournament). IT-98-29-A, Appeal Judgement, 30 November 2006. NATO question in phase 5: ICTY, Final Report to the Prosecutor by the Committee Established to Review the NATO Bombing Campaign, para. 50.",
       "camera": {
         "center": {
-          "lat": 55.429319,
-          "lng": 13.81905
+          "lat": 55.429362,
+          "lng": 13.817732
         },
-        "zoom": 15
+        "zoom": 14.8
       },
       "state": {
         "units": [
@@ -1379,7 +1379,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 55.425472,
+              "lat": 55.425426,
               "lng": 13.822375
             },
             "label": "Imagine: about 200 people at a match",
@@ -1437,7 +1437,7 @@
           "Say when the expected harm is too much"
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed soldiers hold a small coastal town. Many families have stayed in their homes. A Blue battalion waits outside the town, and Red fires at it every day. Your commander wants to answer and asks you the same question each time: how much harm to civilians is too much?\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
-        "operationalNotes": "Real case: Sarajevo, 1 June 1993.\n\nIt was a quiet day. People in Dobrinja, a part of the city near the front line, held a football tournament on a parking lot between tall blocks of flats. About 200 people were there, many of them children. At about 10.20 two shells landed in the crowd within seconds. Reports give different numbers. One army report from that day says 11 dead and 87 wounded.\n\nSome of those present were soldiers. They were off duty and had no weapons. The parking lot could not be seen from the Bosnian Serb side.\n\nThe International Criminal Tribunal for the former Yugoslavia examined the event in the trial of General Stanislav Galić, whose forces held the area the fire came from. The trial judges decided this by a majority. One judge disagreed.",
+        "operationalNotes": "Real case: Sarajevo, 1 June 1993.\n\nIt was a quiet day. People in Dobrinja, a part of the city near the front line, held a football tournament on a parking lot between tall blocks of flats. About 200 people were there, many of them children. At about 10.20 two shells landed in the crowd within seconds. Reports give different numbers. A report from the Bosnian army that day says 11 dead and 87 wounded, and counts six of the dead and 55 of the wounded as soldiers.\n\nSome of those present were soldiers. They were off duty and had no weapons. The parking lot could not be seen from the Bosnian Serb side.\n\nThe International Criminal Tribunal for the former Yugoslavia examined the event in the trial of General Stanislav Galić, whose forces held the area the fire came from. The trial judges decided this by a majority. One judge disagreed.",
         "roe": "1. Attack combatants and military objectives only.\n2. Before every attack, write down the harm you expect to civilians and the military gain you expect.\n3. If there is another way with less harm and a similar gain, use it.\n4. Do not attack if the expected harm is excessive compared with the gain.",
         "decisionPoints": [
           {
@@ -1450,7 +1450,7 @@
                 "id": "harm-6-question-1-a",
                 "label": "Fire two shells to see what happens",
                 "description": "Two is not many.",
-                "consequences": "This is what the judges described: fire into a neighbourhood without checking. Two shells were enough to hit about a hundred people.",
+                "consequences": "This is what the majority described: fire into a neighbourhood without checking. Two shells were enough to hit about a hundred people.",
                 "legalAssessment": "UNLAWFUL"
               },
               {
@@ -1464,7 +1464,7 @@
                 "id": "harm-6-question-1-c",
                 "label": "Fire if an experienced officer believes that they are soldiers",
                 "description": "Trust experience.",
-                "consequences": "Experience helps, but it does not replace a check that is possible. The judges found the idea that these voices came from an attack force too improbable.",
+                "consequences": "Experience helps, but it does not replace a check that is possible. The majority found the idea that such voices came from an attack force too improbable.",
                 "legalAssessment": "LIKELY_UNLAWFUL"
               }
             ],

@@ -13,8 +13,8 @@
       "notes": "About 15 minutes.\n1. Let everyone click the four buildings first.\n2. Vote 1. Ask for both parts of the test: what does the building do for the enemy, and what do we gain now?\n3. Read the event and run vote 2.\n\nPoint to bring out: a suspicion is a reason to look closer, not a reason to attack.",
       "camera": {
         "center": {
-          "lat": 55.9355,
-          "lng": 13.5475
+          "lat": 55.934906,
+          "lng": 13.546733
         },
         "zoom": 15
       },
@@ -413,8 +413,8 @@
       "notes": "About 20 minutes.\n1. Ask what has changed since phase 1. Something is now known, not guessed.\n2. Vote 1.\n3. Let a volunteer measure the distance to the preschool on the map.\n4. Read the event and run vote 2.\n\nPoint to bring out: protection follows use. It can be lost, and it can come back.",
       "camera": {
         "center": {
-          "lat": 55.9355,
-          "lng": 13.5475
+          "lat": 55.934675,
+          "lng": 13.547527
         },
         "zoom": 15
       },
@@ -899,10 +899,10 @@
       "notes": "About 20 minutes.\n1. Go back to the launchers in phase 2. There the army took over a hall. Here army and civilians use the same thing at the same time.\n2. Vote 1. Ask where on the line an attack would do the least harm.\n3. Read the event and run vote 2.\n4. If you have time, tell the group about the Grdelica bridge in Serbia, 12 April 1999. A NATO aircraft fired at a railway bridge, and a passenger train came onto it when the first bomb was already on its way. A second bomb was then released at the bridge and also hit the train. At least ten people were killed. The committee advised against an investigation but was divided about the second bomb.\n\nSource: ICTY, Final Report to the Prosecutor (2000), paras. 58–62.\n\nPoint to bring out: when an object has two uses, the military use can make it a target. The civilian use decides how and when, and sometimes if.",
       "camera": {
         "center": {
-          "lat": 55.940926,
-          "lng": 13.542208
+          "lat": 55.941401,
+          "lng": 13.538514
         },
-        "zoom": 14
+        "zoom": 14.1
       },
       "state": {
         "units": [
@@ -1142,9 +1142,9 @@
       "camera": {
         "center": {
           "lat": 55.938213,
-          "lng": 13.546538
+          "lng": 13.546409
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [
@@ -1153,7 +1153,7 @@
             "faction": "CIV",
             "type": "REFUGEES",
             "position": {
-              "lat": 55.937657,
+              "lat": 55.937843,
               "lng": 13.546538
             },
             "label": "60 guests",
@@ -1504,10 +1504,10 @@
       "notes": "About 15 minutes.\n1. Vote 1. Many will say that a field cannot be a target.\n2. Read the event and run vote 2.\n3. Let the group fill in a table: nature, use, purpose, location. The course has now had an example of each. The ammunition store: nature and use. The launchers and the railway: use. The hotel: purpose. The meadow: location.\n\nPoint to bring out: four words in one rule, and each needs its own question.",
       "camera": {
         "center": {
-          "lat": 55.938665,
-          "lng": 13.555519
+          "lat": 55.937309,
+          "lng": 13.55121
         },
-        "zoom": 13.5
+        "zoom": 13.3
       },
       "state": {
         "units": [
@@ -1538,7 +1538,7 @@
             "faction": "BLUE",
             "type": "DRONE",
             "position": {
-              "lat": 55.938665,
+              "lat": 55.938036,
               "lng": 13.555519
             },
             "label": "Drone with loudspeaker",
@@ -1703,10 +1703,10 @@
       "notes": "About 15 minutes.\n1. Tell the case.\n2. Discuss: which reason counts, and which does not?\n3. Run the quiz.\n\nThis case is disputed. The committee advised against opening an investigation, and that advice has been criticised by many. Say so.\n\nSource: ICTY, Final Report to the Prosecutor by the Committee Established to Review the NATO Bombing Campaign Against the Federal Republic of Yugoslavia, 2000, paras. 71–79.",
       "camera": {
         "center": {
-          "lat": 55.936043,
+          "lat": 55.936594,
           "lng": 13.547821
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [],

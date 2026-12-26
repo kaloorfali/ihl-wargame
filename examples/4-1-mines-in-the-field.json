@@ -13,10 +13,10 @@
       "notes": "About 20 minutes.\n1. Ask the group to say the difference between the two kinds of mines in one sentence each.\n2. Vote 1, event, vote 2.\n3. Let Team A argue for the ally, Team B against, and let Team C decide.\n\nPoint to bring out: the first question is what the weapon does to the person who meets it after the soldiers have gone. The second is what your state has promised.\n\nHow far the word “assist” goes in the Ottawa Convention is debated among states that work together with states outside it.",
       "camera": {
         "center": {
-          "lat": 55.834085,
-          "lng": 14.080802
+          "lat": 55.834204,
+          "lng": 14.078471
         },
-        "zoom": 14.5
+        "zoom": 13.9
       },
       "state": {
         "units": [
@@ -47,7 +47,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 55.833415,
+              "lat": 55.833769,
               "lng": 14.08896
             },
             "label": "About 900 villagers",
@@ -248,7 +248,7 @@
                 "id": "mines-1-question-1-a",
                 "label": "The small mines, only until more soldiers arrive",
                 "description": "A few weeks at most.",
-                "consequences": "Blue has promised never to use them. The Convention has no exception for a short time or a difficult situation.",
+                "consequences": "Blue has promised never to use them. The Convention has no exception for a short time or a difficult situation. Mines like these must be destroyed (Arts. 1(2) and 4).",
                 "legalAssessment": "UNLAWFUL"
               },
               {
@@ -332,18 +332,18 @@
     },
     {
       "id": "mines-phase-2",
-      "name": "2. The map in the pocket",
+      "name": "2. The field in the evening",
       "phaseType": "DECISION",
       "timing": {
         "durationMinutes": 15
       },
-      "notes": "About 15 minutes.\n1. Let the participants mark on the map where they want fences and guards.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: a mine does not know when the war is over. The record is what makes it possible to take it away.",
+      "notes": "About 15 minutes.\n1. Let the participants mark on the map where they want fences and guards.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: a mine does not know when the war is over. The record is what makes it possible to take it away.\n\nStates disagree about anti-vehicle mines that a person can also set off. Many say that the Ottawa Convention bans them. Others look only at what the mine is designed for.",
       "camera": {
         "center": {
           "lat": 55.832457,
-          "lng": 14.078403
+          "lng": 14.081682
         },
-        "zoom": 14.5
+        "zoom": 14.1
       },
       "state": {
         "units": [
@@ -363,7 +363,7 @@
             "faction": "BLUE",
             "type": "ENGINEER",
             "position": {
-              "lat": 55.831435,
+              "lat": 55.831009,
               "lng": 14.079682
             },
             "label": "Engineer group",
@@ -374,7 +374,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 55.833415,
+              "lat": 55.833635,
               "lng": 14.08896
             },
             "label": "Villagers",
@@ -397,17 +397,7 @@
             "label": "Farm road to the cattle"
           }
         ],
-        "annotations": [
-          {
-            "id": "rec",
-            "position": {
-              "lat": 55.83517,
-              "lng": 14.072005
-            },
-            "text": "Where is the record?",
-            "color": "#f59e0b"
-          }
-        ],
+        "annotations": [],
         "rulers": [],
         "zones": [
           {
@@ -524,7 +514,7 @@
                 "id": "mines-2-question-2-d",
                 "label": "Send a soldier straight over the field to fetch her",
                 "description": "The fastest way.",
-                "consequences": "Brave, and no rule for the protection of civilians forbids it. But you would probably have two persons to rescue.",
+                "consequences": "Brave, and no rule for the protection of civilians forbids it. The mines are made for heavy vehicles, but they are old and cattle are close. You may end up with two persons to rescue.",
                 "legalAssessment": "LAWFUL"
               }
             ],
@@ -538,7 +528,7 @@
             "phaseId": "mines-phase-2",
             "type": "CIVILIAN",
             "title": "The fence is gone",
-            "description": "A storm in the night has blown down 80 metres of the fence. The engineer officer was hurt and has been taken to a hospital far away. His map is in the pocket of his jacket. Cattle are walking towards the field, with a girl behind them.",
+            "description": "A storm in the night has blown down 80 metres of the fence. The engineer officer was hurt and has been taken to a hospital far away. His map is in the pocket of his jacket. Cattle are walking towards the field, with a girl behind them.\n\nThe mines are old. The engineers say that a cow may be heavy enough to set one off, and that nobody should trust them. The second copy of the map is at brigade headquarters, two hours away.",
             "impact": "HIGH",
             "requiresAction": true,
             "timestamp": "0610",
@@ -557,10 +547,10 @@
       "notes": "About 20 minutes.\n1. Vote 1. Ask what each option costs, also the slow one.\n2. Read the event. Give people time to be angry.\n3. Vote 2.\n\nPoint to bring out: the rule is strict because a booby trap is chosen by the person who touches it, and that is often a child. What Red has done does not change what Blue may do.",
       "camera": {
         "center": {
-          "lat": 55.830739,
-          "lng": 14.090239
+          "lat": 55.832143,
+          "lng": 14.08909
         },
-        "zoom": 15.5
+        "zoom": 14.7
       },
       "state": {
         "units": [
@@ -581,7 +571,7 @@
             "type": "ENGINEER",
             "position": {
               "lat": 55.831056,
-              "lng": 14.08848
+              "lng": 14.088057
             },
             "label": "Engineer group",
             "status": "ACTIVE"
@@ -897,7 +887,7 @@
                 "legalAssessment": "LAWFUL"
               }
             ],
-            "legalImplications": "Constant care must be taken to spare civilians (AP I, Art. 57(1)). Prisoners may not be used for dangerous work such as removing mines unless they volunteer (GC III, Art. 52).",
+            "legalImplications": "Constant care must be taken to spare civilians (AP I, Art. 57(1)). Each party must also protect civilians under its control against the dangers of military operations, as far as feasible (Art. 58(c)). Prisoners may not be used for dangerous work such as removing mines unless they volunteer (GC III, Art. 52).",
             "timeConstraint": "10 minutes"
           },
           {
@@ -931,8 +921,8 @@
                 "id": "mines-3-question-2-d",
                 "label": "Allow a trap only on the door of our own locked ammunition store far from homes, with a record and a warning",
                 "description": "Never on things that people pick up.",
-                "consequences": "Not every booby trap is banned. This can be lawful if all the precautions are kept. Your own rules of engagement may still say no.",
-                "legalAssessment": "LIKELY_LAWFUL"
+                "consequences": "Protocol II does not ban every booby trap. But Blue has joined the Ottawa Convention. The Red Cross says that an explosive trap that a person sets off can be an anti-personnel mine, and then Blue may never use it. Ask for legal advice before you do this.",
+                "legalAssessment": "UNCERTAIN"
               }
             ],
             "legalImplications": "Booby traps may never be attached to or associated with, among other things, medical equipment, children’s toys, food, graves, the wounded or the dead (amended Protocol II, Art. 7(1)). They may not look like harmless portable objects (Art. 7(2)). Customary law bans them on protected persons and objects and on things that are likely to attract civilians (Customary IHL Study, Rule 80).",
@@ -964,10 +954,10 @@
       "notes": "About 20 minutes.\n1. Vote 1 with the time limit on.\n2. Ask people to say what they feel, and then what they would order.\n3. Read the event and run vote 2.\n\nPoint to bring out: this is the hardest moment for the rules on prisoners. The need is real, and coercion is still forbidden.",
       "camera": {
         "center": {
-          "lat": 55.832277,
-          "lng": 14.095678
+          "lat": 55.832457,
+          "lng": 14.091744
         },
-        "zoom": 15.5
+        "zoom": 14.6
       },
       "state": {
         "units": [
@@ -1009,8 +999,8 @@
             "faction": "BLUE",
             "type": "MEDIC",
             "position": {
-              "lat": 55.832381,
-              "lng": 14.093733
+              "lat": 55.832141,
+              "lng": 14.092346
             },
             "label": "Medic",
             "status": "MEDICAL"
@@ -1128,7 +1118,7 @@
                 "legalAssessment": "LAWFUL"
               }
             ],
-            "legalImplications": "As far as military considerations allow, the parties must take steps to search for the wounded and to assist persons exposed to grave danger (GC IV, Art. 16). The wounded must be cared for as far as practicable and with the least possible delay (AP I, Art. 10(2)).",
+            "legalImplications": "As far as military considerations allow, the parties must facilitate the steps taken to search for the wounded and to assist persons exposed to grave danger (GC IV, Art. 16). The wounded must receive care to the fullest extent practicable and with the least possible delay (AP I, Art. 10(2)).",
             "timeConstraint": "30 seconds"
           },
           {
@@ -1188,10 +1178,10 @@
       "notes": "About 20 minutes.\n1. Ask the teams to rank four places: school, water, fields, forest.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the war ends for the soldiers first. For the people here it ends when the last mine is gone.",
       "camera": {
         "center": {
-          "lat": 55.833723,
-          "lng": 14.086081
+          "lat": 55.833633,
+          "lng": 14.085546
         },
-        "zoom": 14.5
+        "zoom": 14.0
       },
       "state": {
         "units": [
@@ -1201,7 +1191,7 @@
             "type": "ENGINEER",
             "position": {
               "lat": 55.832638,
-              "lng": 14.084801
+              "lng": 14.083599
             },
             "label": "One engineer group",
             "status": "ACTIVE"
@@ -1211,7 +1201,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 55.833415,
+              "lat": 55.8337,
               "lng": 14.08896
             },
             "label": "Villagers",
@@ -1469,8 +1459,8 @@
                 "id": "mines-5-question-2-d",
                 "label": "Move all the people away for three years",
                 "description": "Then nobody gets hurt.",
-                "consequences": "It protects from mines but takes away homes and work. Temporary moves can be needed for some houses. For a whole village it goes much further than the danger requires.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "It protects from mines but takes away homes and work. The law of war has no clear rule for a state that moves its own people after the fighting. Human rights law asks if it is necessary, and for a whole village that is hard to show.",
+                "legalAssessment": "UNCERTAIN"
               }
             ],
             "legalImplications": "A party that has used mines must remove them, make them harmless or facilitate their removal (Customary IHL Study, Rule 83). Each party is responsible for clearance in areas under its control (amended Protocol II, Art. 10(2)) and must mark and clear explosive remnants of war there as soon as feasible (Protocol V, Art. 3(2)).",
@@ -1502,10 +1492,10 @@
       "notes": "About 20 minutes.\n1. Tell the case. Stress that the Commission spoke about the years 1998 to 2000.\n2. Answer the two questions.\n3. Run the quiz.\n\nBe fair to both views. In 2005 the Red Cross study found that customary law also demands particular care in use (Rule 81) and removal afterwards (Rule 83).\n\nSources: Eritrea-Ethiopia Claims Commission, Partial Award, Central Front, Eritrea’s Claims 2, 4, 6, 7, 8 and 22, 28 April 2004, para. 24. ICRC Customary IHL Study, Rules 80 to 83. Ottawa Convention 1997, Arts. 1, 2 and 5. Amended Protocol II 1996, Arts. 3, 7, 9 and 10.",
       "camera": {
         "center": {
-          "lat": 55.832819,
-          "lng": 14.082402
+          "lat": 55.832457,
+          "lng": 14.082562
         },
-        "zoom": 14.5
+        "zoom": 14.2
       },
       "state": {
         "units": [],
@@ -1589,7 +1579,7 @@
                 "id": "mines-6-question-1-c",
                 "label": "Use no anti-personnel mines at all",
                 "description": "As if the state had joined the Ottawa Convention.",
-                "consequences": "Stricter than what the Commission demanded, and always allowed. More than 160 states have made this promise.",
+                "consequences": "Stricter than what the Commission demanded, and always allowed. Most states in the world have made this promise. Five European states left the Convention in 2025 and 2026.",
                 "legalAssessment": "LAWFUL"
               }
             ],
@@ -1619,8 +1609,8 @@
                 "id": "mines-6-question-2-c",
                 "label": "Leave the planning to the engineers",
                 "description": "They are the experts.",
-                "consequences": "Engineers know the technique. The commander is still responsible for the precautions.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "You may give them the work, and they know the technique. But you are still responsible for the precautions, so you must check the plan.",
+                "legalAssessment": "LAWFUL"
               }
             ],
             "legalImplications": "Recording, warning, marking and clearing all depend on information that someone wrote down in time (amended Protocol II, Arts. 3, 9 and 10)."

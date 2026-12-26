@@ -13,10 +13,10 @@
       "notes": "About 20 minutes.\n1. Ask first: why would a government want the laws of war to apply? And why would it want to deny them?\n2. Vote 1, event, vote 2.\n\nPoint to bring out: two things decide, how intense the violence is and how organised the group is. What the government calls it does not decide.\n\nThe label has a price. The laws of war allow attacks that police law never would allow.",
       "camera": {
         "center": {
-          "lat": 56.744186,
-          "lng": 15.905689
+          "lat": 56.745,
+          "lng": 15.906691
         },
-        "zoom": 15
+        "zoom": 14.7
       },
       "state": {
         "units": [
@@ -47,7 +47,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.744729,
+              "lat": 56.745662,
               "lng": 15.907491
             },
             "label": "Protesters",
@@ -245,10 +245,10 @@
       "notes": "About 20 minutes.\n1. Ask: is there such a thing as a “combatant” in this conflict? (No. The treaties do not give that status here. But the rule to spare civilians is the same.)\n2. Vote 1, event, vote 2.\n\nPoint to bring out: states and the ICRC agree that fighters of an armed group can be attacked. They disagree about the other members.\n\nThe ICRC uses the words “continuous combat function”. Some states, among them the United States, look at membership in the group in a wider sense.",
       "camera": {
         "center": {
-          "lat": 56.745543,
-          "lng": 15.908966
+          "lat": 56.745182,
+          "lng": 15.907416
         },
-        "zoom": 14.8
+        "zoom": 14.7
       },
       "state": {
         "units": [
@@ -477,8 +477,8 @@
                 "id": "rebels-2-question-2-a",
                 "label": "Yes. Without money there is no war",
                 "description": "He is worth more than ten fighters.",
-                "consequences": "That he matters is not the test. By the reading of the ICRC he is a civilian. Those who read the rule more widely must at least show that he is a real member of the armed group.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "That he matters is not the test. The ICRC says that he is a civilian. Some states, among them the United States, look at membership in a wider sense. They must still show that he is a real member of the armed group.",
+                "legalAssessment": "UNCERTAIN"
               },
               {
                 "id": "rebels-2-question-2-b",
@@ -523,10 +523,10 @@
       "notes": "About 20 minutes.\n1. Ask what the group thinks: is the 19-year-old right?\n2. Vote 1, event, vote 2.\n\nPoint to bring out: no status as a prisoner of war does not mean no rights. Common Article 3 is a minimum that never goes away.",
       "camera": {
         "center": {
-          "lat": 56.743463,
-          "lng": 15.902086
+          "lat": 56.742929,
+          "lng": 15.902651
         },
-        "zoom": 15.5
+        "zoom": 15.7
       },
       "state": {
         "units": [
@@ -557,7 +557,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.74281,
+              "lat": 56.742867,
               "lng": 15.900071
             },
             "label": "Eleven captured fighters",
@@ -744,10 +744,10 @@
       "notes": "About 20 minutes.\n1. Ask one team to answer as the Northern Front.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: each party to the conflict is bound. That a group has never signed a treaty does not free it.\n\nIf the law gives an armed group a legal ground to hold people is disputed. Everybody agrees that people who are held must be treated humanely.",
       "camera": {
         "center": {
-          "lat": 56.744729,
-          "lng": 15.907328
+          "lat": 56.745,
+          "lng": 15.907147
         },
-        "zoom": 15
+        "zoom": 14.7
       },
       "state": {
         "units": [
@@ -801,7 +801,7 @@
             "type": "AID_WORKER",
             "position": {
               "lat": 56.744457,
-              "lng": 15.909028
+              "lng": 15.907655
             },
             "label": "Aid organisation, messages",
             "status": "ACTIVE"
@@ -952,8 +952,8 @@
       "notes": "About 20 minutes.\n1. Explain the colonel’s picture: the fish are the rebels and the water is the people.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the law wants to make peace possible, but not at the price of forgetting the worst crimes.",
       "camera": {
         "center": {
-          "lat": 56.745,
-          "lng": 15.907
+          "lat": 56.744878,
+          "lng": 15.905759
         },
         "zoom": 14.6
       },
@@ -1109,8 +1109,8 @@
                 "id": "rebels-5-question-2-b",
                 "label": "No amnesty for anyone in the Northern Front",
                 "description": "They have taken up arms against the state.",
-                "consequences": "The law does not forbid it. But it asks the state to try for a broad amnesty, since people must be able to live together again.",
-                "legalAssessment": "LAWFUL"
+                "consequences": "The law does not demand a result. But it says that the state must try for a broad amnesty, and a flat no may not meet that.",
+                "legalAssessment": "UNCERTAIN"
               },
               {
                 "id": "rebels-5-question-2-c",
@@ -1145,13 +1145,13 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Compare the definition with your answers in phase 1.\n2. Run the two questions and the quiz.\n\nThe decision has been followed by many courts, and Article 8 of the Statute of the International Criminal Court uses similar words. In 1995 it was a large step, and some thought that the judges went too far. Tadić was later convicted. In 2000 the final sentence was 20 years in prison.\n\nSources: Prosecutor v. Tadić, IT-94-1-AR72, Decision on the Defence Motion for Interlocutory Appeal on Jurisdiction, 2 October 1995, paras. 70, 97, 119, 127, 129 and 134.",
+      "notes": "About 20 minutes.\n1. Compare the definition with your answers in phase 1.\n2. Run the two questions and the quiz.\n\nThe decision has been followed by many courts, and Article 8 of the Statute of the International Criminal Court uses similar words. In 1995 it was a large step, and some thought that the judges went too far. Tadić was later convicted. In 1999 the appeal judges found that the conflict in Bosnia in 1992 was in fact international, since the Bosnian Serb army acted under the overall control of Yugoslavia. The definition from 1995 is still used for conflicts inside a state. In January 2000 the final sentence was 20 years in prison.\n\nSources: Prosecutor v. Tadić, IT-94-1-AR72, Decision on the Defence Motion for Interlocutory Appeal on Jurisdiction, 2 October 1995, paras. 70, 97, 119, 127, 129 and 134. Appeal Judgement, 15 July 1999, para. 162. Judgement in Sentencing Appeals, 26 January 2000.",
       "camera": {
         "center": {
           "lat": 56.745,
           "lng": 15.907
         },
-        "zoom": 15
+        "zoom": 14.7
       },
       "state": {
         "units": [],
@@ -1238,15 +1238,15 @@
                 "id": "rebels-6-question-2-a",
                 "label": "Yes. It is our own country",
                 "description": "Nobody else may interfere.",
-                "consequences": "The judges rejected this thought. What is inhumane in a war between states is also inhumane at home.",
-                "legalAssessment": "UNLAWFUL"
+                "consequences": "The judges rejected this thought. What is inhumane in a war between states is also inhumane at home. But the treaties differ, so check the weapon.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
               },
               {
                 "id": "rebels-6-question-2-b",
                 "label": "No. Do not use it",
                 "description": "Check the treaty and customary law for that weapon as well.",
                 "consequences": "This is the safe answer and the direction in which the law has moved.",
-                "legalAssessment": "LIKELY_LAWFUL"
+                "legalAssessment": "LAWFUL"
               },
               {
                 "id": "rebels-6-question-2-c",

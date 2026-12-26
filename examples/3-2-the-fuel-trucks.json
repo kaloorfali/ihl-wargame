@@ -13,8 +13,8 @@
       "notes": "About 15 minutes.\n1. Vote 1 with the time limit on.\n2. Ask: what can the informant see, and from where? What can the drone not see?\n3. Read the event and run vote 2.\n\nPoint to bring out: the same person who says the same thing twice is still one source.",
       "camera": {
         "center": {
-          "lat": 56.096723,
-          "lng": 14.123534
+          "lat": 56.096763,
+          "lng": 14.120555
         },
         "zoom": 15.5
       },
@@ -44,8 +44,8 @@
           },
           {
             "id": "who",
-            "faction": "CIV",
-            "type": "CIV_GROUP",
+            "faction": "UNKNOWN",
+            "type": "PEOPLE",
             "position": {
               "lat": 56.097176,
               "lng": 14.124081
@@ -206,8 +206,8 @@
       "notes": "About 15 minutes.\n1. Vote 1. It looks like a question about a form. Ask what a pilot thinks when hearing that soldiers are under fire.\n2. Read the event and run vote 2.\n\nThis phase is close to the real case in phase 6. There the colonel declared “troops in contact” although no soldiers had met the enemy (Hanan, paras. 23 and 38). The pilots and the command centre also discussed 500-pound and 2,000-pound bombs (para. 23). The answers and the talk at the radio are invented.\n\nPoint to bring out: everybody after you decides on the facts that you give them.",
       "camera": {
         "center": {
-          "lat": 56.096,
-          "lng": 14.121279
+          "lat": 56.095095,
+          "lng": 14.116837
         },
         "zoom": 14.5
       },
@@ -237,8 +237,8 @@
           },
           {
             "id": "who",
-            "faction": "CIV",
-            "type": "CIV_GROUP",
+            "faction": "UNKNOWN",
+            "type": "PEOPLE",
             "position": {
               "lat": 56.097176,
               "lng": 14.124081
@@ -415,10 +415,10 @@
       "notes": "About 20 minutes.\n1. Show the ring on the map. People inside it can be killed or badly hurt. (The size is made up for the exercise.)\n2. Vote 1. Let one team argue for each answer.\n3. Read the event and run vote 2. Expect many to change their vote. Ask them what changed it.\n\nPoint to bring out: fighters who escape are a real loss. The law asks if the harm is excessive compared with the gain. It does not say that the gain is zero.",
       "camera": {
         "center": {
-          "lat": 56.096814,
-          "lng": 14.125788
+          "lat": 56.097879,
+          "lng": 14.124355
         },
-        "zoom": 15.5
+        "zoom": 15.2
       },
       "state": {
         "units": [
@@ -427,7 +427,7 @@
             "faction": "CIV",
             "type": "CIV_TRUCK",
             "position": {
-              "lat": 56.097336,
+              "lat": 56.097415,
               "lng": 14.124178
             },
             "label": "Fuel truck 1, stuck",
@@ -440,7 +440,7 @@
             "faction": "CIV",
             "type": "CIV_TRUCK",
             "position": {
-              "lat": 56.096401,
+              "lat": 56.096322,
               "lng": 14.124403
             },
             "label": "Fuel truck 2, stuck",
@@ -448,8 +448,8 @@
           },
           {
             "id": "civ-1",
-            "faction": "CIV",
-            "type": "CIV_GROUP",
+            "faction": "UNKNOWN",
+            "type": "PEOPLE",
             "position": {
               "lat": 56.096904,
               "lng": 14.123695
@@ -615,10 +615,10 @@
       "notes": "About 15 minutes.\n1. Give the group a minute of silence to read.\n2. Vote 1.\n3. Ask what the families need to know, and what the army needs to learn.\n4. Read the event and run vote 2.\n\nPoint to bring out: the duties do not end when the bombs have fallen.",
       "camera": {
         "center": {
-          "lat": 56.096633,
-          "lng": 14.124178
+          "lat": 56.096452,
+          "lng": 14.123867
         },
-        "zoom": 15.5
+        "zoom": 16.2
       },
       "state": {
         "units": [
@@ -789,8 +789,8 @@
       "notes": "About 20 minutes.\n1. Compare with phase 1. Ask the group what is different this time. Let them list at least four things.\n2. Vote 1. Some will now say that you may never attack. Use that.\n3. Read the event and run vote 2.\n\nPoint to bring out: the rules do not always say no. They say: know what you do.",
       "camera": {
         "center": {
-          "lat": 56.092111,
-          "lng": 14.118863
+          "lat": 56.091002,
+          "lng": 14.11811
         },
         "zoom": 15
       },
@@ -1011,10 +1011,10 @@
       "notes": "About 20 minutes.\n1. Compare with your own votes in phase 3.\n2. Explain what the European Court did decide (the investigation) and did not decide (whether the attack was lawful).\n3. Ask the question and run the quiz.\n\nBe fair. The colonel is judged by what he knew at the time, not by what we know now. That is also the test in the law. The prosecutor did look at the precautions and found them sufficient.\n\nThe conflict was not between two states, so Additional Protocol I did not apply as a treaty. The rules on precautions are the same in customary law (Customary IHL Study, Rules 15–21).\n\nSource: Hanan v. Germany [GC], no. 4871/16, 16 February 2021, paras. 21–25, 33–49 and 65–69.",
       "camera": {
         "center": {
-          "lat": 56.096633,
-          "lng": 14.124178
+          "lat": 56.096859,
+          "lng": 14.124258
         },
-        "zoom": 15.5
+        "zoom": 16.2
       },
       "state": {
         "units": [],
@@ -1058,7 +1058,7 @@
           "Know what must be done after an attack"
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed fighters have taken two fuel trucks. When they tried to cross a river, the trucks got stuck on a sandbank, seven kilometres from your base. Yesterday there was a warning that Red may use vehicles as bombs against the base.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
-        "operationalNotes": "Real case: Afghanistan.\n\nFighters took two fuel trucks and got stuck on a sandbank, about seven kilometres from a German base. An informant said again and again that there were only fighters there. The pilots offered to fly low first. The German colonel said no and ordered the attack. The bombs fell at 01.49.\n\nVillagers had come to fetch fuel. How many died has never been established. Germany paid money to the families of 91 dead. Two brothers, 12 and 8 years old, were among them.\n\nA German prosecutor closed the case. The prosecutor found that the colonel had not expected civilians to be there, and that the order was lawful with the information available. Others have criticised that conclusion. The father took the case to the European Court of Human Rights, which found in 2021 that Germany had investigated well enough.",
+        "operationalNotes": "Real case: Afghanistan.\n\nFighters took two fuel trucks and got stuck on a sandbank, about seven kilometres from a German base. An informant said again and again that there were only fighters there. To get armed aircraft, the colonel had declared “troops in contact”, although no soldiers had met the enemy. The pilots offered to fly low first. The German colonel said no and ordered the attack. The bombs fell at 01.49.\n\nVillagers had come to fetch fuel. How many died has never been established. Germany paid money to the families of 91 dead. Two brothers, 12 and 8 years old, were among them.\n\nA German prosecutor closed the case. The prosecutor found that the colonel had not expected civilians to be there, and that the order was lawful with the information available. Others have criticised that conclusion. The father took the case to the European Court of Human Rights, which found in 2021 that Germany had investigated well enough.",
         "roe": "1. A target needs two sources that do not depend on each other.\n2. If your own forces are in danger right now, one source can be enough. Say clearly that this is the reason.\n3. Give a warning if the situation allows it.\n4. After an attack: help, count and report.",
         "decisionPoints": [
           {
@@ -1572,5 +1572,65 @@
       }
     ],
     "activePollId": null
-  }
+  },
+  "factions": [
+    {
+      "id": "BLUE",
+      "label": "BLUEFOR",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "RED",
+      "label": "OPFOR",
+      "color": "#ef4444"
+    },
+    {
+      "id": "CIV",
+      "label": "CIVILIAN",
+      "color": "#10b981"
+    },
+    {
+      "id": "UNKNOWN",
+      "label": "UNKNOWN",
+      "color": "#facc15",
+      "unitLibrary": {
+        "categories": [
+          {
+            "id": "cat_unknown",
+            "label": "Unknown",
+            "order": 0
+          }
+        ],
+        "units": [
+          {
+            "id": "PERSON",
+            "label": "Unknown person",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "PEOPLE",
+            "label": "Unknown people",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "VEHICLE",
+            "label": "Unknown vehicle",
+            "symbol": "?",
+            "type": "VEHICLE",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          }
+        ]
+      }
+    }
+  ]
 }

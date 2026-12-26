@@ -1,4 +1,4 @@
-function normalizeForStableSerialize(value: unknown, seen: WeakSet<object>): unknown {
+function normalizeForStableSerialize(value: unknown, seen: WeakSet<object>, leaveOut?: ReadonlySet<string>): unknown {
     if (value === null) return null;
 
     const valueType = typeof value;
@@ -15,7 +15,7 @@ function normalizeForStableSerialize(value: unknown, seen: WeakSet<object>): unk
     }
 
     if (Array.isArray(value)) {
-        return value.map((item) => normalizeForStableSerialize(item, seen));
+        return value.map((item) => normalizeForStableSerialize(item, seen, leaveOut));
     }
 
     if (valueType === 'object') {
@@ -29,11 +29,12 @@ function normalizeForStableSerialize(value: unknown, seen: WeakSet<object>): unk
         const keys = Object.keys(record).sort((a, b) => a.localeCompare(b));
 
         for (const key of keys) {
+            if (leaveOut?.has(key)) continue;
             const nextValue = record[key];
             if (typeof nextValue === 'undefined' || typeof nextValue === 'function' || typeof nextValue === 'symbol') {
                 continue;
             }
-            ordered[key] = normalizeForStableSerialize(nextValue, seen);
+            ordered[key] = normalizeForStableSerialize(nextValue, seen, leaveOut);
         }
 
         seen.delete(value as object);
@@ -43,6 +44,6 @@ function normalizeForStableSerialize(value: unknown, seen: WeakSet<object>): unk
     return null;
 }
 
-export function stableSerialize(value: unknown): string {
-    return JSON.stringify(normalizeForStableSerialize(value, new WeakSet<object>()));
+export function stableSerialize(value: unknown, leaveOut?: ReadonlySet<string>): string {
+    return JSON.stringify(normalizeForStableSerialize(value, new WeakSet<object>(), leaveOut));
 }

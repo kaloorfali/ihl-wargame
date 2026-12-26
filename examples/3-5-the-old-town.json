@@ -13,10 +13,10 @@
       "notes": "About 15 minutes.\n1. Vote 1.\n2. Ask who may know what goes on in the tower.\n3. Read the event and run vote 2.\n\nPoint to bring out: cultural property may be attacked only in very rare cases, and the decision is lifted to a higher level.\n\nThe Second Protocol, Art. 6: the property has by its function been made into a military objective, there is no feasible alternative, an officer at the level of battalion commander or higher decides, and a warning is given when circumstances permit.",
       "camera": {
         "center": {
-          "lat": 58.44592,
-          "lng": 14.89312
+          "lat": 58.446885,
+          "lng": 14.892147
         },
-        "zoom": 15
+        "zoom": 14.6
       },
       "state": {
         "units": [
@@ -36,7 +36,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 58.448724,
+              "lat": 58.448961,
               "lng": 14.889687
             },
             "label": "Red soldiers in the Old Town",
@@ -375,10 +375,10 @@
       "notes": "About 20 minutes.\n1. Let a team measure 75 metres from the mortars in each direction and count the houses.\n2. Vote 1.\n3. Read the event and run vote 2.\n\nPoint to bring out: the mortars are a lawful target wherever they stand. What the law limits is how you attack them.",
       "camera": {
         "center": {
-          "lat": 58.446915,
-          "lng": 14.893463
+          "lat": 58.446963,
+          "lng": 14.892611
         },
-        "zoom": 15
+        "zoom": 14.6
       },
       "state": {
         "units": [
@@ -829,10 +829,10 @@
       "notes": "About 20 minutes.\n1. Vote 1.\n2. Ask where the headquarters could be placed instead. There is a school, a hotel and an empty office in the town.\n3. Read the event and run vote 2.\n\nPoint to bring out: the rules bind both the one who attacks and the one who uses the building. In phase 1 Red used the church. Now Blue is tempted.",
       "camera": {
         "center": {
-          "lat": 58.446463,
-          "lng": 14.890202
+          "lat": 58.447872,
+          "lng": 14.889343
         },
-        "zoom": 15.5
+        "zoom": 15.0
       },
       "state": {
         "units": [
@@ -852,7 +852,7 @@
             "faction": "CIV",
             "type": "CIVILIAN",
             "position": {
-              "lat": 58.446056,
+              "lat": 58.445739,
               "lng": 14.888657
             },
             "label": "Museum director",
@@ -1218,13 +1218,13 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Vote 1. Ask how a move that is meant to save things can turn into a loss.\n2. Read the event and run vote 2.\n\nPoint to bring out: the occupying power helps the authorities of the town. It does not take over their history.\n\nThe Second Protocol, Art. 9, says that an occupying power shall prohibit and prevent illicit export, other removal and transfer of ownership. The word “illicit” leaves room for discussion about a move that is made only to protect. Expect different views.",
+      "notes": "About 20 minutes.\n1. Vote 1. Ask how a move that is meant to save things can turn into a loss.\n2. Read the event and run vote 2.\n\nPoint to bring out: the occupying power helps the authorities of the town. It does not take over their history.\n\nThe Second Protocol, Art. 9, says that an occupying power shall prohibit and prevent illicit export, other removal and transfer of ownership. “Illicit” means under compulsion, or against the domestic law of the occupied territory or international law (Art. 1(g)). A move that the competent authorities freely agree to may therefore be judged in another way. Here the director has asked for the salt store. Expect different views.\n\nFor a transport under Arts. 12 and 13 of the Hague Convention, the shield is shown three times (Art. 17(1)).",
       "camera": {
         "center": {
-          "lat": 58.446463,
-          "lng": 14.892777
+          "lat": 58.446921,
+          "lng": 14.89292
         },
-        "zoom": 14.6
+        "zoom": 14.2
       },
       "state": {
         "units": [
@@ -1244,7 +1244,7 @@
             "faction": "CIV",
             "type": "CIV_TRUCK",
             "position": {
-              "lat": 58.444959,
+              "lat": 58.44459,
               "lng": 14.889172
             },
             "label": "Six trucks",
@@ -1565,7 +1565,7 @@
                 "legalAssessment": "LIKELY_UNLAWFUL"
               }
             ],
-            "legalImplications": "The blue shield protects cultural property and those who take care of it (Hague Convention, Arts. 16–17). To hide military transport under protected signs is misuse of the emblem (AP I, Art. 38(1)), and it makes the trucks with the archive a military objective."
+            "legalImplications": "The blue shield marks cultural property and those who take care of it (Hague Convention, Arts. 16–17). To hide military transport under protected signs is misuse of the emblem (AP I, Art. 38(1)), and it makes the trucks with the archive a military objective."
           }
         ],
         "injects": [
@@ -1593,10 +1593,10 @@
       "notes": "About 20 minutes.\n1. Say that anger is a normal reaction. Then vote 1.\n2. Read the event slowly and run vote 2.\n3. Ask what a commander must do before, during and after such an event.\n\nPoint to bring out: a commander can be responsible for what he does not stop. Phase 6 is about exactly this.",
       "camera": {
         "center": {
-          "lat": 58.445468,
-          "lng": 14.894494
+          "lat": 58.446585,
+          "lng": 14.892648
         },
-        "zoom": 14.8
+        "zoom": 14.5
       },
       "state": {
         "units": [
@@ -1617,7 +1617,7 @@
             "type": "HQ",
             "position": {
               "lat": 58.442212,
-              "lng": 14.89724
+              "lng": 14.896754
             },
             "label": "Blue battalion headquarters",
             "status": "ACTIVE"
@@ -1937,10 +1937,10 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Tell the case. If you can, show a photo from the archive of UNESCO or the tribunal.\n2. Compare with phase 5: what could the superior have done, and when?\n3. Answer both questions and run the quiz.\n\nVice-Admiral Miodrag Jokić pleaded guilty and expressed regret. He was sentenced to seven years. The judgment does not say that he ordered the shelling. Lieutenant-General Pavle Strugar was sentenced to eight years at trial. On appeal in 2008 two convictions were added and the sentence became seven and a half years. Two of the five appeal judges, Meron and Kwon, did not agree about a part of his responsibility.\n\nBoth were responsible as superiors. The tribunal left open whether the conflict was international, since the crimes were the same in both cases (Strugar, para. 216). The number of damaged buildings differs between the two cases, since the evidence was different.\n\nSources: ICTY, Prosecutor v. Strugar, IT-01-42-T, Trial Judgment, 31 January 2005, paras. 176, 193, 214, 285 and 326–329. Appeals Judgement, 17 July 2008, disposition. Prosecutor v. Jokić, IT-01-42/1-S, Sentencing Judgement, 18 March 2004, paras. 20–29 and 113–116.",
+      "notes": "About 20 minutes.\n1. Tell the case. If you can, show a photo from the archive of UNESCO or the tribunal.\n2. Compare with phase 5: what could the superior have done, and when?\n3. Answer both questions and run the quiz.\n\nVice-Admiral Miodrag Jokić pleaded guilty and expressed regret. He was sentenced to seven years. The judgment does not say that he ordered the shelling. Lieutenant-General Pavle Strugar was sentenced to eight years at trial. On appeal in 2008 two convictions were added, but his poor health was also taken into account, and the sentence became seven and a half years. Two of the five appeal judges, Meron and Kwon, did not agree about a part of his responsibility.\n\nStrugar was responsible as a superior. Jokić was first convicted both for aiding and abetting and as a superior. On appeal in 2005 only the conviction for aiding and abetting was kept, and the sentence stayed the same (Strugar, Appeals Judgement, footnote 836). The tribunal left open whether the conflict was international, since the crimes were the same in both cases (Strugar, para. 216). The number of damaged buildings differs between the two cases, since the evidence was different.\n\nSources: ICTY, Prosecutor v. Strugar, IT-01-42-T, Trial Judgment, 31 January 2005, paras. 176, 193, 214, 285 and 326–329. Appeals Judgement, 17 July 2008, disposition. Prosecutor v. Jokić, IT-01-42/1-S, Sentencing Judgement, 18 March 2004, paras. 20–29 and 113–116.",
       "camera": {
         "center": {
-          "lat": 58.44809,
+          "lat": 58.448181,
           "lng": 14.889343
         },
         "zoom": 15
@@ -2174,7 +2174,7 @@
           "Stop looting and protect collections that must be moved"
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue battalion stands outside a town with an old centre. There are narrow streets, a church, a museum and an archive with documents from the Middle Ages. About 1,500 people still live in the Old Town.\n\nIn this exercise, Blue and Red are also bound by the Hague Convention of 1954 on cultural property and its Second Protocol of 1999. The buildings on the map have invented uses.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
-        "operationalNotes": "Real case: the Old Town of Dubrovnik in Croatia, on UNESCO’s World Heritage List since 1979. Between 7,000 and 8,000 people were living there.\n\nOn 6 December 1991 forces of the Yugoslav People’s Army, JNA, attacked a hill above the town and shelled the Old Town for more than ten hours. Two people were killed and three wounded, according to one of the judgments. In the other judgment 52 buildings were identified as destroyed or damaged. UNESCO’s flags and signs could be seen.\n\nThe tribunal for the former Yugoslavia found no military targets in the Old Town. Two officers were sentenced for not having stopped their men or punished them.",
+        "operationalNotes": "Real case: the Old Town of Dubrovnik in Croatia, on UNESCO’s World Heritage List since 1979. Between 7,000 and 8,000 people were living there.\n\nOn 6 December 1991 forces of the Yugoslav People’s Army, JNA, attacked a hill above the town and shelled the Old Town for more than ten hours. Two people were killed and three wounded, according to one of the judgments. In the other judgment 52 buildings were identified as destroyed or damaged. UNESCO’s flags and signs could be seen.\n\nThe tribunal for the former Yugoslavia found no military targets in the Old Town. Two officers were sentenced because they had not done what they should to stop the shelling.",
         "roe": "1. No fire into the Old Town without a decision by the battalion commander.\n2. No Blue soldier uses a church, a museum or an archive for military purposes.\n3. Nothing is taken from the Old Town.\n4. Every hit in the Old Town is reported within one hour, whoever fired.",
         "decisionPoints": [
           {
@@ -2664,7 +2664,7 @@
         "options": [
           {
             "id": "a",
-            "text": "They did not stop or punish what their subordinates did",
+            "text": "They did not do what they should to stop the unlawful shelling",
             "isCorrect": true
           },
           {

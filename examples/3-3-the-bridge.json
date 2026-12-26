@@ -13,10 +13,10 @@
       "notes": "About 20 minutes.\n1. Divide the group: Team A argues for the military need, Team B for the civilians, Team C must decide.\n2. Let participants write notes on the map with other solutions.\n3. Vote 1, event, vote 2.\n\nPoint to bring out: “military objective” is the first question, not the last.",
       "camera": {
         "center": {
-          "lat": 56.901282,
-          "lng": 12.495474
+          "lat": 56.901442,
+          "lng": 12.4952
         },
-        "zoom": 15
+        "zoom": 14.5
       },
       "state": {
         "units": [
@@ -47,8 +47,8 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.903601,
-              "lng": 12.492019
+              "lat": 56.903938,
+              "lng": 12.493233
             },
             "label": "About 4,000 people on the west bank",
             "status": "ACTIVE"
@@ -274,10 +274,10 @@
       "notes": "About 20 minutes.\n1. Ask what is lost if a 270-year-old bridge is destroyed, except stones.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: cultural property can lose protection, but the bar is higher than for an ordinary building.\n\nSources: Hague Convention 1954, Art. 4. Second Protocol 1999, Arts. 6 and 7. AP I, Art. 53. ICRC Customary IHL Study, Rule 38.",
       "camera": {
         "center": {
-          "lat": 56.902457,
-          "lng": 12.493829
+          "lat": 56.900965,
+          "lng": 12.490216
         },
-        "zoom": 15
+        "zoom": 14.6
       },
       "state": {
         "units": [
@@ -286,7 +286,7 @@
             "faction": "RED",
             "type": "AIR_DEFENSE",
             "position": {
-              "lat": 56.902369,
+              "lat": 56.902173,
               "lng": 12.494191
             },
             "label": "Anti-aircraft gun (arrives at 19.15)",
@@ -310,7 +310,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.903601,
+              "lat": 56.903707,
               "lng": 12.492019
             },
             "label": "About 4,000 people on the west bank",
@@ -470,10 +470,10 @@
       "notes": "About 20 minutes.\n1. Vote 1. Ask what it costs to warn, and what it costs not to warn.\n2. Read the event. Read the seconds aloud.\n3. Vote 2.\n\nCompare with the railway in exercise 1.2: a train came late there. Here it is a bus.\n\nPoint to bring out: a good plan has a person who can say stop, and a way for that person to be heard.",
       "camera": {
         "center": {
-          "lat": 56.899202,
-          "lng": 12.4935
+          "lat": 56.899609,
+          "lng": 12.489662
         },
-        "zoom": 14.5
+        "zoom": 14.4
       },
       "state": {
         "units": [
@@ -517,7 +517,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.903738,
+              "lat": 56.903772,
               "lng": 12.492019
             },
             "label": "About 4,000 people on the west bank",
@@ -704,8 +704,8 @@
       "notes": "About 20 minutes.\n1. Vote 1. Compare with the kitchen workers in exercise 1.1 and the guards in exercise 2.1.\n2. Read the event and run vote 2.\n3. Ask which side has broken a rule, and whether it changes what Blue must do.\n\nSome states say that civilians who choose to work at a military objective count for less in the assessment. Others, and the ICRC, count them like all other civilians.\n\nPoint to bring out: when the enemy breaks the rules, look for a third way before you choose between the two bad ones.",
       "camera": {
         "center": {
-          "lat": 56.901463,
-          "lng": 12.495968
+          "lat": 56.901327,
+          "lng": 12.496297
         },
         "zoom": 15
       },
@@ -943,10 +943,10 @@
       "notes": "About 25 minutes.\n1. Let each team write two lists: expected harm and expected gain. No numbers can be added up here, and that is the point.\n2. Vote 1. Then read the event.\n3. Vote 2 has more than one answer that can be defended. Ask each team to give its reasons in three sentences.\n\nPoint to bring out: reasonable commanders can differ. What the law demands is an honest assessment made before the attack, on the information available.",
       "camera": {
         "center": {
-          "lat": 56.902186,
-          "lng": 12.495639
+          "lat": 56.901442,
+          "lng": 12.495045
         },
-        "zoom": 15
+        "zoom": 14.5
       },
       "state": {
         "units": [
@@ -977,7 +977,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.902405,
+              "lat": 56.902151,
               "lng": 12.494191
             },
             "label": "200 people in the water queue",
@@ -988,8 +988,8 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.903601,
-              "lng": 12.492019
+              "lat": 56.903938,
+              "lng": 12.493233
             },
             "label": "About 4,000 people on the west bank",
             "status": "ACTIVE"
@@ -1000,7 +1000,7 @@
             "type": "WATER_PLANT",
             "position": {
               "lat": 56.904357,
-              "lng": 12.498929
+              "lng": 12.499415
             },
             "label": "Water supply, east bank",
             "status": "ACTIVE"
@@ -1174,10 +1174,10 @@
       "notes": "About 20 minutes.\n1. Let the teams compare the trial and the appeal. Which reasoning do they find stronger?\n2. Ask the two questions and run the quiz.\n\nBe careful: the appeal judgment was about specific crimes. It has been criticised for saying little about proportionality. Do not teach it as “military targets may always be destroyed”.\n\nSources: Prosecutor v. Prlić et al., IT-04-74-A, Appeal Judgement and its summary, 29 November 2017. Trial Judgement, 29 May 2013. R. Bartels, EJIL: Talk!, 2013.",
       "camera": {
         "center": {
-          "lat": 56.903,
+          "lat": 56.902982,
           "lng": 12.494191
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [],

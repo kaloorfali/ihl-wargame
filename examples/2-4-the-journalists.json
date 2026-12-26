@@ -13,8 +13,8 @@
       "notes": "About 18 minutes.\n1. Ask: what can be carried on a shoulder? Make a list.\n2. Give 60 seconds for vote 1.\n3. Read the event and run vote 2.\n4. Ask who in the group’s own organisation would have the list of press houses, and who would not.\n\nPoint to bring out: information helps only if it reaches the person who holds the weapon.",
       "camera": {
         "center": {
-          "lat": 55.376543,
-          "lng": 13.157
+          "lat": 55.376925,
+          "lng": 13.15654
         },
         "zoom": 14.8
       },
@@ -32,9 +32,9 @@
             "status": "ACTIVE"
           },
           {
-            "id": "civ-1",
-            "faction": "CIV",
-            "type": "CIVILIAN",
+            "id": "who",
+            "faction": "UNKNOWN",
+            "type": "PERSON",
             "position": {
               "lat": 55.373872,
               "lng": 13.15654
@@ -97,7 +97,7 @@
               "lat": 55.3736913,
               "lng": 13.1563824
             },
-            "label": "High building",
+            "label": "",
             "legalStatus": "UNKNOWN",
             "controlStatus": "UNKNOWN",
             "militaryUse": "NONE",
@@ -313,10 +313,10 @@
       "notes": "About 18 minutes.\n1. Explain the two groups. A journalist is a civilian. A war correspondent is also a civilian, but travels with an army with its permission and becomes a prisoner of war if captured.\n2. Vote 1.\n3. Read the event and run vote 2.\n4. Ask: what risk does a reporter take who travels in an army vehicle?\n\nPoint to bring out: the reporter keeps the protection of a civilian. The vehicle does not get it.",
       "camera": {
         "center": {
-          "lat": 55.377447,
-          "lng": 13.157632
+          "lat": 55.377802,
+          "lng": 13.158215
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [
@@ -347,7 +347,7 @@
             "faction": "CIV",
             "type": "JOURNALIST",
             "position": {
-              "lat": 55.376227,
+              "lat": 55.37662,
               "lng": 13.159134
             },
             "label": "Reporter and camera operator on the vehicle",
@@ -506,8 +506,8 @@
       "notes": "About 18 minutes.\n1. Ask: is a lie a weapon? Let two people argue for one minute each.\n2. Vote 1.\n3. Read the event. Ask exactly what has changed.\n4. Vote 2.\n5. Mention the case from 1999: NATO bombed the state television in Belgrade and people who worked there were killed. The prosecutor’s committee in The Hague wrote that if the media only spreads propaganda to support the war effort, it is not a legitimate target. It added that a station used to incite crimes, as in Rwanda, can be one, and that a role in the military command network matters.\n\nPoint to bring out: look at what the station does for the fighting, not at whether you like what it says.",
       "camera": {
         "center": {
-          "lat": 55.375457,
-          "lng": 13.157949
+          "lat": 55.375412,
+          "lng": 13.159292
         },
         "zoom": 15
       },
@@ -748,10 +748,10 @@
       "notes": "About 18 minutes.\n1. Ask: which pictures are a real security problem, and which are only unpleasant for us?\n2. Vote 1.\n3. Read the event. The photographer’s role changes. Ask who may still not be touched.\n4. Vote 2. The first option is debated.\n\nPoint to bring out: taking pictures is journalism. Sending positions to the guns for an attack is something else.",
       "camera": {
         "center": {
-          "lat": 55.376271,
-          "lng": 13.156684
+          "lat": 55.376106,
+          "lng": 13.156492
         },
-        "zoom": 16
+        "zoom": 16.7
       },
       "state": {
         "units": [
@@ -771,7 +771,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 55.37685,
+              "lat": 55.376678,
               "lng": 13.157553
             },
             "label": "Blue soldiers",
@@ -782,7 +782,7 @@
             "faction": "CIV",
             "type": "JOURNALIST",
             "position": {
-              "lat": 55.375929,
+              "lat": 55.376165,
               "lng": 13.157474
             },
             "label": "Photographer with a PRESS vest",
@@ -912,7 +912,7 @@
                 "id": "press-4-question-2-a",
                 "label": "Fire at the photographer",
                 "description": "The next message can kill us.",
-                "consequences": "Debated. The photographer takes a direct part at this moment. But a soldier who stands three metres away can end it by hand. For the ICRC, killing would then be more than is necessary. Some states say that the law does not demand arrest first.",
+                "consequences": "Debated. The photographer takes a direct part at this moment. But a soldier who stands three metres away can end it by hand. For the ICRC, killing would then be more than is necessary. Critics say that the law of war does not demand arrest first.",
                 "legalAssessment": "UNCERTAIN"
               },
               {
@@ -930,7 +930,7 @@
                 "legalAssessment": "UNLAWFUL"
               }
             ],
-            "legalImplications": "Sending the position of a target for an attack that follows is an example of direct participation in hostilities. While it lasts, protection from attack is lost (AP I, Art. 51(3); customary Rule 6). The ICRC says that no more force should be used than is actually necessary (Interpretive Guidance, section IX). Some states and military lawyers do not accept this as a rule.",
+            "legalImplications": "Sending the position of a target for an attack that follows is an example of direct participation in hostilities. While it lasts, protection from attack is lost (AP I, Art. 51(3); customary Rule 6). The ICRC says that no more force should be used than is actually necessary (Interpretive Guidance, section IX). This is debated. The United States has not accepted the whole Guidance as customary law, and some military lawyers reject this section.",
             "timeConstraint": "30 seconds"
           }
         ],
@@ -956,13 +956,13 @@
       "timing": {
         "durationMinutes": 18
       },
-      "notes": "About 18 minutes.\n1. Write two names on the board: the editor, the photographer. Ask what each of them has done.\n2. Vote 1.\n3. Read the event and run vote 2.\n4. Ask: who must know today that a person has been arrested?\n\nPoint to bring out: anger is no legal reason. A real suspicion is one, and it starts duties for you.",
+      "notes": "About 18 minutes.\n1. Write two names on the board: the editor, the photographer. Ask what each of them has done.\n2. Vote 1.\n3. Read the event and run vote 2.\n4. Ask: who must know today that a person has been arrested?\n\nIf someone asks about security: GC IV, Art. 5 allows limits on contact with the outside world for a person suspected of hostile acts, when absolute military security requires it. Humane treatment and a fair trial remain, and enforced disappearance is always prohibited.\n\nPoint to bring out: anger is no legal reason. A real suspicion is one, and it starts duties for you.",
       "camera": {
         "center": {
-          "lat": 55.375819,
-          "lng": 13.157316
+          "lat": 55.375446,
+          "lng": 13.156667
         },
-        "zoom": 15
+        "zoom": 15.5
       },
       "state": {
         "units": [
@@ -982,7 +982,7 @@
             "faction": "CIV",
             "type": "JOURNALIST",
             "position": {
-              "lat": 55.376402,
+              "lat": 55.376589,
               "lng": 13.155182
             },
             "label": "Photographer in a cell",
@@ -993,7 +993,7 @@
             "faction": "CIV",
             "type": "JOURNALIST",
             "position": {
-              "lat": 55.375566,
+              "lat": 55.37591,
               "lng": 13.157933
             },
             "label": "Editor of the town newspaper",
@@ -1197,11 +1197,11 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Tell the case. Do not name the soldiers.\n2. Give both views the same time. The United States said that its soldiers had fired at what they believed to be an enemy observer, that the answer was proportionate and that nobody was at fault. A later army report said that the soldiers had probably mistaken camera operators for observers. The Committee to Protect Journalists found no evidence of fire from the hotel, which the first American statements had spoken of.\n3. Answer the two questions.\n4. Explain the law of that war. It was a war between states. Neither the United States nor Iraq was then party to AP I, so customary law applied, for example Rule 34 on journalists and Rules 15 and 16 on precautions.\n5. Run the quiz.\n\nPoint to bring out: the information existed. It was in the wrong place.\n\nSources: Committee to Protect Journalists, “Permission to Fire?”, 27 May 2003, and its report on the American army investigation, November 2004. Letter of Secretary of State Colin Powell of 21 April 2003 and the CENTCOM statement of August 2003, as quoted there.",
+      "notes": "About 20 minutes.\n1. Tell the case. Do not name the soldiers.\n2. Give both views the same time. The United States said that its soldiers had fired at what they believed to be an enemy observer, that the answer was proportionate and that nobody was at fault. A later army report said that the soldiers had probably mistaken camera operators for observers. The Committee to Protect Journalists found no evidence of fire from the hotel, which the first American statements had spoken of.\n3. Answer the two questions.\n4. Explain the law of that war. It was a war between states. Neither the United States nor Iraq was then party to AP I, so customary law applied, for example Rule 34 on journalists and Rules 15 and 16 on precautions.\n5. Tell the outcome. The family of José Couso went to court in Spain. The case was closed in 2015, after Spain had limited its law on crimes committed abroad, and the Supreme Court confirmed this in 2016. In 2024 the European Court of Human Rights found no breach of the right of access to a court. So there was never a trial on the facts in Spain.\n6. Run the quiz.\n\nPoint to bring out: the information existed. It was in the wrong place.\n\nSources: Committee to Protect Journalists, “Permission to Fire?”, 27 May 2003, and its report on the American army investigation, November 2004. Letter of Secretary of State Colin Powell of 21 April 2003 and the CENTCOM statement of August 2003, as quoted there. European Court of Human Rights, Couso Permuy v. Spain, 25 July 2024.",
       "camera": {
         "center": {
-          "lat": 55.376543,
-          "lng": 13.157
+          "lat": 55.376925,
+          "lng": 13.156337
         },
         "zoom": 14.8
       },
@@ -1831,5 +1831,65 @@
       }
     ],
     "activePollId": null
-  }
+  },
+  "factions": [
+    {
+      "id": "BLUE",
+      "label": "BLUEFOR",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "RED",
+      "label": "OPFOR",
+      "color": "#ef4444"
+    },
+    {
+      "id": "CIV",
+      "label": "CIVILIAN",
+      "color": "#10b981"
+    },
+    {
+      "id": "UNKNOWN",
+      "label": "UNKNOWN",
+      "color": "#facc15",
+      "unitLibrary": {
+        "categories": [
+          {
+            "id": "cat_unknown",
+            "label": "Unknown",
+            "order": 0
+          }
+        ],
+        "units": [
+          {
+            "id": "PERSON",
+            "label": "Unknown person",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "PEOPLE",
+            "label": "Unknown people",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "VEHICLE",
+            "label": "Unknown vehicle",
+            "symbol": "?",
+            "type": "VEHICLE",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          }
+        ]
+      }
+    }
+  ]
 }

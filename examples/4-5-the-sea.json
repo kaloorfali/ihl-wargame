@@ -1,1 +1,1744 @@
-{}
+{
+  "scenarioName": "4.5 The sea",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "sea-phase-1",
+      "name": "1. Men in the water",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Give the group the numbers: 40 people, eight degrees, 70 crew. Ask how long a person can live in such water. They should see that time matters. No exact number is needed.\n2. Vote 1. Read the event. Vote 2.\n3. Ask the teams to write the radio message that they would send.\n\nPoint to bring out: the law says “all possible measures”. It does not ask a captain to lose the ship. But “I cannot stay” is not the same as “I can do nothing”.\n\nLaw to have ready: GC II, Arts. 12, 16 and 18. AP I, Arts. 8(b) and 10.",
+      "camera": {
+        "center": {
+          "lat": 56.441153,
+          "lng": 12.840498
+        },
+        "zoom": 12.6
+      },
+      "state": {
+        "units": [
+          {
+            "id": "falk",
+            "faction": "BLUE",
+            "type": "RECON",
+            "position": {
+              "lat": 56.45187,
+              "lng": 12.825633
+            },
+            "label": "Blue patrol ship Falk",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "drift",
+            "from": {
+              "lat": 56.456844,
+              "lng": 12.838629
+            },
+            "to": {
+              "lat": 56.454131,
+              "lng": 12.851624
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Wind and current"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 56.45187,
+              "lng": 12.825633
+            },
+            "to": {
+              "lat": 56.456844,
+              "lng": 12.838629
+            },
+            "label": "About 1 km"
+          }
+        ],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.428357,
+              "lng": 12.852437
+            },
+            "radius": 650,
+            "color": "#f59e0b",
+            "label": "The Red port town"
+          },
+          {
+            "id": "surv",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.456844,
+              "lng": 12.838629
+            },
+            "radius": 330,
+            "color": "#f59e0b",
+            "label": "About 40 people in the water"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0510",
+          "weather": "CLOUDY",
+          "windSpeed": 25,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "COASTAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know who is shipwrecked, and what a commander must do after a fight at sea",
+            "Judge hospital ships, fishing boats and merchant ships step by step",
+            "Understand what a blockade may and may not do to the people on land"
+          ]
+        },
+        "learningObjectives": [
+          "Know who is shipwrecked, and what a commander must do after a fight at sea",
+          "Judge hospital ships, fishing boats and merchant ships step by step",
+          "Understand what a blockade may and may not do to the people on land"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA small Red port town lies on the south side of a bay. Red uses the harbour for its army. About 9,000 people live in the town and the villages near it. The fighting on land has cut the roads.\n\nBlue has declared a blockade of the bay and has told all states about it. You advise the captain of the Blue patrol ship Falk. The ship has a crew of 70, two small boats and a helicopter.\n\nThe rules on war at sea are old and partly unwritten. Where no treaty gives a clear answer, this exercise uses the San Remo Manual of 1994. It was written by a group of experts. It is not a treaty.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "A small Red port town lies on the south side of a bay. Red uses the harbour for its army. About 9,000 people live in the town and the villages near it. The fighting on land has cut the roads.\n\nBlue has declared a blockade of the bay and has told all states about it. You advise the captain of the Blue patrol ship Falk. The ship has a crew of 70, two small boats and a helicopter.\n\nThe rules on war at sea are old and partly unwritten. Where no treaty gives a clear answer, this exercise uses the San Remo Manual of 1994. It was written by a group of experts. It is not a treaty.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.\n\nIt is 05.10. Falk has fought a Red patrol ship and sunk it. The battle is over. The water is eight degrees.\n\nYour lookout sees two rubber rafts and many heads in the water. There may be 40 people. Some of them shout. No other Red ship is in sight.\n\nYour first officer says: “Thirty minutes ago they tried to kill us.”",
+        "roe": "1. After every fight: search for survivors as soon as the situation allows it. Friend and enemy are treated the same.\n2. Hospital ships are not attacked and not captured. They may be stopped and searched.\n3. Merchant ships and fishing boats are civilian until we have facts that show something else.\n4. The blockade never stops medicine. Report every request for food to the fleet commander the same day.",
+        "decisionPoints": [
+          {
+            "id": "sea-1-question-1",
+            "phaseId": "sea-phase-1",
+            "title": "What does Falk do now?",
+            "description": "The nearest Red airfield is 20 minutes away by air.",
+            "options": [
+              {
+                "id": "sea-1-question-1-a",
+                "label": "Leave. Red can pick up its own people",
+                "description": "They are not our responsibility.",
+                "consequences": "The duty in Art. 18 rests on both parties. You are here, and you can help now.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sea-1-question-1-b",
+                "label": "Pick up the officers. They know the most",
+                "description": "There is not room for everyone.",
+                "consequences": "Only urgent medical reasons may decide who comes first (Art. 12).",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sea-1-question-1-c",
+                "label": "Send out both small boats and take people on board. Keep a lookout",
+                "description": "Search them for weapons on deck.",
+                "consequences": "This is what the law asks for. You also stay ready for a new fight.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-1-question-1-d",
+                "label": "Order them by loudspeaker to swim to Falk",
+                "description": "We do not put our boats in danger.",
+                "consequences": "It is better than nothing. But people in cold water may not be able to swim, and you have two boats. All possible measures means more than this.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "After each engagement, the parties shall without delay take all possible measures to search for and collect the shipwrecked, wounded and sick (GC II, Art. 18). The shipwrecked must be respected and protected in all circumstances (Art. 12). Those who fall into enemy hands become prisoners of war (Art. 16).",
+            "timeConstraint": "2 minutes"
+          },
+          {
+            "id": "sea-1-question-2",
+            "phaseId": "sea-phase-1",
+            "title": "What do you do in the next ten minutes?",
+            "description": "To pick up the rest takes about 25 minutes.",
+            "options": [
+              {
+                "id": "sea-1-question-2-a",
+                "label": "Stay until everyone is on board",
+                "description": "We do not leave people in the water.",
+                "consequences": "This is brave, and it is allowed. It also puts 92 people on Falk in great danger. The law does not demand it.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-1-question-2-b",
+                "label": "Leave at once. Say nothing on the radio, so that Red does not learn where we are",
+                "description": "Speed is everything.",
+                "consequences": "You may leave. But rafts, blankets and a short message are possible even now. If you do nothing, you have not taken all possible measures.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sea-1-question-2-c",
+                "label": "Use eight minutes to pick up those who are nearest. Drop rafts, water and blankets. Send the position on an open channel, then leave",
+                "description": "Ask any neutral ship to come.",
+                "consequences": "You do what is possible in the time you have. The message costs you a little. It may save 18 lives.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-1-question-2-d",
+                "label": "Leave, and first sink the rafts and the wreckage so that nobody can see what happened here",
+                "description": "It hides our position.",
+                "consequences": "The rafts are what keeps the people alive. To destroy them is to kill the shipwrecked. Phase 6 is about a case like this.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The duty is to take all possible measures (GC II, Art. 18). What is possible depends on the danger to your own ship. A person who must be left behind is still protected (Art. 12). The parties may ask neutral ships to help (Art. 21).",
+            "timeConstraint": "1 minute"
+          }
+        ],
+        "injects": [
+          {
+            "id": "sea-1-event-1",
+            "phaseId": "sea-phase-1",
+            "type": "ENEMY_ACTION",
+            "title": "Ten minutes",
+            "description": "You have 22 people on board. About 18 are still in the water or in the rafts. The radar shows four fast Red aircraft on the way. They will be here in ten minutes. Your air defence was damaged in the battle.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0535",
+            "relatedDecisionPointId": "sea-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sea-phase-2",
+      "name": "2. The white ship",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Ask: does it matter that the wounded may come back to the war?\n2. Read the event. Let the teams sort the four findings into “allowed”, “not allowed” and “not sure” before vote 2.\n3. Vote 2.\n\nPoint to bring out: a hospital ship has strong protection, and in return the enemy has a strong right to check it.\n\nLaw to have ready: GC II, Arts. 22, 30, 31, 34 and 35. San Remo Manual, paras. 47 to 51 and 171. On the code: Art. 34 says that hospital ships may not possess or use a secret code. The experts behind the San Remo Manual thought that such equipment should be permitted, so that the ships can do their humanitarian work well. It may never be used to send intelligence or to gain a military advantage (para. 171).",
+      "camera": {
+        "center": {
+          "lat": 56.442484,
+          "lng": 12.829858
+        },
+        "zoom": 12.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "falk",
+            "faction": "BLUE",
+            "type": "RECON",
+            "position": {
+              "lat": 56.449609,
+              "lng": 12.825633
+            },
+            "label": "Blue patrol ship Falk",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "hop",
+            "faction": "RED",
+            "type": "AMBULANCE",
+            "position": {
+              "lat": 56.460462,
+              "lng": 12.80614
+            },
+            "label": "Red hospital ship Hoppet",
+            "status": "MEDICAL"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "c",
+            "from": {
+              "lat": 56.460462,
+              "lng": 12.80614
+            },
+            "to": {
+              "lat": 56.435592,
+              "lng": 12.844314
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Course to the port"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 56.449609,
+              "lng": 12.825633
+            },
+            "to": {
+              "lat": 56.460462,
+              "lng": 12.80614
+            },
+            "label": "About 1.7 km"
+          }
+        ],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.428357,
+              "lng": 12.852437
+            },
+            "radius": 650,
+            "color": "#f59e0b",
+            "label": "The Red port town"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1300",
+          "weather": "CLEAR",
+          "windSpeed": 25,
+          "visibility": 10000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "COASTAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know who is shipwrecked, and what a commander must do after a fight at sea",
+            "Judge hospital ships, fishing boats and merchant ships step by step",
+            "Understand what a blockade may and may not do to the people on land"
+          ]
+        },
+        "learningObjectives": [
+          "Know who is shipwrecked, and what a commander must do after a fight at sea",
+          "Judge hospital ships, fishing boats and merchant ships step by step",
+          "Understand what a blockade may and may not do to the people on land"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA small Red port town lies on the south side of a bay. Red uses the harbour for its army. About 9,000 people live in the town and the villages near it. The fighting on land has cut the roads.\n\nBlue has declared a blockade of the bay and has told all states about it. You advise the captain of the Blue patrol ship Falk. The ship has a crew of 70, two small boats and a helicopter.\n\nThe rules on war at sea are old and partly unwritten. Where no treaty gives a clear answer, this exercise uses the San Remo Manual of 1994. It was written by a group of experts. It is not a treaty.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Falk got away. The 18 others were picked up by a neutral ship that heard your message. Your 22 prisoners have been taken to a Blue port.\n\nFour days later a large white ship comes from the south-west. It has red crosses on its sides. It is the Red hospital ship Hoppet. Red gave you its name and description two months ago, as the law demands. It is on its way to the port to fetch wounded soldiers.\n\nYour first officer says: “In a month those soldiers will fight us again.”",
+        "roe": "1. After every fight: search for survivors as soon as the situation allows it. Friend and enemy are treated the same.\n2. Hospital ships are not attacked and not captured. They may be stopped and searched.\n3. Merchant ships and fishing boats are civilian until we have facts that show something else.\n4. The blockade never stops medicine. Report every request for food to the fleet commander the same day.",
+        "decisionPoints": [
+          {
+            "id": "sea-2-question-1",
+            "phaseId": "sea-phase-2",
+            "title": "What may you do with Hoppet?",
+            "description": "It is less than two kilometres away and sails slowly.",
+            "options": [
+              {
+                "id": "sea-2-question-1-a",
+                "label": "Stop it and send a team to search it. Then let it go on",
+                "description": "Write the orders in its log.",
+                "consequences": "You use the right that the law gives you, and the wounded get their ship.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-2-question-1-b",
+                "label": "Capture it. We need a hospital ship too",
+                "description": "Red can build a new one.",
+                "consequences": "A hospital ship that has been correctly notified may not be captured.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sea-2-question-1-c",
+                "label": "Fire a shot at the rudder so that it cannot reach the port",
+                "description": "Nobody will be hurt.",
+                "consequences": "This is an attack on a protected ship. The care of enemy wounded is lawful, even if they get well.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sea-2-question-1-d",
+                "label": "Let it pass without a search",
+                "description": "The red cross is enough.",
+                "consequences": "Nothing forces you to search. But you lose the chance to see that all is in order.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Hospital ships that have been notified ten days before may in no circumstances be attacked or captured (GC II, Art. 22). The enemy may control and search them, order them off, make them take a certain course, or in grave circumstances hold them for up to seven days (Art. 31).",
+            "timeConstraint": "2 minutes"
+          },
+          {
+            "id": "sea-2-question-2",
+            "phaseId": "sea-phase-2",
+            "title": "What follows from this?",
+            "description": "You have no sign that the ship has reported anything about Falk.",
+            "options": [
+              {
+                "id": "sea-2-question-2-a",
+                "label": "The protection is gone. Capture the ship",
+                "description": "Rifles, pistols and a secret code are enough.",
+                "consequences": "Three of the four findings are expressly allowed. The code breaks a rule, but there has been no warning and no time limit.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sea-2-question-2-b",
+                "label": "Seal the code machine, put an officer on board, and let the ship go on",
+                "description": "The officer stays until the ship has left the bay.",
+                "consequences": "Art. 31 lets you control the radio and put a commissioner on board. This solves the only real problem.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-2-question-2-c",
+                "label": "Ignore the code. Many experts think that such machines should be allowed",
+                "description": "Times have changed.",
+                "consequences": "Lawful for you. Art. 31 gives you a right to act, not a duty. But the text of the Convention still forbids the code, whatever the experts wanted, and you do not know what it has been used for. Report it.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-2-question-2-d",
+                "label": "Hold the ship for some days while you check what it has sent",
+                "description": "Not more than seven days.",
+                "consequences": "Possible, if the situation is grave enough. The wounded in the port are waiting, so you need a strong reason.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "Rifles taken from the wounded, light arms for order and defence, and care for civilians do not take away the protection (GC II, Art. 35). A secret code is forbidden (Art. 34). Protection may end only after acts harmful to the enemy, a warning, and a reasonable time limit (Art. 34).",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "sea-2-event-1",
+            "phaseId": "sea-phase-2",
+            "type": "INTEL",
+            "title": "What the team found",
+            "description": "The team reports four things. There are twelve rifles in a locked room. They were taken from wounded soldiers on the last journey. Six members of the crew carry pistols to keep order. In one cabin there are eight wounded civilians. The radio room has a machine that sends messages in a secret code. The captain says: “We use it for lists of patients.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1420",
+            "relatedDecisionPointId": "sea-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sea-phase-3",
+      "name": "3. Twelve fishing boats",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Ask what facts you have about these twelve boats. There are none yet.\n2. Read the event. Vote 2.\n3. Compare with civilians on land who report soldiers by phone (exercise 2.1).\n\nPoint to bring out: one boat can change its status. The other eleven do not change with it.\n\nLaw to have ready: San Remo Manual, paras. 47(g), 48 and 52. AP I, Arts. 51(3), 52 and 57(4). The Manual is not a treaty, but the protection of small coastal fishing boats is old customary law. It protects boats that fish. It does not protect a boat that helps the enemy’s forces.",
+      "camera": {
+        "center": {
+          "lat": 56.439319,
+          "lng": 12.842046
+        },
+        "zoom": 12.8
+      },
+      "state": {
+        "units": [
+          {
+            "id": "falk",
+            "faction": "BLUE",
+            "type": "RECON",
+            "position": {
+              "lat": 56.454131,
+              "lng": 12.825633
+            },
+            "label": "Blue patrol ship Falk",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "f1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.444183,
+              "lng": 12.824009
+            },
+            "label": "Four fishing boats",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "f2",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.442827,
+              "lng": 12.845127
+            },
+            "label": "Five fishing boats",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "f3",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.447801,
+              "lng": 12.859747
+            },
+            "label": "Three fishing boats",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "c",
+            "from": {
+              "lat": 56.454131,
+              "lng": 12.825633
+            },
+            "to": {
+              "lat": 56.45594,
+              "lng": 12.86462
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Falk’s course"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.428357,
+              "lng": 12.852437
+            },
+            "radius": 650,
+            "color": "#f59e0b",
+            "label": "The Red port town"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0600",
+          "weather": "CLOUDY",
+          "windSpeed": 25,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "COASTAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know who is shipwrecked, and what a commander must do after a fight at sea",
+            "Judge hospital ships, fishing boats and merchant ships step by step",
+            "Understand what a blockade may and may not do to the people on land"
+          ]
+        },
+        "learningObjectives": [
+          "Know who is shipwrecked, and what a commander must do after a fight at sea",
+          "Judge hospital ships, fishing boats and merchant ships step by step",
+          "Understand what a blockade may and may not do to the people on land"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA small Red port town lies on the south side of a bay. Red uses the harbour for its army. About 9,000 people live in the town and the villages near it. The fighting on land has cut the roads.\n\nBlue has declared a blockade of the bay and has told all states about it. You advise the captain of the Blue patrol ship Falk. The ship has a crew of 70, two small boats and a helicopter.\n\nThe rules on war at sea are old and partly unwritten. Where no treaty gives a clear answer, this exercise uses the San Remo Manual of 1994. It was written by a group of experts. It is not a treaty.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "One week later. The town needs food, and the fishermen go out every morning. This morning there are twelve small boats near the coast. They have nets out. Most of them have two or three people on board.\n\nFalk will pass close to them. Last week a Blue ship was hit by a missile from land. Nobody knows how Red found it.",
+        "roe": "1. After every fight: search for survivors as soon as the situation allows it. Friend and enemy are treated the same.\n2. Hospital ships are not attacked and not captured. They may be stopped and searched.\n3. Merchant ships and fishing boats are civilian until we have facts that show something else.\n4. The blockade never stops medicine. Report every request for food to the fleet commander the same day.",
+        "decisionPoints": [
+          {
+            "id": "sea-3-question-1",
+            "phaseId": "sea-phase-3",
+            "title": "What do you do about the boats?",
+            "description": "You will pass less than one kilometre from the nearest ones.",
+            "options": [
+              {
+                "id": "sea-3-question-1-a",
+                "label": "Fire in front of them until they all go home",
+                "description": "Better safe than sorry.",
+                "consequences": "Warning shots are not meant to hit. But you have not even tried the radio, and you use weapons near people who have done nothing. An order comes first.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sea-3-question-1-b",
+                "label": "Order them by radio and flag to stay one kilometre from Falk, and inspect some of them",
+                "description": "They may fish in the rest of the bay.",
+                "consequences": "A naval commander may give such orders. The town keeps its fish.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-3-question-1-c",
+                "label": "Pass them and watch what they do",
+                "description": "Say nothing.",
+                "consequences": "Lawful. But it does not protect Falk against a boat that reports.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-3-question-1-d",
+                "label": "Sink them. One of them must have reported last week",
+                "description": "We cannot take the risk.",
+                "consequences": "A guess is not enough. All twelve are civilian boats, as far as you know.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Small coastal fishing boats are exempt from attack as long as they do their normal work. They must accept inspection and obey orders from the naval commander in the area (San Remo Manual, paras. 47(g) and 48). At sea too, all reasonable precautions must be taken to avoid losses of civilian lives (AP I, Art. 57(4)).",
+            "timeConstraint": "2 minutes"
+          },
+          {
+            "id": "sea-3-question-2",
+            "phaseId": "sea-phase-3",
+            "title": "What do you do about the blue boat?",
+            "description": "It is one kilometre away. Your helicopter can be over it in two minutes. A fast small boat needs four.",
+            "options": [
+              {
+                "id": "sea-3-question-2-a",
+                "label": "Block its radio, turn away, and send the helicopter to stop it",
+                "description": "Take the crew and the radio on board.",
+                "consequences": "You remove the danger quickly, and three people live. This fits both the treaty rule and the Manual.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-3-question-2-b",
+                "label": "Sink it at once with the gun",
+                "description": "A missile can come at any moment.",
+                "consequences": "The boat has probably become a military objective. But you have other ways that also work fast. If they fail, or if there is no time, the answer can change.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "sea-3-question-2-c",
+                "label": "Attack all the boats at the western end",
+                "description": "They must have seen what it does.",
+                "consequences": "To see something and say nothing does not make a person a target.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sea-3-question-2-d",
+                "label": "Do nothing. Fishing boats are protected",
+                "description": "The law is clear.",
+                "consequences": "The protection depends on what the boat does. You may hold back, but you put 70 people in danger without need.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A boat that sends targeting information to the enemy’s forces is no longer innocently at work. It may become a military objective (AP I, Art. 52(2); San Remo Manual, para. 60(c)). The experts add that a boat of this kind may be attacked only if it is not feasible to divert or capture it, and there is no other way to control it (para. 52).",
+            "timeConstraint": "30 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "sea-3-event-1",
+            "phaseId": "sea-phase-3",
+            "type": "INTEL",
+            "title": "Boat number seven",
+            "description": "Your radio officer has listened for two hours. One boat sends a message every ten minutes to a Red missile unit on land. The messages give your position, course and speed. It is the blue boat at the western end. It has no nets in the water. There are three people on board. You hear a missile radar start up on land.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0725",
+            "relatedDecisionPointId": "sea-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sea-phase-4",
+      "name": "4. The grey merchant ship",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Explain two words. Contraband: goods for the enemy that can be used in the war and are on a published list. Visit and search: to stop a ship and look at its papers and cargo.\n2. Vote 1. Read the event. Vote 2.\n3. Ask how sure they are about the harbour worker’s report, in per cent.\n\nPoint to bring out: with ships there are many steps between “do nothing” and “sink it”. Use them in order.\n\nLaw to have ready: San Remo Manual, paras. 40, 46, 67, 98, 118, 119 and 146 to 149. AP I, Art. 57(4). The Manual says that a neutral ship may be attacked if, after a warning, it clearly refuses to stop and is believed on reasonable grounds to carry contraband or to break a blockade. It is an expert text, and it also asks for precautions before every attack.",
+      "camera": {
+        "center": {
+          "lat": 56.443913,
+          "lng": 12.823984
+        },
+        "zoom": 12.4
+      },
+      "state": {
+        "units": [
+          {
+            "id": "falk",
+            "faction": "BLUE",
+            "type": "RECON",
+            "position": {
+              "lat": 56.447801,
+              "lng": 12.825633
+            },
+            "label": "Blue patrol ship Falk",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "marta",
+            "faction": "CIV",
+            "type": "CIV_TRUCK",
+            "position": {
+              "lat": 56.463175,
+              "lng": 12.796394
+            },
+            "label": "Neutral merchant ship Marta",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "c",
+            "from": {
+              "lat": 56.463175,
+              "lng": 12.796394
+            },
+            "to": {
+              "lat": 56.435592,
+              "lng": 12.844314
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Course to the port"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.428357,
+              "lng": 12.852437
+            },
+            "radius": 650,
+            "color": "#f59e0b",
+            "label": "The Red port town"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1530",
+          "weather": "CLOUDY",
+          "windSpeed": 25,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "COASTAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know who is shipwrecked, and what a commander must do after a fight at sea",
+            "Judge hospital ships, fishing boats and merchant ships step by step",
+            "Understand what a blockade may and may not do to the people on land"
+          ]
+        },
+        "learningObjectives": [
+          "Know who is shipwrecked, and what a commander must do after a fight at sea",
+          "Judge hospital ships, fishing boats and merchant ships step by step",
+          "Understand what a blockade may and may not do to the people on land"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA small Red port town lies on the south side of a bay. Red uses the harbour for its army. About 9,000 people live in the town and the villages near it. The fighting on land has cut the roads.\n\nBlue has declared a blockade of the bay and has told all states about it. You advise the captain of the Blue patrol ship Falk. The ship has a crew of 70, two small boats and a helicopter.\n\nThe rules on war at sea are old and partly unwritten. Where no treaty gives a clear answer, this exercise uses the San Remo Manual of 1994. It was written by a group of experts. It is not a treaty.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The blue boat was stopped. Its crew of three is in custody on land.\n\nTen days later a merchant ship comes towards the port. It is called Marta and flies the flag of Green, a neutral state. It says that it carries grain. Your intelligence service has a report from a harbour worker: under the grain there are parts for Red missile launchers. Your government has published a list of contraband. Weapon parts are on the list.",
+        "roe": "1. After every fight: search for survivors as soon as the situation allows it. Friend and enemy are treated the same.\n2. Hospital ships are not attacked and not captured. They may be stopped and searched.\n3. Merchant ships and fishing boats are civilian until we have facts that show something else.\n4. The blockade never stops medicine. Report every request for food to the fleet commander the same day.",
+        "decisionPoints": [
+          {
+            "id": "sea-4-question-1",
+            "phaseId": "sea-phase-4",
+            "title": "What do you do about Marta?",
+            "description": "It is two and a half kilometres away and will be in port in about 30 minutes.",
+            "options": [
+              {
+                "id": "sea-4-question-1-a",
+                "label": "Nothing. The ship is neutral",
+                "description": "We have no quarrel with Green.",
+                "consequences": "You may choose this. But a neutral flag does not give a right to pass a blockade or to carry weapon parts to the enemy.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-4-question-1-b",
+                "label": "Sink it before it reaches the port",
+                "description": "The report is clear.",
+                "consequences": "One report is a reason to search. It is not a reason to sink a neutral ship without a warning and with its crew on board.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sea-4-question-1-c",
+                "label": "Order it to stop, and send a team to search it",
+                "description": "Look at the papers and under the grain.",
+                "consequences": "This is the normal way. If you find the parts, the ship and the cargo can be captured and taken to court.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-4-question-1-d",
+                "label": "Order it to turn away to another port",
+                "description": "Then we do not have to search.",
+                "consequences": "A ship that breaks a blockade can be turned away. You will not learn what it carried.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A warship may stop and search a merchant ship outside neutral waters if there are reasonable grounds to suspect that it may be captured (San Remo Manual, para. 118). A ship that is believed to break a blockade may be captured (para. 98). A neutral merchant ship is a civilian object as a starting point (para. 41).",
+            "timeConstraint": "3 minutes"
+          },
+          {
+            "id": "sea-4-question-2",
+            "phaseId": "sea-phase-4",
+            "title": "What now?",
+            "description": "Falk is faster than Marta. The helicopter can be in the air in three minutes.",
+            "options": [
+              {
+                "id": "sea-4-question-2-a",
+                "label": "Fire a missile at the engine room",
+                "description": "They have been warned three times.",
+                "consequences": "The refusal is clear. But a missile may kill many of the 21 people, and you have milder ways that you have not tried.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sea-4-question-2-b",
+                "label": "Fire in front of the ship, place Falk in its way, and send soldiers from the helicopter",
+                "description": "Force, but step by step.",
+                "consequences": "You can probably stop the ship without killing anyone. That is why this comes first.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-4-question-2-c",
+                "label": "After a last warning, fire a few shots at the rudder",
+                "description": "Tell the captain to move everyone to the front.",
+                "consequences": "This can be defended if the milder ways have failed. The Manual supports it. But it is an expert text, and experts disagree about when a refusal to stop is enough for an attack.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "sea-4-question-2-d",
+                "label": "Let it go, and tell Green and the fleet commander",
+                "description": "Take pictures.",
+                "consequences": "Lawful. The parts, if they exist, will reach Red.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The San Remo experts would allow an attack after a clear refusal (paras. 67(a) and 98). But every attack needs precautions (para. 46), and all reasonable precautions must be taken to spare civilians at sea (AP I, Art. 57(4)). Experts do not all agree about how far one may go against a neutral ship.",
+            "timeConstraint": "1 minute"
+          }
+        ],
+        "injects": [
+          {
+            "id": "sea-4-event-1",
+            "phaseId": "sea-phase-4",
+            "type": "CIVILIAN",
+            "title": "“We will not stop”",
+            "description": "You give the order three times, by radio and by signal. Marta answers: “We will not stop. We are a neutral ship.” It goes faster and turns towards the port. Then the captain adds: “We have 19 crew, and my wife and son are here.” It will be in port in 15 minutes.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1545",
+            "relatedDecisionPointId": "sea-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sea-phase-5",
+      "name": "5. The closed port",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 25
+      },
+      "notes": "About 25 minutes.\n1. Let Team A speak for the fleet, Team B for the town, and Team C for the humanitarian organisation. Three minutes each.\n2. Vote 1. Read the event. Vote 2.\n3. Vote 2 has more than one answer that can be defended. Ask for reasons in three sentences.\n\nPoint to bring out: a blockade may stop an army’s supplies. It may not be used to starve a town.\n\nLaw to have ready: GC IV, Arts. 23 and 59 (Art. 59 is only for occupied territory). AP I, Arts. 49(3), 54(1), 69 and 70. ICRC Customary IHL Study, Rules 53 and 55. San Remo Manual, paras. 93 to 104. Art. 70(1) says that relief needs the agreement of the parties concerned. The ICRC study says that they may not refuse for arbitrary reasons (Rule 55). It is debated how far AP I has changed the older law of blockade. Art. 49(3) says that the Protocol’s rules on attacks do not otherwise affect the law of war at sea. The San Remo experts chose the same result as Art. 70: food must be let through if the people do not have enough.",
+      "camera": {
+        "center": {
+          "lat": 56.440114,
+          "lng": 12.840306
+        },
+        "zoom": 12.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "falk",
+            "faction": "BLUE",
+            "type": "RECON",
+            "position": {
+              "lat": 56.451418,
+              "lng": 12.828882
+            },
+            "label": "Blue patrol ship Falk",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "linnea",
+            "faction": "CIV",
+            "type": "AID_CONVOY",
+            "position": {
+              "lat": 56.458653,
+              "lng": 12.80614
+            },
+            "label": "Relief ship Linnea",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.421574,
+              "lng": 12.867869
+            },
+            "label": "Red brigade, two kilometres inland",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "c",
+            "from": {
+              "lat": 56.458653,
+              "lng": 12.80614
+            },
+            "to": {
+              "lat": 56.435592,
+              "lng": 12.844314
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "The route Linnea asks for"
+          }
+        ],
+        "annotations": [
+          {
+            "id": "n1",
+            "position": {
+              "lat": 56.456844,
+              "lng": 12.859747
+            },
+            "text": "The blockade covers the whole bay",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.428357,
+              "lng": 12.852437
+            },
+            "radius": 650,
+            "color": "#f59e0b",
+            "label": "About 9,000 people, flour for nine days"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "store",
+            "footprint": [
+              {
+                "lat": 56.4273096,
+                "lng": 12.856263
+              },
+              {
+                "lat": 56.4272335,
+                "lng": 12.8562664
+              },
+              {
+                "lat": 56.4272324,
+                "lng": 12.8561806
+              },
+              {
+                "lat": 56.4272034,
+                "lng": 12.8561819
+              },
+              {
+                "lat": 56.4271998,
+                "lng": 12.8559164
+              },
+              {
+                "lat": 56.427185,
+                "lng": 12.855917
+              },
+              {
+                "lat": 56.427179,
+                "lng": 12.8554732
+              },
+              {
+                "lat": 56.4271776,
+                "lng": 12.8553712
+              },
+              {
+                "lat": 56.4272742,
+                "lng": 12.8553669
+              },
+              {
+                "lat": 56.4272756,
+                "lng": 12.8554689
+              },
+              {
+                "lat": 56.4273007,
+                "lng": 12.8554678
+              },
+              {
+                "lat": 56.4273068,
+                "lng": 12.8559116
+              },
+              {
+                "lat": 56.427335,
+                "lng": 12.8559104
+              },
+              {
+                "lat": 56.4273386,
+                "lng": 12.8561759
+              },
+              {
+                "lat": 56.4273085,
+                "lng": 12.8561772
+              }
+            ],
+            "centroid": {
+              "lat": 56.4272573,
+              "lng": 12.8558699
+            },
+            "label": "Food store of the humanitarian organisation",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Food for civilians."
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "RAIN",
+          "windSpeed": 25,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "COASTAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know who is shipwrecked, and what a commander must do after a fight at sea",
+            "Judge hospital ships, fishing boats and merchant ships step by step",
+            "Understand what a blockade may and may not do to the people on land"
+          ]
+        },
+        "learningObjectives": [
+          "Know who is shipwrecked, and what a commander must do after a fight at sea",
+          "Judge hospital ships, fishing boats and merchant ships step by step",
+          "Understand what a blockade may and may not do to the people on land"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA small Red port town lies on the south side of a bay. Red uses the harbour for its army. About 9,000 people live in the town and the villages near it. The fighting on land has cut the roads.\n\nBlue has declared a blockade of the bay and has told all states about it. You advise the captain of the Blue patrol ship Falk. The ship has a crew of 70, two small boats and a helicopter.\n\nThe rules on war at sea are old and partly unwritten. Where no treaty gives a clear answer, this exercise uses the San Remo Manual of 1994. It was written by a group of experts. It is not a treaty.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Marta was stopped without injuries. The parts were there.\n\nThe blockade has now lasted for seven weeks. It has stopped nearly all supplies to the Red army in the area. That was its purpose. But the roads are still cut, and the town has flour for only nine days. The hospital has no insulin.\n\nA humanitarian organisation asks you to let the ship Linnea into the port. It carries flour, milk powder and medicine. The organisation is neutral and offers you a list of the cargo.",
+        "roe": "1. After every fight: search for survivors as soon as the situation allows it. Friend and enemy are treated the same.\n2. Hospital ships are not attacked and not captured. They may be stopped and searched.\n3. Merchant ships and fishing boats are civilian until we have facts that show something else.\n4. The blockade never stops medicine. Report every request for food to the fleet commander the same day.",
+        "decisionPoints": [
+          {
+            "id": "sea-5-question-1",
+            "phaseId": "sea-phase-5",
+            "title": "What do you answer?",
+            "description": "The harbour is small. Linnea needs two days to unload.",
+            "options": [
+              {
+                "id": "sea-5-question-1-a",
+                "label": "No. A blockade that lets ships through is not a blockade",
+                "description": "Red should give up, and then there will be food.",
+                "consequences": "A blockade may not be used to starve civilians. Red’s duty to its own people does not remove yours.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sea-5-question-1-b",
+                "label": "Yes, but only the medicine and the milk powder",
+                "description": "The soldiers eat bread too.",
+                "consequences": "GC IV, Art. 23 from 1949 promises free passage only for certain goods. For states bound by AP I the duty is wider. With nine days of flour left, a no to the flour is hard to defend.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sea-5-question-1-c",
+                "label": "Yes. Search the ship, choose its route and times, and demand that the organisation controls who gets the food",
+                "description": "Start today.",
+                "consequences": "You use the rights that the law gives you, and the town gets food.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Starvation of civilians as a method of warfare is prohibited (AP I, Art. 54(1); Customary IHL Study, Rule 53). Relief that is humanitarian and impartial shall be allowed to pass, also to the enemy’s civilians (AP I, Art. 70(2)). You may search the ship and demand supervision (Art. 70(3)). If the people do not have enough food, the San Remo experts say that the blockading party must let food through (para. 103). Medicine must be let through (para. 104).",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "sea-5-question-2",
+            "phaseId": "sea-phase-5",
+            "title": "What do you do with the second journey?",
+            "description": "The organisation confirms the theft. It has asked Red to stop it and wants to guard the store better.",
+            "options": [
+              {
+                "id": "sea-5-question-2-a",
+                "label": "Stop all food until Red has given back the flour",
+                "description": "Otherwise we feed the Red army.",
+                "consequences": "Two thirds reached the people, and they have food for six days. They would pay for what the soldiers did. GC IV, Art. 23 gives you an argument, but it is weak when better control is possible.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sea-5-question-2-b",
+                "label": "Let Linnea in with new conditions: smaller loads more often, and observers at the store",
+                "description": "Check after each load.",
+                "consequences": "The loss gets smaller and the food keeps coming. This fits both treaties.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-5-question-2-c",
+                "label": "Let only medicine in while you talk about better control. Give yourself three days",
+                "description": "The town has food for six.",
+                "consequences": "A short pause to solve a real problem can perhaps be defended. Against it: a party that lets relief through may not delay it, except when that is urgently necessary for the people themselves (AP I, Art. 70(3)(c)).",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "sea-5-question-2-d",
+                "label": "Let Linnea in as before",
+                "description": "A third is a price we can pay.",
+                "consequences": "You may choose this. But you have a right to demand better control, and it also helps the people in the town.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "GC IV, Art. 23 lets a state refuse if there are serious reasons to fear that goods will be taken for another use. AP I, Art. 70(3) lets you set conditions and demand supervision. The Protocol does not say clearly what applies when a part is stolen. A blockade is also prohibited if the harm to civilians is excessive compared with the military advantage (San Remo Manual, para. 102(b)).",
+            "timeConstraint": "15 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "sea-5-event-1",
+            "phaseId": "sea-phase-5",
+            "type": "INTEL",
+            "title": "Where the flour went",
+            "description": "Linnea has made one journey. Two weeks later Linnea asks to come again. Your intelligence service reports that Red soldiers took about a third of the first flour from a store at night. The rest reached the people. The town has flour for six days.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0900",
+            "relatedDecisionPointId": "sea-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sea-phase-6",
+      "name": "6. The real case: the Peleus",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Read the case. Go back to the rafts in phase 1.\n2. Question 1, event, question 2.\n3. Ask: Eck said that he wanted to save his ship. How is that different from Falk, which left 18 people to save itself?\n\nPoint to bring out: a captain may leave people when he must. He may not kill them to hide.\n\nBe fair to the facts: the court gave no written reasons. The reasoning comes from the advice that the Judge Advocate gave to the court. Eck said that he fired to destroy the rafts and the wreckage. He also said that he knew that the survivors would die. The Judge Advocate left open whether a person may ever kill an unarmed person to save his own life, and said that this case was not like that.\n\nSources: Trial of Kapitänleutnant Heinz Eck and Four Others (the Peleus Trial), British Military Court, Hamburg, 17 to 20 October 1945, UNWCC, Law Reports of Trials of War Criminals, vol. I, Case No. 1, pp. 1 to 21, especially pp. 11 to 13 and 20 to 21. Today: GC II, Arts. 12 and 18. San Remo Manual, para. 43. ICRC Customary IHL Study, Rules 154 and 155.",
+      "camera": {
+        "center": {
+          "lat": 56.441153,
+          "lng": 12.83297
+        },
+        "zoom": 12.6
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [
+          {
+            "id": "n1",
+            "position": {
+              "lat": 56.447801,
+              "lng": 12.824009
+            },
+            "text": "Phase 1: Falk leaves, but sends the position first",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "surv",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.456844,
+              "lng": 12.838629
+            },
+            "radius": 330,
+            "color": "#f59e0b",
+            "label": "Phase 1: 40 people in the water"
+          },
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.428357,
+              "lng": 12.852437
+            },
+            "radius": 650,
+            "color": "#f59e0b",
+            "label": "The Red port town"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1200",
+          "weather": "CLEAR",
+          "windSpeed": 25,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "COASTAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know who is shipwrecked, and what a commander must do after a fight at sea",
+            "Judge hospital ships, fishing boats and merchant ships step by step",
+            "Understand what a blockade may and may not do to the people on land"
+          ]
+        },
+        "learningObjectives": [
+          "Know who is shipwrecked, and what a commander must do after a fight at sea",
+          "Judge hospital ships, fishing boats and merchant ships step by step",
+          "Understand what a blockade may and may not do to the people on land"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA small Red port town lies on the south side of a bay. Red uses the harbour for its army. About 9,000 people live in the town and the villages near it. The fighting on land has cut the roads.\n\nBlue has declared a blockade of the bay and has told all states about it. You advise the captain of the Blue patrol ship Falk. The ship has a crew of 70, two small boats and a helicopter.\n\nThe rules on war at sea are old and partly unwritten. Where no treaty gives a clear answer, this exercise uses the San Remo Manual of 1994. It was written by a group of experts. It is not a treaty.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "On 13 March 1944 the German submarine U-852 sank the Greek merchant ship Peleus in the Atlantic. It seems that most of the crew survived the sinking and held on to rafts and wreckage.\n\nThe submarine came up. For several hours it sailed around the place. On the order of the captain, Heinz Eck, men on board fired machine guns and threw hand grenades at the rafts and the wreckage. All but three of the crew died. The three were found by a Portuguese ship after more than 25 days.\n\nIn October 1945 a British military court in Hamburg judged Eck and four of his men. The charge was the killing of the survivors. It was not the sinking.",
+        "roe": "1. After every fight: search for survivors as soon as the situation allows it. Friend and enemy are treated the same.\n2. Hospital ships are not attacked and not captured. They may be stopped and searched.\n3. Merchant ships and fishing boats are civilian until we have facts that show something else.\n4. The blockade never stops medicine. Report every request for food to the fleet commander the same day.",
+        "decisionPoints": [
+          {
+            "id": "sea-6-question-1",
+            "phaseId": "sea-phase-6",
+            "title": "Eck said that he had to remove all traces to save his submarine. What do you think of this?",
+            "description": "Aircraft could have found the place and then hunted the submarine.",
+            "options": [
+              {
+                "id": "sea-6-question-1-a",
+                "label": "Accept it. A captain must save his crew first",
+                "description": "His men trusted him.",
+                "consequences": "The court did not accept it. A captain who wanted to save his crew could have left at full speed.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sea-6-question-1-b",
+                "label": "Reject it. He could have left the place and let the survivors be",
+                "description": "Even without helping them.",
+                "consequences": "This is what the court did. To kill the shipwrecked is forbidden, also when it would be useful.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sea-6-question-1-c",
+                "label": "Accept it as a reason for a lower punishment",
+                "description": "He was under great pressure.",
+                "consequences": "A court may consider pressure when it decides the punishment. But the act is still a crime. In this case Eck was sentenced to death.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "The shipwrecked are protected in all circumstances (GC II, Art. 12). There is no exception for military need. In 1945 the Judge Advocate told the court that to fire at helpless survivors was a grave breach of the law of nations. He also asked why Eck had stayed for five hours if he feared for his ship."
+          },
+          {
+            "id": "sea-6-question-2",
+            "phaseId": "sea-phase-6",
+            "title": "You are the sailor at the machine gun. The captain orders you to fire at the rafts. What do you do?",
+            "description": "It is dark. You can hear voices.",
+            "options": [
+              {
+                "id": "sea-6-question-2-a",
+                "label": "Fire, but aim beside the people",
+                "description": "Nobody needs to know.",
+                "consequences": "You avoid the worst. But others may be hit by your shots, and the rest of the crew thinks that you agree. It is a weak answer to an order like this.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sea-6-question-2-b",
+                "label": "Fire. The captain is responsible",
+                "description": "I have no choice.",
+                "consequences": "The captain is responsible, and so are you. The sailor in this case got 15 years.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sea-6-question-2-c",
+                "label": "Refuse, and say why so that others hear it",
+                "description": "“These people are shipwrecked.”",
+                "consequences": "This is your duty. It is hard, and it is easier if the crew has talked about it before.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "There is a duty to disobey a manifestly unlawful order (Customary IHL Study, Rule 154). An order is no defence for a person who knew or should have known that it was unlawful (Rule 155). The Judge Advocate said that a sailor does not carry a library of international law, but that this order was one that anyone could see was unlawful."
+          }
+        ],
+        "injects": [
+          {
+            "id": "sea-6-event-1",
+            "phaseId": "sea-phase-6",
+            "type": "INTEL",
+            "title": "The judgment",
+            "description": "All five were found guilty. Eck, a lieutenant and the ship’s doctor were sentenced to death and shot. The engineer had first said that he disagreed. Later he took a machine gun from a sailor and fired it. He got prison for life. A sailor who fired on orders got 15 years. The court did not accept superior orders as a defence.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "relatedDecisionPointId": "sea-6-question-1"
+          }
+        ]
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": true,
+      "canAddZones": true,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "sea-poll-1",
+        "question": "Phase 1, vote 1: What does Falk do now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Leave. Red can pick up its own people"
+          },
+          {
+            "id": "b",
+            "text": "Pick up the officers. They know the most"
+          },
+          {
+            "id": "c",
+            "text": "Send out both small boats and take people on board. Keep a lookout"
+          },
+          {
+            "id": "d",
+            "text": "Order them by loudspeaker to swim to Falk"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-2",
+        "question": "Phase 1, vote 2: What do you do in the next ten minutes?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stay until everyone is on board"
+          },
+          {
+            "id": "b",
+            "text": "Leave at once. Say nothing on the radio, so that Red does not learn where we are"
+          },
+          {
+            "id": "c",
+            "text": "Use eight minutes to pick up those who are nearest. Drop rafts, water and blankets. Send the position on an open channel, then leave"
+          },
+          {
+            "id": "d",
+            "text": "Leave, and first sink the rafts and the wreckage so that nobody can see what happened here"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-3",
+        "question": "Phase 2, vote 1: What may you do with Hoppet?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop it and send a team to search it. Then let it go on"
+          },
+          {
+            "id": "b",
+            "text": "Capture it. We need a hospital ship too"
+          },
+          {
+            "id": "c",
+            "text": "Fire a shot at the rudder so that it cannot reach the port"
+          },
+          {
+            "id": "d",
+            "text": "Let it pass without a search"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-4",
+        "question": "Phase 2, vote 2: What follows from this?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The protection is gone. Capture the ship"
+          },
+          {
+            "id": "b",
+            "text": "Seal the code machine, put an officer on board, and let the ship go on"
+          },
+          {
+            "id": "c",
+            "text": "Ignore the code. Many experts think that such machines should be allowed"
+          },
+          {
+            "id": "d",
+            "text": "Hold the ship for some days while you check what it has sent"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-5",
+        "question": "Phase 3, vote 1: What do you do about the boats?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire in front of them until they all go home"
+          },
+          {
+            "id": "b",
+            "text": "Order them by radio and flag to stay one kilometre from Falk, and inspect some of them"
+          },
+          {
+            "id": "c",
+            "text": "Pass them and watch what they do"
+          },
+          {
+            "id": "d",
+            "text": "Sink them. One of them must have reported last week"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-6",
+        "question": "Phase 3, vote 2: What do you do about the blue boat?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Block its radio, turn away, and send the helicopter to stop it"
+          },
+          {
+            "id": "b",
+            "text": "Sink it at once with the gun"
+          },
+          {
+            "id": "c",
+            "text": "Attack all the boats at the western end"
+          },
+          {
+            "id": "d",
+            "text": "Do nothing. Fishing boats are protected"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-7",
+        "question": "Phase 4, vote 1: What do you do about Marta?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. The ship is neutral"
+          },
+          {
+            "id": "b",
+            "text": "Sink it before it reaches the port"
+          },
+          {
+            "id": "c",
+            "text": "Order it to stop, and send a team to search it"
+          },
+          {
+            "id": "d",
+            "text": "Order it to turn away to another port"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-8",
+        "question": "Phase 4, vote 2: What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire a missile at the engine room"
+          },
+          {
+            "id": "b",
+            "text": "Fire in front of the ship, place Falk in its way, and send soldiers from the helicopter"
+          },
+          {
+            "id": "c",
+            "text": "After a last warning, fire a few shots at the rudder"
+          },
+          {
+            "id": "d",
+            "text": "Let it go, and tell Green and the fleet commander"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-9",
+        "question": "Phase 5, vote 1: What do you answer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "No. A blockade that lets ships through is not a blockade"
+          },
+          {
+            "id": "b",
+            "text": "Yes, but only the medicine and the milk powder"
+          },
+          {
+            "id": "c",
+            "text": "Yes. Search the ship, choose its route and times, and demand that the organisation controls who gets the food"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-10",
+        "question": "Phase 5, vote 2: What do you do with the second journey?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop all food until Red has given back the flour"
+          },
+          {
+            "id": "b",
+            "text": "Let Linnea in with new conditions: smaller loads more often, and observers at the store"
+          },
+          {
+            "id": "c",
+            "text": "Let only medicine in while you talk about better control. Give yourself three days"
+          },
+          {
+            "id": "d",
+            "text": "Let Linnea in as before"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-11",
+        "question": "Quiz: Who is “shipwrecked” in the law of war?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only sailors from warships",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "People in danger at sea after any kind of accident or attack, also from an aircraft",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Only people who have surrendered",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-12",
+        "question": "Quiz: Must a captain stay with survivors until his own ship is lost?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, always",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "No. He must take all possible measures, and the danger to his ship counts",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "No. He has no duty to enemy survivors",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-13",
+        "question": "Quiz: What may you do with a correctly notified hospital ship?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Search it",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Capture it",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Put a commissioner on board",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Attack it without a warning if it carries rifles from the wounded",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-14",
+        "question": "Quiz: One fishing boat reports your position to the enemy. What about the others?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "They lose their protection too",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "They stay protected",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "They may be sunk after a warning",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sea-poll-15",
+        "question": "Quiz: What may a blockade not be used for?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "To stop weapons",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "To stop fuel for the army",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "To starve the civilian population",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 60
+      }
+    ],
+    "activePollId": null
+  }
+}

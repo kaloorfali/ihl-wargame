@@ -13,10 +13,10 @@
       "notes": "About 15 minutes.\n1. Vote 1. Ask: what does it cost to ask a question?\n2. Event, vote 2.\n\nPoint to bring out: the law tells you to make your own soldiers follow the rules. It also asks you to use your influence on others. How far this second duty goes is disputed.\n\nThe ICRC holds that states must do what they reasonably can to make others respect the Conventions. The United States and some other states do not accept that Common Article 1 has this meaning.",
       "camera": {
         "center": {
-          "lat": 57.265181,
-          "lng": 16.448997
+          "lat": 57.265075,
+          "lng": 16.448943
         },
-        "zoom": 15
+        "zoom": 15.6
       },
       "state": {
         "units": [
@@ -164,7 +164,7 @@
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
         "operationalNotes": "Blue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nSome questions have no clear answer. Your reasons are as important as your choice.\n\nA Blue driver has seen Green soldiers kick a prisoner who lay on the ground. The driver tells a friend, and the friend tells you.\n\nThe battalion commander says: “We cannot do without Green. Let us not make trouble because of a rumour.”",
-        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the brigade commander.\n4. People who seek protection at the base are met as civilians.",
+        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the Blue battalion commander.\n4. People who seek protection at the base are met as civilians.",
         "decisionPoints": [
           {
             "id": "ally-1-question-1",
@@ -176,7 +176,7 @@
                 "id": "ally-1-question-1-a",
                 "label": "Nothing until there is proof",
                 "description": "It may be a misunderstanding.",
-                "consequences": "Nobody can say that you broke a clear rule by waiting. But you have a named witness, and the next prisoner may be worse off.",
+                "consequences": "The treaties have no clear rule on this. But your own rules of engagement say that every sign is reported the same day. You also have a witness, and the next prisoner may be worse off.",
                 "legalAssessment": "UNCERTAIN"
               },
               {
@@ -213,8 +213,8 @@
                 "id": "ally-1-question-2-b",
                 "label": "Send the video to the ministry and wait for instructions",
                 "description": "It is a matter between states.",
-                "consequences": "To report is right. If you do nothing more today, you do not use the influence that you have on the spot.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "To report is right. If you do nothing more today, you do not use the influence that you have on the spot. How far the duty goes is disputed.",
+                "legalAssessment": "UNCERTAIN"
               },
               {
                 "id": "ally-1-question-2-c",
@@ -224,7 +224,7 @@
                 "legalAssessment": "UNLAWFUL"
               }
             ],
-            "legalImplications": "Prisoners of war must at all times be humanely treated and protected against violence (GC III, Art. 13). Blue is not responsible for all that Green does. But it must exert its influence, to the degree possible, to stop violations (Customary IHL Study, Rule 144).",
+            "legalImplications": "Prisoners of war must at all times be humanely treated and protected against violence (GC III, Art. 13). Blue is not responsible for all that Green does. But according to the ICRC study it must exert its influence, to the degree possible, to stop violations (Customary IHL Study, Rule 144).",
             "timeConstraint": "2 hours"
           }
         ],
@@ -253,10 +253,10 @@
       "notes": "About 20 minutes.\n1. Let the teams make two lists: help that is fine, and help that is dangerous.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the more you know about what the help will be used for, the greater your responsibility.\n\nThe ILC says in its commentary that the help must be given with a view to facilitating the wrongful act. Many ask instead if the state knew. The difference is disputed.",
       "camera": {
         "center": {
-          "lat": 57.264819,
-          "lng": 16.448664
+          "lat": 57.264889,
+          "lng": 16.448943
         },
-        "zoom": 15.5
+        "zoom": 15.6
       },
       "state": {
         "units": [
@@ -265,7 +265,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 57.26381,
+              "lat": 57.263839,
               "lng": 16.446073
             },
             "label": "Blue battalion, 350 soldiers",
@@ -287,7 +287,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 57.263766,
+              "lat": 57.263788,
               "lng": 16.448764
             },
             "label": "Red soldiers",
@@ -298,7 +298,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 57.264598,
+              "lat": 57.264583,
               "lng": 16.450326
             },
             "label": "About 1,500 civilians",
@@ -516,7 +516,7 @@
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
         "operationalNotes": "Green will attack a part of the town where Red soldiers hold two buildings. About 1,500 civilians live around them.\n\nGreen asks for three things from Blue: drone pictures, fuel, and a list of all houses where Red soldiers have been seen in the last month.",
-        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the brigade commander.\n4. People who seek protection at the base are met as civilians.",
+        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the Blue battalion commander.\n4. People who seek protection at the base are met as civilians.",
         "decisionPoints": [
           {
             "id": "ally-2-question-1",
@@ -541,7 +541,7 @@
               {
                 "id": "ally-2-question-1-c",
                 "label": "New pictures of the two buildings, on condition that Green tells you which rules it follows",
-                "description": "And not the old list.",
+                "description": "Not the old list, and no fuel until you have seen the plan.",
                 "consequences": "You help with what is a military objective, and you hold back what may do harm. The condition gives you a chance to see how the help is used.",
                 "legalAssessment": "LIKELY_LAWFUL"
               }
@@ -605,10 +605,10 @@
       "notes": "About 20 minutes.\n1. Vote 1.\n2. Ask: does an old agreement weigh more than what you know today?\n3. Event, vote 2.\n\nPoint to bring out: “satisfied itself” is an active duty. You must check, and not only hope.\n\nThis recalls exercise 5.2, where the same rule protected civilians.",
       "camera": {
         "center": {
-          "lat": 57.264548,
-          "lng": 16.448664
+          "lat": 57.264499,
+          "lng": 16.449042
         },
-        "zoom": 15
+        "zoom": 15.3
       },
       "state": {
         "units": [
@@ -617,7 +617,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 57.263633,
+              "lat": 57.26378,
               "lng": 16.446073
             },
             "label": "Blue battalion, 350 soldiers",
@@ -639,7 +639,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 57.262313,
+              "lat": 57.26246,
               "lng": 16.446339
             },
             "label": "30 prisoners held by Blue",
@@ -769,7 +769,7 @@
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
         "operationalNotes": "Blue has captured 30 Red soldiers. Blue has no camp of its own in the town. According to a plan from last year, prisoners are handed over to Green.\n\nYou remember the video.",
-        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the brigade commander.\n4. People who seek protection at the base are met as civilians.",
+        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the Blue battalion commander.\n4. People who seek protection at the base are met as civilians.",
         "decisionPoints": [
           {
             "id": "ally-3-question-1",
@@ -829,7 +829,7 @@
                 "legalAssessment": "LIKELY_UNLAWFUL"
               }
             ],
-            "legalImplications": "If the receiving power fails to carry out the Convention in any important respect, the transferring power shall, upon being notified, take effective measures to correct the situation or request the return of the prisoners. Such requests must be complied with (GC III, Art. 12)."
+            "legalImplications": "If the receiving power fails to carry out the Convention in any important respect, the transferring power shall, upon being notified, take effective measures to correct the situation or request the return of the prisoners. Such requests must be complied with (GC III, Art. 12). The text speaks of a notice from the Protecting Power. Here the information comes in another way, but a state that knows should act (compare Common Article 1)."
           }
         ],
         "injects": [
@@ -857,8 +857,8 @@
       "notes": "About 20 minutes.\n1. Show the base on the map. Ask how 2,000 people would fit.\n2. Vote 1 with the time limit on, event, vote 2.\n\nPoint to bring out: when people have come under your protection, your choices decide what happens to them.\n\nNo treaty rule says in plain words that an army must open its base to everyone. The duties grow with the control that you have over people. Be open about this.",
       "camera": {
         "center": {
-          "lat": 57.263372,
-          "lng": 16.448997
+          "lat": 57.263869,
+          "lng": 16.449825
         },
         "zoom": 15
       },
@@ -1021,7 +1021,7 @@
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
         "operationalNotes": "A militia that fights together with Green has entered the town. It hates the minority who live by the harbour. In the evening 2,000 people from the minority stand at the gate of the Blue base. They are afraid and ask to come in.\n\nThe base is made for 400 people. There is water for two days.",
-        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the brigade commander.\n4. People who seek protection at the base are met as civilians.",
+        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the Blue battalion commander.\n4. People who seek protection at the base are met as civilians.",
         "decisionPoints": [
           {
             "id": "ally-4-question-1",
@@ -1040,8 +1040,8 @@
                 "id": "ally-4-question-1-b",
                 "label": "Only women and children",
                 "description": "The men can look after themselves.",
-                "consequences": "You would separate families and leave out those who may be in the greatest danger. Need should decide.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "You would separate families and leave out those who may be in the greatest danger. Need should decide. But no rule says exactly whom you must let in.",
+                "legalAssessment": "UNCERTAIN"
               },
               {
                 "id": "ally-4-question-1-c",
@@ -1111,10 +1111,10 @@
       "notes": "About 25 minutes.\n1. Let the group read the text twice. Ask what the pile of identity cards tells them.\n2. Vote 1, event, vote 2.\n3. Leave time for silence afterwards.\n\nPoint to bring out: you may not know the end. But you know enough to understand the danger.",
       "camera": {
         "center": {
-          "lat": 57.263463,
-          "lng": 16.447834
+          "lat": 57.264287,
+          "lng": 16.448976
         },
-        "zoom": 16
+        "zoom": 15.5
       },
       "state": {
         "units": [
@@ -1123,7 +1123,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 57.263936,
+              "lat": 57.26381,
               "lng": 16.446073
             },
             "label": "Blue battalion, 350 soldiers",
@@ -1156,8 +1156,8 @@
             "faction": "CIV",
             "type": "CIV_BUS",
             "position": {
-              "lat": 57.262284,
-              "lng": 16.448
+              "lat": 57.262377,
+              "lng": 16.447393
             },
             "label": "Buses",
             "status": "ACTIVE"
@@ -1167,7 +1167,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 57.26455,
+              "lat": 57.264688,
               "lng": 16.445674
             },
             "label": "300 men inside the base",
@@ -1282,7 +1282,7 @@
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
         "operationalNotes": "Two days later. The militia has buses outside the base. Green has promised that all people will be taken to a safe place. Women and children leave first. Men are taken aside at the road. A Blue soldier has seen identity cards in a pile by a house, and heard shots.\n\nThe militia does not know that 300 men are still inside the base.",
-        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the brigade commander.\n4. People who seek protection at the base are met as civilians.",
+        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the Blue battalion commander.\n4. People who seek protection at the base are met as civilians.",
         "decisionPoints": [
           {
             "id": "ally-5-question-1",
@@ -1369,13 +1369,13 @@
       "timing": {
         "durationMinutes": 30
       },
-      "notes": "About 30 minutes. Give the group time.\n1. Tell the case. Say that thousands of families still live with it.\n2. Compare with phases 4 and 5.\n3. Run the two questions and the quiz.\n\nBe exact. The Dutch courts did not say that the soldiers killed anyone. They decided on the liability of the state in civil law, with help of the rights in the European Convention on Human Rights. The UN itself could not be sued. The lower court had said 30 percent. Many relatives were disappointed by the 10 percent, and many veterans felt that they had been left alone with an impossible task.\n\nThe Dutch battalion was a UN force and not an ally of the Bosnian Serbs. That is different from the exercise.\n\nSources: Supreme Court of the Netherlands, The State v. Mothers of Srebrenica, 19 July 2019, ECLI:NL:HR:2019:1284 (English version), paras. 4.5.4, 4.7.9 and 6, as reported in American Journal of International Law, vol. 114 (2020), International Decisions. The State v. Nuhanović, 6 September 2013, 12/03324.",
+      "notes": "About 30 minutes. Give the group time.\n1. Tell the case. Say that thousands of families still live with it.\n2. Compare with phases 4 and 5.\n3. Run the two questions and the quiz.\n\nBe exact. The Dutch courts did not say that the soldiers killed anyone. They decided on the liability of the state in civil law, with help of the rights in the European Convention on Human Rights. The UN itself could not be sued. The lower court had said 30 percent. Former Dutch soldiers who came to hear the judgment were disappointed too, and one of them called it a disgrace.\n\nThe Dutch battalion was a UN force and not an ally of the Bosnian Serbs. That is different from the exercise.\n\nSources: Supreme Court of the Netherlands, The State v. Mothers of Srebrenica, 19 July 2019, ECLI:NL:HR:2019:1223 (English version: ECLI:NL:HR:2019:1284), paras. 4.5.4, 4.7.9 and 6, as reported in American Journal of International Law, vol. 114 (2020), International Decisions. The State v. Nuhanović, 6 September 2013, 12/03324.",
       "camera": {
         "center": {
-          "lat": 57.264277,
-          "lng": 16.447003
+          "lat": 57.26424,
+          "lng": 16.446073
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [],
@@ -1419,8 +1419,8 @@
           "Protect people who have come to you for safety"
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
-        "operationalNotes": "Real case: Bosnia and Herzegovina, July 1995.\n\nThe United Nations had declared Srebrenica a safe area. A Dutch battalion was there for the UN. On 11 July the army of the Bosnian Serbs took the town. More than 20,000 people sought protection at the Dutch base in Potočari. Men and boys were separated from the others. Thousands of them were murdered in the following days. International courts have found that it was genocide.\n\nAbout 350 men were inside the base itself. On 13 July they had to leave it.\n\nIn 2013 the Supreme Court of the Netherlands found the state responsible for the deaths of three men who had been sent away from the base. In 2019 it decided about the 350. The Dutch soldiers had acted wrongfully when they did not give the men the choice to stay. The chance that the men would then have escaped was small. The state had to pay 10 percent of the damage.",
-        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the brigade commander.\n4. People who seek protection at the base are met as civilians.",
+        "operationalNotes": "Real case: Bosnia and Herzegovina, July 1995.\n\nThe United Nations had declared Srebrenica a safe area. A Dutch battalion was there for the UN. On 11 July the army of the Bosnian Serbs took the town. More than 20,000 people sought protection at the Dutch base in Potočari. Men and boys were separated from the others. Thousands of them were murdered in the following days. International courts have found that it was genocide.\n\nAbout 350 men were inside the base itself. On 13 July they had to leave it.\n\nIn 2013 the Supreme Court of the Netherlands found the state responsible for the deaths of three men who had been sent away from the base. In 2019 it decided about the 350. The Dutch soldiers had acted wrongfully when they did not give the men the choice to stay. The court did not find it unlawful that they helped with the transport of the many people outside the base. The chance that the men would then have escaped was small. The state had to pay 10 percent of the damage.",
+        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the Blue battalion commander.\n4. People who seek protection at the base are met as civilians.",
         "decisionPoints": [
           {
             "id": "ally-6-question-1",

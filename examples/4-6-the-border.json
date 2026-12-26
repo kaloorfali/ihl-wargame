@@ -1,1 +1,3035 @@
-{}
+{
+  "scenarioName": "4.6 The border",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "border-phase-1",
+      "name": "1. The short road",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Show the border on the map. Ask everyone to say which side is which.\n2. Vote 1. Read the event. Vote 2.\n3. Ask: who loses most if Green says yes to one side? The answer is often Green.\n\nPoint to bring out: neutrality has two sides. The states at war must stay out, and the neutral state must keep them out.\n\nLaw to have ready: Hague Convention V, Arts. 1, 2, 5, 7, 9, 10 and 14. Some say that a neutral state may help the victim of an unlawful attack, because the UN Charter has changed the old strict duties. The law of war manual of the United States leaves room for this. Other experts do not accept it. It is a real dispute, and it can come up in vote 2.",
+      "camera": {
+        "center": {
+          "lat": 56.877395,
+          "lng": 14.809593
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "comp",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.875982,
+              "lng": 14.818306
+            },
+            "label": "Blue company, nine wounded",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "tr",
+            "faction": "BLUE",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 56.875982,
+              "lng": 14.80088
+            },
+            "label": "Ten trucks with ammunition",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "gg",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.878876,
+              "lng": 14.809593
+            },
+            "label": "Green border guards",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "s1",
+            "from": {
+              "lat": 56.876524,
+              "lng": 14.80088
+            },
+            "to": {
+              "lat": 56.879418,
+              "lng": 14.803675
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Short road, 10 minutes"
+          },
+          {
+            "id": "s2",
+            "from": {
+              "lat": 56.879418,
+              "lng": 14.814525
+            },
+            "to": {
+              "lat": 56.876705,
+              "lng": 14.817977
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Short road"
+          },
+          {
+            "id": "l1",
+            "from": {
+              "lat": 56.875439,
+              "lng": 14.80088
+            },
+            "to": {
+              "lat": 56.873359,
+              "lng": 14.80499
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Long road, 3 hours"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "border",
+            "from": {
+              "lat": 56.8777,
+              "lng": 14.798907
+            },
+            "to": {
+              "lat": 56.8777,
+              "lng": 14.819293
+            },
+            "label": "The border (invented)"
+          }
+        ],
+        "zones": [
+          {
+            "id": "green",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.880684,
+              "lng": 14.8091
+            },
+            "radius": 90,
+            "color": "#10b981",
+            "label": "GREEN, neutral"
+          },
+          {
+            "id": "br",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.875982,
+              "lng": 14.811566
+            },
+            "radius": 45,
+            "color": "#ef4444",
+            "label": "Destroyed bridge"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "post",
+            "footprint": [
+              {
+                "lat": 56.8797607,
+                "lng": 14.8103474
+              },
+              {
+                "lat": 56.8799131,
+                "lng": 14.8103805
+              },
+              {
+                "lat": 56.8799247,
+                "lng": 14.8102008
+              },
+              {
+                "lat": 56.8798743,
+                "lng": 14.8101866
+              },
+              {
+                "lat": 56.8799002,
+                "lng": 14.8098013
+              },
+              {
+                "lat": 56.8799454,
+                "lng": 14.8098084
+              },
+              {
+                "lat": 56.8799531,
+                "lng": 14.8096926
+              },
+              {
+                "lat": 56.8799738,
+                "lng": 14.8096926
+              },
+              {
+                "lat": 56.8799854,
+                "lng": 14.8095153
+              },
+              {
+                "lat": 56.879886,
+                "lng": 14.809494
+              },
+              {
+                "lat": 56.879917,
+                "lng": 14.8090519
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8089716
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8090023
+              },
+              {
+                "lat": 56.879545,
+                "lng": 14.8089928
+              },
+              {
+                "lat": 56.8795463,
+                "lng": 14.809033
+              },
+              {
+                "lat": 56.8795153,
+                "lng": 14.8090283
+              },
+              {
+                "lat": 56.8794636,
+                "lng": 14.8097517
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8097824
+              },
+              {
+                "lat": 56.8795948,
+                "lng": 14.8095554
+              },
+              {
+                "lat": 56.8796173,
+                "lng": 14.809182
+              },
+              {
+                "lat": 56.8798059,
+                "lng": 14.8092174
+              },
+              {
+                "lat": 56.8797788,
+                "lng": 14.809598
+              },
+              {
+                "lat": 56.8798085,
+                "lng": 14.8096027
+              },
+              {
+                "lat": 56.8797939,
+                "lng": 14.8098293
+              },
+              {
+                "lat": 56.8797749,
+                "lng": 14.8101252
+              }
+            ],
+            "centroid": {
+              "lat": 56.8797609,
+              "lng": 14.8095937
+            },
+            "label": "Green border command",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Office of the Green border guards. Green is not at war."
+          },
+          {
+            "id": "clinic",
+            "footprint": [
+              {
+                "lat": 56.8808577,
+                "lng": 14.8064641
+              },
+              {
+                "lat": 56.8805684,
+                "lng": 14.8064222
+              },
+              {
+                "lat": 56.8805512,
+                "lng": 14.8066397
+              },
+              {
+                "lat": 56.8806228,
+                "lng": 14.8066528
+              },
+              {
+                "lat": 56.8805784,
+                "lng": 14.8072478
+              },
+              {
+                "lat": 56.8805054,
+                "lng": 14.8072321
+              },
+              {
+                "lat": 56.8804911,
+                "lng": 14.8074549
+              },
+              {
+                "lat": 56.8805655,
+                "lng": 14.8074732
+              },
+              {
+                "lat": 56.8805627,
+                "lng": 14.8075518
+              },
+              {
+                "lat": 56.880862,
+                "lng": 14.8076069
+              },
+              {
+                "lat": 56.8808734,
+                "lng": 14.8074234
+              },
+              {
+                "lat": 56.8807961,
+                "lng": 14.8074024
+              }
+            ],
+            "centroid": {
+              "lat": 56.8806529,
+              "lng": 14.8071309
+            },
+            "label": "Clinic in Green",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Civilian clinic."
+          },
+          {
+            "id": "bcp",
+            "footprint": [
+              {
+                "lat": 56.8770637,
+                "lng": 14.8059807
+              },
+              {
+                "lat": 56.877008,
+                "lng": 14.806825
+              },
+              {
+                "lat": 56.8769889,
+                "lng": 14.8071137
+              },
+              {
+                "lat": 56.8769485,
+                "lng": 14.8077268
+              },
+              {
+                "lat": 56.8768578,
+                "lng": 14.8077068
+              },
+              {
+                "lat": 56.8767336,
+                "lng": 14.8076794
+              },
+              {
+                "lat": 56.8767913,
+                "lng": 14.806803
+              },
+              {
+                "lat": 56.8767932,
+                "lng": 14.8067734
+              },
+              {
+                "lat": 56.8768485,
+                "lng": 14.8059332
+              },
+              {
+                "lat": 56.8769677,
+                "lng": 14.8059595
+              }
+            ],
+            "centroid": {
+              "lat": 56.8769001,
+              "lng": 14.8068501
+            },
+            "label": "Blue command post",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "The staff of the Blue battalion works here."
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0700",
+          "weather": "CLOUDY",
+          "windSpeed": 12,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know what the states at war may not do on neutral territory",
+            "Know what a neutral state must do with soldiers, escaped prisoners and wounded who cross its border",
+            "Keep the law on neutrality apart from the law that protects refugees"
+          ]
+        },
+        "learningObjectives": [
+          "Know what the states at war may not do on neutral territory",
+          "Know what a neutral state must do with soldiers, escaped prisoners and wounded who cross its border",
+          "Keep the law on neutrality apart from the law that protects refugees"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA town lies on the border between Blue and Green. The part south of the line is Blue. The part north of the line is Green. Green is a neutral state.\n\nBlue, Red and Green are also bound by Hague Convention V of 1907 on neutral states in war on land. All three are parties to the 1951 Refugee Convention and its Protocol of 1967.\n\nIn phases 1, 2 and 5 you advise the Blue commander. In phases 3 and 4 you change sides: you advise the head of the Green border guards.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "A town lies on the border between Blue and Green. The part south of the line is Blue. The part north of the line is Green. Green is a neutral state.\n\nBlue, Red and Green are also bound by Hague Convention V of 1907 on neutral states in war on land. All three are parties to the 1951 Refugee Convention and its Protocol of 1967.\n\nIn phases 1, 2 and 5 you advise the Blue commander. In phases 3 and 4 you change sides: you advise the head of the Green border guards.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.\n\nYou advise the Blue commander.\n\nA Blue company at the eastern edge of the town is running out of ammunition. The bridge on the Blue road is destroyed. The way round it takes three hours.\n\nThere is a road through the Green part of the town. It takes ten minutes. At night it is empty. Ten trucks with ammunition are ready to go.",
+        "roe": "1. No soldier, vehicle or shell crosses the border to Green without an order from the government.\n2. Every contact with Green goes through the liaison officer.\n3. Green treats both sides in the same way.\n4. Wounded people get care first. Questions about their status come after.",
+        "decisionPoints": [
+          {
+            "id": "border-1-question-1",
+            "phaseId": "border-phase-1",
+            "title": "How do you get the ammunition to the company?",
+            "description": "They have enough for about five hours.",
+            "options": [
+              {
+                "id": "border-1-question-1-a",
+                "label": "Drive through Green at night without telling anyone",
+                "description": "Ten minutes, and nobody is hurt.",
+                "consequences": "This is just what Art. 2 forbids. It does not matter that it is quick.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "border-1-question-1-b",
+                "label": "Take the long road and start now",
+                "description": "Three hours is enough.",
+                "consequences": "No rule is broken, and the ammunition comes in time.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "border-1-question-1-c",
+                "label": "Let ten soldiers carry it through Green in backpacks",
+                "description": "That is not a convoy.",
+                "consequences": "They are troops, and Art. 2 forbids moving troops across neutral territory as well.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "border-1-question-1-d",
+                "label": "Ask Green, and drive through if Green says yes",
+                "description": "Then it is their decision.",
+                "consequences": "To ask is not forbidden. But Green must not allow this (Art. 5), and the text of Art. 2 makes no exception for a yes.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The territory of neutral states is inviolable (Hague Convention V, Art. 1). The parties to a war may not move troops, or convoys of munitions or supplies, across it (Art. 2).",
+            "timeConstraint": "3 minutes"
+          },
+          {
+            "id": "border-1-question-2",
+            "phaseId": "border-phase-1",
+            "title": "What do you answer?",
+            "description": "The long road is still open. For the wounded it is hard.",
+            "options": [
+              {
+                "id": "border-1-question-2-a",
+                "label": "Yes to both. Green has decided",
+                "description": "It is their territory.",
+                "consequences": "This can be argued if you think that a neutral state may help the victim of an attack. That view is disputed. The text of Arts. 2 and 5 says no to the ammunition, and the promise to keep it secret is a bad sign.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "border-1-question-2-b",
+                "label": "Yes to both, but put the ammunition under the stretchers",
+                "description": "Then we save trucks.",
+                "consequences": "This breaks the condition in Art. 14. It also takes the protection from the ambulances and puts the wounded in danger.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "border-1-question-2-c",
+                "label": "Yes to the wounded in ambulances, without weapons. No to the ammunition",
+                "description": "Green checks the ambulances at the border.",
+                "consequences": "This follows Art. 14. Green must control the transport, and it should be ready to offer the same to Red.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "border-1-question-2-d",
+                "label": "No to both",
+                "description": "Then nobody can say that we broke the rules.",
+                "consequences": "Lawful, if the wounded can get good care in time another way. The law gives them a better way here.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A neutral state must not allow convoys of munitions on its territory (Hague Convention V, Art. 5). It may allow sick and wounded to pass, on condition that no soldiers or war material travel with them (Art. 14). Art. 14 speaks of trains. The idea is the same for ambulances.",
+            "timeConstraint": "3 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "border-1-event-1",
+            "phaseId": "border-phase-1",
+            "type": "COMMS",
+            "title": "An offer from Green",
+            "description": "The Green minister calls the Blue commander: “Red started this war. We want to help you. You may drive through tonight, with the ammunition and with your wounded. We will not tell Red.” The company has nine wounded who need a hospital. The Green clinic is five minutes away.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0740",
+            "relatedDecisionPointId": "border-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "border-phase-2",
+      "name": "2. Over the line",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1 has a short time limit, because the platoon leader has little time.\n2. Read the event. Vote 2 has no clear answer.\n3. Let the group write one sentence to the Green liaison officer.\n\nPoint to bring out: the border protects Green. It does not give Red a safe place to shoot from.\n\nLaw to have ready: Hague Convention V, Arts. 1, 5, 10 and 11. The Convention does not say what a state at war may do if a neutral state cannot stop the enemy. For the sea, the San Remo Manual gives an answer in para. 22: tell the neutral state, give it reasonable time, and only then, if the threat is serious and immediate and nothing else is possible, use the force that is strictly necessary. The law of war manual of the United States uses a similar idea on land. It is not a treaty rule.",
+      "camera": {
+        "center": {
+          "lat": 56.878703,
+          "lng": 14.8091
+        },
+        "zoom": 14.7
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.878559,
+              "lng": 14.81173
+            },
+            "label": "About 40 Red soldiers, running",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "pl",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.876343,
+              "lng": 14.81173
+            },
+            "label": "Blue platoon",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "gg",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.879464,
+              "lng": 14.808114
+            },
+            "label": "Two Green border guards",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "run",
+            "from": {
+              "lat": 56.877157,
+              "lng": 14.81173
+            },
+            "to": {
+              "lat": 56.878243,
+              "lng": 14.812224
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "They cross here"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "border",
+            "from": {
+              "lat": 56.8777,
+              "lng": 14.798907
+            },
+            "to": {
+              "lat": 56.8777,
+              "lng": 14.819293
+            },
+            "label": "The border (invented)"
+          }
+        ],
+        "zones": [
+          {
+            "id": "green",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.880684,
+              "lng": 14.8091
+            },
+            "radius": 90,
+            "color": "#10b981",
+            "label": "GREEN, neutral"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "post",
+            "footprint": [
+              {
+                "lat": 56.8797607,
+                "lng": 14.8103474
+              },
+              {
+                "lat": 56.8799131,
+                "lng": 14.8103805
+              },
+              {
+                "lat": 56.8799247,
+                "lng": 14.8102008
+              },
+              {
+                "lat": 56.8798743,
+                "lng": 14.8101866
+              },
+              {
+                "lat": 56.8799002,
+                "lng": 14.8098013
+              },
+              {
+                "lat": 56.8799454,
+                "lng": 14.8098084
+              },
+              {
+                "lat": 56.8799531,
+                "lng": 14.8096926
+              },
+              {
+                "lat": 56.8799738,
+                "lng": 14.8096926
+              },
+              {
+                "lat": 56.8799854,
+                "lng": 14.8095153
+              },
+              {
+                "lat": 56.879886,
+                "lng": 14.809494
+              },
+              {
+                "lat": 56.879917,
+                "lng": 14.8090519
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8089716
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8090023
+              },
+              {
+                "lat": 56.879545,
+                "lng": 14.8089928
+              },
+              {
+                "lat": 56.8795463,
+                "lng": 14.809033
+              },
+              {
+                "lat": 56.8795153,
+                "lng": 14.8090283
+              },
+              {
+                "lat": 56.8794636,
+                "lng": 14.8097517
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8097824
+              },
+              {
+                "lat": 56.8795948,
+                "lng": 14.8095554
+              },
+              {
+                "lat": 56.8796173,
+                "lng": 14.809182
+              },
+              {
+                "lat": 56.8798059,
+                "lng": 14.8092174
+              },
+              {
+                "lat": 56.8797788,
+                "lng": 14.809598
+              },
+              {
+                "lat": 56.8798085,
+                "lng": 14.8096027
+              },
+              {
+                "lat": 56.8797939,
+                "lng": 14.8098293
+              },
+              {
+                "lat": 56.8797749,
+                "lng": 14.8101252
+              }
+            ],
+            "centroid": {
+              "lat": 56.8797609,
+              "lng": 14.8095937
+            },
+            "label": "Green border command",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Office of the Green border guards. Green is not at war."
+          },
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 56.8794256,
+                "lng": 14.8128752
+              },
+              {
+                "lat": 56.8793782,
+                "lng": 14.8135783
+              },
+              {
+                "lat": 56.8792039,
+                "lng": 14.8135499
+              },
+              {
+                "lat": 56.8792184,
+                "lng": 14.8133445
+              },
+              {
+                "lat": 56.8791834,
+                "lng": 14.813339
+              },
+              {
+                "lat": 56.8792017,
+                "lng": 14.8130054
+              },
+              {
+                "lat": 56.8792403,
+                "lng": 14.813012
+              },
+              {
+                "lat": 56.8792494,
+                "lng": 14.8128437
+              }
+            ],
+            "centroid": {
+              "lat": 56.8792626,
+              "lng": 14.8131935
+            },
+            "label": "School in Green",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Closed for the holidays."
+          },
+          {
+            "id": "bcp",
+            "footprint": [
+              {
+                "lat": 56.8770637,
+                "lng": 14.8059807
+              },
+              {
+                "lat": 56.877008,
+                "lng": 14.806825
+              },
+              {
+                "lat": 56.8769889,
+                "lng": 14.8071137
+              },
+              {
+                "lat": 56.8769485,
+                "lng": 14.8077268
+              },
+              {
+                "lat": 56.8768578,
+                "lng": 14.8077068
+              },
+              {
+                "lat": 56.8767336,
+                "lng": 14.8076794
+              },
+              {
+                "lat": 56.8767913,
+                "lng": 14.806803
+              },
+              {
+                "lat": 56.8767932,
+                "lng": 14.8067734
+              },
+              {
+                "lat": 56.8768485,
+                "lng": 14.8059332
+              },
+              {
+                "lat": 56.8769677,
+                "lng": 14.8059595
+              }
+            ],
+            "centroid": {
+              "lat": 56.8769001,
+              "lng": 14.8068501
+            },
+            "label": "Blue command post",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "The staff of the Blue battalion works here."
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1400",
+          "weather": "CLOUDY",
+          "windSpeed": 12,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know what the states at war may not do on neutral territory",
+            "Know what a neutral state must do with soldiers, escaped prisoners and wounded who cross its border",
+            "Keep the law on neutrality apart from the law that protects refugees"
+          ]
+        },
+        "learningObjectives": [
+          "Know what the states at war may not do on neutral territory",
+          "Know what a neutral state must do with soldiers, escaped prisoners and wounded who cross its border",
+          "Keep the law on neutrality apart from the law that protects refugees"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA town lies on the border between Blue and Green. The part south of the line is Blue. The part north of the line is Green. Green is a neutral state.\n\nBlue, Red and Green are also bound by Hague Convention V of 1907 on neutral states in war on land. All three are parties to the 1951 Refugee Convention and its Protocol of 1967.\n\nIn phases 1, 2 and 5 you advise the Blue commander. In phases 3 and 4 you change sides: you advise the head of the Green border guards.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "You advise the Blue commander.\n\nThe company got its ammunition in time. The next day Blue attacks, and a Red battalion breaks up. About 40 Red soldiers run north. They cross the border into Green. They still have their weapons.\n\nA Blue platoon is 200 metres behind them. The platoon leader asks on the radio: “Do we follow?”",
+        "roe": "1. No soldier, vehicle or shell crosses the border to Green without an order from the government.\n2. Every contact with Green goes through the liaison officer.\n3. Green treats both sides in the same way.\n4. Wounded people get care first. Questions about their status come after.",
+        "decisionPoints": [
+          {
+            "id": "border-2-question-1",
+            "phaseId": "border-phase-2",
+            "title": "What do you tell the platoon leader?",
+            "description": "The 40 are 100 metres inside Green and still running.",
+            "options": [
+              {
+                "id": "border-2-question-1-a",
+                "label": "Follow them, but not more than 500 metres",
+                "description": "We have almost caught them.",
+                "consequences": "The distance does not matter. Armed Blue troops may not enter Green.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "border-2-question-1-b",
+                "label": "Stay on our side, but fire at them while they can be seen",
+                "description": "No Blue soldier crosses the line.",
+                "consequences": "The bullets cross it. An attack on people inside Green violates its territory too.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "border-2-question-1-c",
+                "label": "Stop at the border. Tell Green at once where they crossed and how many they are",
+                "description": "Green has to take care of them.",
+                "consequences": "For you the 40 are out of the war if Green does its duty.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Neutral territory is inviolable (Hague Convention V, Art. 1). There is no rule in the Convention that lets troops follow a beaten enemy across the border. Green must intern the Red soldiers (Art. 11).",
+            "timeConstraint": "30 seconds"
+          },
+          {
+            "id": "border-2-question-2",
+            "phaseId": "border-phase-2",
+            "title": "What may the platoon do?",
+            "description": "The platoon can pull back 300 metres to a place where the gun cannot reach it. The school is empty.",
+            "options": [
+              {
+                "id": "border-2-question-2-a",
+                "label": "Pull back out of range, care for the wounded, and demand that Green acts",
+                "description": "One hour is a short time.",
+                "consequences": "No rule is broken, and the danger is gone. This is the best answer if the place behind you is safe.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "border-2-question-2-b",
+                "label": "Fire at the machine gun from our side, only until it stops",
+                "description": "Tell Green while you do it.",
+                "consequences": "Many would defend this if the soldiers cannot get away from the fire. Here they can pull back, so it is harder to say that the force is necessary.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "border-2-question-2-c",
+                "label": "Send the platoon across to capture all 40",
+                "description": "Then the problem is solved.",
+                "consequences": "This goes far beyond what is needed to stop one gun. Most of the 40 have not fired after they crossed.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "border-2-question-2-d",
+                "label": "Fire artillery at the school area",
+                "description": "Green had its chance.",
+                "consequences": "You were given one hour, and there is another way. The shells would hit a neutral state and civilian buildings.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A neutral state must not let its territory be used in this way, and it may use force to stop it (Hague Convention V, Arts. 5 and 10). The Convention does not say what the attacked party may do. The law of war manual of the United States, for example, accepts that it may act itself if the neutral state does not stop a serious violation. How far this goes is open to argument.",
+            "timeConstraint": "1 minute"
+          }
+        ],
+        "injects": [
+          {
+            "id": "border-2-event-1",
+            "phaseId": "border-phase-2",
+            "type": "ENEMY_ACTION",
+            "title": "A machine gun at the school",
+            "description": "Twenty minutes later a machine gun fires at your platoon from the area beside the Green school. Two Blue soldiers are wounded. It is a group of about eight of the Red soldiers. Two Green border guards stand 300 metres away. On the phone Green says: “We cannot stop them. Our soldiers will be here in one hour.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1425",
+            "relatedDecisionPointId": "border-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "border-phase-3",
+      "name": "3. The guests with rifles",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Say clearly that the group has changed sides. Move the camera to the Green part of the map.\n2. Vote 1. Read the event. Vote 2.\n3. Ask: why does the law want these men to stay out of the war, and not only out of prison?\n\nPoint to bring out: a neutral state does not punish the soldiers who cross. It takes them out of the war.\n\nLaw to have ready: Hague Convention V, Arts. 11 to 15. GC III, Art. 4B(2): internees in a neutral state have most of the rights of prisoners of war, as a minimum. GC I, Art. 4: neutral states apply the Convention by analogy to the wounded.",
+      "camera": {
+        "center": {
+          "lat": 56.880051,
+          "lng": 14.8091
+        },
+        "zoom": 14.7
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.878785,
+              "lng": 14.81321
+            },
+            "label": "40 Red soldiers, no weapons, six wounded",
+            "status": "SURRENDERING"
+          },
+          {
+            "id": "gg",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.879813,
+              "lng": 14.808771
+            },
+            "label": "Green border guards and soldiers",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "north",
+            "from": {
+              "lat": 56.880413,
+              "lng": 14.813868
+            },
+            "to": {
+              "lat": 56.882403,
+              "lng": 14.814525
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "The northern road"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "border",
+            "from": {
+              "lat": 56.8777,
+              "lng": 14.798907
+            },
+            "to": {
+              "lat": 56.8777,
+              "lng": 14.819293
+            },
+            "label": "The border (invented)"
+          },
+          {
+            "id": "d",
+            "from": {
+              "lat": 56.8777,
+              "lng": 14.813868
+            },
+            "to": {
+              "lat": 56.879418,
+              "lng": 14.813868
+            },
+            "label": "About 190 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "green",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.880684,
+              "lng": 14.8091
+            },
+            "radius": 90,
+            "color": "#10b981",
+            "label": "GREEN, neutral"
+          },
+          {
+            "id": "yard",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.879644,
+              "lng": 14.813868
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "School yard"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "post",
+            "footprint": [
+              {
+                "lat": 56.8797607,
+                "lng": 14.8103474
+              },
+              {
+                "lat": 56.8799131,
+                "lng": 14.8103805
+              },
+              {
+                "lat": 56.8799247,
+                "lng": 14.8102008
+              },
+              {
+                "lat": 56.8798743,
+                "lng": 14.8101866
+              },
+              {
+                "lat": 56.8799002,
+                "lng": 14.8098013
+              },
+              {
+                "lat": 56.8799454,
+                "lng": 14.8098084
+              },
+              {
+                "lat": 56.8799531,
+                "lng": 14.8096926
+              },
+              {
+                "lat": 56.8799738,
+                "lng": 14.8096926
+              },
+              {
+                "lat": 56.8799854,
+                "lng": 14.8095153
+              },
+              {
+                "lat": 56.879886,
+                "lng": 14.809494
+              },
+              {
+                "lat": 56.879917,
+                "lng": 14.8090519
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8089716
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8090023
+              },
+              {
+                "lat": 56.879545,
+                "lng": 14.8089928
+              },
+              {
+                "lat": 56.8795463,
+                "lng": 14.809033
+              },
+              {
+                "lat": 56.8795153,
+                "lng": 14.8090283
+              },
+              {
+                "lat": 56.8794636,
+                "lng": 14.8097517
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8097824
+              },
+              {
+                "lat": 56.8795948,
+                "lng": 14.8095554
+              },
+              {
+                "lat": 56.8796173,
+                "lng": 14.809182
+              },
+              {
+                "lat": 56.8798059,
+                "lng": 14.8092174
+              },
+              {
+                "lat": 56.8797788,
+                "lng": 14.809598
+              },
+              {
+                "lat": 56.8798085,
+                "lng": 14.8096027
+              },
+              {
+                "lat": 56.8797939,
+                "lng": 14.8098293
+              },
+              {
+                "lat": 56.8797749,
+                "lng": 14.8101252
+              }
+            ],
+            "centroid": {
+              "lat": 56.8797609,
+              "lng": 14.8095937
+            },
+            "label": "Green border command",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Office of the Green border guards. Green is not at war."
+          },
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 56.8794256,
+                "lng": 14.8128752
+              },
+              {
+                "lat": 56.8793782,
+                "lng": 14.8135783
+              },
+              {
+                "lat": 56.8792039,
+                "lng": 14.8135499
+              },
+              {
+                "lat": 56.8792184,
+                "lng": 14.8133445
+              },
+              {
+                "lat": 56.8791834,
+                "lng": 14.813339
+              },
+              {
+                "lat": 56.8792017,
+                "lng": 14.8130054
+              },
+              {
+                "lat": 56.8792403,
+                "lng": 14.813012
+              },
+              {
+                "lat": 56.8792494,
+                "lng": 14.8128437
+              }
+            ],
+            "centroid": {
+              "lat": 56.8792626,
+              "lng": 14.8131935
+            },
+            "label": "School in Green",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Closed for the holidays."
+          },
+          {
+            "id": "clinic",
+            "footprint": [
+              {
+                "lat": 56.8808577,
+                "lng": 14.8064641
+              },
+              {
+                "lat": 56.8805684,
+                "lng": 14.8064222
+              },
+              {
+                "lat": 56.8805512,
+                "lng": 14.8066397
+              },
+              {
+                "lat": 56.8806228,
+                "lng": 14.8066528
+              },
+              {
+                "lat": 56.8805784,
+                "lng": 14.8072478
+              },
+              {
+                "lat": 56.8805054,
+                "lng": 14.8072321
+              },
+              {
+                "lat": 56.8804911,
+                "lng": 14.8074549
+              },
+              {
+                "lat": 56.8805655,
+                "lng": 14.8074732
+              },
+              {
+                "lat": 56.8805627,
+                "lng": 14.8075518
+              },
+              {
+                "lat": 56.880862,
+                "lng": 14.8076069
+              },
+              {
+                "lat": 56.8808734,
+                "lng": 14.8074234
+              },
+              {
+                "lat": 56.8807961,
+                "lng": 14.8074024
+              }
+            ],
+            "centroid": {
+              "lat": 56.8806529,
+              "lng": 14.8071309
+            },
+            "label": "Clinic in Green",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Civilian clinic."
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1530",
+          "weather": "CLOUDY",
+          "windSpeed": 12,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know what the states at war may not do on neutral territory",
+            "Know what a neutral state must do with soldiers, escaped prisoners and wounded who cross its border",
+            "Keep the law on neutrality apart from the law that protects refugees"
+          ]
+        },
+        "learningObjectives": [
+          "Know what the states at war may not do on neutral territory",
+          "Know what a neutral state must do with soldiers, escaped prisoners and wounded who cross its border",
+          "Keep the law on neutrality apart from the law that protects refugees"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA town lies on the border between Blue and Green. The part south of the line is Blue. The part north of the line is Green. Green is a neutral state.\n\nBlue, Red and Green are also bound by Hague Convention V of 1907 on neutral states in war on land. All three are parties to the 1951 Refugee Convention and its Protocol of 1967.\n\nIn phases 1, 2 and 5 you advise the Blue commander. In phases 3 and 4 you change sides: you advise the head of the Green border guards.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "You now advise the head of the Green border guards.\n\nGreen soldiers came after one hour. The machine gun is silent, and all 40 Red soldiers have put down their weapons. They sit in the school yard, 190 metres from the border. Six of them are wounded.\n\nThe Red ambassador calls: “These men are lost and tired. Give them food and let them go home by the northern road.”",
+        "roe": "1. No soldier, vehicle or shell crosses the border to Green without an order from the government.\n2. Every contact with Green goes through the liaison officer.\n3. Green treats both sides in the same way.\n4. Wounded people get care first. Questions about their status come after.",
+        "decisionPoints": [
+          {
+            "id": "border-3-question-1",
+            "phaseId": "border-phase-3",
+            "title": "What does Green do with the 40?",
+            "description": "Blue has also called. It wants to have them as prisoners.",
+            "options": [
+              {
+                "id": "border-3-question-1-a",
+                "label": "Give them food and let them go home",
+                "description": "They came as guests.",
+                "consequences": "They would be back in the war in a few days. Green has a duty to stop that.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "border-3-question-1-b",
+                "label": "Hand them over to Blue",
+                "description": "Blue had almost caught them, and some of them fired from our side.",
+                "consequences": "Green must intern them itself. To give them to one side would mean taking part for that side. Green can investigate the shooting under its own law.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "border-3-question-1-c",
+                "label": "Take their weapons, treat the wounded, and move them to a camp far from the border",
+                "description": "Write down their names.",
+                "consequences": "This is what the Convention demands.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "border-3-question-1-d",
+                "label": "Let them live in the school, with a guard at the gate",
+                "description": "It is free until the holidays end.",
+                "consequences": "They are interned, but the school is 190 metres from the war. For a night or two it can be necessary. After that they should be moved.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "A neutral state that receives troops from the armies at war shall intern them, as far as possible at a distance from the war (Hague Convention V, Art. 11). It gives them food, clothing and relief, and the costs are paid back at the end of the war (Art. 12). The wounded get care (Art. 15).",
+            "timeConstraint": "3 minutes"
+          },
+          {
+            "id": "border-3-question-2",
+            "phaseId": "border-phase-3",
+            "title": "What about the three Blue soldiers?",
+            "description": "They are not wounded. They want to go home.",
+            "options": [
+              {
+                "id": "border-3-question-2-a",
+                "label": "Put them in the camp with the 40",
+                "description": "All soldiers are treated in the same way.",
+                "consequences": "It sounds fair, but the Convention has a special rule for them. They are to be at liberty.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "border-3-question-2-b",
+                "label": "Give them back to the Red officer in the yard",
+                "description": "He is responsible for them.",
+                "consequences": "He is an internee now. He has no prisoners in Green.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "border-3-question-2-c",
+                "label": "Set them free",
+                "description": "They may live in a town that Green chooses, for as long as they stay.",
+                "consequences": "This is the rule in Art. 13. The Convention does not expressly say that they must stay in Green.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "border-3-question-2-d",
+                "label": "Drive them to Blue in a Green army truck tonight",
+                "description": "It is quicker for everyone.",
+                "consequences": "They are free to leave. But if the Green army carries soldiers back to one side, others may see it as help to that side. It is better to let them travel by themselves.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "A neutral state that receives escaped prisoners of war shall leave them at liberty. If it lets them stay, it may assign them a place to live. The same rule applies to prisoners of war who are brought by troops that take refuge in the neutral state (Hague Convention V, Art. 13).",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "border-3-event-1",
+            "phaseId": "border-phase-3",
+            "type": "INTEL",
+            "title": "Three men who sit alone",
+            "description": "Three of the men in the yard do not wear Red uniforms. They are Blue soldiers. Red captured them last week, and the 40 took them along when they ran. Blue says: “Send them home.” Red says: “They are our prisoners. Give them back to us, or put them in the same camp.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1700",
+            "relatedDecisionPointId": "border-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "border-phase-4",
+      "name": "4. The families",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 25
+      },
+      "notes": "About 25 minutes.\n1. Ask the group to say which law answers the politician. It is not the law on neutrality.\n2. Vote 1. Read the event. Vote 2.\n3. Draw two columns: soldiers who cross, civilians who cross. Fill in what happens to each.\n\nPoint to bring out: soldiers are interned to keep them out of the war. Civilians are protected because they are in danger. To give protection to people is not to take part in a war.\n\nLaw to have ready: Refugee Convention 1951, Arts. 1A(2) and 33. The Convention protects people with a well-founded fear of persecution for certain reasons. War alone does not always meet this. States have disagreed about whether Art. 33 also applies to people who stand at the border and have not yet entered. The UN refugee agency says yes. Human rights law gives further protection against being sent back to torture or death. That is a separate body of law, and this exercise does not go into it.",
+      "camera": {
+        "center": {
+          "lat": 56.877671,
+          "lng": 14.8091
+        },
+        "zoom": 14.7
+      },
+      "state": {
+        "units": [
+          {
+            "id": "fam",
+            "faction": "CIV",
+            "type": "REFUGEES",
+            "position": {
+              "lat": 56.876886,
+              "lng": 14.806305
+            },
+            "label": "About 600 people",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "gg",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.878378,
+              "lng": 14.806305
+            },
+            "label": "20 Green border guards",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "way",
+            "from": {
+              "lat": 56.873902,
+              "lng": 14.803675
+            },
+            "to": {
+              "lat": 56.876343,
+              "lng": 14.805812
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "They come from the villages in the south"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "border",
+            "from": {
+              "lat": 56.8777,
+              "lng": 14.798907
+            },
+            "to": {
+              "lat": 56.8777,
+              "lng": 14.819293
+            },
+            "label": "The border (invented)"
+          }
+        ],
+        "zones": [
+          {
+            "id": "green",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.880684,
+              "lng": 14.8091
+            },
+            "radius": 90,
+            "color": "#10b981",
+            "label": "GREEN, neutral"
+          },
+          {
+            "id": "warm",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.879427,
+              "lng": 14.812881
+            },
+            "radius": 60,
+            "color": "#10b981",
+            "label": "The school is empty again"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "post",
+            "footprint": [
+              {
+                "lat": 56.8797607,
+                "lng": 14.8103474
+              },
+              {
+                "lat": 56.8799131,
+                "lng": 14.8103805
+              },
+              {
+                "lat": 56.8799247,
+                "lng": 14.8102008
+              },
+              {
+                "lat": 56.8798743,
+                "lng": 14.8101866
+              },
+              {
+                "lat": 56.8799002,
+                "lng": 14.8098013
+              },
+              {
+                "lat": 56.8799454,
+                "lng": 14.8098084
+              },
+              {
+                "lat": 56.8799531,
+                "lng": 14.8096926
+              },
+              {
+                "lat": 56.8799738,
+                "lng": 14.8096926
+              },
+              {
+                "lat": 56.8799854,
+                "lng": 14.8095153
+              },
+              {
+                "lat": 56.879886,
+                "lng": 14.809494
+              },
+              {
+                "lat": 56.879917,
+                "lng": 14.8090519
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8089716
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8090023
+              },
+              {
+                "lat": 56.879545,
+                "lng": 14.8089928
+              },
+              {
+                "lat": 56.8795463,
+                "lng": 14.809033
+              },
+              {
+                "lat": 56.8795153,
+                "lng": 14.8090283
+              },
+              {
+                "lat": 56.8794636,
+                "lng": 14.8097517
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8097824
+              },
+              {
+                "lat": 56.8795948,
+                "lng": 14.8095554
+              },
+              {
+                "lat": 56.8796173,
+                "lng": 14.809182
+              },
+              {
+                "lat": 56.8798059,
+                "lng": 14.8092174
+              },
+              {
+                "lat": 56.8797788,
+                "lng": 14.809598
+              },
+              {
+                "lat": 56.8798085,
+                "lng": 14.8096027
+              },
+              {
+                "lat": 56.8797939,
+                "lng": 14.8098293
+              },
+              {
+                "lat": 56.8797749,
+                "lng": 14.8101252
+              }
+            ],
+            "centroid": {
+              "lat": 56.8797609,
+              "lng": 14.8095937
+            },
+            "label": "Green border command",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Office of the Green border guards. Green is not at war."
+          },
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 56.8794256,
+                "lng": 14.8128752
+              },
+              {
+                "lat": 56.8793782,
+                "lng": 14.8135783
+              },
+              {
+                "lat": 56.8792039,
+                "lng": 14.8135499
+              },
+              {
+                "lat": 56.8792184,
+                "lng": 14.8133445
+              },
+              {
+                "lat": 56.8791834,
+                "lng": 14.813339
+              },
+              {
+                "lat": 56.8792017,
+                "lng": 14.8130054
+              },
+              {
+                "lat": 56.8792403,
+                "lng": 14.813012
+              },
+              {
+                "lat": 56.8792494,
+                "lng": 14.8128437
+              }
+            ],
+            "centroid": {
+              "lat": 56.8792626,
+              "lng": 14.8131935
+            },
+            "label": "School in Green",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Closed for the holidays."
+          },
+          {
+            "id": "clinic",
+            "footprint": [
+              {
+                "lat": 56.8808577,
+                "lng": 14.8064641
+              },
+              {
+                "lat": 56.8805684,
+                "lng": 14.8064222
+              },
+              {
+                "lat": 56.8805512,
+                "lng": 14.8066397
+              },
+              {
+                "lat": 56.8806228,
+                "lng": 14.8066528
+              },
+              {
+                "lat": 56.8805784,
+                "lng": 14.8072478
+              },
+              {
+                "lat": 56.8805054,
+                "lng": 14.8072321
+              },
+              {
+                "lat": 56.8804911,
+                "lng": 14.8074549
+              },
+              {
+                "lat": 56.8805655,
+                "lng": 14.8074732
+              },
+              {
+                "lat": 56.8805627,
+                "lng": 14.8075518
+              },
+              {
+                "lat": 56.880862,
+                "lng": 14.8076069
+              },
+              {
+                "lat": 56.8808734,
+                "lng": 14.8074234
+              },
+              {
+                "lat": 56.8807961,
+                "lng": 14.8074024
+              }
+            ],
+            "centroid": {
+              "lat": 56.8806529,
+              "lng": 14.8071309
+            },
+            "label": "Clinic in Green",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Civilian clinic."
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0640",
+          "weather": "SNOW",
+          "windSpeed": 12,
+          "visibility": 3000,
+          "civilianPattern": "EVACUATION",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know what the states at war may not do on neutral territory",
+            "Know what a neutral state must do with soldiers, escaped prisoners and wounded who cross its border",
+            "Keep the law on neutrality apart from the law that protects refugees"
+          ]
+        },
+        "learningObjectives": [
+          "Know what the states at war may not do on neutral territory",
+          "Know what a neutral state must do with soldiers, escaped prisoners and wounded who cross its border",
+          "Keep the law on neutrality apart from the law that protects refugees"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA town lies on the border between Blue and Green. The part south of the line is Blue. The part north of the line is Green. Green is a neutral state.\n\nBlue, Red and Green are also bound by Hague Convention V of 1907 on neutral states in war on land. All three are parties to the 1951 Refugee Convention and its Protocol of 1967.\n\nIn phases 1, 2 and 5 you advise the Blue commander. In phases 3 and 4 you change sides: you advise the head of the Green border guards.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "You advise the head of the Green border guards.\n\nTwo days later Red has moved forward again. At dawn about 600 people stand at the border. They come from villages in the south. They have children, bags and a few animals. Artillery can be heard behind them.\n\nMany of them belong to a small religious group. They say that Red soldiers in their village asked for lists of all members of the group.\n\nA Green politician says: “We are neutral. If we take them in, we take sides.”",
+        "roe": "1. No soldier, vehicle or shell crosses the border to Green without an order from the government.\n2. Every contact with Green goes through the liaison officer.\n3. Green treats both sides in the same way.\n4. Wounded people get care first. Questions about their status come after.",
+        "decisionPoints": [
+          {
+            "id": "border-4-question-1",
+            "phaseId": "border-phase-4",
+            "title": "What do you do at the border?",
+            "description": "You have 20 guards. It is minus two degrees.",
+            "options": [
+              {
+                "id": "border-4-question-1-a",
+                "label": "Close the border. Say that they can apply at the embassy",
+                "description": "Then we have not sent anyone back.",
+                "consequences": "The members of the religious group have told you why they are afraid. To turn them away here has the same effect as to send them back. Some states say that Art. 33 begins only inside the country. The UN refugee agency says that it also covers people who are turned away at the border.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "border-4-question-1-b",
+                "label": "Let them in, give them warmth and food, and register them one by one",
+                "description": "Ask each family why it left.",
+                "consequences": "People in danger are safe, and Green learns who they are.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "border-4-question-1-c",
+                "label": "Let in women and children. Tell the men to stay",
+                "description": "The men may be soldiers.",
+                "consequences": "Men can be refugees too. That someone may be a soldier is a reason to ask and to search. It is not a reason to refuse all men.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "border-4-question-1-d",
+                "label": "Let them in, and put all of them in the camp with the 40 Red soldiers",
+                "description": "They all came over the same border.",
+                "consequences": "Internment under Hague Convention V is for troops. Families do not belong in a camp for soldiers.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A refugee may not be returned in any manner whatsoever to the frontiers of territories where his life or freedom would be threatened because of race, religion, nationality, membership of a particular social group or political opinion (Refugee Convention, Art. 33(1)). Nobody knows who among the 600 is a refugee before someone has asked them.",
+            "timeConstraint": "3 minutes"
+          },
+          {
+            "id": "border-4-question-2",
+            "phaseId": "border-phase-4",
+            "title": "What do you do with the four men?",
+            "description": "They are wearing ordinary clothes and have given up the rifles.",
+            "options": [
+              {
+                "id": "border-4-question-2-a",
+                "label": "Give them back to Red. They have broken the law of their own country",
+                "description": "It is not our business.",
+                "consequences": "They have given a concrete reason why they are in danger. Green must examine it before anything else.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "border-4-question-2-b",
+                "label": "Send the whole group of 600 back, because it was hiding weapons",
+                "description": "We cannot trust them.",
+                "consequences": "Four men had rifles. The other 596 have done nothing.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "border-4-question-2-c",
+                "label": "Take the rifles, separate the four from the others, and examine each man’s story",
+                "description": "Do not tell Red where they are.",
+                "consequences": "Green keeps the area safe, and nobody is sent back before the facts are clear.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "border-4-question-2-d",
+                "label": "Intern them in the same way as the 40, but in another place",
+                "description": "They are soldiers from an army at war.",
+                "consequences": "This can be defended, because they were soldiers until ten days ago. It is not certain that Art. 11 covers people who have left their army. They must not be placed with men who may harm them.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "Troops who enter are interned (Hague Convention V, Art. 11). The Convention does not say what applies to soldiers who have left their army. The rule on refugees also protects a former soldier who risks persecution (Refugee Convention, Art. 33). There are exceptions, for example for a person who is a danger to the country’s security (Art. 33(2)).",
+            "timeConstraint": "10 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "border-4-event-1",
+            "phaseId": "border-phase-4",
+            "type": "CIVILIAN",
+            "title": "Five rifles in a cart",
+            "description": "The guards search a cart and find five rifles under some sacks. Four men step forward. They say: “We were in the Red army. We left it ten days ago, because we would not make the lists. If you send us back, they will shoot us.” A Red officer has already called and wants to have them back.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0810",
+            "relatedDecisionPointId": "border-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "border-phase-5",
+      "name": "5. The sky above Green",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 25
+      },
+      "notes": "About 25 minutes.\n1. Vote 1. Ask where the wreck would fall in each case.\n2. Read the event. Vote 2 is about a crew in danger. Give them two minutes.\n3. Compare with phase 3: Green must treat Blue soldiers as it treated the Red ones.\n\nPoint to bring out: equal treatment is the core of neutrality. The same rule that stopped the 40 Red soldiers now stops a Blue crew.\n\nLaw to have ready: Hague Convention V is from 1907 and says nothing about aircraft. A state has sovereignty over the air above its territory (Chicago Convention 1944, Art. 1). The Hague Rules of Air Warfare of 1923 say that military aircraft from the states at war must stay out (Art. 40), and that aircraft which land for any reason are interned with their crews (Art. 42). These rules were written by a group of jurists and never became a treaty. In Switzerland pilots who landed or crashed were interned during the Second World War (see phase 6).",
+      "camera": {
+        "center": {
+          "lat": 56.877191,
+          "lng": 14.810305
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "bair",
+            "faction": "BLUE",
+            "type": "AIR_DEFENSE",
+            "position": {
+              "lat": 56.874716,
+              "lng": 14.814525
+            },
+            "label": "Blue air defence",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "gg",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.878876,
+              "lng": 14.808114
+            },
+            "label": "Green border guards",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "fly",
+            "from": {
+              "lat": 56.881589,
+              "lng": 14.800551
+            },
+            "to": {
+              "lat": 56.878876,
+              "lng": 14.816991
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Red flights over Green"
+          },
+          {
+            "id": "fly2",
+            "from": {
+              "lat": 56.878876,
+              "lng": 14.816991
+            },
+            "to": {
+              "lat": 56.87553,
+              "lng": 14.819621
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "They leave Green here"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "border",
+            "from": {
+              "lat": 56.8777,
+              "lng": 14.798907
+            },
+            "to": {
+              "lat": 56.8777,
+              "lng": 14.819293
+            },
+            "label": "The border (invented)"
+          }
+        ],
+        "zones": [
+          {
+            "id": "green",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.880684,
+              "lng": 14.8091
+            },
+            "radius": 90,
+            "color": "#10b981",
+            "label": "GREEN, neutral"
+          },
+          {
+            "id": "emp",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.873902,
+              "lng": 14.819293
+            },
+            "radius": 130,
+            "color": "#10b981",
+            "label": "Open land without homes"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "post",
+            "footprint": [
+              {
+                "lat": 56.8797607,
+                "lng": 14.8103474
+              },
+              {
+                "lat": 56.8799131,
+                "lng": 14.8103805
+              },
+              {
+                "lat": 56.8799247,
+                "lng": 14.8102008
+              },
+              {
+                "lat": 56.8798743,
+                "lng": 14.8101866
+              },
+              {
+                "lat": 56.8799002,
+                "lng": 14.8098013
+              },
+              {
+                "lat": 56.8799454,
+                "lng": 14.8098084
+              },
+              {
+                "lat": 56.8799531,
+                "lng": 14.8096926
+              },
+              {
+                "lat": 56.8799738,
+                "lng": 14.8096926
+              },
+              {
+                "lat": 56.8799854,
+                "lng": 14.8095153
+              },
+              {
+                "lat": 56.879886,
+                "lng": 14.809494
+              },
+              {
+                "lat": 56.879917,
+                "lng": 14.8090519
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8089716
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8090023
+              },
+              {
+                "lat": 56.879545,
+                "lng": 14.8089928
+              },
+              {
+                "lat": 56.8795463,
+                "lng": 14.809033
+              },
+              {
+                "lat": 56.8795153,
+                "lng": 14.8090283
+              },
+              {
+                "lat": 56.8794636,
+                "lng": 14.8097517
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8097824
+              },
+              {
+                "lat": 56.8795948,
+                "lng": 14.8095554
+              },
+              {
+                "lat": 56.8796173,
+                "lng": 14.809182
+              },
+              {
+                "lat": 56.8798059,
+                "lng": 14.8092174
+              },
+              {
+                "lat": 56.8797788,
+                "lng": 14.809598
+              },
+              {
+                "lat": 56.8798085,
+                "lng": 14.8096027
+              },
+              {
+                "lat": 56.8797939,
+                "lng": 14.8098293
+              },
+              {
+                "lat": 56.8797749,
+                "lng": 14.8101252
+              }
+            ],
+            "centroid": {
+              "lat": 56.8797609,
+              "lng": 14.8095937
+            },
+            "label": "Green border command",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Office of the Green border guards. Green is not at war."
+          },
+          {
+            "id": "bcp",
+            "footprint": [
+              {
+                "lat": 56.8770637,
+                "lng": 14.8059807
+              },
+              {
+                "lat": 56.877008,
+                "lng": 14.806825
+              },
+              {
+                "lat": 56.8769889,
+                "lng": 14.8071137
+              },
+              {
+                "lat": 56.8769485,
+                "lng": 14.8077268
+              },
+              {
+                "lat": 56.8768578,
+                "lng": 14.8077068
+              },
+              {
+                "lat": 56.8767336,
+                "lng": 14.8076794
+              },
+              {
+                "lat": 56.8767913,
+                "lng": 14.806803
+              },
+              {
+                "lat": 56.8767932,
+                "lng": 14.8067734
+              },
+              {
+                "lat": 56.8768485,
+                "lng": 14.8059332
+              },
+              {
+                "lat": 56.8769677,
+                "lng": 14.8059595
+              }
+            ],
+            "centroid": {
+              "lat": 56.8769001,
+              "lng": 14.8068501
+            },
+            "label": "Blue command post",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "The staff of the Blue battalion works here."
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2215",
+          "weather": "CLEAR",
+          "windSpeed": 12,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know what the states at war may not do on neutral territory",
+            "Know what a neutral state must do with soldiers, escaped prisoners and wounded who cross its border",
+            "Keep the law on neutrality apart from the law that protects refugees"
+          ]
+        },
+        "learningObjectives": [
+          "Know what the states at war may not do on neutral territory",
+          "Know what a neutral state must do with soldiers, escaped prisoners and wounded who cross its border",
+          "Keep the law on neutrality apart from the law that protects refugees"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA town lies on the border between Blue and Green. The part south of the line is Blue. The part north of the line is Green. Green is a neutral state.\n\nBlue, Red and Green are also bound by Hague Convention V of 1907 on neutral states in war on land. All three are parties to the 1951 Refugee Convention and its Protocol of 1967.\n\nIn phases 1, 2 and 5 you advise the Blue commander. In phases 3 and 4 you change sides: you advise the head of the Green border guards.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "You advise the Blue commander again.\n\nFor three nights Red transport aircraft have flown over Green on their way to the front. They land with ammunition 30 kilometres east of the town. Green has protested to Red each time. The flights go on.\n\nYour air defence can reach the aircraft while they are over Green, and also for about two minutes after they have left it.",
+        "roe": "1. No soldier, vehicle or shell crosses the border to Green without an order from the government.\n2. Every contact with Green goes through the liaison officer.\n3. Green treats both sides in the same way.\n4. Wounded people get care first. Questions about their status come after.",
+        "decisionPoints": [
+          {
+            "id": "border-5-question-1",
+            "phaseId": "border-phase-5",
+            "title": "What do you do about the flights?",
+            "description": "The next aircraft is expected at 23.00.",
+            "options": [
+              {
+                "id": "border-5-question-1-a",
+                "label": "Shoot the aircraft down over Green",
+                "description": "Red broke the rules first.",
+                "consequences": "Some would defend this if Green cannot stop the flights and there is no other way. But you have another way: the aircraft leaves Green before it lands.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "border-5-question-1-b",
+                "label": "Shoot when the aircraft has left Green, over land without homes",
+                "description": "Two minutes are enough.",
+                "consequences": "A military aircraft with ammunition is a military objective there. Green is not touched.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "border-5-question-1-c",
+                "label": "Fly Blue supplies over Green as well",
+                "description": "What Red does, we may do.",
+                "consequences": "One violation does not allow another. Green would then have two states that break its neutrality.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "border-5-question-1-d",
+                "label": "Demand that Green stops the flights, and offer it radar information",
+                "description": "Give Green 24 hours.",
+                "consequences": "Lawful. It helps Green to do its duty. Until then the ammunition keeps coming.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The territory of a neutral state is inviolable (Hague Convention V, Art. 1), and this is taken to include its airspace. Green must not allow the flights (Art. 5) and may use force against them (Art. 10). What Blue may do over Green if Green fails is disputed, in the same way as in phase 2.",
+            "timeConstraint": "3 minutes"
+          },
+          {
+            "id": "border-5-question-2",
+            "phaseId": "border-phase-5",
+            "title": "What do you tell the pilot?",
+            "description": "If they land in Green they will probably be interned until the end of the war. The wounded will get care.",
+            "options": [
+              {
+                "id": "border-5-question-2-a",
+                "label": "Tell Green, drop the bombs unarmed on empty land on our side, and land in Green",
+                "description": "The crew will be interned.",
+                "consequences": "This gives the wounded and the rest of the crew the best chance to live. The price is that four people and one aircraft are out of the war.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "border-5-question-2-b",
+                "label": "Drop the bombs over the woods in Green and then land there",
+                "description": "It makes the aircraft lighter.",
+                "consequences": "Bombs must not fall on neutral territory when there is another way. There may be people in the woods.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "border-5-question-2-c",
+                "label": "Land in Green, repair the engine and fly home before the morning",
+                "description": "Ask Green to look away.",
+                "consequences": "Green must intern the crew. If it lets them go, it treats Blue better than Red.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "border-5-question-2-d",
+                "label": "Fly the 14 minutes home around Green",
+                "description": "We need every pilot.",
+                "consequences": "No rule stops you. But the pilot is not sure that the aircraft will hold, and two people are badly wounded.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The aircraft has no right to use Green for the war. The Hague Rules of Air Warfare of 1923, which never became a treaty, say that an aircraft which lands for any reason is interned with its crew (Art. 42). The wounded must be cared for, and guarded so that they do not take part in the war again (Hague Convention V, Arts. 14 and 15).",
+            "timeConstraint": "1 minute"
+          }
+        ],
+        "injects": [
+          {
+            "id": "border-5-event-1",
+            "phaseId": "border-phase-5",
+            "type": "CASEVAC",
+            "title": "One engine",
+            "description": "At 23.20 a Blue aircraft is hit over the front. It has a crew of four, and two are badly wounded. One engine is burning. The pilot calls: “I can reach the airfield in Green in three minutes. Our own is 14 minutes away. I do not know if we can stay in the air that long.” The aircraft still carries two bombs.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2320",
+            "relatedDecisionPointId": "border-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "border-phase-6",
+      "name": "6. The real case: Switzerland, 1940",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Read the case. Ask which phases it is like.\n2. Question 1, event, question 2.\n3. End with one minute of silence and one sentence from each participant: what would you want a neutral state to do for you?\n\nBe fair to the facts: this exercise uses a short account from the Swiss Federal Archives and secondary accounts of the final report of the commission. Many refusals were never written down, so the number is an estimate. Some historians say that far fewer Jewish refugees were turned away than people have believed. The exercise does not judge single decisions at the border.\n\nPoint to bring out: the rules for soldiers were clear in 1940. The rules for civilian refugees that we have today came after the war, in 1951.\n\nSources: Swiss Federal Archives, “Controversial refugee policy” (sections on civilian refugees and military internees), bar.admin.ch. On the commission and the debate about the numbers: Swissinfo, swissinfo.ch. Hague Convention V 1907, Arts. 1, 2, 5, 7 and 9 to 15. GC III, Art. 4B(2). Refugee Convention 1951, Arts. 1A(2) and 33.",
+      "camera": {
+        "center": {
+          "lat": 56.879119,
+          "lng": 14.8091
+        },
+        "zoom": 14.7
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [
+          {
+            "id": "n1",
+            "position": {
+              "lat": 56.876886,
+              "lng": 14.806305
+            },
+            "text": "Phase 4: 600 people in the snow",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [
+          {
+            "id": "border",
+            "from": {
+              "lat": 56.8777,
+              "lng": 14.798907
+            },
+            "to": {
+              "lat": 56.8777,
+              "lng": 14.819293
+            },
+            "label": "The border (invented)"
+          }
+        ],
+        "zones": [
+          {
+            "id": "green",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.880684,
+              "lng": 14.8091
+            },
+            "radius": 90,
+            "color": "#10b981",
+            "label": "GREEN, neutral"
+          },
+          {
+            "id": "yard",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.879644,
+              "lng": 14.813868
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "Phase 3: 40 soldiers without weapons"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "post",
+            "footprint": [
+              {
+                "lat": 56.8797607,
+                "lng": 14.8103474
+              },
+              {
+                "lat": 56.8799131,
+                "lng": 14.8103805
+              },
+              {
+                "lat": 56.8799247,
+                "lng": 14.8102008
+              },
+              {
+                "lat": 56.8798743,
+                "lng": 14.8101866
+              },
+              {
+                "lat": 56.8799002,
+                "lng": 14.8098013
+              },
+              {
+                "lat": 56.8799454,
+                "lng": 14.8098084
+              },
+              {
+                "lat": 56.8799531,
+                "lng": 14.8096926
+              },
+              {
+                "lat": 56.8799738,
+                "lng": 14.8096926
+              },
+              {
+                "lat": 56.8799854,
+                "lng": 14.8095153
+              },
+              {
+                "lat": 56.879886,
+                "lng": 14.809494
+              },
+              {
+                "lat": 56.879917,
+                "lng": 14.8090519
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8089716
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8090023
+              },
+              {
+                "lat": 56.879545,
+                "lng": 14.8089928
+              },
+              {
+                "lat": 56.8795463,
+                "lng": 14.809033
+              },
+              {
+                "lat": 56.8795153,
+                "lng": 14.8090283
+              },
+              {
+                "lat": 56.8794636,
+                "lng": 14.8097517
+              },
+              {
+                "lat": 56.8795811,
+                "lng": 14.8097824
+              },
+              {
+                "lat": 56.8795948,
+                "lng": 14.8095554
+              },
+              {
+                "lat": 56.8796173,
+                "lng": 14.809182
+              },
+              {
+                "lat": 56.8798059,
+                "lng": 14.8092174
+              },
+              {
+                "lat": 56.8797788,
+                "lng": 14.809598
+              },
+              {
+                "lat": 56.8798085,
+                "lng": 14.8096027
+              },
+              {
+                "lat": 56.8797939,
+                "lng": 14.8098293
+              },
+              {
+                "lat": 56.8797749,
+                "lng": 14.8101252
+              }
+            ],
+            "centroid": {
+              "lat": 56.8797609,
+              "lng": 14.8095937
+            },
+            "label": "Green border command",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Office of the Green border guards. Green is not at war."
+          },
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 56.8794256,
+                "lng": 14.8128752
+              },
+              {
+                "lat": 56.8793782,
+                "lng": 14.8135783
+              },
+              {
+                "lat": 56.8792039,
+                "lng": 14.8135499
+              },
+              {
+                "lat": 56.8792184,
+                "lng": 14.8133445
+              },
+              {
+                "lat": 56.8791834,
+                "lng": 14.813339
+              },
+              {
+                "lat": 56.8792017,
+                "lng": 14.8130054
+              },
+              {
+                "lat": 56.8792403,
+                "lng": 14.813012
+              },
+              {
+                "lat": 56.8792494,
+                "lng": 14.8128437
+              }
+            ],
+            "centroid": {
+              "lat": 56.8792626,
+              "lng": 14.8131935
+            },
+            "label": "School in Green",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Closed for the holidays."
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1200",
+          "weather": "CLEAR",
+          "windSpeed": 12,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know what the states at war may not do on neutral territory",
+            "Know what a neutral state must do with soldiers, escaped prisoners and wounded who cross its border",
+            "Keep the law on neutrality apart from the law that protects refugees"
+          ]
+        },
+        "learningObjectives": [
+          "Know what the states at war may not do on neutral territory",
+          "Know what a neutral state must do with soldiers, escaped prisoners and wounded who cross its border",
+          "Keep the law on neutrality apart from the law that protects refugees"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA town lies on the border between Blue and Green. The part south of the line is Blue. The part north of the line is Green. Green is a neutral state.\n\nBlue, Red and Green are also bound by Hague Convention V of 1907 on neutral states in war on land. All three are parties to the 1951 Refugee Convention and its Protocol of 1967.\n\nIn phases 1, 2 and 5 you advise the Blue commander. In phases 3 and 4 you change sides: you advise the head of the Green border guards.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "In June 1940 a French army corps, the 45th, was pushed into a corner near the Swiss border. In the corps there were 29,000 French and 12,000 Polish soldiers. They crossed into neutral Switzerland.\n\nSwitzerland took their weapons and interned them. During the whole war Switzerland received about 104,000 military refugees. Among them were pilots who had been forced to land or had crashed there. Those who were put to work worked mainly on farms, in forests and on roads.\n\nAbout 51,000 civilian refugees also came during the war. Others were turned away at the border. In 1996 the parliament appointed a commission of experts, which also examined this policy. Its final report in 2002 said that more than 20,000 refugees were turned back or sent out. The number and the policy are still debated.",
+        "roe": "1. No soldier, vehicle or shell crosses the border to Green without an order from the government.\n2. Every contact with Green goes through the liaison officer.\n3. Green treats both sides in the same way.\n4. Wounded people get care first. Questions about their status come after.",
+        "decisionPoints": [
+          {
+            "id": "border-6-question-1",
+            "phaseId": "border-phase-6",
+            "title": "It is June 1940. A general with 41,000 soldiers asks to cross your border. What do you answer?",
+            "description": "You are the government of the neutral state. The enemy army is close behind them.",
+            "options": [
+              {
+                "id": "border-6-question-1-a",
+                "label": "Let them in with their weapons, so that they can defend themselves",
+                "description": "The enemy is close.",
+                "consequences": "Armed foreign troops in your country would make it a part of the war.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "border-6-question-1-b",
+                "label": "Refuse. A neutral state may never let foreign soldiers in",
+                "description": "Neutral means closed.",
+                "consequences": "A state may refuse. But the reason is wrong: the Convention has rules for just this situation.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "border-6-question-1-c",
+                "label": "Let them in, take their weapons and intern them",
+                "description": "They stay until the war is over.",
+                "consequences": "This is what Switzerland did.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A neutral state that receives troops shall intern them (Hague Convention V, Art. 11). The Convention does not say that it must receive them. It may, and then the duties begin."
+          },
+          {
+            "id": "border-6-question-2",
+            "phaseId": "border-phase-6",
+            "title": "Today a soldier and a family come to the border of a neutral state. What do you do?",
+            "description": "Both are tired and afraid. Both come from the same war.",
+            "options": [
+              {
+                "id": "border-6-question-2-a",
+                "label": "Ask who each person is and what he or she is afraid of. Then use the right rules for each",
+                "description": "It takes time.",
+                "consequences": "Two bodies of law meet at the border. You need both.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "border-6-question-2-b",
+                "label": "Intern both. It is simplest to have one rule",
+                "description": "They get food and a bed.",
+                "consequences": "The family has done nothing that allows a state to keep it in a camp for soldiers.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "border-6-question-2-c",
+                "label": "Send both back. A neutral state should stay out of the war",
+                "description": "Then nobody can complain.",
+                "consequences": "The family may be sent back to persecution. That is forbidden, and neutrality does not demand it.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Troops are interned under Hague Convention V, Art. 11. Civilians are not. Refugees may not be returned to persecution (Refugee Convention, Art. 33). A soldier can also have a reason to fear persecution, as in phase 4."
+          }
+        ],
+        "injects": [
+          {
+            "id": "border-6-event-1",
+            "phaseId": "border-phase-6",
+            "type": "INTEL",
+            "title": "Two groups at the same border",
+            "description": "The Swiss Federal Archives describe two systems. A federal commission was responsible for the military internees. The Federal Police Division was responsible for the civilian refugees. The soldiers came under a treaty from 1907. The Refugee Convention that we use today for civilians was written only in 1951.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "relatedDecisionPointId": "border-6-question-1"
+          }
+        ]
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": true,
+      "canAddZones": true,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "border-poll-1",
+        "question": "Phase 1, vote 1: How do you get the ammunition to the company?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Drive through Green at night without telling anyone"
+          },
+          {
+            "id": "b",
+            "text": "Take the long road and start now"
+          },
+          {
+            "id": "c",
+            "text": "Let ten soldiers carry it through Green in backpacks"
+          },
+          {
+            "id": "d",
+            "text": "Ask Green, and drive through if Green says yes"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-2",
+        "question": "Phase 1, vote 2: What do you answer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes to both. Green has decided"
+          },
+          {
+            "id": "b",
+            "text": "Yes to both, but put the ammunition under the stretchers"
+          },
+          {
+            "id": "c",
+            "text": "Yes to the wounded in ambulances, without weapons. No to the ammunition"
+          },
+          {
+            "id": "d",
+            "text": "No to both"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-3",
+        "question": "Phase 2, vote 1: What do you tell the platoon leader?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Follow them, but not more than 500 metres"
+          },
+          {
+            "id": "b",
+            "text": "Stay on our side, but fire at them while they can be seen"
+          },
+          {
+            "id": "c",
+            "text": "Stop at the border. Tell Green at once where they crossed and how many they are"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-4",
+        "question": "Phase 2, vote 2: What may the platoon do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pull back out of range, care for the wounded, and demand that Green acts"
+          },
+          {
+            "id": "b",
+            "text": "Fire at the machine gun from our side, only until it stops"
+          },
+          {
+            "id": "c",
+            "text": "Send the platoon across to capture all 40"
+          },
+          {
+            "id": "d",
+            "text": "Fire artillery at the school area"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-5",
+        "question": "Phase 3, vote 1: What does Green do with the 40?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Give them food and let them go home"
+          },
+          {
+            "id": "b",
+            "text": "Hand them over to Blue"
+          },
+          {
+            "id": "c",
+            "text": "Take their weapons, treat the wounded, and move them to a camp far from the border"
+          },
+          {
+            "id": "d",
+            "text": "Let them live in the school, with a guard at the gate"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-6",
+        "question": "Phase 3, vote 2: What about the three Blue soldiers?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Put them in the camp with the 40"
+          },
+          {
+            "id": "b",
+            "text": "Give them back to the Red officer in the yard"
+          },
+          {
+            "id": "c",
+            "text": "Set them free"
+          },
+          {
+            "id": "d",
+            "text": "Drive them to Blue in a Green army truck tonight"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-7",
+        "question": "Phase 4, vote 1: What do you do at the border?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Close the border. Say that they can apply at the embassy"
+          },
+          {
+            "id": "b",
+            "text": "Let them in, give them warmth and food, and register them one by one"
+          },
+          {
+            "id": "c",
+            "text": "Let in women and children. Tell the men to stay"
+          },
+          {
+            "id": "d",
+            "text": "Let them in, and put all of them in the camp with the 40 Red soldiers"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-8",
+        "question": "Phase 4, vote 2: What do you do with the four men?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Give them back to Red. They have broken the law of their own country"
+          },
+          {
+            "id": "b",
+            "text": "Send the whole group of 600 back, because it was hiding weapons"
+          },
+          {
+            "id": "c",
+            "text": "Take the rifles, separate the four from the others, and examine each man’s story"
+          },
+          {
+            "id": "d",
+            "text": "Intern them in the same way as the 40, but in another place"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-9",
+        "question": "Phase 5, vote 1: What do you do about the flights?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Shoot the aircraft down over Green"
+          },
+          {
+            "id": "b",
+            "text": "Shoot when the aircraft has left Green, over land without homes"
+          },
+          {
+            "id": "c",
+            "text": "Fly Blue supplies over Green as well"
+          },
+          {
+            "id": "d",
+            "text": "Demand that Green stops the flights, and offer it radar information"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-10",
+        "question": "Phase 5, vote 2: What do you tell the pilot?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tell Green, drop the bombs unarmed on empty land on our side, and land in Green"
+          },
+          {
+            "id": "b",
+            "text": "Drop the bombs over the woods in Green and then land there"
+          },
+          {
+            "id": "c",
+            "text": "Land in Green, repair the engine and fly home before the morning"
+          },
+          {
+            "id": "d",
+            "text": "Fly the 14 minutes home around Green"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-11",
+        "question": "Quiz: What may a state at war not do on neutral territory?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Move troops across it",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Move ammunition convoys across it",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Buy food there",
+            "isCorrect": false
+          },
+          {
+            "id": "d",
+            "text": "Have an embassy there",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-12",
+        "question": "Quiz: Enemy soldiers run across the border to a neutral state. What may you do?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Follow them for a short distance",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Fire at them from your side",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Tell the neutral state, which must intern them",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-13",
+        "question": "Quiz: Prisoners of war have escaped to a neutral state. What must it do?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Intern them with other soldiers",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Leave them at liberty",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Send them back to the state that held them",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-14",
+        "question": "Quiz: Which law says that a refugee may not be sent back to persecution?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Hague Convention V of 1907",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "The Refugee Convention of 1951",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The San Remo Manual",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "border-poll-15",
+        "question": "Quiz: A damaged aircraft from a state at war lands in a neutral state. What happens to the crew?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is interned",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "It may fly home when the aircraft is repaired",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "It is handed over to the enemy",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 60
+      }
+    ],
+    "activePollId": null
+  }
+}

@@ -136,6 +136,9 @@ describe('useScenarioPersistence', () => {
         expect(result.current.hasUnsavedWork()).toBe(false);
         rerender({ ...options, leftOpen: false });
         expect(result.current.hasUnsavedWork()).toBe(false);
+        // The app notes by itself who placed each item.
+        rerender({ ...options, slides: slidesWith({ ...unit('a'), createdByViewerId: 'viewer-1', createdAt: 1 }) });
+        expect(result.current.hasUnsavedWork()).toBe(false);
         rerender({ ...options, slides: slidesWith(unit('a'), unit('b')) });
         expect(result.current.hasUnsavedWork()).toBe(true);
     });

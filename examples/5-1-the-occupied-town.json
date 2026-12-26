@@ -16,7 +16,7 @@
           "lat": 57.666,
           "lng": 15.855
         },
-        "zoom": 15
+        "zoom": 14.6
       },
       "state": {
         "units": [
@@ -25,7 +25,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 57.666543,
+              "lat": 57.666787,
               "lng": 15.856512
             },
             "label": "Blue company in the centre",
@@ -36,7 +36,7 @@
             "faction": "BLUE",
             "type": "HQ",
             "position": {
-              "lat": 57.667266,
+              "lat": 57.667876,
               "lng": 15.855773
             },
             "label": "Your office",
@@ -47,7 +47,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 57.665453,
+              "lat": 57.665211,
               "lng": 15.852985
             },
             "label": "About 8,000 inhabitants",
@@ -441,10 +441,10 @@
       "notes": "About 20 minutes.\n1. Let each team defend one of the proposals.\n2. Vote 1, event, vote 2.\n3. Ask: which rule would you accept if your own town were occupied?\n\nPoint to bring out: an occupier runs the town for a time. It does not own it.",
       "camera": {
         "center": {
-          "lat": 57.665638,
-          "lng": 15.854664
+          "lat": 57.666,
+          "lng": 15.855
         },
-        "zoom": 15
+        "zoom": 14.6
       },
       "state": {
         "units": [
@@ -453,7 +453,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 57.666543,
+              "lat": 57.666787,
               "lng": 15.856512
             },
             "label": "Blue company in the centre",
@@ -464,7 +464,7 @@
             "faction": "BLUE",
             "type": "HQ",
             "position": {
-              "lat": 57.667266,
+              "lat": 57.667876,
               "lng": 15.855773
             },
             "label": "Your office",
@@ -475,7 +475,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 57.665453,
+              "lat": 57.665211,
               "lng": 15.852985
             },
             "label": "About 8,000 inhabitants",
@@ -486,7 +486,7 @@
             "faction": "CIV",
             "type": "CIVILIAN",
             "position": {
-              "lat": 57.664463,
+              "lat": 57.664219,
               "lng": 15.851137
             },
             "label": "Head teacher",
@@ -863,10 +863,10 @@
       "notes": "About 20 minutes.\n1. Let the teams sort the four things in three groups: may be taken, may be used with conditions, must be left.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: ask who owns it. State property that is useful for the war is different from private property. Municipal property is treated as private.\n\nHague Regulations, Arts. 46, 47, 52, 53, 55 and 56.",
       "camera": {
         "center": {
-          "lat": 57.666723,
-          "lng": 15.855672
+          "lat": 57.666,
+          "lng": 15.855
         },
-        "zoom": 15
+        "zoom": 14.6
       },
       "state": {
         "units": [
@@ -875,7 +875,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 57.666543,
+              "lat": 57.666787,
               "lng": 15.856512
             },
             "label": "Blue company in the centre",
@@ -886,7 +886,7 @@
             "faction": "BLUE",
             "type": "HQ",
             "position": {
-              "lat": 57.667266,
+              "lat": 57.667876,
               "lng": 15.855773
             },
             "label": "Your office",
@@ -897,8 +897,8 @@
             "faction": "CIV",
             "type": "CIV_BUS",
             "position": {
-              "lat": 57.6675,
-              "lng": 15.85812
+              "lat": 57.667786,
+              "lng": 15.858652
             },
             "label": "Six municipal buses",
             "status": "ACTIVE"
@@ -909,7 +909,7 @@
             "type": "CIV_CAR",
             "position": {
               "lat": 57.666995,
-              "lng": 15.853153
+              "lng": 15.85236
             },
             "label": "Car of a doctor",
             "status": "ACTIVE"
@@ -919,7 +919,7 @@
             "faction": "RED",
             "type": "SUPPLY",
             "position": {
-              "lat": 57.668265,
+              "lat": 57.668873,
               "lng": 15.858863
             },
             "label": "Twelve army trucks, left behind",
@@ -1216,7 +1216,7 @@
                 "id": "occupy-3-question-1-b",
                 "label": "The trucks and the paintings",
                 "description": "The paintings also belong to the public.",
-                "consequences": "Works of art are protected, and seizing them is forbidden (Art. 56). To take them would be pillage or worse.",
+                "consequences": "Works of art are protected, and seizing them is forbidden (Art. 56). To take them would break this rule and could be a war crime.",
                 "legalAssessment": "UNLAWFUL"
               },
               {
@@ -1285,10 +1285,10 @@
       "notes": "About 20 minutes.\n1. Give the group a moment. Two people have died.\n2. Vote 1 with the time limit on.\n3. Read the event and run vote 2.\n\nPoint to bring out: collective punishment is forbidden also when it seems to work. It hits people who have done nothing.",
       "camera": {
         "center": {
-          "lat": 57.665457,
-          "lng": 15.857519
+          "lat": 57.666,
+          "lng": 15.855
         },
-        "zoom": 15
+        "zoom": 14.6
       },
       "state": {
         "units": [
@@ -1297,7 +1297,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 57.666543,
+              "lat": 57.666787,
               "lng": 15.856512
             },
             "label": "Blue company in the centre",
@@ -1308,7 +1308,7 @@
             "faction": "BLUE",
             "type": "HQ",
             "position": {
-              "lat": 57.667266,
+              "lat": 57.667876,
               "lng": 15.855773
             },
             "label": "Your office",
@@ -1718,8 +1718,8 @@
       "notes": "About 20 minutes.\n1. Ask who fed the town before the war, and who can do it now.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: an occupier must care for the people to the fullest extent of the means available. It may not change who lives there.",
       "camera": {
         "center": {
-          "lat": 57.666,
-          "lng": 15.855
+          "lat": 57.66618,
+          "lng": 15.855168
         },
         "zoom": 14.2
       },
@@ -1741,7 +1741,7 @@
             "faction": "BLUE",
             "type": "HQ",
             "position": {
-              "lat": 57.667266,
+              "lat": 57.668553,
               "lng": 15.855773
             },
             "label": "Your office",
@@ -1759,22 +1759,7 @@
             "status": "ACTIVE"
           }
         ],
-        "arrows": [
-          {
-            "id": "sup",
-            "from": {
-              "lat": 57.660393,
-              "lng": 15.843243
-            },
-            "to": {
-              "lat": 57.666543,
-              "lng": 15.852985
-            },
-            "color": "#3b82f6",
-            "arrowType": "MOVEMENT",
-            "label": "Road from Blue"
-          }
-        ],
+        "arrows": [],
         "annotations": [],
         "rulers": [],
         "zones": [
@@ -2094,7 +2079,7 @@
                 "label": "Nobody. Tell people that they are free to move to Red",
                 "description": "The road is open twice a week.",
                 "consequences": "People who leave because they get no food do not leave freely. It also does not help those who are too sick to travel.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "legalAssessment": "UNLAWFUL"
               }
             ],
             "legalImplications": "To the fullest extent of the means available to it, the occupier has the duty of ensuring food and medical supplies, and should bring them in if the resources of the territory are inadequate (GC IV, Art. 55). It shall also maintain health services together with the local authorities (Art. 56). If supplies are inadequate, it shall agree to relief schemes (Art. 59)."
@@ -2152,13 +2137,13 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Compare with phase 1. What did the general do that showed control?\n2. Run the two questions and the quiz.\n3. Ask: which of your decisions would you change today?\n\nThe Court found killing, torture, destroyed villages and plunder by Ugandan soldiers (paras. 211 and 242). It did not find that Uganda had a policy to exploit the natural resources (para. 242). It also found that the Congo had broken duties towards Ugandan diplomats.\n\nSources: Armed Activities on the Territory of the Congo (DRC v. Uganda), ICJ, Judgment, 19 December 2005, paras. 172–180, 211, 219–220 and 242–250.",
+      "notes": "About 20 minutes.\n1. Compare with phase 1. What did the general do that showed control?\n2. Run the two questions and the quiz.\n3. Ask: which of your decisions would you change today?\n\nThe Court found killing, torture, destroyed villages and plunder by Ugandan soldiers (paras. 211 and 242). It did not find that Uganda had a policy to exploit the natural resources (para. 242). It also found that the Congo had broken duties towards Ugandan diplomats. In 2022 the Court ordered Uganda to pay 325 million US dollars in reparations.\n\nSources: Armed Activities on the Territory of the Congo (DRC v. Uganda), ICJ, Judgment, 19 December 2005, paras. 172–180, 211, 219–220 and 242–250. Same case, Reparations, Judgment, 9 February 2022.",
       "camera": {
         "center": {
           "lat": 57.666,
           "lng": 15.855
         },
-        "zoom": 15
+        "zoom": 14.6
       },
       "state": {
         "units": [
@@ -2167,7 +2152,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 57.665453,
+              "lat": 57.665211,
               "lng": 15.852985
             },
             "label": "About 8,000 inhabitants",

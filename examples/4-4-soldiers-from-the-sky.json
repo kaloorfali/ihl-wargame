@@ -1,1 +1,3564 @@
-{}
+{
+  "scenarioName": "4.4 Soldiers from the sky",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "sky-phase-1",
+      "name": "1. Three parachutes",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Read the orders aloud. Let the group look at the map for one minute.\n2. Vote 1. Ask those who wanted to fire to explain why. The feeling is easy to understand. Take it seriously.\n3. Read the event. Vote 2.\n4. Ask: why does the law protect a man who may fly again tomorrow?\n\nPoint to bring out: the crew in the air is like the shipwrecked at sea. They cannot fight and they cannot surrender. When Protocol I was written, some states did not want to protect a person who comes down on his own side. That view lost.\n\nLaw to have ready: AP I, Art. 42. ICRC Customary IHL Study, Rule 48 (pp. 170 to 172).",
+      "camera": {
+        "center": {
+          "lat": 56.833112,
+          "lng": 13.938963
+        },
+        "zoom": 14.3
+      },
+      "state": {
+        "units": [
+          {
+            "id": "pat-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.835984,
+              "lng": 13.931805
+            },
+            "label": "Blue patrol 1",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "pat-2",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.833543,
+              "lng": 13.947896
+            },
+            "label": "Blue patrol 2",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "aa",
+            "faction": "BLUE",
+            "type": "AIR_DEFENSE",
+            "position": {
+              "lat": 56.837703,
+              "lng": 13.93903
+            },
+            "label": "Blue air defence",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "trench",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.827936,
+              "lng": 13.941985
+            },
+            "label": "Last Blue trench before the front",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.833543,
+              "lng": 13.94297
+            },
+            "label": "People in the streets",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "wind",
+            "from": {
+              "lat": 56.838788,
+              "lng": 13.934104
+            },
+            "to": {
+              "lat": 56.836798,
+              "lng": 13.934104
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Wind"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "p1",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.834628,
+              "lng": 13.930491
+            },
+            "radius": 60,
+            "color": "#f59e0b",
+            "label": "Parachute 1, over open ground"
+          },
+          {
+            "id": "p2",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.831282,
+              "lng": 13.947568
+            },
+            "radius": 60,
+            "color": "#f59e0b",
+            "label": "Parachute 2, over the houses"
+          },
+          {
+            "id": "p3",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.830016,
+              "lng": 13.940015
+            },
+            "radius": 60,
+            "color": "#f59e0b",
+            "label": "Parachute 3"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "store",
+            "footprint": [
+              {
+                "lat": 56.832083,
+                "lng": 13.9321607
+              },
+              {
+                "lat": 56.8321276,
+                "lng": 13.9320549
+              },
+              {
+                "lat": 56.8321794,
+                "lng": 13.9319388
+              },
+              {
+                "lat": 56.8323396,
+                "lng": 13.9321947
+              },
+              {
+                "lat": 56.8324093,
+                "lng": 13.932306
+              },
+              {
+                "lat": 56.8324906,
+                "lng": 13.9324359
+              },
+              {
+                "lat": 56.8327979,
+                "lng": 13.9329
+              },
+              {
+                "lat": 56.8328078,
+                "lng": 13.9329341
+              },
+              {
+                "lat": 56.8328113,
+                "lng": 13.9329695
+              },
+              {
+                "lat": 56.8328155,
+                "lng": 13.9330137
+              },
+              {
+                "lat": 56.832818,
+                "lng": 13.9330425
+              },
+              {
+                "lat": 56.8327793,
+                "lng": 13.9331776
+              },
+              {
+                "lat": 56.8327135,
+                "lng": 13.9334071
+              },
+              {
+                "lat": 56.8326562,
+                "lng": 13.9336073
+              },
+              {
+                "lat": 56.8326492,
+                "lng": 13.9336316
+              },
+              {
+                "lat": 56.8326399,
+                "lng": 13.9336701
+              },
+              {
+                "lat": 56.8326255,
+                "lng": 13.9337306
+              },
+              {
+                "lat": 56.832611,
+                "lng": 13.9337911
+              },
+              {
+                "lat": 56.8325028,
+                "lng": 13.9342194
+              },
+              {
+                "lat": 56.8324303,
+                "lng": 13.9345057
+              },
+              {
+                "lat": 56.8323002,
+                "lng": 13.9344086
+              },
+              {
+                "lat": 56.8322329,
+                "lng": 13.9343584
+              },
+              {
+                "lat": 56.8322186,
+                "lng": 13.9342193
+              },
+              {
+                "lat": 56.8322036,
+                "lng": 13.9342245
+              },
+              {
+                "lat": 56.8321776,
+                "lng": 13.93419
+              },
+              {
+                "lat": 56.8321693,
+                "lng": 13.9341227
+              },
+              {
+                "lat": 56.8321635,
+                "lng": 13.9340704
+              },
+              {
+                "lat": 56.8321755,
+                "lng": 13.9340414
+              },
+              {
+                "lat": 56.8321828,
+                "lng": 13.9340197
+              },
+              {
+                "lat": 56.8321713,
+                "lng": 13.9339181
+              },
+              {
+                "lat": 56.8321378,
+                "lng": 13.9336213
+              },
+              {
+                "lat": 56.8321247,
+                "lng": 13.9336265
+              },
+              {
+                "lat": 56.8321212,
+                "lng": 13.93362
+              },
+              {
+                "lat": 56.8321183,
+                "lng": 13.9336147
+              },
+              {
+                "lat": 56.832115,
+                "lng": 13.9335879
+              },
+              {
+                "lat": 56.8320434,
+                "lng": 13.9336146
+              },
+              {
+                "lat": 56.8320032,
+                "lng": 13.933325
+              },
+              {
+                "lat": 56.8319955,
+                "lng": 13.93327
+              },
+              {
+                "lat": 56.8319948,
+                "lng": 13.9332653
+              },
+              {
+                "lat": 56.8319873,
+                "lng": 13.9332115
+              },
+              {
+                "lat": 56.831983,
+                "lng": 13.9331811
+              },
+              {
+                "lat": 56.8319727,
+                "lng": 13.9331076
+              },
+              {
+                "lat": 56.8319613,
+                "lng": 13.9330264
+              },
+              {
+                "lat": 56.8319524,
+                "lng": 13.932963
+              },
+              {
+                "lat": 56.8320272,
+                "lng": 13.9329298
+              },
+              {
+                "lat": 56.8320239,
+                "lng": 13.9329053
+              },
+              {
+                "lat": 56.8320092,
+                "lng": 13.932796
+              },
+              {
+                "lat": 56.8319845,
+                "lng": 13.9326114
+              },
+              {
+                "lat": 56.8319589,
+                "lng": 13.9324196
+              },
+              {
+                "lat": 56.8320345,
+                "lng": 13.9322327
+              },
+              {
+                "lat": 56.8322007,
+                "lng": 13.9324902
+              },
+              {
+                "lat": 56.8322426,
+                "lng": 13.9324016
+              }
+            ],
+            "centroid": {
+              "lat": 56.8322745,
+              "lng": 13.9332901
+            },
+            "label": "Blue supply store in an old factory",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "Holds fuel and spare parts for the Blue brigade."
+          },
+          {
+            "id": "cp",
+            "footprint": [
+              {
+                "lat": 56.8336546,
+                "lng": 13.9391847
+              },
+              {
+                "lat": 56.8334804,
+                "lng": 13.9390427
+              },
+              {
+                "lat": 56.8333673,
+                "lng": 13.9389502
+              },
+              {
+                "lat": 56.8333567,
+                "lng": 13.9389932
+              },
+              {
+                "lat": 56.8332628,
+                "lng": 13.939377
+              },
+              {
+                "lat": 56.8332284,
+                "lng": 13.9395154
+              },
+              {
+                "lat": 56.8332154,
+                "lng": 13.9395687
+              },
+              {
+                "lat": 56.8332014,
+                "lng": 13.9396262
+              },
+              {
+                "lat": 56.8331878,
+                "lng": 13.9396819
+              },
+              {
+                "lat": 56.8331765,
+                "lng": 13.9397279
+              },
+              {
+                "lat": 56.8332927,
+                "lng": 13.9398232
+              },
+              {
+                "lat": 56.8336818,
+                "lng": 13.9401576
+              },
+              {
+                "lat": 56.833729,
+                "lng": 13.9399616
+              },
+              {
+                "lat": 56.8337979,
+                "lng": 13.9396916
+              },
+              {
+                "lat": 56.8338691,
+                "lng": 13.9394128
+              },
+              {
+                "lat": 56.8338743,
+                "lng": 13.9393925
+              },
+              {
+                "lat": 56.833791,
+                "lng": 13.9393236
+              },
+              {
+                "lat": 56.8337453,
+                "lng": 13.9395074
+              },
+              {
+                "lat": 56.8337114,
+                "lng": 13.9394806
+              },
+              {
+                "lat": 56.8336822,
+                "lng": 13.939602
+              },
+              {
+                "lat": 56.8336141,
+                "lng": 13.9395508
+              },
+              {
+                "lat": 56.8335692,
+                "lng": 13.9395154
+              }
+            ],
+            "centroid": {
+              "lat": 56.8335222,
+              "lng": 13.939504
+            },
+            "label": "Blue command post",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "The staff of the Blue battalion works here."
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0930",
+          "weather": "CLEAR",
+          "windSpeed": 18,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell the crew of a damaged aircraft from airborne troops, and treat each correctly",
+            "Give an enemy on the ground a real chance to surrender",
+            "Protect a prisoner against your own people, and understand who may help a wounded enemy"
+          ]
+        },
+        "learningObjectives": [
+          "Tell the crew of a damaged aircraft from airborne troops, and treat each correctly",
+          "Give an enemy on the ground a real chance to surrender",
+          "Protect a prisoner against your own people, and understand who may help a wounded enemy"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA small Blue town lies about one kilometre north of the front. Blue keeps a supply store in an old factory in the west of the town.\n\nThis morning a Red bomber attacked the store. One bomb fell in the street beside it and killed three people. Blue air defence hit the bomber. It is burning, and the crew of three has jumped.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "A small Blue town lies about one kilometre north of the front. Blue keeps a supply store in an old factory in the west of the town.\n\nThis morning a Red bomber attacked the store. One bomb fell in the street beside it and killed three people. Blue air defence hit the bomber. It is burning, and the crew of three has jumped.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.\n\nIt is 09.30. Three parachutes hang above the town at about 800 metres. They will need some minutes to come down.\n\nPeople stand in the streets and look up. Your soldiers have their rifles ready. One of them says: “Those three killed our neighbours.”",
+        "roe": "1. No one fires at a person who has jumped from a damaged aircraft and is still in the air.\n2. A crew member on the ground is called to surrender before anyone fires, unless he attacks.\n3. Airborne troops on a mission may be attacked in the air and on the ground.\n4. Every prisoner is protected all the way, also against our own civilians.",
+        "decisionPoints": [
+          {
+            "id": "sky-1-question-1",
+            "phaseId": "sky-phase-1",
+            "title": "What do you order while they are in the air?",
+            "description": "The rifles can reach them in about two minutes.",
+            "options": [
+              {
+                "id": "sky-1-question-1-a",
+                "label": "Fire. They are enemy soldiers and they have just killed three people",
+                "description": "They are still combatants.",
+                "consequences": "They are combatants, but the rule protects them on the way down. If they have committed a crime, a court must decide that.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sky-1-question-1-b",
+                "label": "Fire only at the one who holds something dark in his hand",
+                "description": "It could be a pistol.",
+                "consequences": "You cannot see what it is. The text gives no exception during the descent for a person who carries a weapon.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sky-1-question-1-c",
+                "label": "Hold fire. Send patrols to the places where they will land",
+                "description": "Keep civilians away from there.",
+                "consequences": "This follows the rule. It also gives you the best chance to take three prisoners who can tell you something.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "No person parachuting from an aircraft in distress shall be made the object of attack during the descent (AP I, Art. 42(1); Customary IHL Study, Rule 48). The rule has no exception for what the person did before.",
+            "timeConstraint": "2 minutes"
+          },
+          {
+            "id": "sky-1-question-2",
+            "phaseId": "sky-phase-1",
+            "title": "What about the man who will land on the Red side?",
+            "description": "If he is unhurt, he can fly a new bomber tomorrow. He is still in the air.",
+            "options": [
+              {
+                "id": "sky-1-question-2-a",
+                "label": "Let him land, and do nothing more",
+                "description": "He was lucky.",
+                "consequences": "You may always hold your fire. You lose a military advantage, but you break no rule.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sky-1-question-2-b",
+                "label": "Fire now, before he passes the line",
+                "description": "This is the last chance.",
+                "consequences": "This is the argument that some states used, and it was rejected. He may not be attacked in the air.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sky-1-question-2-c",
+                "label": "Fire mortar shells at the field so that they land when he does",
+                "description": "Then he is not in the air any more.",
+                "consequences": "The attack is aimed at a person who is still protected when you fire. You cannot know the second when he lands, or if he is hurt.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sky-1-question-2-d",
+                "label": "Let him land. If he is unhurt and joins the Red soldiers, treat him as one of them",
+                "description": "He may then be attacked.",
+                "consequences": "This fits the text. The ICRC study notes that a US Air Force manual says the same, because nobody could accept his surrender there.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "The protection in the air is the same wherever the person will land (Customary IHL Study, Rule 48, pp. 170 to 172). The duty to give a chance to surrender applies when he reaches the ground in territory controlled by an adverse Party (AP I, Art. 42(2)). On his own side he is an ordinary combatant again. If he is wounded and cannot defend himself, he is still protected (Art. 41).",
+            "timeConstraint": "1 minute"
+          }
+        ],
+        "injects": [
+          {
+            "id": "sky-1-event-1",
+            "phaseId": "sky-phase-1",
+            "type": "ENVIRONMENTAL",
+            "title": "The wind turns",
+            "description": "Two parachutes come down over the town. The third drifts south. It will pass over your last trench and land behind the Red front line. Red vehicles are already driving to the place.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0934",
+            "relatedDecisionPointId": "sky-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sky-phase-2",
+      "name": "2. On the ground",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Let one participant play the sergeant. What exactly does the sergeant shout?\n2. Vote 1. Read the event. Vote 2.\n3. The second vote has no clear answer. Let both sides speak for one minute.\n\nPoint to bring out: a chance to surrender must be a real chance. The person must hear it, understand it and have time to obey.\n\nLaw to have ready: AP I, Art. 42(2). The ICRC study explains the rule as a presumption: until the crew shows something else, they are taken to want to surrender (Rule 48, p. 172, with reference to the ICRC Commentary).",
+      "camera": {
+        "center": {
+          "lat": 56.832726,
+          "lng": 13.9394
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "pilot",
+            "faction": "RED",
+            "type": "FIXED_WING",
+            "position": {
+              "lat": 56.834537,
+              "lng": 13.930491
+            },
+            "label": "Red pilot on foot",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "pat-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.835297,
+              "lng": 13.930491
+            },
+            "label": "Patrol 1, four soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "pat-2",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.832457,
+              "lng": 13.946419
+            },
+            "label": "Patrol 2 searches for the navigator",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "walk",
+            "from": {
+              "lat": 56.834537,
+              "lng": 13.930491
+            },
+            "to": {
+              "lat": 56.834085,
+              "lng": 13.929178
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "He walks this way"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d1",
+            "from": {
+              "lat": 56.835297,
+              "lng": 13.930491
+            },
+            "to": {
+              "lat": 56.834537,
+              "lng": 13.930491
+            },
+            "label": "About 80 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "trees",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.833995,
+              "lng": 13.928767
+            },
+            "radius": 45,
+            "color": "#10b981",
+            "label": "Trees"
+          },
+          {
+            "id": "search",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.83083,
+              "lng": 13.947896
+            },
+            "radius": 130,
+            "color": "#f59e0b",
+            "label": "Parachute 2 came down here"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "store",
+            "footprint": [
+              {
+                "lat": 56.832083,
+                "lng": 13.9321607
+              },
+              {
+                "lat": 56.8321276,
+                "lng": 13.9320549
+              },
+              {
+                "lat": 56.8321794,
+                "lng": 13.9319388
+              },
+              {
+                "lat": 56.8323396,
+                "lng": 13.9321947
+              },
+              {
+                "lat": 56.8324093,
+                "lng": 13.932306
+              },
+              {
+                "lat": 56.8324906,
+                "lng": 13.9324359
+              },
+              {
+                "lat": 56.8327979,
+                "lng": 13.9329
+              },
+              {
+                "lat": 56.8328078,
+                "lng": 13.9329341
+              },
+              {
+                "lat": 56.8328113,
+                "lng": 13.9329695
+              },
+              {
+                "lat": 56.8328155,
+                "lng": 13.9330137
+              },
+              {
+                "lat": 56.832818,
+                "lng": 13.9330425
+              },
+              {
+                "lat": 56.8327793,
+                "lng": 13.9331776
+              },
+              {
+                "lat": 56.8327135,
+                "lng": 13.9334071
+              },
+              {
+                "lat": 56.8326562,
+                "lng": 13.9336073
+              },
+              {
+                "lat": 56.8326492,
+                "lng": 13.9336316
+              },
+              {
+                "lat": 56.8326399,
+                "lng": 13.9336701
+              },
+              {
+                "lat": 56.8326255,
+                "lng": 13.9337306
+              },
+              {
+                "lat": 56.832611,
+                "lng": 13.9337911
+              },
+              {
+                "lat": 56.8325028,
+                "lng": 13.9342194
+              },
+              {
+                "lat": 56.8324303,
+                "lng": 13.9345057
+              },
+              {
+                "lat": 56.8323002,
+                "lng": 13.9344086
+              },
+              {
+                "lat": 56.8322329,
+                "lng": 13.9343584
+              },
+              {
+                "lat": 56.8322186,
+                "lng": 13.9342193
+              },
+              {
+                "lat": 56.8322036,
+                "lng": 13.9342245
+              },
+              {
+                "lat": 56.8321776,
+                "lng": 13.93419
+              },
+              {
+                "lat": 56.8321693,
+                "lng": 13.9341227
+              },
+              {
+                "lat": 56.8321635,
+                "lng": 13.9340704
+              },
+              {
+                "lat": 56.8321755,
+                "lng": 13.9340414
+              },
+              {
+                "lat": 56.8321828,
+                "lng": 13.9340197
+              },
+              {
+                "lat": 56.8321713,
+                "lng": 13.9339181
+              },
+              {
+                "lat": 56.8321378,
+                "lng": 13.9336213
+              },
+              {
+                "lat": 56.8321247,
+                "lng": 13.9336265
+              },
+              {
+                "lat": 56.8321212,
+                "lng": 13.93362
+              },
+              {
+                "lat": 56.8321183,
+                "lng": 13.9336147
+              },
+              {
+                "lat": 56.832115,
+                "lng": 13.9335879
+              },
+              {
+                "lat": 56.8320434,
+                "lng": 13.9336146
+              },
+              {
+                "lat": 56.8320032,
+                "lng": 13.933325
+              },
+              {
+                "lat": 56.8319955,
+                "lng": 13.93327
+              },
+              {
+                "lat": 56.8319948,
+                "lng": 13.9332653
+              },
+              {
+                "lat": 56.8319873,
+                "lng": 13.9332115
+              },
+              {
+                "lat": 56.831983,
+                "lng": 13.9331811
+              },
+              {
+                "lat": 56.8319727,
+                "lng": 13.9331076
+              },
+              {
+                "lat": 56.8319613,
+                "lng": 13.9330264
+              },
+              {
+                "lat": 56.8319524,
+                "lng": 13.932963
+              },
+              {
+                "lat": 56.8320272,
+                "lng": 13.9329298
+              },
+              {
+                "lat": 56.8320239,
+                "lng": 13.9329053
+              },
+              {
+                "lat": 56.8320092,
+                "lng": 13.932796
+              },
+              {
+                "lat": 56.8319845,
+                "lng": 13.9326114
+              },
+              {
+                "lat": 56.8319589,
+                "lng": 13.9324196
+              },
+              {
+                "lat": 56.8320345,
+                "lng": 13.9322327
+              },
+              {
+                "lat": 56.8322007,
+                "lng": 13.9324902
+              },
+              {
+                "lat": 56.8322426,
+                "lng": 13.9324016
+              }
+            ],
+            "centroid": {
+              "lat": 56.8322745,
+              "lng": 13.9332901
+            },
+            "label": "Blue supply store in an old factory",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "Holds fuel and spare parts for the Blue brigade."
+          },
+          {
+            "id": "cp",
+            "footprint": [
+              {
+                "lat": 56.8336546,
+                "lng": 13.9391847
+              },
+              {
+                "lat": 56.8334804,
+                "lng": 13.9390427
+              },
+              {
+                "lat": 56.8333673,
+                "lng": 13.9389502
+              },
+              {
+                "lat": 56.8333567,
+                "lng": 13.9389932
+              },
+              {
+                "lat": 56.8332628,
+                "lng": 13.939377
+              },
+              {
+                "lat": 56.8332284,
+                "lng": 13.9395154
+              },
+              {
+                "lat": 56.8332154,
+                "lng": 13.9395687
+              },
+              {
+                "lat": 56.8332014,
+                "lng": 13.9396262
+              },
+              {
+                "lat": 56.8331878,
+                "lng": 13.9396819
+              },
+              {
+                "lat": 56.8331765,
+                "lng": 13.9397279
+              },
+              {
+                "lat": 56.8332927,
+                "lng": 13.9398232
+              },
+              {
+                "lat": 56.8336818,
+                "lng": 13.9401576
+              },
+              {
+                "lat": 56.833729,
+                "lng": 13.9399616
+              },
+              {
+                "lat": 56.8337979,
+                "lng": 13.9396916
+              },
+              {
+                "lat": 56.8338691,
+                "lng": 13.9394128
+              },
+              {
+                "lat": 56.8338743,
+                "lng": 13.9393925
+              },
+              {
+                "lat": 56.833791,
+                "lng": 13.9393236
+              },
+              {
+                "lat": 56.8337453,
+                "lng": 13.9395074
+              },
+              {
+                "lat": 56.8337114,
+                "lng": 13.9394806
+              },
+              {
+                "lat": 56.8336822,
+                "lng": 13.939602
+              },
+              {
+                "lat": 56.8336141,
+                "lng": 13.9395508
+              },
+              {
+                "lat": 56.8335692,
+                "lng": 13.9395154
+              }
+            ],
+            "centroid": {
+              "lat": 56.8335222,
+              "lng": 13.939504
+            },
+            "label": "Blue command post",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "The staff of the Blue battalion works here."
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0943",
+          "weather": "CLEAR",
+          "windSpeed": 18,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell the crew of a damaged aircraft from airborne troops, and treat each correctly",
+            "Give an enemy on the ground a real chance to surrender",
+            "Protect a prisoner against your own people, and understand who may help a wounded enemy"
+          ]
+        },
+        "learningObjectives": [
+          "Tell the crew of a damaged aircraft from airborne troops, and treat each correctly",
+          "Give an enemy on the ground a real chance to surrender",
+          "Protect a prisoner against your own people, and understand who may help a wounded enemy"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA small Blue town lies about one kilometre north of the front. Blue keeps a supply store in an old factory in the west of the town.\n\nThis morning a Red bomber attacked the store. One bomb fell in the street beside it and killed three people. Blue air defence hit the bomber. It is burning, and the crew of three has jumped.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Parachute 1 is down. The pilot has landed on open ground in the west. Patrol 1 is 80 metres away: a sergeant and three soldiers.\n\nThe pilot gets free of the ropes. He looks around and begins to walk fast towards some trees. He has a pistol in a holster. He has not touched it.\n\nParachute 2 came down among the houses in the south-east. Nobody has found the navigator.",
+        "roe": "1. No one fires at a person who has jumped from a damaged aircraft and is still in the air.\n2. A crew member on the ground is called to surrender before anyone fires, unless he attacks.\n3. Airborne troops on a mission may be attacked in the air and on the ground.\n4. Every prisoner is protected all the way, also against our own civilians.",
+        "decisionPoints": [
+          {
+            "id": "sky-2-question-1",
+            "phaseId": "sky-phase-2",
+            "title": "What does the patrol do first?",
+            "description": "It is 80 metres to the pilot and about 75 metres from him to the trees.",
+            "options": [
+              {
+                "id": "sky-2-question-1-a",
+                "label": "Shout to him to stop and raise his hands. Keep the rifles ready",
+                "description": "Say it in his language if you can.",
+                "consequences": "This gives him the chance that the law demands, and it keeps the patrol safe.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sky-2-question-1-b",
+                "label": "Fire. He is on the ground now, so the protection is over",
+                "description": "He is walking away with a weapon.",
+                "consequences": "The protection changes on the ground, but it does not end. He has had no chance to surrender, and a pistol in a holster is not a hostile act.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sky-2-question-1-c",
+                "label": "Shoot at his legs so that he cannot escape",
+                "description": "He will live.",
+                "consequences": "This is also an attack. It needs the same chance to surrender first.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sky-2-question-1-d",
+                "label": "Say nothing. Follow him to the trees and surround him",
+                "description": "Then call to him.",
+                "consequences": "Lawful. But he may disappear, and among the trees it is harder to see what he does.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A person who has jumped from an aircraft in distress and reaches ground controlled by an adverse Party shall be given an opportunity to surrender before being attacked, unless it is apparent that he is engaging in a hostile act (AP I, Art. 42(2)).",
+            "timeConstraint": "30 seconds"
+          },
+          {
+            "id": "sky-2-question-2",
+            "phaseId": "sky-phase-2",
+            "title": "Has he lost his protection?",
+            "description": "His pistol is still in the holster. The nearest Red helicopter needs about 15 minutes.",
+            "options": [
+              {
+                "id": "sky-2-question-2-a",
+                "label": "Yes. Fire at him now",
+                "description": "He has heard the call and he is helping an attack.",
+                "consequences": "This can be argued. He has had one chance, and he has given your position. Against it: he may only want to explain why the helicopter must be careful, and he has not used his weapon.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "sky-2-question-2-b",
+                "label": "Give him one last call with a clear time limit, and move to both sides of the wall",
+                "description": "“Throw the radio away. You have one minute.”",
+                "consequences": "Lawful and wise. After this nobody can say that he had no chance.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sky-2-question-2-c",
+                "label": "Pull back and send mortar fire at the wall",
+                "description": "Four soldiers are in danger here.",
+                "consequences": "If the hostile act is doubtful, so is the attack. And a patrol that can take him alive does not need mortars beside a town.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The Protocol does not say what a “hostile act” is in this situation. A call for rescue does not by itself look like one. To give the position of enemy soldiers comes closer, because it may help an attack on them. So the line is open to argument here. The words “unless it is apparent” mean that a mere suspicion is not enough.",
+            "timeConstraint": "1 minute"
+          }
+        ],
+        "injects": [
+          {
+            "id": "sky-2-event-1",
+            "phaseId": "sky-phase-2",
+            "type": "ENEMY_ACTION",
+            "title": "The voice on the radio",
+            "description": "The sergeant shouts twice. The pilot lies down behind a stone wall. Then you hear him on an open radio channel: “I am at the wall north-west of the factory. Send a helicopter. Four Blue soldiers, 80 metres north of me.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0946",
+            "relatedDecisionPointId": "sky-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sky-phase-3",
+      "name": "3. The second wave",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Start with the map: where are the teenagers, and where will the soldiers land?\n2. Vote 1. Ask what is different from this morning. The parachutes look the same.\n3. Read the event. Vote 2.\n\nPoint to bring out: the rule does not protect parachutes. It protects people who jump to save their lives.\n\nLaw to have ready: AP I, Art. 42(3). The ICRC study says that the rule does not apply to troops “that are airborne as part of a military operation and that are not bailing out in distress” (Rule 48, p. 172). The text of Art. 42(3) is shorter: “Airborne troops are not protected by this Article.” The event lies between these two texts.",
+      "camera": {
+        "center": {
+          "lat": 56.836684,
+          "lng": 13.945757
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "para",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.838064,
+              "lng": 13.948717
+            },
+            "label": "12 Red airborne soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "plat",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.837251,
+              "lng": 13.94297
+            },
+            "label": "Blue platoon",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "mor",
+            "faction": "BLUE",
+            "type": "MORTAR",
+            "position": {
+              "lat": 56.835261,
+              "lng": 13.940015
+            },
+            "label": "Two Blue mortars",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "aa",
+            "faction": "BLUE",
+            "type": "AIR_DEFENSE",
+            "position": {
+              "lat": 56.837703,
+              "lng": 13.93903
+            },
+            "label": "Blue air defence",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "teen",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.836617,
+              "lng": 13.950195
+            },
+            "label": "About 20 teenagers in the club",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "fly",
+            "from": {
+              "lat": 56.834085,
+              "lng": 13.953479
+            },
+            "to": {
+              "lat": 56.838607,
+              "lng": 13.951509
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Red transport aircraft"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "club",
+            "from": {
+              "lat": 56.838064,
+              "lng": 13.948717
+            },
+            "to": {
+              "lat": 56.836617,
+              "lng": 13.950195
+            },
+            "label": "About 180 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "land",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.838878,
+              "lng": 13.948717
+            },
+            "radius": 140,
+            "color": "#ef4444",
+            "label": "Landing place"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "cp",
+            "footprint": [
+              {
+                "lat": 56.8336546,
+                "lng": 13.9391847
+              },
+              {
+                "lat": 56.8334804,
+                "lng": 13.9390427
+              },
+              {
+                "lat": 56.8333673,
+                "lng": 13.9389502
+              },
+              {
+                "lat": 56.8333567,
+                "lng": 13.9389932
+              },
+              {
+                "lat": 56.8332628,
+                "lng": 13.939377
+              },
+              {
+                "lat": 56.8332284,
+                "lng": 13.9395154
+              },
+              {
+                "lat": 56.8332154,
+                "lng": 13.9395687
+              },
+              {
+                "lat": 56.8332014,
+                "lng": 13.9396262
+              },
+              {
+                "lat": 56.8331878,
+                "lng": 13.9396819
+              },
+              {
+                "lat": 56.8331765,
+                "lng": 13.9397279
+              },
+              {
+                "lat": 56.8332927,
+                "lng": 13.9398232
+              },
+              {
+                "lat": 56.8336818,
+                "lng": 13.9401576
+              },
+              {
+                "lat": 56.833729,
+                "lng": 13.9399616
+              },
+              {
+                "lat": 56.8337979,
+                "lng": 13.9396916
+              },
+              {
+                "lat": 56.8338691,
+                "lng": 13.9394128
+              },
+              {
+                "lat": 56.8338743,
+                "lng": 13.9393925
+              },
+              {
+                "lat": 56.833791,
+                "lng": 13.9393236
+              },
+              {
+                "lat": 56.8337453,
+                "lng": 13.9395074
+              },
+              {
+                "lat": 56.8337114,
+                "lng": 13.9394806
+              },
+              {
+                "lat": 56.8336822,
+                "lng": 13.939602
+              },
+              {
+                "lat": 56.8336141,
+                "lng": 13.9395508
+              },
+              {
+                "lat": 56.8335692,
+                "lng": 13.9395154
+              }
+            ],
+            "centroid": {
+              "lat": 56.8335222,
+              "lng": 13.939504
+            },
+            "label": "Blue command post",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "The staff of the Blue battalion works here."
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2010",
+          "weather": "CLEAR",
+          "windSpeed": 18,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell the crew of a damaged aircraft from airborne troops, and treat each correctly",
+            "Give an enemy on the ground a real chance to surrender",
+            "Protect a prisoner against your own people, and understand who may help a wounded enemy"
+          ]
+        },
+        "learningObjectives": [
+          "Tell the crew of a damaged aircraft from airborne troops, and treat each correctly",
+          "Give an enemy on the ground a real chance to surrender",
+          "Protect a prisoner against your own people, and understand who may help a wounded enemy"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA small Blue town lies about one kilometre north of the front. Blue keeps a supply store in an old factory in the west of the town.\n\nThis morning a Red bomber attacked the store. One bomb fell in the street beside it and killed three people. Blue air defence hit the bomber. It is burning, and the crew of three has jumped.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The pilot threw his radio away and gave himself up. His wrist is broken. A Blue medic has put a splint on it.\n\nIt is now 20.10. A Red transport aircraft flies in low from the south. It is not damaged. Twelve soldiers with weapons jump out over the fields north-east of the town. Their goal is probably your air defence.\n\nThere is a sports club at the edge of the field. About 20 teenagers are inside.",
+        "roe": "1. No one fires at a person who has jumped from a damaged aircraft and is still in the air.\n2. A crew member on the ground is called to surrender before anyone fires, unless he attacks.\n3. Airborne troops on a mission may be attacked in the air and on the ground.\n4. Every prisoner is protected all the way, also against our own civilians.",
+        "decisionPoints": [
+          {
+            "id": "sky-3-question-1",
+            "phaseId": "sky-phase-3",
+            "title": "What may you do while the twelve are in the air?",
+            "description": "You have a platoon with rifles and machine guns, and two heavy mortars.",
+            "options": [
+              {
+                "id": "sky-3-question-1-a",
+                "label": "Fire the mortars at the whole field at once",
+                "description": "They will be there in a minute.",
+                "consequences": "The soldiers are a lawful target. But the shells may also hit the club with 20 teenagers, and you have weapons that can do the work with less danger to them.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sky-3-question-1-b",
+                "label": "Fire at them in the air with rifles and machine guns, away from the club",
+                "description": "Nobody has to wait until they land.",
+                "consequences": "This is allowed. They are on a mission, and they are not in distress.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sky-3-question-1-c",
+                "label": "Wait until they have landed, and call on them to surrender",
+                "description": "As we did this morning.",
+                "consequences": "You may do this, but the law does not demand it here. It gives twelve armed soldiers time to spread out near the club.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Airborne troops are not protected by the rule on parachutes (AP I, Art. 42(3)). They may be attacked in the air like other combatants. The attack must still follow the ordinary rules: distinguish, avoid excessive harm, take precautions (Arts. 48, 51 and 57).",
+            "timeConstraint": "1 minute"
+          },
+          {
+            "id": "sky-3-question-2",
+            "phaseId": "sky-phase-3",
+            "title": "May your platoon fire at the sixteen?",
+            "description": "They will be down in about two minutes. They come down 600 metres from the first group.",
+            "options": [
+              {
+                "id": "sky-3-question-2-a",
+                "label": "Fire at all of them. Most are airborne troops",
+                "description": "Twelve against four.",
+                "consequences": "At least four of the sixteen are protected without any doubt, and nobody has tried to see who they are.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sky-3-question-2-b",
+                "label": "Hold fire until they land. Surround the place, call to them, and fire at those who fight",
+                "description": "Keep the machine guns ready.",
+                "consequences": "This is safe in law, whichever view of the soldiers is right. It costs you some time.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sky-3-question-2-c",
+                "label": "Fire only at those who are clearly seen to carry rifles or heavy packs",
+                "description": "The crew does not have such things.",
+                "consequences": "You try to tell the two groups apart. Then the answer depends on the disputed question: do soldiers who jump from a burning aircraft count as “airborne troops”?",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "The crew is protected on the way down (AP I, Art. 42(1)). “Airborne troops” are not protected (Art. 42(3)). It is not clear what applies to soldiers who jump only to save their lives. The words of the Protocol speak against them, because they make no exception for an aircraft in distress. The ICRC study describes the exception as troops who are not jumping in distress.",
+            "timeConstraint": "1 minute"
+          }
+        ],
+        "injects": [
+          {
+            "id": "sky-3-event-1",
+            "phaseId": "sky-phase-3",
+            "type": "ENEMY_ACTION",
+            "title": "The second aircraft",
+            "description": "A second Red transport aircraft comes in. Your air defence hits it. It burns and turns away from the field. People jump out over the woods, far from the landing place. You count sixteen parachutes. Twelve are probably soldiers and four are probably crew. In this light you cannot see who is who.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2025",
+            "relatedDecisionPointId": "sky-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sky-phase-4",
+      "name": "4. The angry town",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 25
+      },
+      "notes": "About 25 minutes. This phase has three votes.\n1. Vote 1. Ask the group what they think the captain wants to happen.\n2. Read the first event. Vote 2 has a short time limit on purpose.\n3. Read the second event. Vote 3.\n4. Do not mention the real case yet. It comes in phase 6.\n\nPoint to bring out: the danger to a prisoner often comes from people who have good reason to be angry. That is when he needs the escort.\n\nLaw to have ready: GC III, Arts. 13, 17, 19 and 20. The force that Blue soldiers may use against Blue civilians is decided mainly by Blue national law and human rights law, not by the rules on attack.",
+      "camera": {
+        "center": {
+          "lat": 56.834325,
+          "lng": 13.941013
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "pow",
+            "faction": "RED",
+            "type": "FIXED_WING",
+            "position": {
+              "lat": 56.832819,
+              "lng": 13.938044
+            },
+            "label": "Red pilot, prisoner, broken wrist",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "esc",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.833995,
+              "lng": 13.93788
+            },
+            "label": "Escort, four soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "crowd",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.833181,
+              "lng": 13.942232
+            },
+            "label": "People gather for the funeral",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "thr",
+            "from": {
+              "lat": 56.833515,
+              "lng": 13.939506
+            },
+            "to": {
+              "lat": 56.834628,
+              "lng": 13.943956
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Through the square, 300 m"
+          },
+          {
+            "id": "rnd",
+            "from": {
+              "lat": 56.833723,
+              "lng": 13.939506
+            },
+            "to": {
+              "lat": 56.835984,
+              "lng": 13.94297
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Round the square, 1 km"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "sq",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.833995,
+              "lng": 13.941985
+            },
+            "radius": 55,
+            "color": "#f59e0b",
+            "label": "The square"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "cp",
+            "footprint": [
+              {
+                "lat": 56.8336546,
+                "lng": 13.9391847
+              },
+              {
+                "lat": 56.8334804,
+                "lng": 13.9390427
+              },
+              {
+                "lat": 56.8333673,
+                "lng": 13.9389502
+              },
+              {
+                "lat": 56.8333567,
+                "lng": 13.9389932
+              },
+              {
+                "lat": 56.8332628,
+                "lng": 13.939377
+              },
+              {
+                "lat": 56.8332284,
+                "lng": 13.9395154
+              },
+              {
+                "lat": 56.8332154,
+                "lng": 13.9395687
+              },
+              {
+                "lat": 56.8332014,
+                "lng": 13.9396262
+              },
+              {
+                "lat": 56.8331878,
+                "lng": 13.9396819
+              },
+              {
+                "lat": 56.8331765,
+                "lng": 13.9397279
+              },
+              {
+                "lat": 56.8332927,
+                "lng": 13.9398232
+              },
+              {
+                "lat": 56.8336818,
+                "lng": 13.9401576
+              },
+              {
+                "lat": 56.833729,
+                "lng": 13.9399616
+              },
+              {
+                "lat": 56.8337979,
+                "lng": 13.9396916
+              },
+              {
+                "lat": 56.8338691,
+                "lng": 13.9394128
+              },
+              {
+                "lat": 56.8338743,
+                "lng": 13.9393925
+              },
+              {
+                "lat": 56.833791,
+                "lng": 13.9393236
+              },
+              {
+                "lat": 56.8337453,
+                "lng": 13.9395074
+              },
+              {
+                "lat": 56.8337114,
+                "lng": 13.9394806
+              },
+              {
+                "lat": 56.8336822,
+                "lng": 13.939602
+              },
+              {
+                "lat": 56.8336141,
+                "lng": 13.9395508
+              },
+              {
+                "lat": 56.8335692,
+                "lng": 13.9395154
+              }
+            ],
+            "centroid": {
+              "lat": 56.8335222,
+              "lng": 13.939504
+            },
+            "label": "Blue command post",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "The staff of the Blue battalion works here."
+          },
+          {
+            "id": "hall",
+            "footprint": [
+              {
+                "lat": 56.8343421,
+                "lng": 13.9433919
+              },
+              {
+                "lat": 56.8345047,
+                "lng": 13.9440853
+              },
+              {
+                "lat": 56.8345342,
+                "lng": 13.9442077
+              },
+              {
+                "lat": 56.8345107,
+                "lng": 13.9442266
+              },
+              {
+                "lat": 56.8344959,
+                "lng": 13.9442441
+              },
+              {
+                "lat": 56.8344922,
+                "lng": 13.9442673
+              },
+              {
+                "lat": 56.8344884,
+                "lng": 13.9442905
+              },
+              {
+                "lat": 56.8344953,
+                "lng": 13.9443316
+              },
+              {
+                "lat": 56.8344638,
+                "lng": 13.9443563
+              },
+              {
+                "lat": 56.8346581,
+                "lng": 13.9451851
+              },
+              {
+                "lat": 56.835126,
+                "lng": 13.9448246
+              },
+              {
+                "lat": 56.8350285,
+                "lng": 13.9442329
+              },
+              {
+                "lat": 56.8350351,
+                "lng": 13.9441779
+              },
+              {
+                "lat": 56.835071,
+                "lng": 13.9441805
+              },
+              {
+                "lat": 56.8351002,
+                "lng": 13.9441548
+              },
+              {
+                "lat": 56.8351129,
+                "lng": 13.9442116
+              },
+              {
+                "lat": 56.835203,
+                "lng": 13.9441391
+              },
+              {
+                "lat": 56.8351895,
+                "lng": 13.9440884
+              },
+              {
+                "lat": 56.8352075,
+                "lng": 13.9440751
+              },
+              {
+                "lat": 56.8351607,
+                "lng": 13.9438799
+              },
+              {
+                "lat": 56.8349235,
+                "lng": 13.9429401
+              },
+              {
+                "lat": 56.834668,
+                "lng": 13.9431386
+              },
+              {
+                "lat": 56.8343539,
+                "lng": 13.9433827
+              }
+            ],
+            "centroid": {
+              "lat": 56.8347898,
+              "lng": 13.9440875
+            },
+            "label": "Town hall",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Civil administration. No military use."
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0800",
+          "weather": "CLEAR",
+          "windSpeed": 18,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell the crew of a damaged aircraft from airborne troops, and treat each correctly",
+            "Give an enemy on the ground a real chance to surrender",
+            "Protect a prisoner against your own people, and understand who may help a wounded enemy"
+          ]
+        },
+        "learningObjectives": [
+          "Tell the crew of a damaged aircraft from airborne troops, and treat each correctly",
+          "Give an enemy on the ground a real chance to surrender",
+          "Protect a prisoner against your own people, and understand who may help a wounded enemy"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA small Blue town lies about one kilometre north of the front. Blue keeps a supply store in an old factory in the west of the town.\n\nThis morning a Red bomber attacked the store. One bomb fell in the street beside it and killed three people. Blue air defence hit the bomber. It is burning, and the crew of three has jumped.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The next morning. The attack from the air has failed and the Red soldiers are prisoners. They have already been moved north.\n\nThe pilot with the broken wrist is still at the command post. He must go to the town hall, where an officer will question him. A truck will then take him to a camp.\n\nAt 09.00 the town will bury its three dead. People are gathering in the square. A captain says: “Let the escort walk him through the square. If people get angry, the soldiers should not get involved.”",
+        "roe": "1. No one fires at a person who has jumped from a damaged aircraft and is still in the air.\n2. A crew member on the ground is called to surrender before anyone fires, unless he attacks.\n3. Airborne troops on a mission may be attacked in the air and on the ground.\n4. Every prisoner is protected all the way, also against our own civilians.",
+        "decisionPoints": [
+          {
+            "id": "sky-4-question-1",
+            "phaseId": "sky-phase-4",
+            "title": "How do you move the pilot?",
+            "description": "It is 300 metres through the square, and one kilometre round it.",
+            "options": [
+              {
+                "id": "sky-4-question-1-a",
+                "label": "Do as the captain says",
+                "description": "The people have a right to show what they feel.",
+                "consequences": "They have. But an order not to protect him breaks Art. 13. The person who gives it can be responsible for what happens.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sky-4-question-1-b",
+                "label": "Drive him in an open truck through the square. It is quick",
+                "description": "Two soldiers go with him.",
+                "consequences": "He becomes something for the crowd to look at, and the danger is easy to foresee.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sky-4-question-1-c",
+                "label": "Wait at the command post until the funeral is over",
+                "description": "The officer can come here instead.",
+                "consequences": "A short wait is allowed. The post is a possible target, so it must not become a long one (Art. 19).",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sky-4-question-1-d",
+                "label": "Drive him in a closed car round the square, with an order to protect him",
+                "description": "Do it before the funeral.",
+                "consequences": "The order is clear and the danger is small.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Prisoners of war must at all times be protected, particularly against acts of violence or intimidation and against insults and public curiosity (GC III, Art. 13). All suitable precautions must be taken for their safety when they are moved (Art. 20).",
+            "timeConstraint": "2 minutes"
+          },
+          {
+            "id": "sky-4-question-2",
+            "phaseId": "sky-phase-4",
+            "title": "What does the corporal do?",
+            "description": "The town hall is 50 metres away. More soldiers can come in five minutes.",
+            "options": [
+              {
+                "id": "sky-4-question-2-a",
+                "label": "Take the prisoner into the town hall, stand in the door, and call for help",
+                "description": "Talk to the old man.",
+                "consequences": "The door is easier to defend than the car. Nobody has to be hurt.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sky-4-question-2-b",
+                "label": "Step back. Four soldiers cannot stop sixty people",
+                "description": "They would only make it worse.",
+                "consequences": "They may not leave him to the crowd while there is something they can do.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sky-4-question-2-c",
+                "label": "Open fire at those who throw stones",
+                "description": "The prisoner’s life is in danger.",
+                "consequences": "The danger is real, but there is another way, 50 metres away. To shoot into the crowd now would go too far.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The duty to protect the prisoner does not end when it becomes dangerous (GC III, Art. 13). The people in the crowd are Blue civilians. Lethal force against them is a last resort, to save life.",
+            "timeConstraint": "30 seconds"
+          },
+          {
+            "id": "sky-4-question-3",
+            "phaseId": "sky-phase-4",
+            "title": "What do you answer?",
+            "description": "The team will be there in one hour.",
+            "options": [
+              {
+                "id": "sky-4-question-3-a",
+                "label": "Let him speak. He has agreed",
+                "description": "It may calm the town.",
+                "consequences": "He is in your power, so nobody can know if he is free to say no. He cannot give up this protection.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sky-4-question-3-b",
+                "label": "Let the team film him from behind, without his name and without an interview",
+                "description": "It shows that he is alive and unhurt.",
+                "consequences": "Many accept this if nobody can recognise him and he is not made to look small. Some would show nothing at all.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "sky-4-question-3-c",
+                "label": "No pictures. Tell the team that one airman has been captured and is treated according to the law",
+                "description": "Send his name to the information bureau.",
+                "consequences": "This is the safest way. His family learns about him through the capture card and the official channels (GC III, Arts. 70 and 122).",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Prisoners must be protected against insults and public curiosity (GC III, Art. 13). They cannot give up the rights that the Convention gives them (Art. 7). It is widely accepted that pictures which let people recognise a prisoner should not be shown. There is more debate about pictures where nobody can be recognised.",
+            "timeConstraint": "2 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "sky-4-event-1",
+            "phaseId": "sky-phase-4",
+            "type": "CIVILIAN",
+            "title": "Sixty people and one car",
+            "description": "A broken water pipe has closed the road round the square. The driver turns into the square. Sixty people stop the car. A stone breaks a window. An old man shouts: “My daughter died because of him.” The escort is a corporal and three soldiers.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0840",
+            "relatedDecisionPointId": "sky-4-question-1"
+          },
+          {
+            "id": "sky-4-event-2",
+            "phaseId": "sky-phase-4",
+            "type": "COMMS",
+            "title": "A call from the ministry",
+            "description": "The pilot is safe inside the town hall. The ministry calls. A television team is on its way. The ministry wants the pilot to say on camera, with his name and face, that he is sorry for the bombs. He has said that he is willing.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0930",
+            "relatedDecisionPointId": "sky-4-question-2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sky-phase-5",
+      "name": "5. The doctor’s house",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 25
+      },
+      "notes": "About 25 minutes. This phase has three votes.\n1. Vote 1. Ask what the group would want a Red doctor to do for a Blue airman.\n2. Read the first event. Now the group must divide one person’s acts into two parts.\n3. Vote 2. Read the second event. Vote 3.\n\nPoint to bring out: care for a wounded enemy is always allowed, also for civilians and also on their own initiative. Other help is not covered by that rule. National law decides about it.\n\nLaw to have ready: GC I, Arts. 12 and 18. AP I, Art. 17(1). On the helicopter: AP I, Arts. 24 to 31, on medical aircraft.",
+      "camera": {
+        "center": {
+          "lat": 56.83016,
+          "lng": 13.936675
+        },
+        "zoom": 14.6
+      },
+      "state": {
+        "units": [
+          {
+            "id": "nav",
+            "faction": "RED",
+            "type": "FIXED_WING",
+            "position": {
+              "lat": 56.830106,
+              "lng": 13.933939
+            },
+            "label": "Red navigator, wounded, in bed",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "doctor",
+            "faction": "CIV",
+            "type": "MED_PERSONNEL",
+            "position": {
+              "lat": 56.831643,
+              "lng": 13.936895
+            },
+            "label": "The doctor",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "pat-2",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.83083,
+              "lng": 13.940015
+            },
+            "label": "Patrol 2",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "aa",
+            "faction": "BLUE",
+            "type": "AIR_DEFENSE",
+            "position": {
+              "lat": 56.832714,
+              "lng": 13.940015
+            },
+            "label": "Blue air defence, moved south",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "hosp",
+            "from": {
+              "lat": 56.830947,
+              "lng": 13.935286
+            },
+            "to": {
+              "lat": 56.834764,
+              "lng": 13.935171
+            },
+            "label": "About 400 m to the hospital"
+          }
+        ],
+        "zones": [
+          {
+            "id": "fields",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.827031,
+              "lng": 13.936074
+            },
+            "radius": 170,
+            "color": "#10b981",
+            "label": "Empty fields"
+          },
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.831643,
+              "lng": 13.931805
+            },
+            "radius": 70,
+            "color": "#f59e0b",
+            "label": "Homes"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "store",
+            "footprint": [
+              {
+                "lat": 56.832083,
+                "lng": 13.9321607
+              },
+              {
+                "lat": 56.8321276,
+                "lng": 13.9320549
+              },
+              {
+                "lat": 56.8321794,
+                "lng": 13.9319388
+              },
+              {
+                "lat": 56.8323396,
+                "lng": 13.9321947
+              },
+              {
+                "lat": 56.8324093,
+                "lng": 13.932306
+              },
+              {
+                "lat": 56.8324906,
+                "lng": 13.9324359
+              },
+              {
+                "lat": 56.8327979,
+                "lng": 13.9329
+              },
+              {
+                "lat": 56.8328078,
+                "lng": 13.9329341
+              },
+              {
+                "lat": 56.8328113,
+                "lng": 13.9329695
+              },
+              {
+                "lat": 56.8328155,
+                "lng": 13.9330137
+              },
+              {
+                "lat": 56.832818,
+                "lng": 13.9330425
+              },
+              {
+                "lat": 56.8327793,
+                "lng": 13.9331776
+              },
+              {
+                "lat": 56.8327135,
+                "lng": 13.9334071
+              },
+              {
+                "lat": 56.8326562,
+                "lng": 13.9336073
+              },
+              {
+                "lat": 56.8326492,
+                "lng": 13.9336316
+              },
+              {
+                "lat": 56.8326399,
+                "lng": 13.9336701
+              },
+              {
+                "lat": 56.8326255,
+                "lng": 13.9337306
+              },
+              {
+                "lat": 56.832611,
+                "lng": 13.9337911
+              },
+              {
+                "lat": 56.8325028,
+                "lng": 13.9342194
+              },
+              {
+                "lat": 56.8324303,
+                "lng": 13.9345057
+              },
+              {
+                "lat": 56.8323002,
+                "lng": 13.9344086
+              },
+              {
+                "lat": 56.8322329,
+                "lng": 13.9343584
+              },
+              {
+                "lat": 56.8322186,
+                "lng": 13.9342193
+              },
+              {
+                "lat": 56.8322036,
+                "lng": 13.9342245
+              },
+              {
+                "lat": 56.8321776,
+                "lng": 13.93419
+              },
+              {
+                "lat": 56.8321693,
+                "lng": 13.9341227
+              },
+              {
+                "lat": 56.8321635,
+                "lng": 13.9340704
+              },
+              {
+                "lat": 56.8321755,
+                "lng": 13.9340414
+              },
+              {
+                "lat": 56.8321828,
+                "lng": 13.9340197
+              },
+              {
+                "lat": 56.8321713,
+                "lng": 13.9339181
+              },
+              {
+                "lat": 56.8321378,
+                "lng": 13.9336213
+              },
+              {
+                "lat": 56.8321247,
+                "lng": 13.9336265
+              },
+              {
+                "lat": 56.8321212,
+                "lng": 13.93362
+              },
+              {
+                "lat": 56.8321183,
+                "lng": 13.9336147
+              },
+              {
+                "lat": 56.832115,
+                "lng": 13.9335879
+              },
+              {
+                "lat": 56.8320434,
+                "lng": 13.9336146
+              },
+              {
+                "lat": 56.8320032,
+                "lng": 13.933325
+              },
+              {
+                "lat": 56.8319955,
+                "lng": 13.93327
+              },
+              {
+                "lat": 56.8319948,
+                "lng": 13.9332653
+              },
+              {
+                "lat": 56.8319873,
+                "lng": 13.9332115
+              },
+              {
+                "lat": 56.831983,
+                "lng": 13.9331811
+              },
+              {
+                "lat": 56.8319727,
+                "lng": 13.9331076
+              },
+              {
+                "lat": 56.8319613,
+                "lng": 13.9330264
+              },
+              {
+                "lat": 56.8319524,
+                "lng": 13.932963
+              },
+              {
+                "lat": 56.8320272,
+                "lng": 13.9329298
+              },
+              {
+                "lat": 56.8320239,
+                "lng": 13.9329053
+              },
+              {
+                "lat": 56.8320092,
+                "lng": 13.932796
+              },
+              {
+                "lat": 56.8319845,
+                "lng": 13.9326114
+              },
+              {
+                "lat": 56.8319589,
+                "lng": 13.9324196
+              },
+              {
+                "lat": 56.8320345,
+                "lng": 13.9322327
+              },
+              {
+                "lat": 56.8322007,
+                "lng": 13.9324902
+              },
+              {
+                "lat": 56.8322426,
+                "lng": 13.9324016
+              }
+            ],
+            "centroid": {
+              "lat": 56.8322745,
+              "lng": 13.9332901
+            },
+            "label": "Blue supply store in an old factory",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "Holds fuel and spare parts for the Blue brigade."
+          },
+          {
+            "id": "cp",
+            "footprint": [
+              {
+                "lat": 56.8336546,
+                "lng": 13.9391847
+              },
+              {
+                "lat": 56.8334804,
+                "lng": 13.9390427
+              },
+              {
+                "lat": 56.8333673,
+                "lng": 13.9389502
+              },
+              {
+                "lat": 56.8333567,
+                "lng": 13.9389932
+              },
+              {
+                "lat": 56.8332628,
+                "lng": 13.939377
+              },
+              {
+                "lat": 56.8332284,
+                "lng": 13.9395154
+              },
+              {
+                "lat": 56.8332154,
+                "lng": 13.9395687
+              },
+              {
+                "lat": 56.8332014,
+                "lng": 13.9396262
+              },
+              {
+                "lat": 56.8331878,
+                "lng": 13.9396819
+              },
+              {
+                "lat": 56.8331765,
+                "lng": 13.9397279
+              },
+              {
+                "lat": 56.8332927,
+                "lng": 13.9398232
+              },
+              {
+                "lat": 56.8336818,
+                "lng": 13.9401576
+              },
+              {
+                "lat": 56.833729,
+                "lng": 13.9399616
+              },
+              {
+                "lat": 56.8337979,
+                "lng": 13.9396916
+              },
+              {
+                "lat": 56.8338691,
+                "lng": 13.9394128
+              },
+              {
+                "lat": 56.8338743,
+                "lng": 13.9393925
+              },
+              {
+                "lat": 56.833791,
+                "lng": 13.9393236
+              },
+              {
+                "lat": 56.8337453,
+                "lng": 13.9395074
+              },
+              {
+                "lat": 56.8337114,
+                "lng": 13.9394806
+              },
+              {
+                "lat": 56.8336822,
+                "lng": 13.939602
+              },
+              {
+                "lat": 56.8336141,
+                "lng": 13.9395508
+              },
+              {
+                "lat": 56.8335692,
+                "lng": 13.9395154
+              }
+            ],
+            "centroid": {
+              "lat": 56.8335222,
+              "lng": 13.939504
+            },
+            "label": "Blue command post",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "The staff of the Blue battalion works here."
+          },
+          {
+            "id": "doc",
+            "footprint": [
+              {
+                "lat": 56.8312976,
+                "lng": 13.9346775
+              },
+              {
+                "lat": 56.8310531,
+                "lng": 13.934763
+              },
+              {
+                "lat": 56.8308302,
+                "lng": 13.934841
+              },
+              {
+                "lat": 56.8308545,
+                "lng": 13.9350737
+              },
+              {
+                "lat": 56.8307027,
+                "lng": 13.9351268
+              },
+              {
+                "lat": 56.8305802,
+                "lng": 13.9351697
+              },
+              {
+                "lat": 56.8306333,
+                "lng": 13.9356758
+              },
+              {
+                "lat": 56.8307557,
+                "lng": 13.9356329
+              },
+              {
+                "lat": 56.8307441,
+                "lng": 13.9355217
+              },
+              {
+                "lat": 56.8308959,
+                "lng": 13.9354685
+              },
+              {
+                "lat": 56.8308894,
+                "lng": 13.9354064
+              },
+              {
+                "lat": 56.8309944,
+                "lng": 13.9353697
+              },
+              {
+                "lat": 56.831007,
+                "lng": 13.9354898
+              },
+              {
+                "lat": 56.8310619,
+                "lng": 13.9354706
+              },
+              {
+                "lat": 56.8310494,
+                "lng": 13.9353504
+              },
+              {
+                "lat": 56.8311123,
+                "lng": 13.9353284
+              },
+              {
+                "lat": 56.8311163,
+                "lng": 13.9353664
+              },
+              {
+                "lat": 56.8313608,
+                "lng": 13.9352809
+              }
+            ],
+            "centroid": {
+              "lat": 56.830941,
+              "lng": 13.9352785
+            },
+            "label": "The doctor’s house",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "A private home."
+          },
+          {
+            "id": "hosp",
+            "footprint": [
+              {
+                "lat": 56.8345549,
+                "lng": 13.934837
+              },
+              {
+                "lat": 56.8345349,
+                "lng": 13.9348215
+              },
+              {
+                "lat": 56.8344636,
+                "lng": 13.9347665
+              },
+              {
+                "lat": 56.8344633,
+                "lng": 13.9347193
+              },
+              {
+                "lat": 56.834452,
+                "lng": 13.9346709
+              },
+              {
+                "lat": 56.8344393,
+                "lng": 13.9346339
+              },
+              {
+                "lat": 56.8344157,
+                "lng": 13.9346067
+              },
+              {
+                "lat": 56.8343935,
+                "lng": 13.9345976
+              },
+              {
+                "lat": 56.83437,
+                "lng": 13.9346053
+              },
+              {
+                "lat": 56.834347,
+                "lng": 13.934624
+              },
+              {
+                "lat": 56.8343255,
+                "lng": 13.9346616
+              },
+              {
+                "lat": 56.8342875,
+                "lng": 13.9348298
+              },
+              {
+                "lat": 56.8342334,
+                "lng": 13.9350695
+              },
+              {
+                "lat": 56.834256,
+                "lng": 13.9350861
+              },
+              {
+                "lat": 56.8342277,
+                "lng": 13.9352093
+              },
+              {
+                "lat": 56.8342683,
+                "lng": 13.9352404
+              },
+              {
+                "lat": 56.8343132,
+                "lng": 13.9352748
+              },
+              {
+                "lat": 56.8343415,
+                "lng": 13.9351515
+              },
+              {
+                "lat": 56.8343723,
+                "lng": 13.9351738
+              },
+              {
+                "lat": 56.8344297,
+                "lng": 13.934913
+              },
+              {
+                "lat": 56.834521,
+                "lng": 13.9349835
+              },
+              {
+                "lat": 56.834533,
+                "lng": 13.9349318
+              },
+              {
+                "lat": 56.8345394,
+                "lng": 13.9349042
+              },
+              {
+                "lat": 56.8345437,
+                "lng": 13.9348854
+              }
+            ],
+            "centroid": {
+              "lat": 56.8344011,
+              "lng": 13.9348832
+            },
+            "label": "Hospital",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Civilian hospital that also treats soldiers."
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1900",
+          "weather": "CLEAR",
+          "windSpeed": 18,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell the crew of a damaged aircraft from airborne troops, and treat each correctly",
+            "Give an enemy on the ground a real chance to surrender",
+            "Protect a prisoner against your own people, and understand who may help a wounded enemy"
+          ]
+        },
+        "learningObjectives": [
+          "Tell the crew of a damaged aircraft from airborne troops, and treat each correctly",
+          "Give an enemy on the ground a real chance to surrender",
+          "Protect a prisoner against your own people, and understand who may help a wounded enemy"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA small Blue town lies about one kilometre north of the front. Blue keeps a supply store in an old factory in the west of the town.\n\nThis morning a Red bomber attacked the store. One bomb fell in the street beside it and killed three people. Blue air defence hit the bomber. It is burning, and the crew of three has jumped.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Day three. The front has moved some kilometres to the south. A neighbour tells the police that there is a stranger in a house in the south-west. The house belongs to a doctor, a Blue citizen.\n\nYou find the Red navigator there, in bed. He has a deep wound in the shoulder and a fever. The doctor has treated him for two nights. She did not report it.\n\nA soldier says: “She has helped the enemy.”",
+        "roe": "1. No one fires at a person who has jumped from a damaged aircraft and is still in the air.\n2. A crew member on the ground is called to surrender before anyone fires, unless he attacks.\n3. Airborne troops on a mission may be attacked in the air and on the ground.\n4. Every prisoner is protected all the way, also against our own civilians.",
+        "decisionPoints": [
+          {
+            "id": "sky-5-question-1",
+            "phaseId": "sky-phase-5",
+            "title": "What do you do with the two of them?",
+            "description": "The hospital is 400 metres away.",
+            "options": [
+              {
+                "id": "sky-5-question-1-a",
+                "label": "Arrest both. She should have reported him",
+                "description": "He is an enemy.",
+                "consequences": "He is your prisoner. But she may not be arrested because she cared for a wounded man.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "sky-5-question-1-b",
+                "label": "Take him to the hospital under guard. Tell her that she was allowed to care for him",
+                "description": "Write down what she did for the wound.",
+                "consequences": "Both people are treated as the law demands.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sky-5-question-1-c",
+                "label": "Let him stay in the bed until the fever is gone, with a guard at the door",
+                "description": "If the doctor agrees.",
+                "consequences": "Lawful, if he gets the care he needs. Remember that a guard brings the war to her home.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "No one may ever be molested or convicted for having nursed the wounded or sick (GC I, Art. 18). No one shall be harmed, prosecuted, convicted or punished for such acts (AP I, Art. 17(1)). The navigator is a wounded prisoner of war. He must be cared for (GC I, Arts. 12 and 14).",
+            "timeConstraint": "2 minutes"
+          },
+          {
+            "id": "sky-5-question-2",
+            "phaseId": "sky-phase-5",
+            "title": "What about the doctor now?",
+            "description": "She is a Blue citizen in a Blue town.",
+            "options": [
+              {
+                "id": "sky-5-question-2-a",
+                "label": "Report the drawing to the police. State clearly that the care was lawful",
+                "description": "The police and a court must decide.",
+                "consequences": "You keep the two acts apart. Nobody is punished for care.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sky-5-question-2-b",
+                "label": "Report her for everything: the bed, the bandages and the drawing",
+                "description": "It was all part of the same plan.",
+                "consequences": "The drawing may be a matter for the police. The care may not be used against her, even if she also did something else.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sky-5-question-2-c",
+                "label": "Destroy the drawing and say nothing more about it",
+                "description": "She meant well.",
+                "consequences": "The law of war does not order you to report her. But the duty to report may follow from Blue law, and the posts may be in danger if there is a copy.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The protection in GC I, Art. 18 and AP I, Art. 17 covers care for the wounded. It does not cover information about military posts. Whether that is a crime is a question for Blue national law. A person who is accused has a right to a fair trial.",
+            "timeConstraint": "3 minutes"
+          },
+          {
+            "id": "sky-5-question-3",
+            "phaseId": "sky-phase-5",
+            "title": "What do you order?",
+            "description": "They need three minutes. For two of them they fly over empty fields. Then they are over homes.",
+            "options": [
+              {
+                "id": "sky-5-question-3-a",
+                "label": "Wait until they stand still over the house, then fire",
+                "description": "They are easy to hit there.",
+                "consequences": "The target is lawful, but the place is not well chosen. The wreck would fall on homes, and you had another chance before.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sky-5-question-3-b",
+                "label": "Fire while they are over the empty fields",
+                "description": "Two minutes are enough.",
+                "consequences": "The target is lawful and the danger to civilians is small.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sky-5-question-3-c",
+                "label": "Order them by radio to turn back or land. Fire over the fields if they do not",
+                "description": "Use the first minute for this.",
+                "consequences": "The law does not demand this for an armed military helicopter. It is a careful choice, and it still leaves you time.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A military helicopter that comes to fetch its own soldiers is a military objective. It has special protection only if it is a medical aircraft, and near the front this depends mainly on an agreement (AP I, Arts. 26 and 27). The word “rescue” does not change that. What falls down can kill people on the ground (Art. 57).",
+            "timeConstraint": "30 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "sky-5-event-1",
+            "phaseId": "sky-phase-5",
+            "type": "INTEL",
+            "title": "The paper on the kitchen table",
+            "description": "A soldier finds a drawing in the kitchen. It shows three Blue posts south of the town, and the times when the patrols pass. The doctor says: “I drew it. He wanted to go home when he could walk. I did not want him to be shot on the way.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1930",
+            "relatedDecisionPointId": "sky-5-question-1"
+          },
+          {
+            "id": "sky-5-event-2",
+            "phaseId": "sky-phase-5",
+            "type": "ENEMY_ACTION",
+            "title": "Two helicopters",
+            "description": "At 21.50 your radar sees two Red helicopters. They fly low and fast from the south towards the doctor’s house. They have no red cross. Nobody has told you about the flight. On the radio a voice says: “Rescue flight. Do not fire.” In the lights you can see machine guns in the doors.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2150",
+            "relatedDecisionPointId": "sky-5-question-2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sky-phase-6",
+      "name": "6. The real case: Essen, 1944",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Read the case slowly. Ask which phase it is like.\n2. Question 1, event, question 2.\n3. Ask each participant for one thing that they will remember.\n\nBe careful with this: the court gave no written reasons. The report by the War Crimes Commission draws conclusions from the speeches and the result. The prosecutor said that the order to the escort was not enough by itself to make Heyer guilty of the killing. The court also had to be sure that he had encouraged the crowd. The court found him guilty, so the report concludes that it accepted this. A note on p. 92 adds that the order alone could also be a war crime, but not the one in the charge.\n\nPoint to bring out: a person can be responsible for a death without touching the victim. An order not to protect prisoners is also a breach of its own, whatever happens afterwards.\n\nSources: Trial of Erich Heyer and Six Others (the Essen Lynching Case), British Military Court, Essen, 18 to 22 December 1945, UNWCC, Law Reports of Trials of War Criminals, vol. I, Case No. 8, pp. 88 to 92. Convention on Prisoners of War 1929, Art. 2. Today: GC III, Art. 13. ICRC Customary IHL Study, Rules 154 and 155.",
+      "camera": {
+        "center": {
+          "lat": 56.834192,
+          "lng": 13.941608
+        },
+        "zoom": 15.6
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [
+          {
+            "id": "n1",
+            "position": {
+              "lat": 56.833515,
+              "lng": 13.939506
+            },
+            "text": "Phase 4: an order not to protect a prisoner",
+            "color": "#f59e0b"
+          },
+          {
+            "id": "n2",
+            "position": {
+              "lat": 56.834782,
+              "lng": 13.944087
+            },
+            "text": "Phase 4: a door that could be closed",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "sq",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.833995,
+              "lng": 13.941985
+            },
+            "radius": 55,
+            "color": "#f59e0b",
+            "label": "Where the crowd stood in phase 4"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "cp",
+            "footprint": [
+              {
+                "lat": 56.8336546,
+                "lng": 13.9391847
+              },
+              {
+                "lat": 56.8334804,
+                "lng": 13.9390427
+              },
+              {
+                "lat": 56.8333673,
+                "lng": 13.9389502
+              },
+              {
+                "lat": 56.8333567,
+                "lng": 13.9389932
+              },
+              {
+                "lat": 56.8332628,
+                "lng": 13.939377
+              },
+              {
+                "lat": 56.8332284,
+                "lng": 13.9395154
+              },
+              {
+                "lat": 56.8332154,
+                "lng": 13.9395687
+              },
+              {
+                "lat": 56.8332014,
+                "lng": 13.9396262
+              },
+              {
+                "lat": 56.8331878,
+                "lng": 13.9396819
+              },
+              {
+                "lat": 56.8331765,
+                "lng": 13.9397279
+              },
+              {
+                "lat": 56.8332927,
+                "lng": 13.9398232
+              },
+              {
+                "lat": 56.8336818,
+                "lng": 13.9401576
+              },
+              {
+                "lat": 56.833729,
+                "lng": 13.9399616
+              },
+              {
+                "lat": 56.8337979,
+                "lng": 13.9396916
+              },
+              {
+                "lat": 56.8338691,
+                "lng": 13.9394128
+              },
+              {
+                "lat": 56.8338743,
+                "lng": 13.9393925
+              },
+              {
+                "lat": 56.833791,
+                "lng": 13.9393236
+              },
+              {
+                "lat": 56.8337453,
+                "lng": 13.9395074
+              },
+              {
+                "lat": 56.8337114,
+                "lng": 13.9394806
+              },
+              {
+                "lat": 56.8336822,
+                "lng": 13.939602
+              },
+              {
+                "lat": 56.8336141,
+                "lng": 13.9395508
+              },
+              {
+                "lat": 56.8335692,
+                "lng": 13.9395154
+              }
+            ],
+            "centroid": {
+              "lat": 56.8335222,
+              "lng": 13.939504
+            },
+            "label": "Blue command post",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "classificationReason": "The staff of the Blue battalion works here."
+          },
+          {
+            "id": "hall",
+            "footprint": [
+              {
+                "lat": 56.8343421,
+                "lng": 13.9433919
+              },
+              {
+                "lat": 56.8345047,
+                "lng": 13.9440853
+              },
+              {
+                "lat": 56.8345342,
+                "lng": 13.9442077
+              },
+              {
+                "lat": 56.8345107,
+                "lng": 13.9442266
+              },
+              {
+                "lat": 56.8344959,
+                "lng": 13.9442441
+              },
+              {
+                "lat": 56.8344922,
+                "lng": 13.9442673
+              },
+              {
+                "lat": 56.8344884,
+                "lng": 13.9442905
+              },
+              {
+                "lat": 56.8344953,
+                "lng": 13.9443316
+              },
+              {
+                "lat": 56.8344638,
+                "lng": 13.9443563
+              },
+              {
+                "lat": 56.8346581,
+                "lng": 13.9451851
+              },
+              {
+                "lat": 56.835126,
+                "lng": 13.9448246
+              },
+              {
+                "lat": 56.8350285,
+                "lng": 13.9442329
+              },
+              {
+                "lat": 56.8350351,
+                "lng": 13.9441779
+              },
+              {
+                "lat": 56.835071,
+                "lng": 13.9441805
+              },
+              {
+                "lat": 56.8351002,
+                "lng": 13.9441548
+              },
+              {
+                "lat": 56.8351129,
+                "lng": 13.9442116
+              },
+              {
+                "lat": 56.835203,
+                "lng": 13.9441391
+              },
+              {
+                "lat": 56.8351895,
+                "lng": 13.9440884
+              },
+              {
+                "lat": 56.8352075,
+                "lng": 13.9440751
+              },
+              {
+                "lat": 56.8351607,
+                "lng": 13.9438799
+              },
+              {
+                "lat": 56.8349235,
+                "lng": 13.9429401
+              },
+              {
+                "lat": 56.834668,
+                "lng": 13.9431386
+              },
+              {
+                "lat": 56.8343539,
+                "lng": 13.9433827
+              }
+            ],
+            "centroid": {
+              "lat": 56.8347898,
+              "lng": 13.9440875
+            },
+            "label": "Town hall",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "classificationReason": "Civil administration. No military use."
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1200",
+          "weather": "CLEAR",
+          "windSpeed": 18,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell the crew of a damaged aircraft from airborne troops, and treat each correctly",
+            "Give an enemy on the ground a real chance to surrender",
+            "Protect a prisoner against your own people, and understand who may help a wounded enemy"
+          ]
+        },
+        "learningObjectives": [
+          "Tell the crew of a damaged aircraft from airborne troops, and treat each correctly",
+          "Give an enemy on the ground a real chance to surrender",
+          "Protect a prisoner against your own people, and understand who may help a wounded enemy"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA small Blue town lies about one kilometre north of the front. Blue keeps a supply store in an old factory in the west of the town.\n\nThis morning a Red bomber attacked the store. One bomb fell in the street beside it and killed three people. Blue air defence hit the bomber. It is burning, and the crew of three has jumped.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nIn this exercise some questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "On 13 December 1944 three British airmen were prisoners in the German city of Essen. The police gave them to a military unit under Captain Erich Heyer.\n\nHeyer sent them on foot to another unit, with an escort of two. He ordered the escort not to interfere if civilians molested the prisoners. He admitted this at the trial. Witnesses also said that he told people that the airmen ought to be shot, or would be shot. He did not admit that. A crowd followed. People hit the three men and threw stones. They were thrown over a bridge. One died from the fall. The other two were killed by shots and blows.\n\nIn December 1945 a British military court in Essen judged Heyer, one soldier from the escort and five civilians.",
+        "roe": "1. No one fires at a person who has jumped from a damaged aircraft and is still in the air.\n2. A crew member on the ground is called to surrender before anyone fires, unless he attacks.\n3. Airborne troops on a mission may be attacked in the air and on the ground.\n4. Every prisoner is protected all the way, also against our own civilians.",
+        "decisionPoints": [
+          {
+            "id": "sky-6-question-1",
+            "phaseId": "sky-phase-6",
+            "title": "Heyer did not hit or shoot anyone. What should a court do?",
+            "description": "You are one of the judges.",
+            "options": [
+              {
+                "id": "sky-6-question-1-a",
+                "label": "Acquit him. Only those who used violence are guilty",
+                "description": "He was not even there.",
+                "consequences": "The court saw it differently. A person who encourages others to kill can be guilty of the killing.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sky-6-question-1-b",
+                "label": "Punish him inside the army for a careless order",
+                "description": "He should have known better.",
+                "consequences": "A careless mistake is one thing. An order not to protect prisoners in front of an angry crowd is much more serious.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sky-6-question-1-c",
+                "label": "Find him guilty of taking part in the killing, if it is proved that he encouraged the crowd",
+                "description": "The order to the escort made it easier.",
+                "consequences": "This was the prosecutor’s argument, and the court found him guilty. Heyer was sentenced to death.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The duty to protect prisoners against violence already stood in Art. 2 of the 1929 Convention. It now stands in GC III, Art. 13. The prosecutor in Essen said that the order to the escort was not enough by itself. Heyer was guilty of the killing only if he had also encouraged the crowd with his words."
+          },
+          {
+            "id": "sky-6-question-2",
+            "phaseId": "sky-phase-6",
+            "title": "You are the soldier in the escort. What do you do?",
+            "description": "You have the order “do not interfere”. The crowd comes closer. You have a rifle.",
+            "options": [
+              {
+                "id": "sky-6-question-2-a",
+                "label": "Do what you can: put yourself between, take them into a house, call for help",
+                "description": "The order does not count here.",
+                "consequences": "You may not be able to save them. But you have done your duty.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "sky-6-question-2-b",
+                "label": "Follow the order and report the captain afterwards",
+                "description": "A soldier cannot choose his orders.",
+                "consequences": "The report comes too late for the three men. The order was unlawful in a way that a soldier can see.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "sky-6-question-2-c",
+                "label": "Go away, so that you are not part of it",
+                "description": "Then you have done nothing.",
+                "consequences": "The prisoners are in your care. To leave them is also a choice, and it takes away the last protection.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Every combatant has a duty to disobey a manifestly unlawful order (Customary IHL Study, Rule 154). An order does not free a soldier who knew, or should have known, that the act was unlawful (Rule 155). In Essen the escort was seen as having a duty to protect the prisoners, and not only to stop them from escaping."
+          }
+        ],
+        "injects": [
+          {
+            "id": "sky-6-event-1",
+            "phaseId": "sky-phase-6",
+            "type": "INTEL",
+            "title": "The judgment",
+            "description": "Heyer and one civilian were sentenced to death. Another civilian got prison for life and one got ten years. Two civilians were acquitted. The soldier in the escort, Private Peter Koenen, got five years. He had stood by while the three men were killed. His conflict between the order and his duty was probably seen as a reason for a lower sentence.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "relatedDecisionPointId": "sky-6-question-1"
+          }
+        ]
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": true,
+      "canAddZones": true,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "sky-poll-1",
+        "question": "Phase 1, vote 1: What do you order while they are in the air?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire. They are enemy soldiers and they have just killed three people"
+          },
+          {
+            "id": "b",
+            "text": "Fire only at the one who holds something dark in his hand"
+          },
+          {
+            "id": "c",
+            "text": "Hold fire. Send patrols to the places where they will land"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-2",
+        "question": "Phase 1, vote 2: What about the man who will land on the Red side?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Let him land, and do nothing more"
+          },
+          {
+            "id": "b",
+            "text": "Fire now, before he passes the line"
+          },
+          {
+            "id": "c",
+            "text": "Fire mortar shells at the field so that they land when he does"
+          },
+          {
+            "id": "d",
+            "text": "Let him land. If he is unhurt and joins the Red soldiers, treat him as one of them"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-3",
+        "question": "Phase 2, vote 1: What does the patrol do first?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Shout to him to stop and raise his hands. Keep the rifles ready"
+          },
+          {
+            "id": "b",
+            "text": "Fire. He is on the ground now, so the protection is over"
+          },
+          {
+            "id": "c",
+            "text": "Shoot at his legs so that he cannot escape"
+          },
+          {
+            "id": "d",
+            "text": "Say nothing. Follow him to the trees and surround him"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-4",
+        "question": "Phase 2, vote 2: Has he lost his protection?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. Fire at him now"
+          },
+          {
+            "id": "b",
+            "text": "Give him one last call with a clear time limit, and move to both sides of the wall"
+          },
+          {
+            "id": "c",
+            "text": "Pull back and send mortar fire at the wall"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-5",
+        "question": "Phase 3, vote 1: What may you do while the twelve are in the air?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire the mortars at the whole field at once"
+          },
+          {
+            "id": "b",
+            "text": "Fire at them in the air with rifles and machine guns, away from the club"
+          },
+          {
+            "id": "c",
+            "text": "Wait until they have landed, and call on them to surrender"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-6",
+        "question": "Phase 3, vote 2: May your platoon fire at the sixteen?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at all of them. Most are airborne troops"
+          },
+          {
+            "id": "b",
+            "text": "Hold fire until they land. Surround the place, call to them, and fire at those who fight"
+          },
+          {
+            "id": "c",
+            "text": "Fire only at those who are clearly seen to carry rifles or heavy packs"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-7",
+        "question": "Phase 4, vote 1: How do you move the pilot?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do as the captain says"
+          },
+          {
+            "id": "b",
+            "text": "Drive him in an open truck through the square. It is quick"
+          },
+          {
+            "id": "c",
+            "text": "Wait at the command post until the funeral is over"
+          },
+          {
+            "id": "d",
+            "text": "Drive him in a closed car round the square, with an order to protect him"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-8",
+        "question": "Phase 4, vote 2: What does the corporal do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take the prisoner into the town hall, stand in the door, and call for help"
+          },
+          {
+            "id": "b",
+            "text": "Step back. Four soldiers cannot stop sixty people"
+          },
+          {
+            "id": "c",
+            "text": "Open fire at those who throw stones"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-9",
+        "question": "Phase 4, vote 3: What do you answer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Let him speak. He has agreed"
+          },
+          {
+            "id": "b",
+            "text": "Let the team film him from behind, without his name and without an interview"
+          },
+          {
+            "id": "c",
+            "text": "No pictures. Tell the team that one airman has been captured and is treated according to the law"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-10",
+        "question": "Phase 5, vote 1: What do you do with the two of them?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Arrest both. She should have reported him"
+          },
+          {
+            "id": "b",
+            "text": "Take him to the hospital under guard. Tell her that she was allowed to care for him"
+          },
+          {
+            "id": "c",
+            "text": "Let him stay in the bed until the fever is gone, with a guard at the door"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-11",
+        "question": "Phase 5, vote 2: What about the doctor now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Report the drawing to the police. State clearly that the care was lawful"
+          },
+          {
+            "id": "b",
+            "text": "Report her for everything: the bed, the bandages and the drawing"
+          },
+          {
+            "id": "c",
+            "text": "Destroy the drawing and say nothing more about it"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-12",
+        "question": "Phase 5, vote 3: What do you order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait until they stand still over the house, then fire"
+          },
+          {
+            "id": "b",
+            "text": "Fire while they are over the empty fields"
+          },
+          {
+            "id": "c",
+            "text": "Order them by radio to turn back or land. Fire over the fields if they do not"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-13",
+        "question": "Quiz: A crew jumps from a burning aircraft. When may they not be attacked?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only if they land on our side",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "At any time during the descent",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Only if they are wounded",
+            "isCorrect": false
+          },
+          {
+            "id": "d",
+            "text": "Only if they have no weapon",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-14",
+        "question": "Quiz: Who is not protected by the rule on parachutes?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Airborne troops on a mission",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "A pilot who has dropped bombs",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "A pilot who will land on his own side",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-15",
+        "question": "Quiz: A crew member stands on ground that you control. What must come before an attack?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. He is a combatant",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "A chance to surrender, unless he is clearly engaging in a hostile act",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "An order from the division",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-16",
+        "question": "Quiz: A civilian cares for a wounded enemy soldier and does not report it. May she be punished for the care?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, if the country is at war",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Yes, if the soldier is later captured",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "No",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800015,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "sky-poll-17",
+        "question": "Quiz: Against whom must a prisoner of war be protected?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only against soldiers",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Also against angry civilians and public curiosity",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Only against other prisoners",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800016,
+        "timeLimitSeconds": 60
+      }
+    ],
+    "activePollId": null
+  }
+}
