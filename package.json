@@ -20,6 +20,7 @@
     "cloudflare:deploy": "npm run cloudflare:build && cf deploy --prebuilt",
     "cloudflare:check": "npm run cloudflare:build && tsc --noEmit -p cloudflare",
     "test:presenter:load": "node scripts/presenter-load-probe.mjs",
+    "data:flags": "npm install --no-save flag-icons@7.10.0 svgo@4 && node scripts/build-country-flags.mjs",
     "data:maritime": "npm install --no-save mapshaper@0.8 && node scripts/fetch-maritime-zones.mjs",
     "mcp:build": "node apps/mcp-server/scripts/build.mjs",
     "mcp:local": "node apps/mcp-server/dist/local.js",

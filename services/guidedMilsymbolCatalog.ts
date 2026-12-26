@@ -1,4 +1,4 @@
-// Generated from the Spatial Illusions unit generator, https://www.spatialillusions.com/. See THIRD_PARTY_NOTICES.md.
+// Symbol names and codes from the MIT licensed standard packages by Spatial Illusions. See THIRD_PARTY_NOTICES.md.
 
 export interface GuidedSymbolOption {
     value: string;
