@@ -61,7 +61,7 @@ const TOOL_LABELS: Partial<Record<ToolMode, string>> = {
 };
 
 /** The tabs that open the side panels: shorter on a phone held sideways, to stay clear of the map buttons. */
-const SIDE_TAB_CLASS = 'absolute top-1/2 -translate-y-1/2 w-8 sm:w-6 pointer-coarse:w-8 h-32 sm:h-28 [@media(max-height:500px)]:h-24 [@media(max-height:500px)]:top-[34%] border flex flex-col items-center justify-center gap-1 z-50 transition-colors';
+const SIDE_TAB_CLASS = 'pointer-events-auto absolute top-1/2 -translate-y-1/2 w-8 sm:w-6 pointer-coarse:w-8 h-32 sm:h-28 [@media(max-height:500px)]:h-24 [@media(max-height:500px)]:top-[34%] border flex flex-col items-center justify-center gap-1 z-50 transition-colors';
 
 const SandboxPanels: React.FC<SandboxPanelsProps> = ({
     leftOpen,
@@ -286,11 +286,12 @@ const SandboxPanels: React.FC<SandboxPanelsProps> = ({
                 </div>
             )}
 
-            <div className={`absolute top-0 left-0 h-full z-20 transition-transform duration-300 ease-in-out ${leftOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+            {/* On its way out, a panel lets a tap through to the map. */}
+            <div className={`pointer-events-none absolute top-0 left-0 h-full z-20 transition-transform duration-300 ease-in-out ${leftOpen ? 'translate-x-0' : '-translate-x-full'}`}>
                 <aside
                     id="sandbox-panel"
                     aria-hidden={!leftOpen}
-                    className={`h-full border-r backdrop-blur-sm overflow-hidden flex flex-col ${themeColors.panelBg} ${themeColors.panelBorder}`}
+                    className={`${leftOpen ? 'pointer-events-auto' : ''} h-full border-r backdrop-blur-sm overflow-hidden flex flex-col ${themeColors.panelBg} ${themeColors.panelBorder}`}
                     style={{ width: `${clampedLeftWidth}px`, maxWidth: sidePanelMaxWidth, paddingBottom: sidePanelPaddingBottom }}
                 >
                     <Toolbar {...toolbarProps} />
@@ -308,11 +309,11 @@ const SandboxPanels: React.FC<SandboxPanelsProps> = ({
                 </button>
             </div>
 
-            <div className={`absolute top-0 right-0 h-full z-20 transition-transform duration-300 ease-in-out ${rightOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+            <div className={`pointer-events-none absolute top-0 right-0 h-full z-20 transition-transform duration-300 ease-in-out ${rightOpen ? 'translate-x-0' : 'translate-x-full'}`}>
                 <aside
                     id="intelligence-panel"
                     aria-hidden={!rightOpen}
-                    className={`h-full border-l backdrop-blur-sm overflow-hidden flex flex-col ${themeColors.panelBg} ${themeColors.panelBorder}`}
+                    className={`${rightOpen ? 'pointer-events-auto' : ''} h-full border-l backdrop-blur-sm overflow-hidden flex flex-col ${themeColors.panelBg} ${themeColors.panelBorder}`}
                     style={{ width: `${clampedRightWidth}px`, maxWidth: sidePanelMaxWidth, paddingBottom: sidePanelPaddingBottom }}
                 >
                     <InfoPanel {...infoPanelProps} />
