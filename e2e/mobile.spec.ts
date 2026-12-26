@@ -46,6 +46,20 @@ test.describe('sandbox on a phone', () => {
         });
     }
 
+    test('a menu on its way out does not take a tap on the map', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 });
+        await openSandbox(page);
+        await page.getByRole('button', { name: /New Scenario/ }).tap();
+        await page.getByRole('button', { name: 'Expand sandbox panel' }).tap();
+        await page.locator('.ihl-unit-library-item').first().scrollIntoViewIfNeeded();
+        await page.addStyleTag({ content: '#sandbox-panel { transition: none } div:has(> #sandbox-panel) { transition-duration: 20s !important }' });
+        await page.locator('.ihl-unit-library-item').first().tap();
+        await expect(page.getByText('Infantry: tap the map')).toBeVisible();
+
+        await page.touchscreen.tap(175, 422);
+        await expect(unitsOnMap(page)).toHaveCount(1);
+    });
+
     test('shows the public pages without sideways scrolling', async ({ page }) => {
         for (const path of ['/learn', '/about', '/blog', '/auth', '/view']) {
             await page.goto(path);
