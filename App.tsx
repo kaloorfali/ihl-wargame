@@ -65,7 +65,7 @@ import { deserializePresenterSettings } from './utils/presenterSettingsUtils';
 import { buildScenarioExportPayload, isCompleteExport, ScenarioExportOptions } from './services/scenario/exportOptions';
 import { INITIAL_MAP_VIEW } from './config/map.config';
 import { applyDocumentDisplayAccessibility } from './utils/documentAccessibility';
-import { getCameraForState } from './utils/scenarioCamera';
+import { getCameraForState, makeRoomForLearnPanel } from './utils/scenarioCamera';
 
 const NEW_SCENARIO_CAMERA: CameraState = {
     center: { lat: INITIAL_MAP_VIEW.position[0], lng: INITIAL_MAP_VIEW.position[1] },
@@ -1039,6 +1039,13 @@ const App: React.FC = () => {
         setFollowPhaseCamera(prev => !prev);
     }, []);
 
+    const learnPanelOpenRef = useRef(false);
+    const handleLearnPanelOpenChange = useCallback((isOpen: boolean) => { learnPanelOpenRef.current = isOpen; }, []);
+    const showPhaseCamera = useCallback((camera: CameraState) => {
+        const view = learnPanelOpenRef.current ? makeRoomForLearnPanel(camera, window.innerWidth) : camera;
+        mapBoardRef.current?.setView(view.center, view.zoom, view);
+    }, []);
+
     const prevFollowRef = useRef(followPhaseCamera);
     const prevFollowSlideIndexRef = useRef(currentSlideIndex);
     useEffect(() => {
@@ -1058,15 +1065,15 @@ const App: React.FC = () => {
                 setSlideCamera(currentSlide.id, view);
                 mapBoardRef.current?.setView(view.center, view.zoom, view);
             } else if (currentSlide?.camera) {
-                mapBoardRef.current?.setView(currentSlide.camera.center, currentSlide.camera.zoom, currentSlide.camera);
+                showPhaseCamera(currentSlide.camera);
             }
         } else if (slideChanged && currentSlide?.camera) {
-            mapBoardRef.current?.setView(currentSlide.camera.center, currentSlide.camera.zoom, currentSlide.camera);
+            showPhaseCamera(currentSlide.camera);
         }
 
         prevFollowRef.current = followPhaseCamera;
         prevFollowSlideIndexRef.current = currentSlideIndex;
-    }, [followPhaseCamera, currentSlideIndex, slides, setSlideCamera]);
+    }, [followPhaseCamera, currentSlideIndex, slides, setSlideCamera, showPhaseCamera]);
 
     const handleUpdateTempShapes = useCallback((shapes: typeof tempShapes) => {
         setTempShapes(shapes);
@@ -1595,8 +1602,13 @@ const App: React.FC = () => {
             width: Math.min(600, window.innerWidth - 80),
             height: 400,
         }));
-        if (camera) mapBoardRef.current?.setView(camera.center, camera.zoom, camera);
+        if (camera) showPhaseCamera(camera);
+        // When every phase has a view of its own, the map goes there with each phase.
+        const hasViews = (data.slides?.length ?? 0) > 1 && data.slides.every((slide) => slide.camera);
+        prevFollowRef.current = hasViews;
+        setFollowPhaseCamera(hasViews);
     }, [
+        showPhaseCamera,
         setScenarioName,
         applyLoadedSlides,
         setScenarioTimeline,
@@ -1742,6 +1754,7 @@ const App: React.FC = () => {
     const handleOpenExercise = useCallback((exercise: Exercise) => {
         confirmReplacingScenario('Discard & Open', () => {
             void exercise.load().then((file) => {
+                learnPanelOpenRef.current = true;
                 applyScenarioData(openScenario(JSON.stringify(file.default)).data, 'imported');
                 markAsInFile();
                 setShowStartupModal(false);
@@ -1755,6 +1768,7 @@ const App: React.FC = () => {
 
     const handleNewScenarioCore = useCallback(() => {
         resetScenario();
+        setFollowPhaseCamera(false);
         setSelection(null);
         setTempShapes([]);
         setMapTerrainEnabled(false);
@@ -2426,6 +2440,7 @@ const App: React.FC = () => {
                                 mcpEditLog={mcpEditLog}
                                 onClearActivityLog={() => setMcpEditLog([])}
                                 onPushPoll={isPresenting && presenterConnected ? handlePushLearnPoll : undefined}
+                                onOpenChange={handleLearnPanelOpenChange}
                                 onNextPhase={currentSlideIndex < slides.length - 1 ? () => setCurrentSlideIndex(currentSlideIndex + 1) : undefined}
                             />
                         </Suspense>

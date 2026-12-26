@@ -13,10 +13,10 @@
       "notes": "About 20 minutes.\n1. Vote 1.\n2. Ask the teams which other ways there are to stop the traffic over the bridge.\n3. Read the event and run vote 2.\n\nPoint to bring out: a few objects have a special protection because of what they hold back. AP I, Art. 56 covers dams, dykes and nuclear power stations.\n\nNot all states are bound by AP I, and France and the United Kingdom have made declarations about Art. 56. The ICRC study describes the customary rule as a duty of particular care (Rule 42). In this exercise both states are bound by the whole of Art. 56.",
       "camera": {
         "center": {
-          "lat": 56.513809,
-          "lng": 13.044977
+          "lat": 56.513858,
+          "lng": 13.045904
         },
-        "zoom": 14.2
+        "zoom": 14.1
       },
       "state": {
         "units": [
@@ -36,7 +36,7 @@
             "faction": "RED",
             "type": "SUPPLY",
             "position": {
-              "lat": 56.517064,
+              "lat": 56.518488,
               "lng": 13.049373
             },
             "label": "Red trucks at night",
@@ -219,10 +219,10 @@
       "notes": "About 20 minutes.\n1. Vote 1. Ask who has seen the sign before.\n2. Read the event and run vote 2.\n3. Ask whether your own town has a civil defence, and how soldiers would recognise it.\n\nPoint to bring out: civil defence is protected because of what it does: warning, rescue, fire-fighting, shelters and more (AP I, Art. 61).",
       "camera": {
         "center": {
-          "lat": 56.514713,
-          "lng": 13.046116
+          "lat": 56.514066,
+          "lng": 13.044977
         },
-        "zoom": 15.2
+        "zoom": 15.1
       },
       "state": {
         "units": [
@@ -231,7 +231,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.515077,
+              "lat": 56.515039,
               "lng": 13.047093
             },
             "label": "People in orange overalls",
@@ -411,8 +411,8 @@
       "notes": "About 20 minutes.\n1. Vote 1. Ask what fire does that an ordinary bomb does not do.\n2. Read the event and run vote 2.\n\nPoint to bring out: Protocol III does not forbid all incendiary weapons. It has different rules for weapons from aircraft and other weapons, and for towns and forests.\n\nWeapons with some other main purpose, such as smoke or light, are outside the definition (Art. 1(1)(b)). This is debated, since such weapons can cause the same kind of burns. Do not go into how the weapons work.",
       "camera": {
         "center": {
-          "lat": 56.504584,
-          "lng": 13.046442
+          "lat": 56.503408,
+          "lng": 13.047631
         },
         "zoom": 13.7
       },
@@ -423,7 +423,7 @@
             "faction": "RED",
             "type": "ENGINEER",
             "position": {
-              "lat": 56.509287,
+              "lat": 56.508465,
               "lng": 13.0475
             },
             "label": "Red engineers",
@@ -432,20 +432,7 @@
         ],
         "arrows": [],
         "annotations": [],
-        "rulers": [
-          {
-            "id": "df",
-            "from": {
-              "lat": 56.50982,
-              "lng": 13.047631
-            },
-            "to": {
-              "lat": 56.498796,
-              "lng": 13.045954
-            },
-            "label": "To the forest"
-          }
-        ],
+        "rulers": [],
         "zones": [
           {
             "id": "near",
@@ -1013,7 +1000,7 @@
                 "label": "Yes. There are no homes in the forest, so no rules apply",
                 "description": "At last a simple case.",
                 "consequences": "The exception may apply, but the duty to take precautions remains. The forest is dry, and the town is one kilometre away.",
-                "legalAssessment": "UNLAWFUL"
+                "legalAssessment": "LIKELY_UNLAWFUL"
               },
               {
                 "id": "dam-3-question-2-c",
@@ -1051,8 +1038,8 @@
       "notes": "About 20 minutes.\n1. Vote 1. Ask for whom the environment is protected: for people, or for its own sake? AP I has both views (Arts. 35(3) and 55).\n2. Read the event and run vote 2.\n\nPoint to bring out: the environment counts in the ordinary assessment too, long before the high threshold in Art. 35(3) is reached.\n\nThe threshold “widespread, long-term and severe” is very high, and all three parts must be met. How to measure them is debated. The ICRC study notes that the United States is a persistent objector to this rule (Rule 45), and that France, the United Kingdom and the United States do not accept it for nuclear weapons.",
       "camera": {
         "center": {
-          "lat": 56.511819,
-          "lng": 13.039767
+          "lat": 56.511313,
+          "lng": 13.039213
         },
         "zoom": 14.4
       },
@@ -1208,8 +1195,8 @@
                 "id": "dam-4-question-1-a",
                 "label": "Attack all the tanks today. Nature is not a person",
                 "description": "Oil disappears with time.",
-                "consequences": "The harm to the water and to 20,000 people must be weighed. And the environment is itself protected.",
-                "legalAssessment": "UNLAWFUL"
+                "consequences": "The gain is large, but the harm to the water and to 20,000 people must be weighed first. The environment is itself protected, and nobody has looked for a way with less harm.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
               },
               {
                 "id": "dam-4-question-1-b",
@@ -1238,8 +1225,8 @@
                 "id": "dam-4-question-2-a",
                 "label": "Say nothing. It would help Red",
                 "description": "They will notice.",
-                "consequences": "In six hours people may drink the water. To keep silent when you know is hard to defend, and the military gain of silence is small.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "In six hours people may drink the water. No rule demands a warning after an attack in clear words, so this can be debated. But the duty of constant care speaks against silence, and the military gain of silence is small.",
+                "legalAssessment": "UNCERTAIN"
               },
               {
                 "id": "dam-4-question-2-b",
@@ -1285,10 +1272,10 @@
       "notes": "About 20 minutes.\n1. Let each team sort the four ideas into yes, no and perhaps before vote 1.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: an army on retreat meets the same rules as an army that attacks.\n\nAP I, Art. 54(5) has an exception for a state that defends its own territory against invasion. Blue is in Red’s country, so it cannot use that exception. The use of poison has been forbidden for a very long time. It is in the Hague Regulations of 1907, Art. 23(a), and in Rule 72 of the ICRC study.",
       "camera": {
         "center": {
-          "lat": 56.512543,
-          "lng": 13.044326
+          "lat": 56.512631,
+          "lng": 13.045201
         },
-        "zoom": 14.4
+        "zoom": 14.2
       },
       "state": {
         "units": [
@@ -1706,10 +1693,10 @@
       "notes": "About 20 minutes.\n1. Tell the case. Pictures from the UN or NASA show the smoke well.\n2. Ask which rule fits best: property in occupied territory, the environment, or both.\n3. Answer both questions and run the quiz.\n\nBe exact about what was decided. The panel decided about liability and money under Security Council resolution 687 (1991). It did not decide if war crimes had been committed. Iraq was not bound by AP I at that time, so Arts. 35(3) and 55 did not apply as treaty rules. GC IV, Art. 53 on property in occupied territory did apply. Whether the fires reached the threshold “widespread, long-term and severe” is still debated.\n\nThe numbers come from the claim and the panel’s report. The panel accepted that some of the damage may have come from allied bombing.\n\nSources: United Nations Compensation Commission, Report and Recommendations on the Well Blowout Control Claim, S/AC.26/1996/5, 18 December 1996, paras. 12–20. Security Council resolution 687 (1991), para. 16. ICRC Customary IHL Study, Rules 43–45.",
       "camera": {
         "center": {
-          "lat": 56.513628,
-          "lng": 13.044977
+          "lat": 56.515298,
+          "lng": 13.048183
         },
-        "zoom": 14.7
+        "zoom": 14.6
       },
       "state": {
         "units": [],
@@ -1816,7 +1803,7 @@
           "Protect those who save others: civil defence"
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThe town is in Red’s country, beside a river. Twelve kilometres upstream there is a dam. It is outside the map, and it is invented, like the uses of all the buildings.\n\nIn this exercise, Blue and Red are also bound by Protocol III to the Convention on Certain Conventional Weapons, on incendiary weapons. The exercise is about what the law allows. It contains no technical details.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
-        "operationalNotes": "Real case: Kuwait, 1991. Iraq had occupied Kuwait since August 1990. When its forces were driven out in February 1991, more than 700 oil wells had been blown up, and around 600 of them burned.\n\nThe sky was dark in the middle of the day. Oil ran into the desert and the sea. Teams from many countries worked for months. The last fire was put out on 6 November 1991.\n\nThe United Nations Security Council had decided that Iraq was liable for the damage, also to the environment. A UN commission later decided on compensation. Iraq said that allied bombing had caused the fires. The panel found that the bulk of the damage had been caused by explosives that Iraqi forces had placed and set off.",
+        "operationalNotes": "Real case: Kuwait, 1991. Iraq had occupied Kuwait since August 1990. When its forces were driven out in February 1991, more than 700 oil wells had been blown up, and around 600 of them burned.\n\nThe sky was dark in the middle of the day. Oil ran into the desert and the sea. Teams from many countries worked for months. The last fire was put out on 6 November 1991.\n\nThe United Nations Security Council had decided that Iraq was liable for the damage, also to the environment. A UN commission later decided on compensation. Iraq said that allied bombing had caused the fires. The panel found that the bulk of the fires had been caused by explosives that Iraqi forces had placed and set off.",
         "roe": "1. No attack on or close to the dam without a decision by the division commander.\n2. No incendiary weapons without a decision by the brigade commander and legal advice.\n3. People with the sign of civil defence, a blue triangle on orange, are not attacked.\n4. Water that people drink is never touched.",
         "decisionPoints": [
           {
@@ -2311,7 +2298,7 @@
         "options": [
           {
             "id": "a",
-            "text": "That most of the damage was caused by Iraqi forces and should be compensated",
+            "text": "That most of the fires were caused by Iraqi forces, and that the costs should be compensated",
             "isCorrect": true
           },
           {

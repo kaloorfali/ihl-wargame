@@ -13,10 +13,10 @@
       "notes": "About 20 minutes.\n1. Remind the group: internment is prison without a trial.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the question is always what this person is likely to do. Nationality is not an answer.\n\nHere the people are in Blue’s own territory, so GC IV, Arts. 41 to 43 apply. In occupied territory the rule is Art. 78, with the words “imperative reasons of security”.",
       "camera": {
         "center": {
-          "lat": 57.666181,
-          "lng": 14.972
+          "lat": 57.665953,
+          "lng": 14.972017
         },
-        "zoom": 15.5
+        "zoom": 14.9
       },
       "state": {
         "units": [
@@ -25,7 +25,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 57.666633,
+              "lat": 57.66698,
               "lng": 14.966458
             },
             "label": "Guard company",
@@ -51,17 +51,6 @@
               "lng": 14.976535
             },
             "label": "Railway workers",
-            "status": "ACTIVE"
-          },
-          {
-            "id": "civ-3",
-            "faction": "CIV",
-            "type": "CIVILIAN",
-            "position": {
-              "lat": 57.666543,
-              "lng": 14.972672
-            },
-            "label": "Baker",
             "status": "ACTIVE"
           }
         ],
@@ -182,7 +171,7 @@
             "controlStatus": "CONTROLLED",
             "militaryUse": "NONE",
             "source": "MANUAL",
-            "protectedFunction": "120 civilian internees"
+            "protectedFunction": "Civilian internees"
           },
           {
             "id": "court",
@@ -380,8 +369,8 @@
       "notes": "About 15 minutes.\n1. Vote 1.\n2. Ask: who should decide if a mistake has been made? The one who made it?\n3. Event, vote 2.\n\nPoint to bring out: the right to a new decision protects the innocent. It also protects the state from its own mistakes.",
       "camera": {
         "center": {
-          "lat": 57.666814,
-          "lng": 14.968977
+          "lat": 57.666676,
+          "lng": 14.96859
         },
         "zoom": 15.5
       },
@@ -421,22 +410,7 @@
             "status": "ACTIVE"
           }
         ],
-        "arrows": [
-          {
-            "id": "a1",
-            "from": {
-              "lat": 57.666814,
-              "lng": 14.965954
-            },
-            "to": {
-              "lat": 57.667537,
-              "lng": 14.972672
-            },
-            "color": "#10b981",
-            "arrowType": "MOVEMENT",
-            "label": "To the board"
-          }
-        ],
+        "arrows": [],
         "annotations": [],
         "rulers": [],
         "zones": [
@@ -542,7 +516,7 @@
             "controlStatus": "CONTROLLED",
             "militaryUse": "NONE",
             "source": "MANUAL",
-            "protectedFunction": "120 civilian internees"
+            "protectedFunction": "Civilian internees"
           },
           {
             "id": "court",
@@ -671,8 +645,8 @@
                 "id": "detain-2-question-1-b",
                 "label": "A trial with a verdict within a month",
                 "description": "Everyone has the right to a trial.",
-                "consequences": "They are not accused of a crime, so a criminal trial is not required. It would be more than the law asks, and it would answer another question.",
-                "legalAssessment": "LAWFUL"
+                "consequences": "They are not accused of a crime, so there is nothing to try. A trial answers another question. It does not replace the new decision that Art. 43 demands.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
               },
               {
                 "id": "detain-2-question-1-c",
@@ -740,8 +714,8 @@
       "notes": "About 20 minutes.\n1. Do not let the group describe methods in detail. The point is who may decide, and where the line goes.\n2. Vote 1 with the time limit on.\n3. Read the event and run vote 2.\n\nPoint to bring out: abuse often starts with a request that sounds small. “Just keep them awake.”",
       "camera": {
         "center": {
-          "lat": 57.665186,
-          "lng": 14.969985
+          "lat": 57.666676,
+          "lng": 14.96859
         },
         "zoom": 15.5
       },
@@ -806,17 +780,6 @@
             "radius": 110,
             "color": "#f59e0b",
             "label": "The camp"
-          },
-          {
-            "id": "st",
-            "type": "CIRCLE",
-            "position": {
-              "lat": 57.662744,
-              "lng": 14.977559
-            },
-            "radius": 110,
-            "color": "#f59e0b",
-            "label": "Railway station (invented place)"
           }
         ],
         "buildingClassifications": [
@@ -909,7 +872,7 @@
             "controlStatus": "CONTROLLED",
             "militaryUse": "NONE",
             "source": "MANUAL",
-            "protectedFunction": "120 civilian internees"
+            "protectedFunction": "Civilian internees"
           },
           {
             "id": "court",
@@ -1109,10 +1072,10 @@
       "notes": "About 15 minutes.\n1. Vote 1. Many will want to clean up first. Discuss if that is a reason to wait.\n2. Event, vote 2.\n\nPoint to bring out: a person who is in no list can disappear. That is why the list matters.\n\nThe ICRC normally gives its report only to the state that is responsible.",
       "camera": {
         "center": {
-          "lat": 57.666904,
-          "lng": 14.967801
+          "lat": 57.666677,
+          "lng": 14.968592
         },
-        "zoom": 16
+        "zoom": 15.6
       },
       "state": {
         "units": [
@@ -1143,7 +1106,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 57.666705,
+              "lat": 57.666848,
               "lng": 14.964778
             },
             "label": "Internees",
@@ -1282,7 +1245,7 @@
             "controlStatus": "CONTROLLED",
             "militaryUse": "NONE",
             "source": "MANUAL",
-            "protectedFunction": "120 civilian internees"
+            "protectedFunction": "Civilian internees"
           },
           {
             "id": "court",
@@ -1452,7 +1415,7 @@
                 "legalAssessment": "LIKELY_UNLAWFUL"
               }
             ],
-            "legalImplications": "Information about each protected person who is interned shall be recorded and sent to the national information bureau, and passed on (GC IV, Arts. 136 to 138). Hiding them stops the delegates from protecting them. For a spy or saboteur certain rights can be limited for a time, but never humane treatment (Art. 5).",
+            "legalImplications": "Information about each protected person who is interned shall be recorded and sent to the national information bureau, and passed on (GC IV, Arts. 136 to 138). Hiding them stops the delegates from protecting them. If a person is definitely suspected of acts against the security of the state, certain rights can be limited for a time, but never humane treatment (Art. 5(1) and (3)).",
             "timeConstraint": "1 hour"
           }
         ],
@@ -1481,10 +1444,10 @@
       "notes": "About 20 minutes.\n1. Ask: what do you need to know about a prison before you send someone there?\n2. Vote 1, event, vote 2.\n\nPoint to bring out: you cannot hand over your responsibility together with the people.\n\nGC IV, Art. 45 applies to people held in the territory of a party to the conflict, as here. From occupied territory people may not be deported at all (Art. 49).",
       "camera": {
         "center": {
-          "lat": 57.665277,
-          "lng": 14.971664
+          "lat": 57.66502,
+          "lng": 14.972326
         },
-        "zoom": 15.5
+        "zoom": 14.8
       },
       "state": {
         "units": [
@@ -1494,7 +1457,7 @@
             "type": "INFANTRY",
             "position": {
               "lat": 57.666633,
-              "lng": 14.966458
+              "lng": 14.967148
             },
             "label": "Guard company",
             "status": "ACTIVE"
@@ -1515,7 +1478,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 57.66687,
+              "lat": 57.667074,
               "lng": 14.964778
             },
             "label": "Internees",
@@ -1654,7 +1617,7 @@
             "controlStatus": "CONTROLLED",
             "militaryUse": "NONE",
             "source": "MANUAL",
-            "protectedFunction": "120 civilian internees"
+            "protectedFunction": "Civilian internees"
           },
           {
             "id": "court",
@@ -1824,7 +1787,7 @@
                 "legalAssessment": "UNLAWFUL"
               }
             ],
-            "legalImplications": "If the receiving power fails to carry out the Convention in any important respect, the power that made the transfer shall, upon being notified, take effective measures to correct the situation or request the return of the protected persons. Such a request must be complied with (GC IV, Art. 45)."
+            "legalImplications": "If the receiving power fails to carry out the Convention in any important respect, the power that made the transfer shall, upon being notified, take effective measures to correct the situation or request the return of the protected persons. Such a request must be complied with (GC IV, Art. 45). The text speaks of a notice from the Protecting Power. Here the information comes in another way, but a state that knows should act (compare Common Article 1)."
           }
         ],
         "injects": [
@@ -1833,7 +1796,7 @@
             "phaseId": "detain-phase-5",
             "type": "INTEL",
             "title": "Reports from Green",
-            "description": "Six weeks later 49 internees are in Green. Two who have come back tell a doctor that prisoners there are beaten. The doctor sees marks that fit what they say. The ICRC has also written to you.",
+            "description": "Six weeks ago 49 internees were moved to Green. Two of them have come back. They tell a doctor that prisoners there are beaten. The doctor sees marks that fit what they say. The ICRC has also written to you.",
             "impact": "HIGH",
             "requiresAction": true,
             "timestamp": "0830",
@@ -1849,11 +1812,11 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Tell the case without details and without pictures.\n2. Compare with phases 3 and 4. Which early sign was missed?\n3. Run the two questions and the quiz.\n\nHuman Rights Watch and others have criticised that so few commanders were held responsible. One officer was tried and was found not guilty of failing to supervise the soldiers. Iraq was then occupied, so GC IV, Art. 78 applied to civilian internees.\n\nSources: Article 15-6 Investigation of the 800th Military Police Brigade (the Taguba report), 2004, Part One, findings 5 and 6, and Part Two, finding 33. Human Rights Watch, By the Numbers, April 2006. News reports on the courts-martial, 2005 to 2008.",
+      "notes": "About 20 minutes.\n1. Tell the case without details and without pictures.\n2. Compare with phases 3 and 4. Which early sign was missed?\n3. Run the two questions and the quiz.\n\nHuman Rights Watch and others have criticised that so few commanders were held responsible. One officer was tried and was found not guilty of failing to supervise the soldiers. Iraq was then occupied, so GC IV, Art. 78 applied to civilian internees.\n\nSources: Article 15-6 Investigation of the 800th Military Police Brigade (the Taguba report), 2004, Executive Summary, Part One, findings 5 and 6, Part Two, finding 33, and Part Three. Human Rights Watch, By the Numbers, April 2006. News reports on the courts-martial, 2005 to 2008.",
       "camera": {
         "center": {
-          "lat": 57.666543,
-          "lng": 14.967801
+          "lat": 57.666676,
+          "lng": 14.96859
         },
         "zoom": 15.5
       },
@@ -1988,7 +1951,7 @@
             "controlStatus": "CONTROLLED",
             "militaryUse": "NONE",
             "source": "MANUAL",
-            "protectedFunction": "120 civilian internees"
+            "protectedFunction": "Civilian internees"
           },
           {
             "id": "court",
@@ -2097,7 +2060,7 @@
           "Refuse to hide or hand over people who are in danger"
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThis time you are at home, in a town in Blue. When the war began, about 900 citizens of Red lived here. They are civilians. The government is afraid that some of them will help Red. An old school has become an internment camp.\n\nYou are the legal adviser of the camp commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
-        "operationalNotes": "Real case: Iraq, October to December 2003.\n\nIn the prison of Abu Ghraib, American soldiers abused and humiliated prisoners. They also took pictures. A soldier in the unit gave the pictures to military investigators in January 2004.\n\nGeneral Antonio Taguba led an investigation. He found “sadistic, blatant, and wanton criminal abuses”, and also failed leadership, too little training and unclear lines of command. Six to eight prisoners had not been registered and were moved around to hide them from the ICRC.\n\nEleven soldiers of lower rank were convicted. Charles Graner got ten years in prison and Ivan Frederick eight. The commander of the brigade was relieved and lost her rank as a general. No officer was sent to prison for the abuse.",
+        "operationalNotes": "Real case: Iraq, October to December 2003.\n\nIn the prison of Abu Ghraib, American soldiers abused and humiliated prisoners. They also took pictures. A soldier in the unit gave the pictures to military investigators in January 2004.\n\nGeneral Antonio Taguba led an investigation. He found “sadistic, blatant, and wanton criminal abuses”, and also failed leadership, too little training and unclear lines of command. Six to eight prisoners had not been registered and were moved around to hide them from the ICRC.\n\nEleven soldiers of lower rank were convicted. Charles Graner got ten years in prison and Ivan Frederick eight. The commander of the brigade was relieved and reduced from general to colonel, among other things for neglect of duty. The Army said that nothing she did or failed to do contributed specifically to the abuse. No officer was sent to prison for the abuse.",
         "roe": "1. Internment is a security measure. It is not a punishment.\n2. Every person is registered on the first day and told why.\n3. Guards take orders only from the camp commander. Nobody else may tell them how to treat a person.\n4. Force, threats and humiliation are forbidden. Report them at once.",
         "decisionPoints": [
           {
@@ -2125,7 +2088,7 @@
                 "label": "Tell the guards to do what the interrogators ask",
                 "description": "They are the experts.",
                 "consequences": "This is close to what went wrong. Guards should not prepare people for questioning by breaking them.",
-                "legalAssessment": "UNLAWFUL"
+                "legalAssessment": "LIKELY_UNLAWFUL"
               }
             ],
             "legalImplications": "Commanders must make sure that their soldiers know the rules, and must prevent, suppress and report breaches (AP I, Art. 87). Persons who are held must be treated humanely (GC IV, Art. 27; Customary IHL Study, Rule 87)."

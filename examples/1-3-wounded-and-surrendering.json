@@ -13,10 +13,10 @@
       "notes": "About 15 minutes.\n1. Vote 1.\n2. Ask who has actually surrendered: one person, or the whole group?\n3. Read the event and run vote 2.\n\nPoint to bring out: surrender is personal. One soldier can give up while another keeps fighting.",
       "camera": {
         "center": {
-          "lat": 55.729184,
-          "lng": 14.10084
+          "lat": 55.729275,
+          "lng": 14.100823
         },
-        "zoom": 17
+        "zoom": 17.7
       },
       "state": {
         "units": [
@@ -47,7 +47,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 55.729172,
+              "lat": 55.729227,
               "lng": 14.101415
             },
             "label": "Soldier with a white cloth",
@@ -187,9 +187,9 @@
       "camera": {
         "center": {
           "lat": 55.729275,
-          "lng": 14.10108
+          "lng": 14.101128
         },
-        "zoom": 17
+        "zoom": 17.7
       },
       "state": {
         "units": [
@@ -209,7 +209,7 @@
             "faction": "BLUE",
             "type": "MEDIC",
             "position": {
-              "lat": 55.729442,
+              "lat": 55.729372,
               "lng": 14.101128
             },
             "label": "Your medic",
@@ -220,7 +220,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 55.729135,
+              "lat": 55.729184,
               "lng": 14.10084
             },
             "label": "Broken arm",
@@ -243,7 +243,7 @@
             "type": "INFANTRY",
             "position": {
               "lat": 55.729329,
-              "lng": 14.101628
+              "lng": 14.101542
             },
             "label": "Chest wound",
             "status": "INCAPACITATED"
@@ -379,10 +379,10 @@
       "notes": "About 15 minutes.\n1. Vote 1.\n2. Ask why a film can be harmful even if nobody is hurt.\n3. Read the event and run vote 2.\n\nPoint to bring out: prisoners of war are in the power of the state, not of the soldier who caught them.",
       "camera": {
         "center": {
-          "lat": 55.7262,
-          "lng": 14.101
+          "lat": 55.725896,
+          "lng": 14.101757
         },
-        "zoom": 15
+        "zoom": 15.1
       },
       "state": {
         "units": [
@@ -554,8 +554,8 @@
       "notes": "About 15 minutes.\n1. Vote 1. Let someone explain why a person in a parachute is as helpless as a wounded soldier.\n2. Read the event. It looks the same from below, but the law is different.\n3. Vote 2.\n\nPoint to bring out: the question is why somebody hangs in a parachute. To save a life, or to attack?",
       "camera": {
         "center": {
-          "lat": 55.728913,
-          "lng": 14.102914
+          "lat": 55.730338,
+          "lng": 14.107348
         },
         "zoom": 15
       },
@@ -743,10 +743,10 @@
       "notes": "About 15 minutes.\n1. Vote 1. Ask who is waiting for news about each of the dead.\n2. Read the event and run vote 2.\n3. Ask what your own soldiers will do the next time a farmer finds one of them.\n\nExercise 2.6 is about the dead and the missing, and goes deeper.\n\nPoint to bring out: the duties do not end when a person is no longer dangerous.",
       "camera": {
         "center": {
-          "lat": 55.727737,
-          "lng": 14.099724
+          "lat": 55.727312,
+          "lng": 14.099187
         },
-        "zoom": 15.5
+        "zoom": 15.4
       },
       "state": {
         "units": [
@@ -1055,10 +1055,10 @@
       "notes": "About 15 minutes.\n1. Tell the case calmly. Some in the group may have been in similar situations.\n2. Answer the two questions.\n3. Run the quiz.\n\nPoint to bring out: the court changed the crime because of the sergeant’s mental state, not because the act was allowed.\n\nSources: R v Blackman [2017] EWCA Crim 190, paras. 1–5 and 19–22. [2017] EWCA Crim 325 (sentence). The conflict in Afghanistan was not between two states, but the duty to spare the wounded is the same (Common Article 3; ICRC Customary IHL Study, Rules 47 and 109–111).",
       "camera": {
         "center": {
-          "lat": 55.723939,
-          "lng": 14.101
+          "lat": 55.723441,
+          "lng": 14.10116
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [
@@ -1067,7 +1067,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 55.722854,
+              "lat": 55.723787,
               "lng": 14.100681
             },
             "label": "Patrol",
@@ -1078,7 +1078,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 55.724029,
+              "lat": 55.723096,
               "lng": 14.10116
             },
             "label": "Wounded and disarmed",

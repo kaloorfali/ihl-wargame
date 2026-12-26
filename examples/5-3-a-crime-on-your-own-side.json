@@ -13,10 +13,10 @@
       "notes": "About 15 minutes.\n1. Start the clock. Vote 1 without discussion.\n2. Read the event and run vote 2.\n3. Then ask: how much did you need to know before you acted?\n\nPoint to bring out: an order to stop costs little if you are wrong. If you are right, each minute counts.",
       "camera": {
         "center": {
-          "lat": 56.523463,
-          "lng": 14.980791
+          "lat": 56.523045,
+          "lng": 14.980412
         },
-        "zoom": 15.5
+        "zoom": 15.8
       },
       "state": {
         "units": [
@@ -47,21 +47,10 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.522242,
+              "lat": 56.522377,
               "lng": 14.982567
             },
             "label": "People by a wall",
-            "status": "ACTIVE"
-          },
-          {
-            "id": "helo",
-            "faction": "BLUE",
-            "type": "HELO",
-            "position": {
-              "lat": 56.524457,
-              "lng": 14.983886
-            },
-            "label": "Blue helicopter",
             "status": "ACTIVE"
           }
         ],
@@ -148,7 +137,7 @@
                 "label": "Note the time in the log",
                 "description": "So that it can be investigated.",
                 "consequences": "The note is useful later. On its own it saves nobody.",
-                "legalAssessment": "UNLAWFUL"
+                "legalAssessment": "LIKELY_UNLAWFUL"
               }
             ],
             "legalImplications": "Civilians and persons hors de combat may not be attacked (AP I, Arts. 41 and 51(2)). A commander who is aware that subordinates are going to commit or have committed a breach must initiate the steps that are necessary to prevent it (AP I, Art. 87(3)).",
@@ -211,8 +200,8 @@
       "notes": "About 15 minutes.\n1. Vote 1. Several things are right here. Ask what cannot wait.\n2. Event, vote 2.\n\nPoint to bring out: evidence disappears within hours. So do the wounded.",
       "camera": {
         "center": {
-          "lat": 56.523191,
-          "lng": 14.981443
+          "lat": 56.523032,
+          "lng": 14.980504
         },
         "zoom": 16
       },
@@ -237,7 +226,7 @@
               "lat": 56.523824,
               "lng": 14.983072
             },
-            "label": "Company, waiting at the road",
+            "label": "Blue company",
             "status": "ACTIVE"
           },
           {
@@ -256,7 +245,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.522067,
+              "lat": 56.522282,
               "lng": 14.981606
             },
             "label": "Wounded and survivors",
@@ -277,17 +266,6 @@
             "radius": 150,
             "color": "#f59e0b",
             "label": "Village street"
-          },
-          {
-            "id": "close",
-            "type": "CIRCLE",
-            "position": {
-              "lat": 56.522377,
-              "lng": 14.982257
-            },
-            "radius": 70,
-            "color": "#ef4444",
-            "label": "Closed area"
           }
         ],
         "buildingClassifications": [],
@@ -404,10 +382,10 @@
       "notes": "About 20 minutes.\n1. Let the teams look for what is strange in the report. (90 fighters and three weapons.)\n2. Vote 1, event, vote 2.\n\nPoint to bring out: numbers that do not fit are a reason to ask. A report is not true because it has been signed.",
       "camera": {
         "center": {
-          "lat": 56.524638,
-          "lng": 14.978186
+          "lat": 56.524513,
+          "lng": 14.977248
         },
-        "zoom": 14.8
+        "zoom": 14.9
       },
       "state": {
         "units": [
@@ -584,8 +562,8 @@
       "notes": "About 20 minutes.\n1. Let the group make a time line: what did the commander know, and when?\n2. Vote 1, event, vote 2.\n\nPoint to bring out: a commander can be responsible for doing nothing. This is not guilt by rank. It depends on what the person knew or should have understood, and on what the person could do.",
       "camera": {
         "center": {
-          "lat": 56.525362,
-          "lng": 14.978023
+          "lat": 56.524814,
+          "lng": 14.978006
         },
         "zoom": 14.8
       },
@@ -945,8 +923,8 @@
       "notes": "About 20 minutes.\n1. Ask the group what they think would happen in their own organisation. Give time.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the next person who sees a crime looks at what happened to the last one who told.",
       "camera": {
         "center": {
-          "lat": 56.525,
-          "lng": 14.978674
+          "lat": 56.525346,
+          "lng": 14.97885
         },
         "zoom": 14.8
       },
@@ -1115,10 +1093,10 @@
       "notes": "About 25 minutes.\n1. Tell the case slowly and without details.\n2. Go through your own phases 1 to 5. Where does the case look the same?\n3. Run the two questions and the quiz.\n4. End with a quiet round: what makes it possible for one person to say stop?\n\nThe inquiry’s list named many officers. Several were charged, but only Calley was convicted for the killings. The low number of convictions has been criticised ever since. The company commander was tried and found not guilty.\n\nSources: Report of the Department of the Army Review of the Preliminary Investigations into the My Lai Incident (the Peers report), Volume I, 14 March 1970, chapters 2, 6, 11 and 12. Calley Case Chronology, Gerald R. Ford Presidential Library, 1976.",
       "camera": {
         "center": {
-          "lat": 56.523191,
-          "lng": 14.980629
+          "lat": 56.522739,
+          "lng": 14.980954
         },
-        "zoom": 15.5
+        "zoom": 16.1
       },
       "state": {
         "units": [],

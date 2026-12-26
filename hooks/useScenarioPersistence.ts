@@ -62,9 +62,12 @@ function hasContent({ slides }: Pick<CurrentScenarioFile, 'slides'>): boolean {
     ].some((value) => Boolean(value?.length)) || Boolean(state.roe && state.roe !== INITIAL_STATE.roe));
 }
 
-/** What the scenario says, apart from how the screen looks. */
+/** The app adds these to every map item by itself, so they are not changes that someone has made. */
+const OWNERSHIP_FIELDS = new Set(['createdByViewerId', 'createdByViewerName', 'isPresenterCreated', 'createdAt']);
+
+/** What the scenario says, apart from how the screen looks and who placed each item. */
 const getContentSignature = ({ scenarioName, slides, factions, unitDefinitions }: CurrentScenarioFile): string =>
-    stableSerialize({ scenarioName, slides, factions, unitDefinitions });
+    stableSerialize({ scenarioName, slides, factions, unitDefinitions }, OWNERSHIP_FIELDS);
 
 /** The content of a copy, or null when there is nothing in it to lose. */
 const getSignatureOfCopy = (text: string | null): string | null => {
@@ -142,12 +145,12 @@ export function useScenarioPersistence({
     const knownCopyRef = useRef<string | null>(null);
 
     /** Call after the scenario has been opened from a file or written to one. */
-    const markAsInFile = useCallback(() => {
-        // An opened scenario is in place after the next render.
-        setTimeout(() => {
-            signatureInFileRef.current = getContentSignature(scenarioPayloadRef.current);
-        }, 0);
-    }, []);
+    const [fileMark, setFileMark] = useState(0);
+    const markAsInFile = useCallback(() => setFileMark((mark) => mark + 1), []);
+    useEffect(() => {
+        // An opened scenario is in place in the same render as the mark, never before it.
+        if (fileMark > 0) signatureInFileRef.current = getContentSignature(scenarioPayloadRef.current);
+    }, [fileMark]);
 
     /** Whether something would be lost if another scenario took its place. */
     const hasUnsavedWork = useCallback((): boolean => (

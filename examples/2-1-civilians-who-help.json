@@ -13,10 +13,10 @@
       "notes": "About 15 minutes.\n1. Vote 1 with the time limit on. Do not discuss first.\n2. Write on the board: harm, direct link, on behalf of one side. These are the three parts of the ICRC test.\n3. Read the event and run vote 2.\n\nThe ICRC Interpretive Guidance (2009) is not binding. Some states and experts disagree with parts of it, mainly on how long protection is lost.",
       "camera": {
         "center": {
-          "lat": 55.545043,
-          "lng": 13.95527
+          "lat": 55.545691,
+          "lng": 13.957853
         },
-        "zoom": 15
+        "zoom": 14.7
       },
       "state": {
         "units": [
@@ -36,7 +36,7 @@
             "faction": "BLUE",
             "type": "SUPPLY",
             "position": {
-              "lat": 55.542224,
+              "lat": 55.542179,
               "lng": 13.94876
             },
             "label": "Blue convoy",
@@ -259,8 +259,8 @@
       "notes": "About 15 minutes.\n1. Vote 1.\n2. Ask: is the truck a target? Is the driver a target? These are two different questions.\n3. Read the event and run vote 2.\n\nCompare: the ICRC says that driving ammunition to a firing position at the front is direct participation, but driving it from a factory to a port is not. Israel’s Supreme Court gave a similar answer in 2006.",
       "camera": {
         "center": {
-          "lat": 55.547213,
-          "lng": 13.961145
+          "lat": 55.546716,
+          "lng": 13.96054
         },
         "zoom": 14.5
       },
@@ -497,10 +497,10 @@
       "notes": "About 20 minutes.\n1. Vote 1.\n2. Ask the group to find the difference between helping an army and taking part in the fighting.\n3. Read the event. Tell the group that experts really disagree here.\n4. Vote 2, and let the teams argue for different answers.",
       "camera": {
         "center": {
-          "lat": 55.548298,
-          "lng": 13.955
+          "lat": 55.548527,
+          "lng": 13.955139
         },
-        "zoom": 16
+        "zoom": 16.7
       },
       "state": {
         "units": [
@@ -509,7 +509,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 55.5481,
+              "lat": 55.548194,
               "lng": 13.955
             },
             "label": "Forty people",
@@ -520,8 +520,8 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 55.548723,
-              "lng": 13.955508
+              "lat": 55.548479,
+              "lng": 13.955614
             },
             "label": "Red officer",
             "status": "ACTIVE"
@@ -697,10 +697,10 @@
       "notes": "About 20 minutes.\n1. Vote 1. Remind the group of the two questions from the ammunition truck: what about the object, and what about the person?\n2. Read the event and run vote 2.\n3. Ask what changed between the two votes: not the person, but the act.\n\nThe ICRC says that building or storing such bombs in a workshop is normally not direct participation, unless it is part of a specific operation. Some experts and states disagree. This is noted in the Guidance itself (Part V, note 123).\n\nPoint to bring out: the workshop and the people in it are two different questions.",
       "camera": {
         "center": {
-          "lat": 55.541516,
-          "lng": 13.956382
+          "lat": 55.540762,
+          "lng": 13.955862
         },
-        "zoom": 15
+        "zoom": 14.8
       },
       "state": {
         "units": [
@@ -943,10 +943,10 @@
       "notes": "About 20 minutes.\n1. Vote 1. Ask: against whom do they protect the depot?\n2. Read the event and run vote 2.\n3. Talk about the time after the fight. What are the captured guards? Not prisoners of war in most cases, but people with rights.\n\nPoint to bring out: the same guard with the same rifle can be protected at eight and be a target at nine. The act decides.",
       "camera": {
         "center": {
-          "lat": 55.548841,
-          "lng": 13.953524
+          "lat": 55.549021,
+          "lng": 13.953316
         },
-        "zoom": 16
+        "zoom": 16.4
       },
       "state": {
         "units": [
@@ -1162,7 +1162,7 @@
           "lat": 55.5445,
           "lng": 13.954
         },
-        "zoom": 15
+        "zoom": 15.1
       },
       "state": {
         "units": [],

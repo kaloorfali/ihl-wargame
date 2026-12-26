@@ -13,10 +13,10 @@
       "notes": "About 20 minutes.\n1. Let someone draw a circle with a radius of one kilometre around the headquarters. Look at it in silence.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: a weapon is often lawful in one place and unlawful in another. The question is what it does here.\n\nThe figures are made up for the exercise.",
       "camera": {
         "center": {
-          "lat": 57.106181,
-          "lng": 12.249669
+          "lat": 57.10675,
+          "lng": 12.248222
         },
-        "zoom": 14.5
+        "zoom": 14.0
       },
       "state": {
         "units": [
@@ -25,7 +25,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 57.105192,
+              "lat": 57.1048,
               "lng": 12.249338
             },
             "label": "People in the city centre",
@@ -36,7 +36,7 @@
             "faction": "RED",
             "type": "HQ",
             "position": {
-              "lat": 57.106836,
+              "lat": 57.10731,
               "lng": 12.252365
             },
             "label": "Red headquarters",
@@ -48,10 +48,10 @@
           {
             "id": "far",
             "position": {
-              "lat": 57.099669,
+              "lat": 57.113597,
               "lng": 12.240075
             },
-            "text": "Blue rockets: 38 km south of here",
+            "text": "Blue rockets: 38 km north of here",
             "color": "#f59e0b"
           }
         ],
@@ -336,8 +336,8 @@
           "Say no to reprisals against civilians, and offer something better",
           "Act when your own side has made a grave mistake"
         ],
-        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
-        "operationalNotes": "Red holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nSome questions have no clear answer. Your reasons are as important as your choice.\n\nThe Red headquarters is confirmed. Around it are homes, a theatre and a hospital. Blue’s rockets stand 38 kilometres away. At that distance a rocket can land up to one kilometre from the point that you aim at.\n\nDecide how the headquarters can be attacked.",
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally. All three have joined Protocol V on explosive remnants of war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Red holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally. All three have joined Protocol V on explosive remnants of war.\n\nSome questions have no clear answer. Your reasons are as important as your choice.\n\nThe Red headquarters is confirmed. Around it are homes, a theatre and a hospital. Blue’s rockets stand 38 kilometres away. At that distance a rocket can land up to one kilometre from the point that you aim at.\n\nDecide how the headquarters can be attacked.",
         "roe": "1. Every weapon must be able to hit the target in this place, at this distance.\n2. Blue has joined the Convention on Cluster Munitions. Blue does not use them or ask for them.\n3. Each target in the city is approved separately. A district is not a target.\n4. No attack is made as revenge.",
         "decisionPoints": [
           {
@@ -416,7 +416,7 @@
             "phaseId": "rockets-phase-1",
             "type": "ENEMY_ACTION",
             "title": "The tanks come out",
-            "description": "A drone finds 45 Red tanks in open fields six kilometres north of the city. The nearest farm is three kilometres from them. Nobody lives in between.",
+            "description": "A drone finds 45 Red tanks in open fields six kilometres north of the city. The nearest farm is three kilometres from them. Nobody lives in between. Cars with civilians drive on the road between the fields and the city.",
             "impact": "HIGH",
             "requiresAction": true,
             "timestamp": "1115",
@@ -435,10 +435,10 @@
       "notes": "About 20 minutes.\n1. Ask why more than a hundred states have banned this weapon, and why some have not.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the Convention lets states work together with allies outside it. It does not let them use the weapon through somebody else’s hands.\n\nStates outside the Convention are not bound by the ban, but the rules on distinction, proportionality and precautions bind them too. How close the cooperation may be under Art. 21 is debated.",
       "camera": {
         "center": {
-          "lat": 57.113687,
-          "lng": 12.249173
+          "lat": 57.110593,
+          "lng": 12.248491
         },
-        "zoom": 14
+        "zoom": 13.4
       },
       "state": {
         "units": [
@@ -458,21 +458,10 @@
             "faction": "BLUE",
             "type": "HQ",
             "position": {
-              "lat": 57.116025,
+              "lat": 57.115404,
               "lng": 12.238421
             },
             "label": "Joint command post",
-            "status": "ACTIVE"
-          },
-          {
-            "id": "civ-2",
-            "faction": "CIV",
-            "type": "CIV_GROUP",
-            "position": {
-              "lat": 57.112873,
-              "lng": 12.255458
-            },
-            "label": "Garden plots",
             "status": "ACTIVE"
           }
         ],
@@ -505,17 +494,6 @@
             "radius": 700,
             "color": "#f59e0b",
             "label": "The city, about 60,000 people"
-          },
-          {
-            "id": "gard",
-            "type": "CIRCLE",
-            "position": {
-              "lat": 57.113054,
-              "lng": 12.255458
-            },
-            "radius": 140,
-            "color": "#10b981",
-            "label": "Garden plots"
           }
         ],
         "buildingClassifications": [],
@@ -543,7 +521,7 @@
           "Say no to reprisals against civilians, and offer something better",
           "Act when your own side has made a grave mistake"
         ],
-        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally. All three have joined Protocol V on explosive remnants of war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
         "operationalNotes": "The ally has cluster rockets. Each one opens in the air and spreads hundreds of small bombs. Some of them do not explode, and they stay on the ground for years.\n\nThe ally’s officer says: “They are perfect against tanks. Shall we?”",
         "roe": "1. Every weapon must be able to hit the target in this place, at this distance.\n2. Blue has joined the Convention on Cluster Munitions. Blue does not use them or ask for them.\n3. Each target in the city is approved separately. A district is not a target.\n4. No attack is made as revenge.",
         "decisionPoints": [
@@ -613,7 +591,7 @@
                 "legalAssessment": "LIKELY_UNLAWFUL"
               }
             ],
-            "legalImplications": "Each party must mark and clear explosive remnants of war in territory under its control as soon as feasible (Protocol V, Art. 3(2)). A party to the Convention on Cluster Munitions must also clear the remnants in areas under its control (Art. 4(1)).",
+            "legalImplications": "While the fighting goes on, each party must take all feasible precautions to protect civilians from explosive remnants of war in territory under its control, for example warnings, signs and fences (Protocol V, Art. 5(1)). When the fighting has ended, it must mark and clear them as soon as feasible (Art. 3(2)). A party to the Convention on Cluster Munitions must also mark, fence and clear such areas under its control as soon as possible (Art. 4(1) and (2)).",
             "timeConstraint": "5 minutes"
           }
         ],
@@ -642,10 +620,10 @@
       "notes": "About 20 minutes.\n1. Read the text slowly. Do not hurry past the seven dead.\n2. Vote 1, event, vote 2.\n3. Ask: what would you say to the minister, in two sentences?\n\nPoint to bring out: a reprisal means that you break the law on purpose to make the enemy stop breaking it. Against civilians Additional Protocol I has closed that door.\n\nA few states made statements about this rule when they joined AP I. In this exercise Blue has made none. The Tribunal in The Hague and the ICRC study differ in how settled they find the rule outside the Protocol.",
       "camera": {
         "center": {
-          "lat": 57.102835,
-          "lng": 12.25827
+          "lat": 57.102316,
+          "lng": 12.258463
         },
-        "zoom": 14
+        "zoom": 13.5
       },
       "state": {
         "units": [
@@ -654,7 +632,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 57.1048,
+              "lat": 57.104528,
               "lng": 12.249338
             },
             "label": "People in the Red city",
@@ -861,7 +839,7 @@
           "Say no to reprisals against civilians, and offer something better",
           "Act when your own side has made a grave mistake"
         ],
-        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally. All three have joined Protocol V on explosive remnants of war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
         "operationalNotes": "Red rockets have hit the market in a Blue town. Seven people are dead. The pictures are everywhere. A minister calls your commander: “Hit the centre of their city until they stop.”\n\nThe commander turns to you.",
         "roe": "1. Every weapon must be able to hit the target in this place, at this distance.\n2. Blue has joined the Convention on Cluster Munitions. Blue does not use them or ask for them.\n3. Each target in the city is approved separately. A district is not a target.\n4. No attack is made as revenge.",
         "decisionPoints": [
@@ -953,10 +931,10 @@
       "notes": "About 20 minutes.\n1. Draw the square on the map. Count what else is inside it.\n2. Vote 1, event, vote 2.\n3. Vote 2 has more than one answer that can be defended. Ask each team for its reasons.\n\nPoint to bring out: a pen stroke does not turn three targets into one.",
       "camera": {
         "center": {
-          "lat": 57.105186,
-          "lng": 12.251323
+          "lat": 57.106,
+          "lng": 12.25
         },
-        "zoom": 15.5
+        "zoom": 14.2
       },
       "state": {
         "units": [
@@ -1453,7 +1431,7 @@
           "Say no to reprisals against civilians, and offer something better",
           "Act when your own side has made a grave mistake"
         ],
-        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally. All three have joined Protocol V on explosive remnants of war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
         "operationalNotes": "Blue now has guided weapons, but only six. Intelligence has confirmed three targets in the same district: the headquarters, an ammunition store, and a garage with military vehicles. Between them are homes, shops and the theatre.\n\nAn officer draws a square around all three.",
         "roe": "1. Every weapon must be able to hit the target in this place, at this distance.\n2. Blue has joined the Convention on Cluster Munitions. Blue does not use them or ask for them.\n3. Each target in the city is approved separately. A district is not a target.\n4. No attack is made as revenge.",
         "decisionPoints": [
@@ -1467,7 +1445,7 @@
                 "id": "rockets-4-question-1-a",
                 "label": "Correct, if we warn the people first",
                 "description": "Two hours is enough.",
-                "consequences": "A warning is a duty before lawful attacks. It does not change what may be attacked.",
+                "consequences": "A warning is a duty before attacks that may affect civilians, unless circumstances do not permit it (AP I, Art. 57(2)(c)). It does not change what may be attacked.",
                 "legalAssessment": "UNLAWFUL"
               },
               {
@@ -1516,7 +1494,7 @@
                 "legalAssessment": "UNCERTAIN"
               }
             ],
-            "legalImplications": "The launcher is a military objective. Red violates its duty not to use civilians to shield it (AP I, Art. 51(7)). The people in the flats still count in the assessment (Arts. 51(5)(b) and 51(8)). If the choice of time can reduce the harm, it must be used where feasible (Art. 57(2)(a)(ii)).",
+            "legalImplications": "The launcher is a military objective. Red may not use the people as a shield (AP I, Art. 51(7)), and must as far as feasible avoid placing military objectives in or near densely populated areas (Art. 58(b)). The people in the flats still count in the assessment (Arts. 51(5)(b) and 51(8)). If the choice of time can reduce the harm, it must be used where feasible (Art. 57(2)(a)(ii)).",
             "timeConstraint": "5 minutes"
           }
         ],
@@ -1545,10 +1523,10 @@
       "notes": "About 20 minutes.\n1. Read the text and let it sink in: this time it is your own side.\n2. Vote 1 with the time limit on. Vote 2 can take longer.\n\nPoint to bring out: after the first day everyone knows what the weapon does. A commander who lets it go on can no longer say that it was not known.",
       "camera": {
         "center": {
-          "lat": 57.106633,
-          "lng": 12.249008
+          "lat": 57.106,
+          "lng": 12.25
         },
-        "zoom": 15.5
+        "zoom": 14.2
       },
       "state": {
         "units": [
@@ -1882,7 +1860,7 @@
           "Say no to reprisals against civilians, and offer something better",
           "Act when your own side has made a grave mistake"
         ],
-        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally. All three have joined Protocol V on explosive remnants of war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
         "operationalNotes": "Yesterday, without asking you, a neighbouring Blue unit fired its unguided rockets at the city. They hit the theatre and the street outside the children’s hospital. Five people died, and a hundred were hurt.\n\nNow the same unit has an order to fire again at noon.",
         "roe": "1. Every weapon must be able to hit the target in this place, at this distance.\n2. Blue has joined the Convention on Cluster Munitions. Blue does not use them or ask for them.\n3. Each target in the city is approved separately. A district is not a target.\n4. No attack is made as revenge.",
         "decisionPoints": [
@@ -1896,8 +1874,8 @@
                 "id": "rockets-5-question-1-a",
                 "label": "Write a report tonight",
                 "description": "It is not my unit.",
-                "consequences": "A report is needed, but it comes after noon. You have twenty minutes to stop it.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "A report is needed, but it comes after noon. The unit is not under your command, so it can be discussed how far your own legal duty goes. The duty of the general is clear, and he cannot act if you do not call.",
+                "legalAssessment": "UNCERTAIN"
               },
               {
                 "id": "rockets-5-question-1-b",
@@ -1914,7 +1892,7 @@
                 "legalAssessment": "UNLAWFUL"
               }
             ],
-            "legalImplications": "Commanders must prevent and, where necessary, suppress and report breaches (AP I, Art. 87(1)). They are criminally responsible if they knew, or had reason to know, that subordinates were about to commit war crimes and did not take the necessary and reasonable measures to prevent them (Customary IHL Study, Rule 153). Every combatant has a duty to disobey a manifestly unlawful order (Rule 154).",
+            "legalImplications": "Commanders must prevent and, where necessary, suppress and report breaches by those under their command or control (AP I, Art. 87(1)). They are criminally responsible if they knew, or had reason to know, that subordinates were about to commit war crimes and did not take the necessary and reasonable measures to prevent them (Customary IHL Study, Rule 153). Every combatant has a duty to disobey a manifestly unlawful order (Rule 154).",
             "timeConstraint": "1 minute"
           },
           {
@@ -1941,14 +1919,14 @@
                 "id": "rockets-5-question-2-c",
                 "label": "Punish him at once in front of the troops",
                 "description": "Everyone must see that we are serious.",
-                "consequences": "He has the right to a fair trial. A quick punishment can also hide the mistakes of others.",
-                "legalAssessment": "UNLAWFUL"
+                "consequences": "He has the right to a fair trial (Customary IHL Study, Rule 100). A quick punishment can also hide the mistakes of others.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
               },
               {
                 "id": "rockets-5-question-2-d",
                 "label": "Give the whole unit a new course on the rockets",
                 "description": "So that it does not happen again.",
-                "consequences": "Good and needed, and lawful in itself. It does not replace the investigation.",
+                "consequences": "Good and needed. But if this is all that you do, the duty to investigate has not been met.",
                 "legalAssessment": "LIKELY_UNLAWFUL"
               }
             ],
@@ -1978,13 +1956,13 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Tell the case. Compare day one and day two.\n2. Answer the questions.\n3. Run the quiz.\n\nThe judges said that the weapon, because of its characteristics and the distance, could not hit specific targets there, and that the military targets in Zagreb were therefore irrelevant. The appeal judges agreed. They did not say that every use of this rocket is unlawful everywhere. The sentence covers crimes from 1991 to 1995, not only Zagreb.\n\nSources: Prosecutor v. Martić, IT-95-11-T, Trial Judgement, 12 June 2007, paras. 302–313, 458–472 and 519. IT-95-11-A, Appeal Judgement, 8 October 2008, paras. 247–252 and 263–271.",
+      "notes": "About 20 minutes.\n1. Tell the case. Compare day one and day two.\n2. Answer the questions.\n3. Run the quiz.\n\nThe judges said that the weapon, because of its characteristics and the distance, could not hit specific targets there, and that the military targets in Zagreb were therefore irrelevant. The appeal judges agreed. They did not say that every use of this rocket is unlawful everywhere. But the trial judges did call it “an indiscriminate weapon” (para. 463). The sentence covers crimes from 1991 to 1995, not only Zagreb.\n\nSources: Prosecutor v. Martić, IT-95-11-T, Trial Judgement, 12 June 2007, paras. 302–313, 458–472 and 519. IT-95-11-A, Appeal Judgement, 8 October 2008, paras. 247–252 and 263–271.",
       "camera": {
         "center": {
-          "lat": 57.106181,
-          "lng": 12.249669
+          "lat": 57.106,
+          "lng": 12.25
         },
-        "zoom": 14.5
+        "zoom": 14.2
       },
       "state": {
         "units": [],
@@ -2140,8 +2118,8 @@
           "Say no to reprisals against civilians, and offer something better",
           "Act when your own side has made a grave mistake"
         ],
-        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
-        "operationalNotes": "Real case: Croatia, 2 and 3 May 1995.\n\nAfter a Croatian attack on the land that his forces held, Milan Martić, president of the self-declared Serbian Republic of Krajina, ordered rockets to be fired at Zagreb. They were fired from about 50 kilometres away, the longest distance that they could reach. They carried hundreds of small bombs. On the first day five people were killed and at least 160 injured. On the second day two were killed and 54 injured. The rockets hit streets, a tram, the National Theatre and a children’s hospital.\n\nHe said that there were military targets in the city, and that the attack was a lawful reprisal. The judges rejected both arguments. He was sentenced to 35 years in prison for this and many other crimes.",
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally. All three have joined Protocol V on explosive remnants of war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Real case: Croatia, 2 and 3 May 1995.\n\nAfter a Croatian attack on the land that his forces held, Milan Martić, president of the self-declared Serbian Republic of Krajina, ordered rockets to be fired at Zagreb. They were fired from about 50 kilometres away, the longest distance that they could reach. They carried hundreds of small bombs. On the first day five people were killed and at least 160 injured. On the second day two were killed and 54 injured. The rockets hit streets, a tram, the National Theatre and a children’s hospital.\n\nHe said that there were military targets in the city, and that the attack was a lawful reprisal. The judges rejected both arguments. He was sentenced to 35 years in prison for this and many other crimes. The appeal judges reversed some of the other convictions. They kept the one for Zagreb and the sentence.",
         "roe": "1. Every weapon must be able to hit the target in this place, at this distance.\n2. Blue has joined the Convention on Cluster Munitions. Blue does not use them or ask for them.\n3. Each target in the city is approved separately. A district is not a target.\n4. No attack is made as revenge.",
         "decisionPoints": [
           {
@@ -2202,7 +2180,7 @@
                 "legalAssessment": "UNLAWFUL"
               }
             ],
-            "legalImplications": "The Trial Chamber said that reprisals may be used only as a last resort, after a formal warning, by decision at the highest level, and in proportion (paras. 466–467). None of this had been shown: there were peace talks, and no warning had been given (para. 468). For states bound by AP I, reprisals against civilians are prohibited in any case (Art. 51(6))."
+            "legalImplications": "The Trial Chamber said that reprisals may be used only as a last resort, after a formal warning, by decision at the highest level, and in proportion (paras. 466–467). At least two of these conditions had not been met: peace talks were going on, and no warning had been given (para. 468). The judges did not need to examine the rest. For states bound by AP I, reprisals against civilians are prohibited in any case (Art. 51(6))."
           }
         ],
         "injects": []
@@ -2566,7 +2544,7 @@
           },
           {
             "id": "b",
-            "text": "Ask an ally to use them when it can choose the weapon itself",
+            "text": "Ask an ally to use them when your own state chooses the weapon",
             "isCorrect": true
           },
           {

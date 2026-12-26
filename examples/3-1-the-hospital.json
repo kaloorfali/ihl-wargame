@@ -13,10 +13,10 @@
       "notes": "About 15 minutes.\n1. Vote 1. The question looks boring. It is the most important one in the exercise.\n2. Ask: who needs to know this at three in the morning?\n3. Read the event and run vote 2.\n\nPoint to bring out: a list protects nobody if it stays in an office.",
       "camera": {
         "center": {
-          "lat": 56.1601,
-          "lng": 13.776
+          "lat": 56.159151,
+          "lng": 13.77256
         },
-        "zoom": 15.5
+        "zoom": 15.0
       },
       "state": {
         "units": [
@@ -36,7 +36,7 @@
             "faction": "CIV",
             "type": "AMBULANCE",
             "position": {
-              "lat": 56.159421,
+              "lat": 56.15922,
               "lng": 13.776968
             },
             "label": "Ambulance",
@@ -390,8 +390,8 @@
       "notes": "About 15 minutes.\n1. Vote 1 with the time limit on.\n2. Ask: what has the hospital lost, and what have the patients lost? (The patients: nothing.)\n3. Read the event and run vote 2.\n\nPoint to bring out: the law puts a warning between the hostile act and the end of protection.",
       "camera": {
         "center": {
-          "lat": 56.159738,
-          "lng": 13.776
+          "lat": 56.16038,
+          "lng": 13.776632
         },
         "zoom": 15.5
       },
@@ -785,10 +785,10 @@
       "notes": "About 15 minutes.\n1. Vote 1. Ask: what may a checkpoint do with an ambulance? (Stop and search. Not block the care.)\n2. Read the event and run vote 2.\n3. Count together: how many ambulances have broken the rules? One of six.\n\nPoint to bring out: misuse of one vehicle is not a judgment on all the others.",
       "camera": {
         "center": {
-          "lat": 56.160371,
-          "lng": 13.781323
+          "lat": 56.160643,
+          "lng": 13.782135
         },
-        "zoom": 15.5
+        "zoom": 14.9
       },
       "state": {
         "units": [
@@ -797,7 +797,7 @@
             "faction": "CIV",
             "type": "AMBULANCE",
             "position": {
-              "lat": 56.160779,
+              "lat": 56.161004,
               "lng": 13.784711
             },
             "label": "Ambulances on their way to the hospital",
@@ -808,7 +808,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.159929,
+              "lat": 56.159701,
               "lng": 13.782936
             },
             "label": "Blue checkpoint",
@@ -820,7 +820,7 @@
             "type": "MEDIC",
             "position": {
               "lat": 56.160145,
-              "lng": 13.78148
+              "lng": 13.782694
             },
             "label": "Blue medic",
             "status": "MEDICAL"
@@ -1200,10 +1200,10 @@
       "notes": "About 20 minutes.\n1. Vote 1. No one will fire at the hospital here. Can the hospital still be harmed?\n2. Read the event and run vote 2.\n3. Make a list: what does a hospital need every hour? Power, water, oxygen, staff who can get there.\n\nPoint to bring out: precautions are not only about where the bombs fall.",
       "camera": {
         "center": {
-          "lat": 56.160281,
-          "lng": 13.773903
+          "lat": 56.160462,
+          "lng": 13.774064
         },
-        "zoom": 15.5
+        "zoom": 15.0
       },
       "state": {
         "units": [
@@ -1223,7 +1223,7 @@
             "faction": "CIV",
             "type": "MED_PERSONNEL",
             "position": {
-              "lat": 56.160055,
+              "lat": 56.159863,
               "lng": 13.777532
             },
             "label": "Hospital, 14 patients on machines",
@@ -1624,10 +1624,10 @@
       "notes": "About 20 minutes.\n1. Tell the group to answer as the crew, with only what the crew knows.\n2. Vote 1.\n3. Draw the chain on the board: who has seen the building with their own eyes? (Nobody on the ground.)\n4. Read the event and run vote 2.\n\nPoint to bring out: a yes from someone who cannot see the target is not verification.",
       "camera": {
         "center": {
-          "lat": 56.160462,
-          "lng": 13.774064
+          "lat": 56.160417,
+          "lng": 13.77317
         },
-        "zoom": 15.5
+        "zoom": 15.1
       },
       "state": {
         "units": [
@@ -2027,8 +2027,8 @@
       "notes": "About 20 minutes.\n1. Compare with phase 5, step by step.\n2. Let each team find the point where one person could have stopped the attack.\n3. Answer the two questions and run the quiz.\n\nBe open about the disagreement. The investigation found breaches of the rules of engagement and the law of armed conflict, but no intent. MSF and others did not accept that the military investigated itself.\n\nThe conflict in Afghanistan was not between two states, so Additional Protocol I did not apply as a treaty. The rules on precautions and hospitals are the same in customary law (Customary IHL Study, Rules 15–21 and 28).\n\nSources: US Forces-Afghanistan, Investigation Report of the Airstrike on the MSF Trauma Center in Kunduz, 2015, executive summary. US Central Command, press release, 29 April 2016. MSF, Initial MSF Internal Review, November 2015.",
       "camera": {
         "center": {
-          "lat": 56.1601,
-          "lng": 13.776
+          "lat": 56.160643,
+          "lng": 13.77721
         },
         "zoom": 15.5
       },

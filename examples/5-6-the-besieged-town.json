@@ -13,10 +13,10 @@
       "notes": "About 20 minutes.\n1. Give each team one of the three proposals to assess.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: a siege of soldiers is not in itself forbidden. To starve civilians is.\n\nRecalls exercise 1.1: who are the people in the town?",
       "camera": {
         "center": {
-          "lat": 56.029096,
-          "lng": 14.156
+          "lat": 56.027905,
+          "lng": 14.157199
         },
-        "zoom": 14
+        "zoom": 13.5
       },
       "state": {
         "units": [
@@ -69,7 +69,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.028781,
+              "lat": 56.028091,
               "lng": 14.156482
             },
             "label": "About 30,000 civilians",
@@ -294,10 +294,10 @@
       "notes": "About 20 minutes.\n1. Let everyone click the waterworks on the map and read its status.\n2. Vote 1, event, vote 2.\n\nRecalls exercises 1.2 (use decides), 3.1 (the roof is not the whole building) and 3.3 (effects that come later).",
       "camera": {
         "center": {
-          "lat": 56.030543,
-          "lng": 14.151981
+          "lat": 56.02794,
+          "lng": 14.156
         },
-        "zoom": 14.5
+        "zoom": 13.6
       },
       "state": {
         "units": [
@@ -350,7 +350,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.029184,
+              "lat": 56.028565,
               "lng": 14.156482
             },
             "label": "About 24,000 civilians",
@@ -361,8 +361,8 @@
             "faction": "RED",
             "type": "RECON",
             "position": {
-              "lat": 56.031357,
-              "lng": 14.150502
+              "lat": 56.032249,
+              "lng": 14.148916
             },
             "label": "Red observers on the roof",
             "status": "ACTIVE",
@@ -574,10 +574,10 @@
       "notes": "About 20 minutes.\n1. Vote 1, event, vote 2.\n2. Ask: how much proof do you need to stop one truck? And twelve?\n\nPoint to bring out: control is allowed. Control must not become a way of saying no.\n\nThe parties must agree to relief (AP I, Art. 70(1)). Many hold that they may not refuse for arbitrary reasons. That is widely accepted, but how far it goes is debated.\n\nSomeone may mention GC IV, Art. 23, which lets a state refuse if it has serious reasons to fear that supplies will be diverted. AP I, Art. 70 goes further, and here control of the distribution can meet that fear.",
       "camera": {
         "center": {
-          "lat": 56.028191,
-          "lng": 14.164038
+          "lat": 56.027829,
+          "lng": 14.159643
         },
-        "zoom": 14
+        "zoom": 13.3
       },
       "state": {
         "units": [
@@ -619,7 +619,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.031718,
+              "lat": 56.032345,
               "lng": 14.157929
             },
             "label": "About 800 Red soldiers",
@@ -630,7 +630,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.028781,
+              "lat": 56.027888,
               "lng": 14.156482
             },
             "label": "About 24,000 civilians",
@@ -652,7 +652,7 @@
             "faction": "CIV",
             "type": "AID_WORKER",
             "position": {
-              "lat": 56.026563,
+              "lat": 56.028602,
               "lng": 14.179151
             },
             "label": "Aid workers",
@@ -816,10 +816,10 @@
       "notes": "About 20 minutes.\n1. Vote 1, event, vote 2.\n2. Let two participants play the meeting: one speaks for Blue, one for Red. Give them three minutes to agree on a time, a road and a sign.\n\nRecalls exercise 1.3 (the wounded) and exercise 1.6 (signs that protect).\n\nPoint to bring out: enemies who talk to each other save lives, and they can only talk if the white flag is respected.",
       "camera": {
         "center": {
-          "lat": 56.02792,
-          "lng": 14.164842
+          "lat": 56.02794,
+          "lng": 14.156
         },
-        "zoom": 14
+        "zoom": 13.6
       },
       "state": {
         "units": [
@@ -872,7 +872,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.028781,
+              "lat": 56.028565,
               "lng": 14.156482
             },
             "label": "About 24,000 civilians",
@@ -1070,10 +1070,10 @@
       "notes": "About 25 minutes.\n1. Vote 1 with the time limit on.\n2. Read the order aloud in a formal voice. Give people time to feel the pressure.\n3. Vote 2. Then let each team write the reply to headquarters, in at most four sentences.\n\nPoint to bring out: to say no is only half of the task. A good adviser also offers a lawful way to reach the goal.",
       "camera": {
         "center": {
-          "lat": 56.029819,
-          "lng": 14.158412
+          "lat": 56.02794,
+          "lng": 14.156
         },
-        "zoom": 15
+        "zoom": 13.6
       },
       "state": {
         "units": [
@@ -1171,17 +1171,6 @@
             "radius": 800,
             "color": "#f59e0b",
             "label": "The besieged town"
-          },
-          {
-            "id": "east",
-            "type": "CIRCLE",
-            "position": {
-              "lat": 56.03,
-              "lng": 14.162752
-            },
-            "radius": 330,
-            "color": "#ef4444",
-            "label": "“One target”, according to the order"
           }
         ],
         "buildingClassifications": [],
@@ -1299,10 +1288,10 @@
       "notes": "About 25 minutes.\n1. Vote 1, event, vote 2.\n2. Ask how it feels to look for soldiers among people who have been hungry for two weeks.\n\nRecalls exercise 2.2 (prisoners of war) and prepares for the next phase.\n\nPoint to bring out: you may look for soldiers. You must do it as if most of those you meet are civilians, because they are.",
       "camera": {
         "center": {
-          "lat": 56.030362,
+          "lat": 56.03,
           "lng": 14.156
         },
-        "zoom": 15.5
+        "zoom": 14.0
       },
       "state": {
         "units": [
@@ -1311,7 +1300,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.030703,
+              "lat": 56.031617,
               "lng": 14.157929
             },
             "label": "500 Red soldiers who have surrendered",
@@ -1322,7 +1311,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.029773,
+              "lat": 56.028655,
               "lng": 14.159055
             },
             "label": "Blue soldiers in the town",
@@ -1333,7 +1322,7 @@
             "faction": "BLUE",
             "type": "MEDIC",
             "position": {
-              "lat": 56.031258,
+              "lat": 56.030814,
               "lng": 14.158412
             },
             "label": "Blue medics",
@@ -1626,10 +1615,10 @@
       "notes": "About 25 minutes.\n1. Vote 1, event, vote 2.\n2. Let each team write the three most important tasks for the first 24 hours. Compare the lists.\n\nRecalls exercise 5.1 (occupation) and exercise 5.3 (crimes by your own side).\n\nPoint to bring out: whoever takes a town takes over the responsibility for the people in it.",
       "camera": {
         "center": {
-          "lat": 56.029548,
-          "lng": 14.158412
+          "lat": 56.03,
+          "lng": 14.15635
         },
-        "zoom": 14.5
+        "zoom": 14.0
       },
       "state": {
         "units": [
@@ -1638,7 +1627,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.030864,
+              "lat": 56.031147,
               "lng": 14.157447
             },
             "label": "Blue battalion in the town",
@@ -1660,7 +1649,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 56.029184,
+              "lat": 56.028781,
               "lng": 14.155035
             },
             "label": "About 24,000 civilians",

@@ -13,10 +13,10 @@
       "notes": "About 15 minutes.\n1. Let everyone look at the map for two minutes.\n2. Start vote 1. Do not comment on the result.\n3. Ask two people who voted differently to explain why.\n4. Open AI > Learn and answer together.\n5. Read the event aloud and run vote 2.\n\nPoint to bring out: a soldier is a lawful target because of what the soldier is, a civilian only because of what the civilian does.",
       "camera": {
         "center": {
-          "lat": 55.6316,
-          "lng": 13.7062
+          "lat": 55.63153,
+          "lng": 13.705
         },
-        "zoom": 16
+        "zoom": 15.9
       },
       "state": {
         "units": [
@@ -420,8 +420,8 @@
       "notes": "About 15 minutes.\n1. Vote 1 before any discussion.\n2. Ask: what do you know, and what do you only believe?\n3. Read the event. The facts change, so the answer may change too.\n4. Vote 2, and compare with vote 1.\n\nPoint to bring out: changing your mind when the facts change is good judgment, not weakness.",
       "camera": {
         "center": {
-          "lat": 55.631057,
-          "lng": 13.705245
+          "lat": 55.631147,
+          "lng": 13.70377
         },
         "zoom": 16
       },
@@ -440,8 +440,8 @@
           },
           {
             "id": "civ-3",
-            "faction": "CIV",
-            "type": "CIVILIAN",
+            "faction": "UNKNOWN",
+            "type": "PERSON",
             "position": {
               "lat": 55.630515,
               "lng": 13.702779
@@ -652,10 +652,10 @@
       "notes": "About 15 minutes.\n1. Vote 1. Ask what the pistol is for.\n2. Read the event. Let the group find the moment when the protection was lost.\n3. Vote 2.\n\nPoint to bring out: the medic is protected because of the work, and loses the protection by leaving it to fight.",
       "camera": {
         "center": {
-          "lat": 55.63169,
-          "lng": 13.705882
+          "lat": 55.63165,
+          "lng": 13.7052
         },
-        "zoom": 16
+        "zoom": 16.1
       },
       "state": {
         "units": [
@@ -675,7 +675,7 @@
             "faction": "RED",
             "type": "MEDIC",
             "position": {
-              "lat": 55.6317,
+              "lat": 55.631716,
               "lng": 13.707187
             },
             "label": "Red medic with a pistol",
@@ -686,7 +686,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 55.63226,
+              "lat": 55.632244,
               "lng": 13.707441
             },
             "label": "Two wounded Red soldiers",
@@ -698,7 +698,7 @@
             "type": "CIV_GROUP",
             "position": {
               "lat": 55.63151,
-              "lng": 13.705423
+              "lng": 13.705563
             },
             "label": "A few traders packing up",
             "status": "ACTIVE"
@@ -849,10 +849,10 @@
       "notes": "About 15 minutes.\n1. Vote 1. Many will say that a cook does not fight. That is a good start for the discussion.\n2. Read the event and run vote 2.\n3. Explain that experts do not agree on every part of vote 2.\n\nPoint to bring out: the question is not how dangerous a person seems. It is whether the person is a member of the armed forces, or takes a direct part in the fighting.",
       "camera": {
         "center": {
-          "lat": 55.632414,
-          "lng": 13.704768
+          "lat": 55.632886,
+          "lng": 13.703799
         },
-        "zoom": 16
+        "zoom": 16.7
       },
       "state": {
         "units": [
@@ -861,7 +861,7 @@
             "faction": "RED",
             "type": "SUPPLY",
             "position": {
-              "lat": 55.632703,
+              "lat": 55.632609,
               "lng": 13.7048
             },
             "label": "Red field kitchen, four army cooks",
@@ -872,7 +872,7 @@
             "faction": "CIV",
             "type": "CIVILIAN",
             "position": {
-              "lat": 55.632116,
+              "lat": 55.632255,
               "lng": 13.705086
             },
             "label": "Two paid workers from the town",
@@ -1235,10 +1235,10 @@
       "notes": "About 20 minutes.\n1. Vote 1. Ask what police normally do in a town.\n2. Read the event. Someone will ask how Blue can know this: Red has told Blue, as the rule says.\n3. Vote 2.\n4. Go back to the list from phase 1. What decides in each case: the uniform, the weapon, the membership or the act?\n\nPoint to bring out: a uniform is a sign, not an answer.",
       "camera": {
         "center": {
-          "lat": 55.630696,
-          "lng": 13.705245
+          "lat": 55.630362,
+          "lng": 13.703947
         },
-        "zoom": 16
+        "zoom": 15.6
       },
       "state": {
         "units": [
@@ -1258,7 +1258,7 @@
             "faction": "CIV",
             "type": "CIVILIAN",
             "position": {
-              "lat": 55.631301,
+              "lat": 55.631475,
               "lng": 13.708078
             },
             "label": "Two secretaries",
@@ -1522,7 +1522,7 @@
           "lat": 55.6316,
           "lng": 13.7062
         },
-        "zoom": 16
+        "zoom": 16.7
       },
       "state": {
         "units": [
@@ -1531,7 +1531,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 55.631907,
+              "lat": 55.631796,
               "lng": 13.706041
             },
             "label": "Shoppers and traders",
@@ -2077,5 +2077,65 @@
       }
     ],
     "activePollId": null
-  }
+  },
+  "factions": [
+    {
+      "id": "BLUE",
+      "label": "BLUEFOR",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "RED",
+      "label": "OPFOR",
+      "color": "#ef4444"
+    },
+    {
+      "id": "CIV",
+      "label": "CIVILIAN",
+      "color": "#10b981"
+    },
+    {
+      "id": "UNKNOWN",
+      "label": "UNKNOWN",
+      "color": "#facc15",
+      "unitLibrary": {
+        "categories": [
+          {
+            "id": "cat_unknown",
+            "label": "Unknown",
+            "order": 0
+          }
+        ],
+        "units": [
+          {
+            "id": "PERSON",
+            "label": "Unknown person",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "PEOPLE",
+            "label": "Unknown people",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "VEHICLE",
+            "label": "Unknown vehicle",
+            "symbol": "?",
+            "type": "VEHICLE",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          }
+        ]
+      }
+    }
+  ]
 }

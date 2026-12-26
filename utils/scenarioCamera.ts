@@ -44,3 +44,16 @@ export function getCameraForState(state: Partial<ScenarioState>, visibleSize = {
     const zoom = Math.log2((pixelsPerDegree * 360) / TILE_SIZE);
     return { center, zoom: Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom)) };
 }
+
+const LEARN_PANEL_WIDTH = 430;
+const PHASE_WIDTH = 800;
+
+/** Moves the view so that the Learn panel at the right does not cover the phase. A narrow window sees a larger area instead. */
+export function makeRoomForLearnPanel(camera: CameraState, windowWidth: number): CameraState {
+    const hasRoomBeside = windowWidth >= 1024;
+    const visibleWidth = hasRoomBeside ? windowWidth - LEARN_PANEL_WIDTH : windowWidth;
+    const zoom = camera.zoom - Math.max(0, Math.log2(PHASE_WIDTH / visibleWidth));
+    const degreesPerPixel = 360 / (TILE_SIZE * 2 ** zoom);
+    const shift = hasRoomBeside ? LEARN_PANEL_WIDTH / 2 : 0;
+    return { ...camera, zoom, center: { ...camera.center, lng: camera.center.lng + shift * degreesPerPixel } };
+}

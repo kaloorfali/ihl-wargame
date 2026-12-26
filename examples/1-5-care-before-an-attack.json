@@ -10,13 +10,13 @@
       "timing": {
         "durationMinutes": 18
       },
-      "notes": "About 18 minutes.\n1. Ask: who wrote the list? When? From which source?\n2. Vote 1.\n3. Read the event. Let the group find both buildings on the map.\n4. Vote 2 and open AI > Learn.\n\nPoint to bring out: a list is a claim from the past. The duty to check is a duty of the people who plan and decide today.",
+      "notes": "About 18 minutes.\n1. Ask: who wrote the list? When? From which source?\n2. Vote 1.\n3. Read the event. Let the group find both buildings on the map.\n4. Vote 2 and open AI > Learn. Blue is party to AP I. If someone asks: the United States wrote in 1992 that the presumption in Art. 52(3) is not customary law.\n\nPoint to bring out: a list is a claim from the past. The duty to check is a duty of the people who plan and decide today.",
       "camera": {
         "center": {
-          "lat": 55.839543,
-          "lng": 13.30528
+          "lat": 55.840909,
+          "lng": 13.304557
         },
-        "zoom": 15
+        "zoom": 15.3
       },
       "state": {
         "units": [
@@ -25,7 +25,7 @@
             "faction": "CIV",
             "type": "HOUSE",
             "position": {
-              "lat": 55.839563,
+              "lat": 55.839757,
               "lng": 13.302391
             },
             "label": "Homes",
@@ -259,10 +259,10 @@
       "notes": "About 18 minutes.\n1. Ask the group to list the sources and give each a mark from 1 to 5 for trust.\n2. Vote 1.\n3. Read the event. Two facts point one way and one fact points the other way.\n4. Vote 2. Ask what the commander must be told.\n\nPoint to bring out: the law does not ask for total certainty. It asks for what is practically possible, and for honesty about what you do not know.",
       "camera": {
         "center": {
-          "lat": 55.839543,
-          "lng": 13.308639
+          "lat": 55.840642,
+          "lng": 13.308624
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [
@@ -279,8 +279,8 @@
           },
           {
             "id": "civ-2",
-            "faction": "CIV",
-            "type": "CIVILIAN",
+            "faction": "UNKNOWN",
+            "type": "PERSON",
             "position": {
               "lat": 55.840583,
               "lng": 13.3064
@@ -513,8 +513,8 @@
       "notes": "About 18 minutes.\n1. Let teams mark on the map who is where at 04.00, 10.00 and 18.00.\n2. Vote 1.\n3. Read the event. Ask: is the plan still the same plan?\n4. Vote 2.\n\nPoint to bring out: when one part of the plan changes, the whole assessment must be made again.",
       "camera": {
         "center": {
-          "lat": 55.839543,
-          "lng": 13.308959
+          "lat": 55.838589,
+          "lng": 13.30516
         },
         "zoom": 15
       },
@@ -846,10 +846,10 @@
       "notes": "About 18 minutes.\n1. Ask everyone to write the warning they would like to receive themselves: what must it say?\n2. Vote 1. Discuss when surprise is a good reason and when it is only convenient.\n3. Read the event and run vote 2.\n4. Compare: who stayed, and why?\n\nPoint to bring out: a warning helps people. It never turns those who stay into targets.",
       "camera": {
         "center": {
-          "lat": 55.839995,
-          "lng": 13.308799
+          "lat": 55.840426,
+          "lng": 13.308128
         },
-        "zoom": 15
+        "zoom": 15.4
       },
       "state": {
         "units": [
@@ -869,7 +869,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 55.838961,
+              "lat": 55.839994,
               "lng": 13.307521
             },
             "label": "Red guards",
@@ -1174,8 +1174,8 @@
       "notes": "About 18 minutes.\n1. Read the situation slowly. Give only 60 seconds for vote 1.\n2. Read the event. Give 60 seconds for vote 2.\n3. Ask: who in this chain could stop the attack? Answer: every one of them.\n4. Ask what makes it hard to stop: time, money, pride, orders.\n\nPoint to bring out: the duty to cancel is part of the attack itself.",
       "camera": {
         "center": {
-          "lat": 55.839633,
-          "lng": 13.308639
+          "lat": 55.839226,
+          "lng": 13.303776
         },
         "zoom": 15
       },
@@ -1501,11 +1501,11 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Tell the case. Give both views the same time.\n2. Explain the law of that war. It was a war between states. The United States was not a party to AP I and said that it accepted the duties of precaution and warning as custom.\n3. Answer the two questions.\n4. Say what is still not known: which checks were made before the attack was not made public at the time.\n5. Run the quiz.\n\nPoint to bring out: both sides may have told the truth about what they had seen. The missing question was who uses the building at the hour of the attack.\n\nSources: Middle East Watch (Human Rights Watch), Needless Deaths in the Gulf War, 1991, chapter 3, which quotes the American briefings by Lt. Gen. Thomas Kelly and Brig. Gen. Richard Neal. AP I, Arts. 57 and 65(1). The Pentagon’s own final report from 1992 was not used here. Instructors who can open it should read its section on the shelter.",
+      "notes": "About 20 minutes.\n1. Tell the case. Give both views the same time.\n2. Explain the law of that war. It was a war between states. The United States was not a party to AP I and said that it accepted the duties of precaution and warning as custom.\n3. Answer the two questions.\n4. Say what is still not known: which checks were made before the attack was not made public at the time.\n5. Run the quiz.\n\nPoint to bring out: both sides may have told the truth about what they had seen. The missing question was who uses the building at the hour of the attack.\n\nSources: Middle East Watch (Human Rights Watch), Needless Deaths in the Gulf War, 1991, chapter 3, which quotes the American briefings. US Department of Defense, Conduct of the Persian Gulf War, Final Report to Congress, April 1992, Appendix O on the law of war, the part on the Al-Firdus (Al-Amariyah) bunker. AP I, Arts. 57 and 65(1).",
       "camera": {
         "center": {
-          "lat": 55.839543,
-          "lng": 13.3016
+          "lat": 55.838564,
+          "lng": 13.299795
         },
         "zoom": 15
       },
@@ -1611,7 +1611,7 @@
           "Stop an attack when the facts change"
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed uses a town behind the front to store ammunition. A small Blue planning group, with aircraft to help it, must find the store and prepare an attack. You sit in that group. The work takes about a week. Most people in the town have nothing to do with the war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
-        "operationalNotes": "Real case: Baghdad, 13 February 1991.\n\nAt about 4.30 in the morning two American aircraft bombs hit a building in the Amiriyah district. It had been built in 1984 as a shelter for civilians. That night hundreds of people slept there. Human Rights Watch wrote that 200 to 300 civilians died. A forensic doctor in Baghdad counted 310 dead, about 130 of them children.\n\nThe United States said that the building had been changed into a military command centre, with communications, barbed wire and a painted roof. A general said that military activity had been seen in the last weeks and that there was no explanation for why civilians were there. Human Rights Watch answered that families had come to the shelter every evening, that a sign in the street showed the way to it, and that no warning had been given.",
+        "operationalNotes": "Real case: Baghdad, 13 February 1991.\n\nAt about 4.30 in the morning two American aircraft bombs hit a building in the Amiriyah district. It had been built in 1984 as a shelter for civilians. That night hundreds of people slept there. Human Rights Watch wrote that 200 to 300 civilians died. A forensic doctor in Baghdad counted 310 dead, about 130 of them children. Iraq later gave the United Nations the number 204.\n\nThe United States said that the building had been changed into a military command centre, with barbed wire, armed guards and a camouflaged roof. In its final report in 1992 the Pentagon called it a legitimate military target. It wrote that the Coalition had not known that civilians were there, and that Iraq had let families sleep above the command centre. Human Rights Watch wrote that families had come to the shelter every evening, that a sign in the street showed the way to it, and that no warning had been given.",
         "roe": "1. No attack without a check that is new enough to trust.\n2. Choose the weapon, the direction and the hour with the least danger to civilians.\n3. Warn civilians if the situation allows it.\n4. Anyone who sees that the facts have changed can stop the attack.",
         "decisionPoints": [
           {
@@ -2090,5 +2090,65 @@
       }
     ],
     "activePollId": null
-  }
+  },
+  "factions": [
+    {
+      "id": "BLUE",
+      "label": "BLUEFOR",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "RED",
+      "label": "OPFOR",
+      "color": "#ef4444"
+    },
+    {
+      "id": "CIV",
+      "label": "CIVILIAN",
+      "color": "#10b981"
+    },
+    {
+      "id": "UNKNOWN",
+      "label": "UNKNOWN",
+      "color": "#facc15",
+      "unitLibrary": {
+        "categories": [
+          {
+            "id": "cat_unknown",
+            "label": "Unknown",
+            "order": 0
+          }
+        ],
+        "units": [
+          {
+            "id": "PERSON",
+            "label": "Unknown person",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "PEOPLE",
+            "label": "Unknown people",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "VEHICLE",
+            "label": "Unknown vehicle",
+            "symbol": "?",
+            "type": "VEHICLE",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          }
+        ]
+      }
+    }
+  ]
 }

@@ -14,9 +14,9 @@
       "camera": {
         "center": {
           "lat": 56.27791,
-          "lng": 14.534294
+          "lng": 14.534931
         },
-        "zoom": 15.5
+        "zoom": 15.7
       },
       "state": {
         "units": [
@@ -37,7 +37,7 @@
             "type": "MEDIC",
             "position": {
               "lat": 56.277819,
-              "lng": 14.533728
+              "lng": 14.533971
             },
             "label": "Medical team",
             "status": "MEDICAL"
@@ -47,7 +47,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.277537,
+              "lat": 56.277567,
               "lng": 14.536511
             },
             "label": "People lying on the ground, both sides",
@@ -230,8 +230,8 @@
       "notes": "About 20 minutes.\n1. Before the vote, let each team list what they would write down about one person.\n2. Compare with GC I, Art. 16: country, number, name, date of birth, date and place of death, cause of death.\n3. Vote 1, event, vote 2.\n\nPoint to bring out: ten minutes of writing today can spare a family forty years of waiting. Phase 6 shows that this has happened.",
       "camera": {
         "center": {
-          "lat": 56.276915,
-          "lng": 14.533647
+          "lat": 56.276881,
+          "lng": 14.534992
         },
         "zoom": 15.5
       },
@@ -439,7 +439,7 @@
                 "legalAssessment": "UNLAWFUL"
               }
             ],
-            "legalImplications": "One half of the double disc, or the whole disc if it is single, shall stay with the body (GC I, Art. 17). The other half shall be sent on with papers, letters and other things of value to the family (Art. 16)."
+            "legalImplications": "One half of the double disc, or the whole disc if it is single, should stay with the body (GC I, Art. 17). The other half shall be sent on with papers, letters and other things of value to the family (Art. 16)."
           },
           {
             "id": "dead-2-question-2",
@@ -497,8 +497,8 @@
       "notes": "About 20 minutes.\n1. Vote 1. Ask when a common grave could be right. (When circumstances really do not allow anything else.)\n2. Read the event and run vote 2.\n\nPoint to bring out: the grave must be possible to find, and the person in it must be possible to find.\n\nRemember that the rules differ a little: GC I, Art. 17 for soldiers who died on the battlefield, GC III, Art. 120 for prisoners of war and GC IV, Art. 130 for civilians who were interned.",
       "camera": {
         "center": {
-          "lat": 56.277457,
-          "lng": 14.535104
+          "lat": 56.277726,
+          "lng": 14.535965
         },
         "zoom": 15.5
       },
@@ -671,8 +671,8 @@
       "notes": "About 20 minutes.\n1. Let the phone ring in silence for some seconds before vote 1.\n2. Vote 1. Ask what the mother needs, and who is the right person to tell her.\n3. Read the event and run vote 2.\n\nPoint to bring out: the rules on the missing start from one idea, the right of families to know the fate of their relatives (AP I, Art. 32).\n\nPictures of the dead on the internet: some states say that they do it to inform families. Others say that it humiliates the dead and hurts the families. The law has no rule in clear words about this, only the duty of respect.",
       "camera": {
         "center": {
-          "lat": 56.278543,
-          "lng": 14.532029
+          "lat": 56.279133,
+          "lng": 14.532714
         },
         "zoom": 15
       },
@@ -769,8 +769,8 @@
                 "id": "dead-4-question-1-a",
                 "label": "Answer and tell her that her son is dead",
                 "description": "She has a right to know.",
-                "consequences": "She has that right, but you are not certain who he is. A call from an enemy soldier can be cruel, and it can be wrong.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "No rule forbids a call in clear words. But the law sets out an official way for this information, and you are not certain who he is. A call from an enemy soldier can be cruel, and it can be wrong.",
+                "legalAssessment": "UNCERTAIN"
               },
               {
                 "id": "dead-4-question-1-b",
@@ -845,8 +845,8 @@
       "notes": "About 20 minutes.\n1. Vote 1.\n2. Ask what can be lost for ever if the wrong people dig.\n3. Read the event and run vote 2. The front line has moved, and it is Red that asks for help this time.\n\nPoint to bring out: the same place can be a grave, a family’s last hope and the scene of a crime. All three need care.",
       "camera": {
         "center": {
-          "lat": 56.279085,
-          "lng": 14.534618
+          "lat": 56.279538,
+          "lng": 14.535243
         },
         "zoom": 14.3
       },
@@ -880,7 +880,7 @@
             "type": "JOURNALIST",
             "position": {
               "lat": 56.276824,
-              "lng": 14.531058
+              "lng": 14.532871
             },
             "label": "Journalists",
             "status": "ACTIVE"
@@ -1033,10 +1033,10 @@
       "notes": "About 20 minutes.\n1. Tell the case. If you can, show a picture of the cemetery from the archive of the ICRC.\n2. Ask which decision in phases 1 to 3 made this possible 35 years later.\n3. Answer both questions and run the quiz.\n\nThe two states still disagree about who the islands belong to. The agreement was about the dead and left that question aside. Say so if it comes up, and use both names. Some families first refused to take part, since they feared a political game.\n\nSources: J. Taylor and others, “Respecting IHL Obligations to the Deceased Does Make a Difference: The ICRC-led Falkland Islands/Islas Malvinas Identification Operation”, International Review of the Red Cross, 2025, doi 10.1017/S1816383125000116. ICRC, news release on the final report on six Argentine soldiers, 2021.",
       "camera": {
         "center": {
-          "lat": 56.278633,
-          "lng": 14.539149
+          "lat": 56.278751,
+          "lng": 14.539472
         },
-        "zoom": 16
+        "zoom": 16.7
       },
       "state": {
         "units": [],
@@ -1107,7 +1107,7 @@
                 "id": "dead-6-question-1-c",
                 "label": "Explain the work, let each family decide about its own part, and give all of them time",
                 "description": "Some may change their mind later.",
-                "consequences": "This is close to what was done. After the first results more families chose to take part.",
+                "consequences": "At Darwin no family had to take part, and after the first results more families chose to do so. But the case was not simple: all 121 graves were opened, although some families had objected.",
                 "legalAssessment": "LAWFUL"
               }
             ],

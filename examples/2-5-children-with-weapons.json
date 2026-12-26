@@ -13,10 +13,10 @@
       "notes": "About 15 minutes.\n1. Vote 1 with the time limit on.\n2. Ask what the group knows about the bag.\n3. Read the event and run vote 2.\n4. Draw two circles on the board. The large one is all use of children in war, which is forbidden. The small one inside it is direct participation, which costs a person protection from attack.\n\nPoint to bring out: that Red breaks the law by using the boy does not make the boy a target.",
       "camera": {
         "center": {
-          "lat": 56.283271,
-          "lng": 13.278324
+          "lat": 56.283,
+          "lng": 13.278083
         },
-        "zoom": 15.5
+        "zoom": 15.3
       },
       "state": {
         "units": [
@@ -55,10 +55,10 @@
           },
           {
             "id": "kid",
-            "faction": "CIV",
-            "type": "CIVILIAN",
+            "faction": "UNKNOWN",
+            "type": "PERSON",
             "position": {
-              "lat": 56.284515,
+              "lat": 56.284566,
               "lng": 13.279295
             },
             "label": "Boy with a bag",
@@ -250,8 +250,8 @@
       "notes": "About 15 minutes.\n1. Read the text slowly. Some people find this phase hard. Say that it is allowed to be quiet.\n2. Vote 1 with a short time limit.\n3. Ask what the soldier who has to decide needs from the commander, before and after.\n4. Read the event and run vote 2.\n\nPoint to bring out: the law does not demand that a soldier lets himself be shot. It demands that the force stops when the threat stops.",
       "camera": {
         "center": {
-          "lat": 56.285125,
-          "lng": 13.274763
+          "lat": 56.284966,
+          "lng": 13.274925
         },
         "zoom": 17
       },
@@ -435,10 +435,10 @@
       "notes": "About 20 minutes.\n1. Vote 1.\n2. Ask who should talk with the children tonight, and about what.\n3. Read the event and run vote 2.\n\nPoint to bring out: a child can be a prisoner of war. The special protection for children comes on top of that and does not replace it.",
       "camera": {
         "center": {
-          "lat": 56.281824,
-          "lng": 13.276705
+          "lat": 56.281885,
+          "lng": 13.276667
         },
-        "zoom": 15.5
+        "zoom": 15.8
       },
       "state": {
         "units": [
@@ -470,7 +470,7 @@
             "type": "INFANTRY",
             "position": {
               "lat": 56.282548,
-              "lng": 13.280063
+              "lng": 13.279653
             },
             "label": "Three child prisoners",
             "status": "SURRENDERING"
@@ -480,7 +480,7 @@
             "faction": "BLUE",
             "type": "MEDIC",
             "position": {
-              "lat": 56.283124,
+              "lat": 56.283041,
               "lng": 13.278971
             },
             "label": "Blue medic",
@@ -721,10 +721,10 @@
       "notes": "About 20 minutes.\n1. Point out that the group has judged Red for three phases. Now the question is about Blue.\n2. Vote 1.\n3. Read the event and run vote 2.\n\nPoint to bring out: a child’s own wish, and a parent’s signature, do not make it lawful to enlist a child of 14.\n\nThe age limits: AP I, Art. 77(2) forbids recruitment under fifteen. The Optional Protocol of 2000 forbids compulsory recruitment under eighteen (Art. 2) and lets states accept volunteers from sixteen with safeguards (Art. 3).",
       "camera": {
         "center": {
-          "lat": 56.282005,
-          "lng": 13.278
+          "lat": 56.281915,
+          "lng": 13.277677
         },
-        "zoom": 14.7
+        "zoom": 14.8
       },
       "state": {
         "units": [
@@ -744,7 +744,7 @@
             "faction": "CIV",
             "type": "CIVILIAN",
             "position": {
-              "lat": 56.281326,
+              "lat": 56.281274,
               "lng": 13.273469
             },
             "label": "Boy, 14, and his uncle",
@@ -885,15 +885,15 @@
                 "id": "child-4-question-2-a",
                 "label": "Start it, but only with written consent from the parents",
                 "description": "Then it is really voluntary.",
-                "consequences": "The Convention does not allow it even with consent. An occupying power may not organise the children of the town in its own service.",
-                "legalAssessment": "UNLAWFUL"
+                "consequences": "Consent from the parents does not change the rule. An occupying power may not enlist the children of the town in its own organisations. The age limit in Art. 50 is not written, so some may argue about those who are 15 to 17.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
               },
               {
                 "id": "child-4-question-2-b",
                 "label": "Start it without weapons",
                 "description": "Then it is not military.",
                 "consequences": "They would guard military objects at night, and Red may attack there. It is still an organisation under the occupying power.",
-                "legalAssessment": "UNLAWFUL"
+                "legalAssessment": "LIKELY_UNLAWFUL"
               },
               {
                 "id": "child-4-question-2-c",
@@ -928,13 +928,13 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Vote 1. Ask what exactly the crime would be.\n2. Explain that soldiers who fight within the rules are not criminals for having fought.\n3. Read the event and run vote 2. Let the teams argue for different answers.\n\nPoint to bring out: a child who has been used as a soldier needs a way back.\n\nWhether prisoners who are children must be released early is not said in clear words in the treaties. Expect different opinions.",
+      "notes": "About 20 minutes.\n1. Vote 1. Ask what exactly the crime would be.\n2. Explain that soldiers who fight within the rules are not criminals for having fought.\n3. Read the event and run vote 2. Let the teams argue for different answers.\n\nPoint to bring out: a child who has been used as a soldier needs a way back.\n\nWhether prisoners who are children must be released early is not said in clear words in the Geneva Conventions. The Optional Protocol asks states to take all feasible measures so that persons within their jurisdiction who were recruited or used against its rules are released from service, and to help them to recover (Art. 6(3)). Experts can disagree about what this means for a prisoner of war. Expect different opinions.",
       "camera": {
         "center": {
-          "lat": 56.286889,
-          "lng": 13.278971
+          "lat": 56.287126,
+          "lng": 13.279614
         },
-        "zoom": 14.8
+        "zoom": 15.0
       },
       "state": {
         "units": [
@@ -954,7 +954,7 @@
             "faction": "CIV",
             "type": "MED_PERSONNEL",
             "position": {
-              "lat": 56.286972,
+              "lat": 56.28688,
               "lng": 13.275411
             },
             "label": "Nurse and teacher",
@@ -965,7 +965,7 @@
             "faction": "CIV",
             "type": "AID_WORKER",
             "position": {
-              "lat": 56.285162,
+              "lat": 56.285233,
               "lng": 13.274278
             },
             "label": "Red Cross delegate",
@@ -1187,7 +1187,7 @@
                 "legalAssessment": "UNCERTAIN"
               }
             ],
-            "legalImplications": "A Party may not send children who are not its own nationals to a foreign country, except for a time and for compelling reasons, and with written consent from the parents if they can be found (AP I, Art. 78(1)). Contact between separated families must be made easier (GC IV, Art. 26)."
+            "legalImplications": "A Party may not send children who are not its own nationals to a foreign country, except for a time, when compelling reasons of the child’s health or, outside occupied territory, the child’s safety require it. If the parents can be found, they must agree in writing (AP I, Art. 78(1)). Contact between separated families must be made easier (GC IV, Art. 26)."
           }
         ],
         "injects": [
@@ -1212,13 +1212,13 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Tell the case.\n2. Compare question 1 with the boy with the bag in phase 1.\n3. Answer both questions and run the quiz.\n\nThe court convicted him under the rules for armed conflicts that are not between states. The crime is the same in wars between states (ICC Statute, Art. 8(2)(b)(xxvi) and (e)(vii)). The age limit of the crime is fifteen.\n\nThe trial judges had asked if the child was put in real danger as a possible target. The appeal judges said that this was the wrong test: what counts is the link between the task and the fighting. The case has also been criticised, since the charges did not include sexual violence.\n\nSources: Prosecutor v. Lubanga, ICC-01/04-01/06, Trial Judgment, 14 March 2012, paras. 617–618, 1262 and 1355. Appeal Judgment, 1 December 2014, paras. 324–340. ICC, Case Information Sheet, 2021. ICRC Customary IHL Study, Rules 135–137.",
+      "notes": "About 20 minutes.\n1. Tell the case.\n2. Compare question 1 with the boy with the bag in phase 1.\n3. Answer both questions and run the quiz.\n\nThe court convicted him under the rules for armed conflicts that are not between states. The crime is the same in wars between states (ICC Statute, Art. 8(2)(b)(xxvi) and (e)(vii)). The age limit of the crime is fifteen.\n\nThe trial judges had asked if the child was put in real danger as a possible target. The appeal judges said that this was the wrong test: what counts is the link between the task and the fighting. The case has also been criticised, since the charges did not include sexual violence. The trial judges noted that the prosecutor had not asked to add it (Trial Judgment, paras. 629–630).\n\nSources: Prosecutor v. Lubanga, ICC-01/04-01/06, Trial Judgment, 14 March 2012, paras. 617–618, 1262 and 1355. Appeal Judgment, 1 December 2014, paras. 324–340. ICC, Case Information Sheet, 2021. ICRC Customary IHL Study, Rules 135–137.",
       "camera": {
         "center": {
           "lat": 56.283,
           "lng": 13.278
         },
-        "zoom": 14.5
+        "zoom": 14.7
       },
       "state": {
         "units": [],
@@ -1785,5 +1785,65 @@
       }
     ],
     "activePollId": null
-  }
+  },
+  "factions": [
+    {
+      "id": "BLUE",
+      "label": "BLUEFOR",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "RED",
+      "label": "OPFOR",
+      "color": "#ef4444"
+    },
+    {
+      "id": "CIV",
+      "label": "CIVILIAN",
+      "color": "#10b981"
+    },
+    {
+      "id": "UNKNOWN",
+      "label": "UNKNOWN",
+      "color": "#facc15",
+      "unitLibrary": {
+        "categories": [
+          {
+            "id": "cat_unknown",
+            "label": "Unknown",
+            "order": 0
+          }
+        ],
+        "units": [
+          {
+            "id": "PERSON",
+            "label": "Unknown person",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "PEOPLE",
+            "label": "Unknown people",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "VEHICLE",
+            "label": "Unknown vehicle",
+            "symbol": "?",
+            "type": "VEHICLE",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          }
+        ]
+      }
+    }
+  ]
 }

@@ -13,10 +13,10 @@
       "notes": "About 15 minutes.\n1. Vote 1.\n2. Ask the teams to write the three questions that they want answered about the station.\n3. Read the event and run vote 2.\n\nPoint to bring out: a type of building is never a military objective by its name. Someone must show what this one does for the enemy, and what is gained by attacking it now.",
       "camera": {
         "center": {
-          "lat": 56.172713,
-          "lng": 14.860064
+          "lat": 56.17274,
+          "lng": 14.859872
         },
-        "zoom": 14.7
+        "zoom": 14.8
       },
       "state": {
         "units": [
@@ -29,17 +29,6 @@
               "lng": 14.855223
             },
             "label": "Blue brigade headquarters",
-            "status": "ACTIVE"
-          },
-          {
-            "id": "red-1",
-            "faction": "RED",
-            "type": "SUPPLY",
-            "position": {
-              "lat": 56.170181,
-              "lng": 14.86442
-            },
-            "label": "Red repair unit",
             "status": "ACTIVE"
           }
         ],
@@ -197,69 +186,6 @@
             "militaryUse": "NONE",
             "source": "MANUAL",
             "protectedFunction": "Hospital"
-          },
-          {
-            "id": "work",
-            "footprint": [
-              {
-                "lat": 56.1707914,
-                "lng": 14.8645451
-              },
-              {
-                "lat": 56.1707459,
-                "lng": 14.8643475
-              },
-              {
-                "lat": 56.1706808,
-                "lng": 14.8640259
-              },
-              {
-                "lat": 56.1706316,
-                "lng": 14.863812
-              },
-              {
-                "lat": 56.1703464,
-                "lng": 14.8640237
-              },
-              {
-                "lat": 56.1701763,
-                "lng": 14.86415
-              },
-              {
-                "lat": 56.1702493,
-                "lng": 14.8644673
-              },
-              {
-                "lat": 56.1703437,
-                "lng": 14.8648774
-              },
-              {
-                "lat": 56.1703638,
-                "lng": 14.8648625
-              },
-              {
-                "lat": 56.1704656,
-                "lng": 14.8647869
-              },
-              {
-                "lat": 56.1705087,
-                "lng": 14.864755
-              },
-              {
-                "lat": 56.1707592,
-                "lng": 14.864569
-              }
-            ],
-            "centroid": {
-              "lat": 56.1705052,
-              "lng": 14.8644352
-            },
-            "label": "Red repair workshop",
-            "legalStatus": "MILITARY_OBJECTIVE",
-            "controlStatus": "UNKNOWN",
-            "militaryUse": "CONFIRMED",
-            "source": "MANUAL",
-            "protectedFunction": "Workshop"
           },
           {
             "id": "water",
@@ -444,8 +370,8 @@
       "notes": "About 20 minutes.\n1. Before vote 1: draw a line for time on the board, 1 hour, 6 hours, 2 days, 1 week. Let the teams write what happens in the town at each point.\n2. Vote 1.\n3. Read the event and run vote 2.\n\nPoint to bring out: people can die from an attack without being near it.\n\nHow far the calculation must reach is debated. Many states and experts include harm that can reasonably be foreseen, even if it comes later. Others want a closer link. Let the group hear both.",
       "camera": {
         "center": {
-          "lat": 56.171537,
-          "lng": 14.860709
+          "lat": 56.17199,
+          "lng": 14.861575
         },
         "zoom": 15.5
       },
@@ -838,8 +764,8 @@
                 "id": "power-2-question-1-c",
                 "label": "No. Count every person in the town as killed",
                 "description": "To be on the safe side.",
-                "consequences": "The law asks for what may be expected. An estimate that nobody believes in is of no use to the commander.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "The law asks for what may be expected. To count too high breaks no rule, since it only leads to fewer attacks. But an estimate that nobody believes in is of no use to the commander.",
+                "legalAssessment": "LIKELY_LAWFUL"
               }
             ],
             "legalImplications": "The planners must weigh the loss of life, injury and damage that may be expected (AP I, Art. 57(2)(a)(iii)). The text does not say that harm must come at once. Many states and the ICRC hold that foreseeable indirect effects count."
@@ -862,7 +788,7 @@
                 "label": "Go on, and drop leaflets that tell people to dress warmly",
                 "description": "A warning has been given.",
                 "consequences": "A warning is a duty when circumstances permit. It does not make an excessive attack lawful.",
-                "legalAssessment": "UNLAWFUL"
+                "legalAssessment": "LIKELY_UNLAWFUL"
               },
               {
                 "id": "power-2-question-2-c",
@@ -900,8 +826,8 @@
       "notes": "About 20 minutes.\n1. Let each team argue for one proposal, also those who do not believe in theirs.\n2. Vote 1.\n3. Read the event and run vote 2.\n\nPoint to bring out: when several targets give a similar advantage, choose the one with the least danger to civilians (AP I, Art. 57(3)). Note the word similar. The alternative must do the job.",
       "camera": {
         "center": {
-          "lat": 56.171718,
-          "lng": 14.861032
+          "lat": 56.172786,
+          "lng": 14.859604
         },
         "zoom": 15.3
       },
@@ -1261,8 +1187,8 @@
                 "id": "power-3-question-1-a",
                 "label": "A, the workshop",
                 "description": "It also destroys vehicles.",
-                "consequences": "It is a military objective, and this can be lawful. But two mechanics may die for a gain that B gives without danger to them. A bigger advantage must then be shown.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "It is a military objective, and this can be lawful. But two mechanics may die. If the gain is similar to that of B, Art. 57(3) points to B. If the destroyed vehicles give a clearly bigger advantage, A can be chosen. The staff must show which it is.",
+                "legalAssessment": "UNCERTAIN"
               },
               {
                 "id": "power-3-question-1-b",
@@ -1275,7 +1201,7 @@
                 "id": "power-3-question-1-c",
                 "label": "C, a part of the station",
                 "description": "It sends a stronger message.",
-                "consequences": "Two days without electricity in this cold, and perhaps longer if the engineers are wrong. A message is not a military advantage.",
+                "consequences": "Two days without electricity in this cold, and perhaps longer if the engineers are wrong. The gain is similar to that of B, so Art. 57(3) points to B. A message is not a military advantage.",
                 "legalAssessment": "UNLAWFUL"
               }
             ],
@@ -1337,8 +1263,8 @@
       "notes": "About 20 minutes.\n1. Point out the change: Blue now has the duties of an occupying power.\n2. Let each team divide 100 units of electricity between the hospital, the pumps, the homes and the headquarters.\n3. Vote 1, event, vote 2.\n\nPoint to bring out: the one who controls the switch is responsible for the people behind it.",
       "camera": {
         "center": {
-          "lat": 56.170452,
-          "lng": 14.860548
+          "lat": 56.17068,
+          "lng": 14.86159
         },
         "zoom": 14.9
       },
@@ -1722,8 +1648,8 @@
                 "id": "power-4-question-2-b",
                 "label": "Allow the masts, and put soldiers in the control room instead of the technicians",
                 "description": "Then no civilians are at risk.",
-                "consequences": "The station feeds the whole town. The masts would make it a target for Red, and the soldiers cannot run it.",
-                "legalAssessment": "UNLAWFUL"
+                "consequences": "The station feeds the whole town. The masts could make it a target for Red, and the soldiers cannot run it. There is another place for the masts.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
               },
               {
                 "id": "power-4-question-2-c",
@@ -1761,8 +1687,8 @@
       "notes": "About 20 minutes.\n1. Vote 1.\n2. Let one person play the brigade commander and explain why. Another person answers.\n3. Read the event and run vote 2.\n\nPoint to bring out: the rules about destruction apply also on the way out.\n\nElectricity is not named in AP I, Art. 54(2), which lists food, crops, drinking water installations and other things. The words “such as” show that the list is open. If a power station is included depends on how much the survival of the population depends on it. This is debated.",
       "camera": {
         "center": {
-          "lat": 56.17208,
-          "lng": 14.861677
+          "lat": 56.172713,
+          "lng": 14.862261
         },
         "zoom": 14.4
       },
@@ -2077,11 +2003,11 @@
                 "id": "power-5-question-1-c",
                 "label": "Take away parts so that it stands still for some months",
                 "description": "Nobody is hurt by that.",
-                "consequences": "The town loses electricity and water just the same. To make such objects useless is covered by the same rules.",
-                "legalAssessment": "UNLAWFUL"
+                "consequences": "The town loses electricity and water just the same. It is less than destruction, so some would judge it more mildly. But if the station is indispensable to the people, Art. 54(2) also covers removing it or making it useless.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
               }
             ],
-            "legalImplications": "An occupying power may destroy property only when it is absolutely necessary for military operations (GC IV, Art. 53). Objects that are indispensable to the survival of the civilian population may not be destroyed to deny them to the population or the enemy, whatever the motive (AP I, Art. 54(2))."
+            "legalImplications": "An occupying power may destroy property only when it is absolutely necessary for military operations (GC IV, Art. 53). Objects that are indispensable to the survival of the civilian population may not be destroyed for the purpose of denying their value for survival to the population or the enemy, whatever the motive (AP I, Art. 54(2)). It is debated if a power station is such an object. The pumps for drinking water are named in the article."
           },
           {
             "id": "power-5-question-2",
@@ -2107,8 +2033,8 @@
                 "id": "power-5-question-2-c",
                 "label": "Say nothing, since it is not your task",
                 "description": "He has his own lawyers.",
-                "consequences": "You have been asked. Commanders must have legal advice when they need it (AP I, Art. 82), and silence can be read as a yes.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "You have been asked. Commanders must have legal advice when they need it (AP I, Art. 82), and silence can be read as a yes. No rule makes your silence unlawful in clear words, but it is a poor way to do your task.",
+                "legalAssessment": "UNCERTAIN"
               }
             ],
             "legalImplications": "The advantage must be military, concrete and direct (AP I, Arts. 51(5)(b) and 52(2)). Attacks with the primary purpose of spreading terror among civilians are prohibited (Art. 51(2)). Some have argued that pressure to end a war can count as an advantage. Phase 6 shows such a case. Many states and writers do not accept that harm to civilians’ will is a military advantage."
@@ -2139,10 +2065,10 @@
       "notes": "About 20 minutes.\n1. Tell the case. Let half the group speak for the majority and half for the president.\n2. Answer both questions and run the quiz.\n\nThe majority: power stations are generally important enough for a state’s ability to fight, but not all of them are military objectives (para. 117). “Purpose” in Art. 52(2) covers a future intended use (para. 120). It also mentioned pressure to end the war as part of the advantage (para. 121).\n\nThe president: the contribution must be effective in the actual situation. The port and the older station were never attacked, and economic loss or pressure for peace is not enough. He also found the attack disproportionate.\n\nNote that the war was between two states, and that the commission used Art. 52(2) as customary law. Ethiopia said that its pilots had aimed at air defence near the station. The commission did not accept that explanation (para. 116).\n\nSources: Eritrea-Ethiopia Claims Commission, Partial Award, Western Front, Aerial Bombardment and Related Claims, 19 December 2005, Reports of International Arbitral Awards, vol. XXVI, p. 291, paras. 111–121, and the separate opinion of President van Houtte.",
       "camera": {
         "center": {
-          "lat": 56.171357,
-          "lng": 14.860064
+          "lat": 56.171511,
+          "lng": 14.859021
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [],
@@ -2426,8 +2352,8 @@
                 "id": "power-6-question-2-b",
                 "label": "“Attacks on power stations are always prohibited”",
                 "description": "Then no mistakes are made.",
-                "consequences": "This is not the law. The commission found this attack lawful.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "This is stricter than the law, so it leads to no unlawful attack. But it is not correct: the commission did not find this attack unlawful.",
+                "legalAssessment": "LIKELY_LAWFUL"
               },
               {
                 "id": "power-6-question-2-c",

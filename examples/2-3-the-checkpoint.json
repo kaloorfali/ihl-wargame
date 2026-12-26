@@ -13,8 +13,8 @@
       "notes": "About 18 minutes.\n1. Let teams place the checkpoint on the map and draw what a driver sees from 200, 100 and 50 metres.\n2. Vote 1.\n3. Read the event and run vote 2.\n4. Ask: how would your grandmother understand this place at night?\n\nPoint to bring out: most of the safety of a checkpoint is decided before the first car comes.",
       "camera": {
         "center": {
-          "lat": 56.135,
-          "lng": 13.129322
+          "lat": 56.134591,
+          "lng": 13.128735
         },
         "zoom": 15
       },
@@ -259,10 +259,10 @@
       "notes": "About 17 minutes.\n1. Ask: list ten innocent reasons why a driver does not slow down. Write them on the board.\n2. Give 60 seconds for vote 1.\n3. Read the event and run vote 2.\n4. Compare the list on the board with what happened.\n\nPoint to bring out: each step gives the driver a new chance to understand, and gives you more information.",
       "camera": {
         "center": {
-          "lat": 56.135,
-          "lng": 13.125292
+          "lat": 56.134946,
+          "lng": 13.125137
         },
-        "zoom": 16
+        "zoom": 16.7
       },
       "state": {
         "units": [
@@ -279,8 +279,8 @@
           },
           {
             "id": "civ-1",
-            "faction": "CIV",
-            "type": "CIV_CAR",
+            "faction": "UNKNOWN",
+            "type": "VEHICLE",
             "position": {
               "lat": 56.134928,
               "lng": 13.124164
@@ -471,10 +471,10 @@
       "notes": "About 17 minutes.\n1. Ask: what would make this search bearable for you and your family?\n2. Vote 1.\n3. Read the event. Ask which of the things found is suspicious, and why.\n4. Vote 2.\n\nPoint to bring out: a suspicion is a reason to ask questions. It is not a reason to humiliate or to attack.",
       "camera": {
         "center": {
-          "lat": 56.135,
-          "lng": 13.126098
+          "lat": 56.135212,
+          "lng": 13.12771
         },
-        "zoom": 16
+        "zoom": 16.3
       },
       "state": {
         "units": [
@@ -483,7 +483,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.134687,
+              "lat": 56.134746,
               "lng": 13.126582
             },
             "label": "Your checkpoint, ten soldiers",
@@ -494,7 +494,7 @@
             "faction": "CIV",
             "type": "CIV_CAR",
             "position": {
-              "lat": 56.135295,
+              "lat": 56.135223,
               "lng": 13.126018
             },
             "label": "Family in a car",
@@ -506,7 +506,7 @@
             "type": "CIV_CAR",
             "position": {
               "lat": 56.13491,
-              "lng": 13.125073
+              "lng": 13.125373
             },
             "label": "Cars in line",
             "status": "ACTIVE"
@@ -661,8 +661,8 @@
       "notes": "About 18 minutes.\n1. Ask: what does the message really tell you, and what does it not tell you?\n2. Vote 1.\n3. Read the event quickly, with a watch in your hand. Give 30 seconds for vote 2.\n4. Talk about vote 2 for a long time. Say openly that the answer is debated.\n\nPoint to bring out: a good plan makes the terrible choice in the last seconds less likely.",
       "camera": {
         "center": {
-          "lat": 56.135,
-          "lng": 13.125453
+          "lat": 56.134126,
+          "lng": 13.125188
         },
         "zoom": 16
       },
@@ -813,9 +813,9 @@
             "options": [
               {
                 "id": "check-4-question-2-a",
-                "label": "Fire at the driver when the car passes the outer sign",
-                "description": "The message warned us.",
-                "consequences": "The car is still far from anyone, and you have milder steps left. A general warning is not enough.",
+                "label": "Fire at the driver now",
+                "description": "It has passed the outer sign, and the message warned us.",
+                "consequences": "The blocks stand between the car and most of your soldiers, and there is still time to take cover. A general warning and a passed sign do not show that this driver is attacking.",
                 "legalAssessment": "LIKELY_UNLAWFUL"
               },
               {
@@ -862,10 +862,10 @@
       "notes": "About 18 minutes.\n1. Give the group a quiet moment before the first question.\n2. Vote 1.\n3. Read the event and run vote 2.\n4. Ask: what does the family need? What does the soldier who fired need?\n\nPoint to bring out: care for the wounded and an honest report are duties. A mistake is not always a crime, but nobody can know this without an investigation.",
       "camera": {
         "center": {
-          "lat": 56.135,
-          "lng": 13.125937
+          "lat": 56.134608,
+          "lng": 13.129426
         },
-        "zoom": 15.5
+        "zoom": 15.3
       },
       "state": {
         "units": [
@@ -874,7 +874,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.134557,
+              "lat": 56.134492,
               "lng": 13.126582
             },
             "label": "Your checkpoint, ten soldiers",
@@ -885,7 +885,7 @@
             "faction": "CIV",
             "type": "CIV_CAR",
             "position": {
-              "lat": 56.135389,
+              "lat": 56.135454,
               "lng": 13.126018
             },
             "label": "White car, a family inside",
@@ -897,7 +897,7 @@
             "type": "MEDIC",
             "position": {
               "lat": 56.135181,
-              "lng": 13.128038
+              "lng": 13.128218
             },
             "label": "Blue medic",
             "status": "MEDICAL"
@@ -1064,13 +1064,13 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Tell the case. Do not name the soldiers.\n2. Answer the two questions.\n3. Give facts that the American report itself contains: the post was meant to be short, but a radio problem kept the soldiers there longer. One soldier handled both the lamp and the machine gun. About four seconds passed between the first and the last shot. The Italians did not know about the post, and the soldiers did not know about the Italians.\n4. Give the recommendations: signs with international symbols that can be understood by day and by night, seen from the driver’s place, and a review of checkpoint procedures.\n5. Tell the outcome: no disciplinary action in the United States. An Italian court case against one soldier ended in 2008, because Italy’s highest court found that Italy had no jurisdiction.\n6. Run the quiz.\n\nPoint to bring out: two careful investigations saw the same four seconds in different ways. The planning before the four seconds is where lives can be saved.\n\nLaw at that time: the occupation of Iraq had formally ended in June 2004. The fighting was mainly seen as a conflict between states on one side and armed groups on the other, so the customary rules on precautions (Rules 15 to 21) apply.\n\nSources: Multi-National Force Iraq, report of investigation (AR 15-6), released 30 April 2005, public parts. Italian report of 2 May 2005, as reported by the Los Angeles Times, 3 May 2005. News reports on the Italian court decision, June 2008.",
+      "notes": "About 20 minutes.\n1. Tell the case. Do not name the soldiers.\n2. Answer the two questions.\n3. Give facts that the American report itself contains: the post was meant to be short, but a radio problem kept the soldiers there longer. One soldier handled both the lamp and the machine gun. About four seconds passed between the first and the last shot. The Italians did not know about the post, and the soldiers did not know about the Italians. The two states disagreed about how much the American command knew.\n4. Give the recommendations: signs with international symbols that can be understood by day and by night, seen from the driver’s place, and a review of checkpoint procedures.\n5. Tell the outcome: no disciplinary action in the United States. An Italian court case against one soldier ended in 2008, because Italy’s highest court found that Italy had no jurisdiction.\n6. Run the quiz.\n\nPoint to bring out: two careful investigations saw the same four seconds in different ways. The planning before the four seconds is where lives can be saved.\n\nLaw at that time: the occupation of Iraq had formally ended in June 2004. The fighting was mainly seen as a conflict between states on one side and armed groups on the other, so the customary rules on precautions (Rules 15 to 21) apply.\n\nSources: Multi-National Force Iraq, report of investigation (AR 15-6), released 30 April 2005, public parts. Italian report of 2 May 2005, as reported by the Los Angeles Times, 3 May 2005. News reports on the Italian court decision, June 2008.",
       "camera": {
         "center": {
-          "lat": 56.135,
-          "lng": 13.125615
+          "lat": 56.134983,
+          "lng": 13.125317
         },
-        "zoom": 16
+        "zoom": 16.7
       },
       "state": {
         "units": [
@@ -1079,7 +1079,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.134687,
+              "lat": 56.134807,
               "lng": 13.126582
             },
             "label": "Temporary post on a ramp",
@@ -1154,7 +1154,7 @@
           "Act correctly when something has gone wrong"
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue has taken a small Red town and is now responsible for order there. Red fighters still attack at night in the area. Your platoon must open a checkpoint on the main road and keep it for some weeks. Most people who come by are on their way to work, to school or to the doctor.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
-        "operationalNotes": "Real case: Baghdad, 4 March 2005.\n\nThe Italian officer Nicola Calipari had just freed the journalist Giuliana Sgrena, who had been a hostage for a month. They drove to the airport at about 20.50, on a wet road in the dark. American soldiers had a temporary post on a ramp. They fired at the car. Calipari was killed. Sgrena and the driver were wounded.\n\nItaly and the United States investigated together and could not agree. They published two reports.\n\nThe American report said that the soldiers followed their rules of engagement and that the car came fast and did not slow down until it was fired at. The Italian report said that the shooting was not deliberate, but that the most elementary precautions were missing. It spoke of soldiers without experience and under stress.",
+        "operationalNotes": "Real case: Baghdad, 4 March 2005.\n\nThe Italian officer Nicola Calipari had just freed the journalist Giuliana Sgrena, who had been a hostage for a month. They drove to the airport at about 20.50, on a wet road in the dark. American soldiers had a temporary post on a ramp. They fired at the car. Calipari was killed. Sgrena and the driver were wounded.\n\nItaly and the United States investigated together and could not agree. They published two reports.\n\nThe American report said that the soldiers followed their rules of engagement and that the car came fast and did not slow down until it was fired at. The Italian report said that the shooting was not deliberate, but that the most elementary precautions were missing. It said that some inexperience and stress may have made soldiers react too quickly. The two sides also disagreed about the speed of the car and about the warnings.",
         "roe": "1. The purpose is to check cars, not to stop life in the town.\n2. Show drivers in good time what they must do.\n3. Step by step: signs, light, voice, showing weapons, warning shots. Fire at a person only against an attack or an immediate danger to life.\n4. A driver who does not understand is a civilian.",
         "decisionPoints": [
           {
@@ -1463,7 +1463,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Fire at the driver when the car passes the outer sign"
+            "text": "Fire at the driver now"
           },
           {
             "id": "b",
@@ -1671,5 +1671,65 @@
       }
     ],
     "activePollId": null
-  }
+  },
+  "factions": [
+    {
+      "id": "BLUE",
+      "label": "BLUEFOR",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "RED",
+      "label": "OPFOR",
+      "color": "#ef4444"
+    },
+    {
+      "id": "CIV",
+      "label": "CIVILIAN",
+      "color": "#10b981"
+    },
+    {
+      "id": "UNKNOWN",
+      "label": "UNKNOWN",
+      "color": "#facc15",
+      "unitLibrary": {
+        "categories": [
+          {
+            "id": "cat_unknown",
+            "label": "Unknown",
+            "order": 0
+          }
+        ],
+        "units": [
+          {
+            "id": "PERSON",
+            "label": "Unknown person",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "PEOPLE",
+            "label": "Unknown people",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "VEHICLE",
+            "label": "Unknown vehicle",
+            "symbol": "?",
+            "type": "VEHICLE",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          }
+        ]
+      }
+    }
+  ]
 }

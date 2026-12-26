@@ -13,10 +13,10 @@
       "notes": "About 17 minutes.\n1. Show the three signs on the board: red cross, red crescent, red crystal. All three give the same protection.\n2. Vote 1.\n3. Read the event and run vote 2.\n4. Ask: what did you learn about the difference between stopping and attacking?\n\nPoint to bring out: a sign gives protection from attack. It does not give freedom from a check.",
       "camera": {
         "center": {
-          "lat": 55.556543,
-          "lng": 14.343759
+          "lat": 55.556362,
+          "lng": 14.341409
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [
@@ -200,10 +200,10 @@
       "notes": "About 17 minutes.\n1. Ask: where does the protection come from, the paint or the work inside?\n2. Vote 1.\n3. Read the event. Some of the proposals are lawful tricks. Let the group find them.\n4. Vote 2.\n\nPoint to bring out: the sign makes the protection visible. The protection comes from the medical work.",
       "camera": {
         "center": {
-          "lat": 55.556723,
-          "lng": 14.346776
+          "lat": 55.556131,
+          "lng": 14.345309
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [
@@ -223,7 +223,7 @@
             "faction": "BLUE",
             "type": "SUPPLY",
             "position": {
-              "lat": 55.554607,
+              "lat": 55.554976,
               "lng": 14.342806
             },
             "label": "Blue fuel trucks",
@@ -234,8 +234,8 @@
             "faction": "BLUE",
             "type": "AMBULANCE",
             "position": {
-              "lat": 55.555322,
-              "lng": 14.343123
+              "lat": 55.555713,
+              "lng": 14.34381
             },
             "label": "Blue ambulance",
             "status": "MEDICAL"
@@ -594,10 +594,10 @@
       "notes": "About 17 minutes.\n1. Ask everyone to finish the sentence: “A white flag means …”. Most people say surrender. It can also mean: we want to talk.\n2. Vote 1.\n3. Read the event and run vote 2 after 60 seconds.\n4. Ask: who broke the law here, and what do you know about it?\n\nPoint to bring out: one person’s breach does not take away the protection of others.",
       "camera": {
         "center": {
-          "lat": 55.555457,
-          "lng": 14.348365
+          "lat": 55.555149,
+          "lng": 14.348282
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [
@@ -617,7 +617,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 55.555799,
+              "lat": 55.555457,
               "lng": 14.349953
             },
             "label": "Red soldiers in the houses",
@@ -628,7 +628,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 55.555186,
+              "lat": 55.554795,
               "lng": 14.348047
             },
             "label": "Two soldiers with a white flag",
@@ -751,7 +751,7 @@
                 "legalAssessment": "UNLAWFUL"
               }
             ],
-            "legalImplications": "To use a white flag in order to attack is perfidy if it leads to death, injury or capture (AP I, Art. 37(1)(a)). People who negotiate lose protection only if they themselves take advantage of their position to commit a hostile act (customary Rule 69).",
+            "legalImplications": "To use a white flag in order to attack is perfidy if it leads to death, injury or capture (AP I, Art. 37(1)(a)). People who negotiate lose protection only if they themselves take advantage of their position to commit an act that is contrary to international law and harms the other side (customary Rule 69).",
             "timeConstraint": "60 seconds"
           }
         ],
@@ -780,10 +780,10 @@
       "notes": "About 17 minutes.\n1. Show the two signs. Ask who has seen them before.\n2. Vote 1.\n3. Read the event. Note that the depot was protected this morning.\n4. Vote 2. Compare with the hospital rule: a warning comes first here too.\n\nPoint to bring out: protection can be lost through use. For civil defence, a warning must be given before that happens.",
       "camera": {
         "center": {
-          "lat": 55.556543,
-          "lng": 14.350588
+          "lat": 55.556005,
+          "lng": 14.350816
         },
-        "zoom": 15
+        "zoom": 15.5
       },
       "state": {
         "units": [
@@ -1154,10 +1154,10 @@
       "notes": "About 18 minutes.\n1. Ask each team to invent one trick, and to say if it uses a protection that the law gives.\n2. Vote 1.\n3. Read the event. This time the goal is good. Ask if that changes the answer.\n4. Vote 2. Take time with the third option, which is debated.\n\nPoint to bring out: a trick is allowed when it makes the enemy wrong about your plan. It is forbidden when it makes the enemy trust the law.",
       "camera": {
         "center": {
-          "lat": 55.555638,
-          "lng": 14.352176
+          "lat": 55.555878,
+          "lng": 14.350741
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [
@@ -1429,7 +1429,7 @@
                 "id": "signs-5-question-2-c",
                 "label": "Go in ordinary clothes, without any sign, and say that you are drivers",
                 "description": "No red cross, no weapon used.",
-                "consequences": "Uncertain. Pretending to be a civilian is an example of perfidy when it leads to death, injury or capture. If nobody is hurt or captured, some say that AP I, Art. 37 is not broken. The soldiers also risk losing prisoner-of-war status if they are caught, and the trick puts real drivers in danger.",
+                "consequences": "Uncertain. Pretending to be a civilian is an example of perfidy when it leads to death, injury or capture. Article 37 names only killing, injuring and capturing, so several experts say that it is not broken if none of this happens. Others say that the disguise itself is unlawful. The soldiers also risk losing prisoner-of-war status if they are caught, and the trick puts real drivers in danger.",
                 "legalAssessment": "UNCERTAIN"
               },
               {
@@ -1465,13 +1465,13 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Tell the story. Let the group feel the happy part first.\n2. Explain the law. This was a conflict between a state and an armed group. The rules on the emblem in such a conflict are Article 12 of Additional Protocol II and customary Rule 59.\n3. Answer the two questions.\n4. Read what the ICRC said on 6 August 2008: if the pictures were genuine, they “would clearly establish an improper use of the red cross emblem, which we deplore”.\n5. Add that taking hostages is itself prohibited in every conflict (customary Rule 96).\n6. Run the quiz.\n\nPoint to bring out: many people think that the operation was brave and also that the use of the sign was wrong. Both can be true. Whether it was also perfidy can be discussed. The hostages were freed without a fight, but two FARC commanders were captured.\n\nSources: ICRC statement of 6 August 2008, as quoted in contemporary news reports; Human Rights Watch, 6 August 2008; news reports from July and August 2008 with President Uribe’s statement of 16 July. AP I, Arts. 37 and 38; customary Rules 59 and 65.",
+      "notes": "About 20 minutes.\n1. Tell the story. Let the group feel the happy part first.\n2. Explain the law. This was a conflict between a state and an armed group. The rules on the emblem in such a conflict are Article 12 of Additional Protocol II and customary Rule 59.\n3. Answer the two questions.\n4. Read what the ICRC said on 6 August 2008: if the pictures were genuine, they “would clearly establish an improper use of the red cross emblem, which we deplore”.\n5. Add that taking hostages is itself prohibited in every conflict (customary Rule 96).\n6. Run the quiz.\n\nPoint to bring out: many people think that the operation was brave and also that the use of the sign was wrong. Both can be true. Whether it was also perfidy can be discussed. The hostages were freed without a fight, but two FARC commanders were captured. Customary Rule 65 includes capture. Not all states and experts accept this for a conflict with an armed group.\n\nSources: ICRC statement of 6 August 2008, as quoted in contemporary news reports; Human Rights Watch, 6 August 2008; news reports from July and August 2008 with President Uribe’s statement of 16 July. AP II, Art. 12; AP I, Arts. 37 and 38 for comparison; customary Rules 59 and 65.",
       "camera": {
         "center": {
-          "lat": 55.557809,
-          "lng": 14.345824
+          "lat": 55.558804,
+          "lng": 14.344306
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [
@@ -1480,7 +1480,7 @@
             "faction": "BLUE",
             "type": "HELO",
             "position": {
-              "lat": 55.559428,
+              "lat": 55.55915,
               "lng": 14.344235
             },
             "label": "Imagine: a white helicopter",
@@ -1491,7 +1491,7 @@
             "faction": "CIV",
             "type": "CIV_GROUP",
             "position": {
-              "lat": 55.558134,
+              "lat": 55.558412,
               "lng": 14.344871
             },
             "label": "Fifteen hostages",
@@ -1502,8 +1502,8 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 55.558623,
-              "lng": 14.342484
+              "lat": 55.558412,
+              "lng": 14.3436
             },
             "label": "Guards",
             "status": "ACTIVE"

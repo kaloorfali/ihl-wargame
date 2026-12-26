@@ -13,17 +13,17 @@
       "notes": "About 15 minutes.\n1. Ask how many white cars there are in a town like this.\n2. Vote 1, event, vote 2.\n3. Let each team make two lists: what we have seen, and what we believe.\n\nPoint to bring out: from now on every person who looks at the screen will see what the first label tells them to see.",
       "camera": {
         "center": {
-          "lat": 56.461543,
-          "lng": 13.599252
+          "lat": 56.462537,
+          "lng": 13.602675
         },
-        "zoom": 14.5
+        "zoom": 14.0
       },
       "state": {
         "units": [
           {
             "id": "car",
-            "faction": "CIV",
-            "type": "CIV_CAR",
+            "faction": "UNKNOWN",
+            "type": "VEHICLE",
             "position": {
               "lat": 56.455936,
               "lng": 13.593561
@@ -210,8 +210,8 @@
                 "id": "drone-1-question-1-b",
                 "label": "“Enemy car”, and prepare a strike",
                 "description": "We can change it later.",
-                "consequences": "Nothing yet shows that it is an enemy car. The word will stay in the log, and the preparation will build on it.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "To prepare is not yet to attack, and the duty to verify can still be met. But nothing shows that it is an enemy car. The word will stay in the log, and the next decisions will build on it.",
+                "legalAssessment": "UNCERTAIN"
               },
               {
                 "id": "drone-1-question-1-c",
@@ -281,17 +281,17 @@
       "notes": "About 20 minutes.\n1. Run vote 1 with the time limit on, and let the clock tick loudly.\n2. Ask: how much of the danger do we know, and how much do we feel?\n3. Event, vote 2.\n\nPoint to bring out: the danger was real. That is why it is hard. A real threat does not prove that this car is the threat.",
       "camera": {
         "center": {
-          "lat": 56.465341,
-          "lng": 13.606568
+          "lat": 56.467059,
+          "lng": 13.610048
         },
-        "zoom": 14
+        "zoom": 14.4
       },
       "state": {
         "units": [
           {
             "id": "car",
-            "faction": "CIV",
-            "type": "CIV_CAR",
+            "faction": "UNKNOWN",
+            "type": "VEHICLE",
             "position": {
               "lat": 56.463984,
               "lng": 13.602829
@@ -305,7 +305,7 @@
             "type": "DRONE",
             "position": {
               "lat": 56.464798,
-              "lng": 13.608068
+              "lng": 13.607381
             },
             "label": "Your drone",
             "status": "ACTIVE"
@@ -403,7 +403,7 @@
           "Tell the truth afterwards, and learn from it"
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nYesterday a car bomb killed 30 people at the gate of a Blue base. Red soldiers had hidden the bomb in an ordinary car. Everybody at the base is tired and afraid that it will happen again.\n\nYou lead the team that watches a small town with a drone. You see the town from high above, without sound.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
-        "operationalNotes": "It is 16.30. The white car drives slowly on the road towards the Blue base. New warnings come every ten minutes: an attack is close.\n\nThe base has 2,000 people and a queue of civilians at the gate. A guard patrol stands at a road block one kilometre before the gate.",
+        "operationalNotes": "It is 16.30. The white car drives slowly on the road towards the Blue base. New warnings come every ten minutes: an attack is close.\n\nThe base has 2,000 people and a queue of civilians at the gate. A guard patrol stands at a road block about 450 metres before the gate.",
         "roe": "1. An attack from the air needs a target that has been positively identified. Say what you see, not what you think.\n2. Everyone in the chain may say stop. Then the weapon is held or turned away.\n3. No second attack at the same place without a new assessment.\n4. After every attack: count, report, help.",
         "decisionPoints": [
           {
@@ -494,8 +494,8 @@
       "notes": "About 20 minutes.\n1. Let one person play the analyst and read the message aloud, quietly. Ask who heard it.\n2. Vote 1 with the time limit on, event, vote 2.\n\nPoint to bring out: a system works only if a quiet message can stop a loud decision.",
       "camera": {
         "center": {
-          "lat": 56.46299,
-          "lng": 13.592748
+          "lat": 56.463026,
+          "lng": 13.595984
         },
         "zoom": 15.5
       },
@@ -503,8 +503,8 @@
         "units": [
           {
             "id": "car",
-            "faction": "CIV",
-            "type": "CIV_CAR",
+            "faction": "UNKNOWN",
+            "type": "VEHICLE",
             "position": {
               "lat": 56.462301,
               "lng": 13.59509
@@ -540,17 +540,6 @@
             "radius": 190,
             "color": "#10b981",
             "label": "Homes"
-          },
-          {
-            "id": "empty",
-            "type": "CIRCLE",
-            "position": {
-              "lat": 56.464165,
-              "lng": 13.584619
-            },
-            "radius": 130,
-            "color": "#10b981",
-            "label": "Empty field"
           }
         ],
         "buildingClassifications": [],
@@ -607,7 +596,7 @@
                 "label": "Answer in the chat: “Are you sure?”",
                 "description": "And wait for the answer.",
                 "consequences": "A fair question, but the weapon may be gone before the answer comes. The commander must hear it now.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "legalAssessment": "UNCERTAIN"
               }
             ],
             "legalImplications": "Those who carry out an attack must cancel or suspend it if it becomes apparent that the target is not a military objective or that the expected harm to civilians would be excessive (AP I, Art. 57(2)(b)). The duty applies at every level where the attack can still be stopped.",
@@ -670,10 +659,10 @@
       "notes": "About 20 minutes.\n1. Vote 1. Many will think: who runs to a burning military truck in the night? Let them say it. Then ask what you would do if you drove past an accident.\n2. Event, vote 2.\n\nPoint to bring out: the first target was right. The second question is a new question.",
       "camera": {
         "center": {
-          "lat": 56.466607,
-          "lng": 13.585432
+          "lat": 56.467137,
+          "lng": 13.585714
         },
-        "zoom": 15.5
+        "zoom": 16.0
       },
       "state": {
         "units": [
@@ -682,7 +671,7 @@
             "faction": "RED",
             "type": "ARTILLERY",
             "position": {
-              "lat": 56.466168,
+              "lat": 56.466297,
               "lng": 13.583643
             },
             "label": "Burning Red truck",
@@ -690,11 +679,11 @@
           },
           {
             "id": "who",
-            "faction": "CIV",
-            "type": "CIV_GROUP",
+            "faction": "UNKNOWN",
+            "type": "PEOPLE",
             "position": {
               "lat": 56.466336,
-              "lng": 13.585752
+              "lng": 13.58521
             },
             "label": "Six people. Who are they?",
             "status": "ACTIVE"
@@ -788,8 +777,8 @@
                 "id": "drone-4-question-1-b",
                 "label": "Yes, but aim at the truck and not at the people",
                 "description": "The truck is still a target.",
-                "consequences": "The truck has been destroyed, so there is hardly any gain. The people at the truck would be hit all the same.",
-                "legalAssessment": "UNLAWFUL"
+                "consequences": "The truck burns and cannot fire any more, so there is little gain left. The people at the truck would be hit all the same.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
               },
               {
                 "id": "drone-4-question-1-c",
@@ -859,8 +848,8 @@
       "notes": "About 20 minutes.\n1. Let each team write the statement in three sentences before vote 1.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the wish to have been right does not stop when the weapon has hit. It continues in the press room.",
       "camera": {
         "center": {
-          "lat": 56.45693,
-          "lng": 13.596
+          "lat": 56.455932,
+          "lng": 13.595515
         },
         "zoom": 14
       },
@@ -930,7 +919,7 @@
           "Tell the truth afterwards, and learn from it"
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nYesterday a car bomb killed 30 people at the gate of a Blue base. Red soldiers had hidden the bomb in an ordinary car. Everybody at the base is tired and afraid that it will happen again.\n\nYou lead the team that watches a small town with a drone. You see the town from high above, without sound.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
-        "operationalNotes": "Another Blue team struck a white car in a town further south on the same evening. Headquarters has already said: “We stopped a car bomb.” In the morning neighbours say that a family has been killed, and that the car was full of water.\n\nYou are asked to help with the next statement.",
+        "operationalNotes": "Another Blue team struck a white car in a town further south on the same evening. There was a second explosion after the hit. Headquarters has already said: “We stopped a car bomb.” In the morning neighbours say that a family has been killed, and that the car was full of water.\n\nYou are asked to help with the next statement.",
         "roe": "1. An attack from the air needs a target that has been positively identified. Say what you see, not what you think.\n2. Everyone in the chain may say stop. Then the weapon is held or turned away.\n3. No second attack at the same place without a new assessment.\n4. After every attack: count, report, help.",
         "decisionPoints": [
           {
@@ -943,8 +932,8 @@
                 "id": "drone-5-question-1-a",
                 "label": "“A second explosion proves that there were bombs in the car”",
                 "description": "It may be true.",
-                "consequences": "It may be a gas tank. You do not know, and the statement makes it harder for your own investigators to reach another conclusion.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "No rule of the law of war forbids it, but it is unwise. The second explosion may be a gas tank. You do not know, and the statement makes it harder for your own investigators to reach another conclusion.",
+                "legalAssessment": "LAWFUL"
               },
               {
                 "id": "drone-5-question-1-b",
@@ -1025,13 +1014,13 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Compare with your own votes, phase by phase.\n2. Answer the questions and run the quiz.\n\nBe fair. The threat was real, and the team believed what it said. Also say that the review was made by the same armed forces, that the full report is secret, and that aid workers and others criticised that nobody was held responsible.\n\nThe strike was not part of a war between two states, and the United States has not joined AP I. The rules on precautions are the same in customary law (Customary IHL Study, Rules 15 to 21).\n\nSources: Associated Press, Pentagon review finds no misconduct in mistaken Afghan airstrike, 3 November 2021 (via Voice of America). Associated Press, Pentagon reverses itself, calls deadly Kabul strike an error, 17 September 2021. The Hill, Pentagon: No punishment for those involved in mistaken Kabul drone strike, 13 December 2021.",
+      "notes": "About 20 minutes.\n1. Compare with your own votes, phase by phase.\n2. Answer the questions and run the quiz.\n\nBe fair. The threat was real, and the team believed what it said. Also say that the review was made by the same armed forces, that the full report is secret, and that aid workers and others criticised that nobody was held responsible.\n\nThe strike was not part of a war between two states, and the United States has not joined AP I. According to the ICRC study, rules on precautions also apply as customary law in such wars (Rules 15 to 21).\n\nSources: Associated Press, Pentagon reverses itself, calls deadly Kabul strike an error, 17 September 2021 (via PBS NewsHour). NPR, report on the aid worker who carried water, 11 September 2021 (via KPBS). Associated Press, Pentagon review finds no misconduct in mistaken Afghan airstrike, 3 November 2021 (via Voice of America). Roll Call, Pentagon investigator finds no crime in Kabul drone strike, 3 November 2021. NBC News, report that no US troops will be punished, 13 December 2021.",
       "camera": {
         "center": {
           "lat": 56.462718,
           "lng": 13.59535
         },
-        "zoom": 14.5
+        "zoom": 15.2
       },
       "state": {
         "units": [],
@@ -1077,7 +1066,7 @@
           "Tell the truth afterwards, and learn from it"
         ],
         "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nYesterday a car bomb killed 30 people at the gate of a Blue base. Red soldiers had hidden the bomb in an ordinary car. Everybody at the base is tired and afraid that it will happen again.\n\nYou lead the team that watches a small town with a drone. You see the town from high above, without sound.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
-        "operationalNotes": "Real case: Afghanistan.\n\nThree days after a bomber had killed 13 American soldiers and about 170 Afghans at the airport in Kabul, an American drone team followed a white car for hours. It was believed to carry explosives for a new attack. The car was hit in the yard of a house.\n\nThe United States first said that the strike was right. Less than three weeks later the general in charge called it a tragic mistake. Ten civilians had been killed, seven of them children. The driver, Zemari Ahmadi, worked for an American aid organisation. Newspapers had reported that he had been loading water.\n\nA review by an Air Force general found mistakes, among them confirmation bias and poor communication, but no violation of law. Nobody was punished.",
+        "operationalNotes": "Real case: Afghanistan.\n\nThree days after a bomber had killed 13 American service members and about 170 Afghans at the airport in Kabul, an American drone team followed a white car for hours. It was believed to carry explosives for a new attack. The car was hit in the yard of a house.\n\nThe United States first said that the strike was right. Less than three weeks later the general in charge called it a tragic mistake. Ten civilians had been killed, seven of them children. The driver, Zemari Ahmadi, worked for an American aid organisation. Newspapers had reported that he had been loading water.\n\nA review by an Air Force general found mistakes, among them confirmation bias and poor communication, but no violation of law. Nobody was punished.",
         "roe": "1. An attack from the air needs a target that has been positively identified. Say what you see, not what you think.\n2. Everyone in the chain may say stop. Then the weapon is held or turned away.\n3. No second attack at the same place without a new assessment.\n4. After every attack: count, report, help.",
         "decisionPoints": [
           {
@@ -1104,8 +1093,8 @@
                 "id": "drone-6-question-1-c",
                 "label": "The commander",
                 "description": "The commander decides anyway.",
-                "consequences": "The commander has often been part of forming the opinion. It is hard to question yourself under pressure, so this does little to meet the duty to verify.",
-                "legalAssessment": "LIKELY_UNLAWFUL"
+                "consequences": "The commander has often been part of forming the opinion. It is hard to question yourself under pressure. No rule forbids it, but it helps little.",
+                "legalAssessment": "LAWFUL"
               }
             ],
             "legalImplications": "The aim of the precaution is to verify the target (AP I, Art. 57(2)(a)(i)). A person can question a conclusion only if he or she knows the facts, does not depend on the answer and is heard."
@@ -1600,5 +1589,65 @@
       }
     ],
     "activePollId": null
-  }
+  },
+  "factions": [
+    {
+      "id": "BLUE",
+      "label": "BLUEFOR",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "RED",
+      "label": "OPFOR",
+      "color": "#ef4444"
+    },
+    {
+      "id": "CIV",
+      "label": "CIVILIAN",
+      "color": "#10b981"
+    },
+    {
+      "id": "UNKNOWN",
+      "label": "UNKNOWN",
+      "color": "#facc15",
+      "unitLibrary": {
+        "categories": [
+          {
+            "id": "cat_unknown",
+            "label": "Unknown",
+            "order": 0
+          }
+        ],
+        "units": [
+          {
+            "id": "PERSON",
+            "label": "Unknown person",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "PEOPLE",
+            "label": "Unknown people",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "VEHICLE",
+            "label": "Unknown vehicle",
+            "symbol": "?",
+            "type": "VEHICLE",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          }
+        ]
+      }
+    }
+  ]
 }

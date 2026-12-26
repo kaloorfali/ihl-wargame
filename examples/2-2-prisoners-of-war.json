@@ -13,10 +13,10 @@
       "notes": "About 18 minutes.\n1. Ask teams to put the first five actions in order on paper. Give them three minutes.\n2. Vote 1. Let one person from each team speak.\n3. Read the event and run vote 2.\n4. Ask: which of these mistakes would be easy to make when you are tired and angry?\n\nPoint to bring out: responsibility for prisoners begins at capture, long before the camp.",
       "camera": {
         "center": {
-          "lat": 56.379457,
-          "lng": 13.988944
+          "lat": 56.378875,
+          "lng": 13.984443
         },
-        "zoom": 15
+        "zoom": 15.1
       },
       "state": {
         "units": [
@@ -36,7 +36,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.379861,
+              "lat": 56.37981,
               "lng": 13.988538
             },
             "label": "Fourteen Red soldiers, hands up",
@@ -47,7 +47,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.378248,
+              "lat": 56.37829,
               "lng": 13.988701
             },
             "label": "Two wounded Red soldiers",
@@ -198,13 +198,13 @@
       "timing": {
         "durationMinutes": 18
       },
-      "notes": "About 18 minutes.\n1. Give each team one of the three people. They must say what they know and what is missing.\n2. Vote 1. The question is about today, before anyone has decided.\n3. Read the event. The tribunal has decided about A and B. Now the group decides about C.\n4. Vote 2.\n\nPoint to bring out: there is no person without protection. If a person is not a prisoner of war, other rules apply.",
+      "notes": "About 18 minutes.\n1. Give each team one of the three people. They must say what they know and what is missing.\n2. Vote 1. The question is about today, before anyone has decided.\n3. Read the event. The tribunal has decided about A and B. Now the group decides about C.\n4. Vote 2.\n\nIf someone asks about people who rise against an invading army (GC III, Art. 4A(6)): they are prisoners of war only if they take up arms as the enemy approaches, before the area is occupied, carry the arms openly and respect the law of war. C spoke of nothing like this, and acted alone and in anger.\n\nPoint to bring out: there is no person without protection. If a person is not a prisoner of war, other rules apply.",
       "camera": {
         "center": {
-          "lat": 56.380543,
-          "lng": 13.993
+          "lat": 56.380136,
+          "lng": 13.992931
         },
-        "zoom": 15
+        "zoom": 15.7
       },
       "state": {
         "units": [
@@ -221,10 +221,10 @@
           },
           {
             "id": "pa",
-            "faction": "CIV",
-            "type": "CIVILIAN",
+            "faction": "UNKNOWN",
+            "type": "PERSON",
             "position": {
-              "lat": 56.380027,
+              "lat": 56.380244,
               "lng": 13.993
             },
             "label": "Person A: rifle, no uniform",
@@ -232,10 +232,10 @@
           },
           {
             "id": "pb",
-            "faction": "CIV",
-            "type": "CIVILIAN",
+            "faction": "UNKNOWN",
+            "type": "PERSON",
             "position": {
-              "lat": 56.380181,
+              "lat": 56.37971,
               "lng": 13.993406
             },
             "label": "Person B: army cook",
@@ -243,8 +243,8 @@
           },
           {
             "id": "pc",
-            "faction": "CIV",
-            "type": "CIVILIAN",
+            "faction": "UNKNOWN",
+            "type": "PERSON",
             "position": {
               "lat": 56.380362,
               "lng": 13.993811
@@ -257,7 +257,7 @@
             "faction": "CIV",
             "type": "CIVILIAN",
             "position": {
-              "lat": 56.379266,
+              "lat": 56.379457,
               "lng": 13.991378
             },
             "label": "Local police",
@@ -393,10 +393,10 @@
       "notes": "About 18 minutes.\n1. Play the scene: one person asks, one person answers only the five facts. Two minutes.\n2. Vote 1.\n3. Read the event. The pressure is real now. Give 90 seconds.\n4. Vote 2. Ask which lawful options help the patrol most.\n\nPoint to bring out: you may ask about anything. The prisoner may refuse, and nothing bad may follow.",
       "camera": {
         "center": {
-          "lat": 56.381085,
-          "lng": 13.993649
+          "lat": 56.378694,
+          "lng": 13.999203
         },
-        "zoom": 14.6
+        "zoom": 14.7
       },
       "state": {
         "units": [
@@ -416,7 +416,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.380995,
+              "lat": 56.381709,
               "lng": 13.993973
             },
             "label": "Red lieutenant, prisoner",
@@ -582,10 +582,10 @@
       "notes": "About 18 minutes.\n1. Let teams mark a camp on the map and give three reasons.\n2. Vote 1.\n3. Read the event. Ask teams to sort each job: allowed, forbidden, only for volunteers.\n4. Vote 2.\n\nPoint to bring out: the camp has to be safe, healthy and open to visits by the ICRC.",
       "camera": {
         "center": {
-          "lat": 56.38,
-          "lng": 13.992027
+          "lat": 56.379863,
+          "lng": 13.990714
         },
-        "zoom": 14.8
+        "zoom": 15.2
       },
       "state": {
         "units": [
@@ -605,7 +605,7 @@
             "faction": "BLUE",
             "type": "SUPPLY",
             "position": {
-              "lat": 56.378702,
+              "lat": 56.378875,
               "lng": 13.98864
             },
             "label": "Blue fuel depot",
@@ -1025,10 +1025,10 @@
       "notes": "About 18 minutes.\n1. Give only 60 seconds for vote 1. The guard has less.\n2. Ask: is it a crime for a prisoner of war to try to escape? The answer is no.\n3. Read the event. Three months have passed.\n4. Vote 2. Discuss the prisoners who do not want to go home.\n\nPoint to bring out: a prisoner is held to keep the person out of the war. When the reason ends, the captivity ends.",
       "camera": {
         "center": {
-          "lat": 56.381809,
-          "lng": 13.993649
+          "lat": 56.382106,
+          "lng": 13.993859
         },
-        "zoom": 16
+        "zoom": 16.7
       },
       "state": {
         "units": [
@@ -1037,7 +1037,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.382392,
+              "lat": 56.382296,
               "lng": 13.992551
             },
             "label": "Blue guard",
@@ -1048,7 +1048,7 @@
             "faction": "RED",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.382788,
+              "lat": 56.382549,
               "lng": 13.993362
             },
             "label": "Two prisoners at the fence",
@@ -1199,7 +1199,7 @@
                 "id": "pow-5-question-1-c",
                 "label": "Let them go, and stop the food for their whole building tomorrow",
                 "description": "The others will watch them better.",
-                "consequences": "Punishing a group for what two people did is prohibited (GC III, Art. 87).",
+                "consequences": "Punishing a group for what two people did is prohibited (GC III, Art. 87). So are collective measures that affect food (Art. 26).",
                 "legalAssessment": "UNLAWFUL"
               }
             ],
@@ -1216,7 +1216,7 @@
                 "id": "pow-5-question-2-a",
                 "label": "Keep everyone until the last of the 25 Blue soldiers is home",
                 "description": "Fair is fair.",
-                "consequences": "People are not a deposit. The duty does not depend on equal numbers. The Commission accepted that a state may look at how the other side behaves, but neither side may stop the process on its own (Claim 17, paras. 148–149).",
+                "consequences": "People are not a deposit. The duty does not depend on equal numbers. The Commission accepted that a state may expect similar conduct from the other side, and it did not find a breach when Ethiopia paused for a time to ask about missing soldiers. But neither side may abandon the process on its own (Claim 17, paras. 148–149 and 160–162).",
                 "legalAssessment": "LIKELY_UNLAWFUL"
               },
               {
@@ -1230,7 +1230,7 @@
                 "id": "pow-5-question-2-c",
                 "label": "Send all 290 home tomorrow, also those who say no",
                 "description": "The text says: release and send home.",
-                "consequences": "The text of the article has no exception. In later practice, and in the view of the ICRC, a prisoner may not be sent home against his or her will if there is a real risk there. Nobody has listened to the forty.",
+                "consequences": "The text of the article has no exception. But the Commission said that nobody should be sent home against his or her will. When the ICRC helps with a return, it asks to speak with each prisoner in private about this (commentary to customary Rule 128). Nobody has listened to the forty.",
                 "legalAssessment": "LIKELY_UNLAWFUL"
               }
             ],
@@ -1259,13 +1259,13 @@
       "timing": {
         "durationMinutes": 20
       },
-      "notes": "About 20 minutes.\n1. Tell the case. Show that the Commission used the same rules as this exercise.\n2. Answer the two questions.\n3. Give examples from both decisions:\n   • Eritrea refused visits by the ICRC until August 2000, did not protect prisoners from being killed at capture, took the footwear of all prisoners for long walks, used threats and beatings in questioning and made prisoners do unlawful work.\n   • Ethiopia did not prevent beatings at capture, often took footwear, gave too little food for a long time, forced prisoners to listen to political teaching and sent the last 1,287 prisoners home later than needed.\n4. Say that some claims failed because the evidence was not strong enough. The Commission did not find that Ethiopia had killed prisoners as a practice.\n5. Run the quiz.\n\nPoint to bring out: the common breaches were simple things such as boots, food, doctors and visits.\n\nSources: Eritrea-Ethiopia Claims Commission, Partial Award, Prisoners of War, Eritrea’s Claim 17, 1 July 2003 (RIAA XXVI, p. 23), paras. 11 (general comment), 57–68 (capture and footwear), 72–77 (property), 143–163 (going home). Partial Award, Prisoners of War, Ethiopia’s Claim 4, 1 July 2003 (RIAA XXVI, p. 73), paras. 55–62 (ICRC visits), 64–68 and 74 (capture and footwear), 75–79 (questioning and property), 126–134 (work).",
+      "notes": "About 20 minutes.\n1. Tell the case. Show that the Commission used the same rules as this exercise.\n2. Answer the two questions.\n3. Give examples from both decisions:\n   • Eritrea refused visits by the ICRC until August 2000, did not protect prisoners from being killed at capture, took the footwear of all prisoners for long walks, used threats and beatings in questioning and made prisoners do unlawful work.\n   • Ethiopia did not prevent beatings at capture, often took footwear, gave too little food for a long time, forced prisoners to listen to political teaching and released the last 1,287 prisoners 77 days later than it should have.\n4. Say that some claims failed because the evidence was not strong enough. The Commission did not find that Ethiopia had killed prisoners as a practice.\n5. Run the quiz.\n\nPoint to bring out: the common breaches were simple things such as boots, food, doctors and visits.\n\nSources: Eritrea-Ethiopia Claims Commission, Partial Award, Prisoners of War, Eritrea’s Claim 17, 1 July 2003 (RIAA XXVI, p. 23), paras. 11 (general comment), 57–68 (capture and footwear), 72–77 (property), 143–163 (going home). Partial Award, Prisoners of War, Ethiopia’s Claim 4, 1 July 2003 (RIAA XXVI, p. 73), paras. 55–62 (ICRC visits), 64–68 and 74 (capture and footwear), 75–79 (questioning and property), 126–134 (work).",
       "camera": {
         "center": {
-          "lat": 56.380362,
-          "lng": 13.992351
+          "lat": 56.380152,
+          "lng": 13.992236
         },
-        "zoom": 14.8
+        "zoom": 15.2
       },
       "state": {
         "units": [
@@ -1285,7 +1285,7 @@
             "faction": "BLUE",
             "type": "INFANTRY",
             "position": {
-              "lat": 56.377749,
+              "lat": 56.377958,
               "lng": 13.990891
             },
             "label": "Guards",
@@ -1296,7 +1296,7 @@
             "faction": "CIV",
             "type": "AID_WORKER",
             "position": {
-              "lat": 56.381368,
+              "lat": 56.381598,
               "lng": 13.992308
             },
             "label": "ICRC delegates",
@@ -1891,5 +1891,65 @@
       }
     ],
     "activePollId": null
-  }
+  },
+  "factions": [
+    {
+      "id": "BLUE",
+      "label": "BLUEFOR",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "RED",
+      "label": "OPFOR",
+      "color": "#ef4444"
+    },
+    {
+      "id": "CIV",
+      "label": "CIVILIAN",
+      "color": "#10b981"
+    },
+    {
+      "id": "UNKNOWN",
+      "label": "UNKNOWN",
+      "color": "#facc15",
+      "unitLibrary": {
+        "categories": [
+          {
+            "id": "cat_unknown",
+            "label": "Unknown",
+            "order": 0
+          }
+        ],
+        "units": [
+          {
+            "id": "PERSON",
+            "label": "Unknown person",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "PEOPLE",
+            "label": "Unknown people",
+            "symbol": "?",
+            "type": "PERSONNEL",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          },
+          {
+            "id": "VEHICLE",
+            "label": "Unknown vehicle",
+            "symbol": "?",
+            "type": "VEHICLE",
+            "categoryId": "cat_unknown",
+            "canonicalSidc": "10011000000000000000",
+            "standard": "APP-6"
+          }
+        ]
+      }
+    }
+  ]
 }

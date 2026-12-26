@@ -69,6 +69,7 @@ interface AdvisorPanelProps {
     onPushPoll?: (poll: Poll) => void;
     /** Absent in the last phase. */
     onNextPhase?: () => void;
+    onOpenChange?: (isOpen: boolean) => void;
 }
 
 /**
@@ -98,6 +99,7 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
     onClearActivityLog,
     onPushPoll,
     onNextPhase,
+    onOpenChange,
 }) => {
     const isReadOnlyMirror = interactionMode === 'readOnlyMirror';
     const [isOpen, setIsOpen] = useState(() => Boolean(defaultOpen || openRequestId > 0));
@@ -415,6 +417,8 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
         onMirrorStateChange?.({ learnSession: learn.session });
     }, [isReadOnlyMirror, learn.session, onMirrorStateChange]);
 
+    useEffect(() => { onOpenChange?.(isOpen); }, [isOpen, onOpenChange]);
+
     const session = isReadOnlyMirror ? mirroredState?.learnSession ?? null : learn.session;
     const currentCard = session?.cards[session.currentCardIndex];
 
@@ -653,7 +657,6 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
                                             <div className="min-w-0">
                                                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-400">Learn Session</p>
                                                 <h3 className={`mt-1 text-sm font-semibold ${textColor}`}>{session.title}</h3>
-                                                {!isCollapsed && <p className={`mt-1 max-h-56 overflow-y-auto whitespace-pre-line text-xs leading-relaxed custom-scrollbar ${textMuted}`}>{(!isReadOnlyMirror && scenarioSession?.summary) || session.summary}</p>}
                                             </div>
                                             <div className="flex shrink-0 items-center gap-2">
                                                 <span className={`rounded-full px-2 py-1 text-[10px] font-bold uppercase tracking-wide ${session.status === 'completed' ? 'bg-emerald-600 text-white' : uiTheme === 'LIGHT' ? 'bg-white text-emerald-700 border border-emerald-200' : 'bg-white/10 text-emerald-300 border border-emerald-500/20'}`}>
@@ -670,6 +673,7 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
                                                 </button>
                                             </div>
                                         </div>
+                                        {!isCollapsed && <p className={`mt-2 max-h-56 overflow-y-auto whitespace-pre-line text-xs leading-relaxed custom-scrollbar ${textMuted}`}>{(!isReadOnlyMirror && scenarioSession?.summary) || session.summary}</p>}
                                         {!isCollapsed && (
                                             <div className="mt-3 flex max-h-16 flex-wrap gap-2 overflow-y-auto pr-1 custom-scrollbar">
                                                 {session.objectives.map((objective) => (
