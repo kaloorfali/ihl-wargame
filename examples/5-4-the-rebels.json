@@ -1,0 +1,1723 @@
+{
+  "scenarioName": "5.4 The rebels",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "rebels-phase-1",
+      "name": "1. Is it a war?",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Ask first: why would a government want the laws of war to apply? And why would it want to deny them?\n2. Vote 1, event, vote 2.\n\nPoint to bring out: two things decide, how intense the violence is and how organised the group is. What the government calls it does not decide.\n\nThe label has a price. The laws of war allow attacks that police law never would allow.",
+      "camera": {
+        "center": {
+          "lat": 56.744186,
+          "lng": 15.905689
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.742016,
+              "lng": 15.90012
+            },
+            "label": "Government soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.743815,
+              "lng": 15.906263
+            },
+            "label": "Your office",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.744729,
+              "lng": 15.907491
+            },
+            "label": "Protesters",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.745,
+              "lng": 15.907
+            },
+            "radius": 480,
+            "color": "#f59e0b",
+            "label": "The town"
+          },
+          {
+            "id": "riot",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.744638,
+              "lng": 15.907328
+            },
+            "radius": 70,
+            "color": "#ef4444",
+            "label": "Burned cars"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "hall",
+            "footprint": [
+              {
+                "lat": 56.744994,
+                "lng": 15.9078771
+              },
+              {
+                "lat": 56.7451484,
+                "lng": 15.9079024
+              },
+              {
+                "lat": 56.7452394,
+                "lng": 15.9068193
+              },
+              {
+                "lat": 56.7450124,
+                "lng": 15.9066677
+              },
+              {
+                "lat": 56.7449989,
+                "lng": 15.9067792
+              },
+              {
+                "lat": 56.7447999,
+                "lng": 15.9067371
+              },
+              {
+                "lat": 56.7447353,
+                "lng": 15.9074785
+              },
+              {
+                "lat": 56.7450057,
+                "lng": 15.9075447
+              },
+              {
+                "lat": 56.7450067,
+                "lng": 15.9076947
+              }
+            ],
+            "centroid": {
+              "lat": 56.7449934,
+              "lng": 15.9072779
+            },
+            "label": "Town hall",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1700",
+          "weather": "CLOUDY",
+          "windSpeed": 14,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell a riot from an armed conflict",
+            "Use the rules for a conflict inside one state",
+            "See that both sides are bound by the same rules"
+          ]
+        },
+        "learningObjectives": [
+          "Tell a riot from an armed conflict",
+          "Use the rules for a conflict inside one state",
+          "See that both sides are bound by the same rules"
+        ],
+        "notes": "The map is real. The conflict, the parties and what each building is used for are invented.\n\nBlue is a state. Red is a group of Blue citizens who want their region to become independent. Red calls itself the Northern Front. There is no war between two states. Blue is a party to the four Geneva Conventions of 1949 and Additional Protocol II of 1977. You are a legal adviser to the government of Blue.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The map is real. The conflict, the parties and what each building is used for are invented.\n\nBlue is a state. Red is a group of Blue citizens who want their region to become independent. Red calls itself the Northern Front. There is no war between two states. Blue is a party to the four Geneva Conventions of 1949 and Additional Protocol II of 1977. You are a legal adviser to the government of Blue.\n\nSome questions have no clear answer. Your reasons are as important as your choice.\n\nFor four days people have protested in the town. Some have thrown stones and burned six cars. Two police officers are hurt. A few of the protesters carry the flag of the Northern Front.\n\nA minister wants to send in the army and “use the laws of war”.",
+        "roe": "1. Common Article 3 of the Geneva Conventions applies at all times in the conflict, to both sides.\n2. Attack only fighters and military objectives. In doubt, a person is a civilian.\n3. People who are captured are treated humanely and registered the same day.\n4. Police tasks follow police rules, also in the conflict area.",
+        "decisionPoints": [
+          {
+            "id": "rebels-1-question-1",
+            "phaseId": "rebels-phase-1",
+            "title": "What law applies to the riots?",
+            "description": "The minister wants an answer tonight.",
+            "options": [
+              {
+                "id": "rebels-1-question-1-a",
+                "label": "The normal law of the country and human rights law",
+                "description": "The police lead the work. Soldiers can support them.",
+                "consequences": "There is no armed conflict. Force may be used only as police may use it.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rebels-1-question-1-b",
+                "label": "The laws of war. The flag shows who they are",
+                "description": "The army may attack them.",
+                "consequences": "A flag is not enough. Stones and burned cars are crimes, but there is no organised armed group and no protracted armed violence.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rebels-1-question-1-c",
+                "label": "No law at all. It is an emergency",
+                "description": "We will explain later.",
+                "consequences": "There is always law. Some rights can be limited in an emergency, but not all.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Riots, isolated and sporadic acts of violence and similar acts are not armed conflicts (Additional Protocol II, Art. 1(2)). An armed conflict inside a state needs protracted armed violence between the government and organised armed groups, or between such groups (ICTY, Tadić, 2 October 1995, para. 70)."
+          },
+          {
+            "id": "rebels-1-question-2",
+            "phaseId": "rebels-phase-1",
+            "title": "What do you tell the minister now?",
+            "description": "The minister says: “They are only criminals. Do not give them the honour of calling it a war.”",
+            "options": [
+              {
+                "id": "rebels-1-question-2-a",
+                "label": "It is still only crime. Write nothing down",
+                "description": "Politics decides this.",
+                "consequences": "The facts decide. The group is organised, the fighting is intense and lasts, and the group controls territory.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rebels-1-question-2-b",
+                "label": "It is a war between two states now",
+                "description": "They have a town and a court.",
+                "consequences": "No state has been created by this. It is a conflict inside one state, with its own rules.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rebels-1-question-2-c",
+                "label": "It is an armed conflict inside our state. Common Article 3 and Additional Protocol II apply",
+                "description": "It gives the group no new legal status.",
+                "consequences": "You follow the facts. And you can calm the minister: the rules do not make the group lawful.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Common Article 3 applies to armed conflicts that are not between states. Its application does not affect the legal status of the parties. Additional Protocol II applies when the group, under responsible command, controls a part of the territory so that it can carry out sustained and concerted military operations and apply the Protocol (Art. 1(1))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "rebels-1-event-1",
+            "phaseId": "rebels-phase-1",
+            "type": "ENEMY_ACTION",
+            "title": "Five months later",
+            "description": "The Northern Front now has about 900 armed people, a commander, uniforms and training camps. It has fought the army almost every week. More than 300 people have died. It controls the town and four villages, collects taxes and runs a court.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0600",
+            "relatedDecisionPointId": "rebels-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rebels-phase-2",
+      "name": "2. Who may be attacked?",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Ask: is there such a thing as a “combatant” in this conflict? (No. The treaties do not give that status here. But the rule to spare civilians is the same.)\n2. Vote 1, event, vote 2.\n\nPoint to bring out: states and the ICRC agree that fighters of an armed group can be attacked. They disagree about the other members.\n\nThe ICRC uses the words “continuous combat function”. Some states, among them the United States, look at membership in the group in a wider sense.",
+      "camera": {
+        "center": {
+          "lat": 56.745543,
+          "lng": 15.908966
+        },
+        "zoom": 14.8
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.742016,
+              "lng": 15.90012
+            },
+            "label": "Government soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.743815,
+              "lng": 15.906263
+            },
+            "label": "Your office",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.748183,
+              "lng": 15.902151
+            },
+            "label": "About 80 fighters",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.745,
+              "lng": 15.907
+            },
+            "radius": 480,
+            "color": "#f59e0b",
+            "label": "The town"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "camp",
+            "footprint": [
+              {
+                "lat": 56.748948,
+                "lng": 15.9142906
+              },
+              {
+                "lat": 56.7497642,
+                "lng": 15.9156605
+              },
+              {
+                "lat": 56.7493813,
+                "lng": 15.9164192
+              },
+              {
+                "lat": 56.7485118,
+                "lng": 15.9149596
+              },
+              {
+                "lat": 56.7486138,
+                "lng": 15.9147573
+              },
+              {
+                "lat": 56.7483597,
+                "lng": 15.9143307
+              },
+              {
+                "lat": 56.7480601,
+                "lng": 15.9149242
+              },
+              {
+                "lat": 56.7476139,
+                "lng": 15.9141752
+              },
+              {
+                "lat": 56.7474169,
+                "lng": 15.9145656
+              },
+              {
+                "lat": 56.7466669,
+                "lng": 15.9133067
+              },
+              {
+                "lat": 56.7463101,
+                "lng": 15.912708
+              },
+              {
+                "lat": 56.746402,
+                "lng": 15.9125261
+              },
+              {
+                "lat": 56.7463229,
+                "lng": 15.9123934
+              },
+              {
+                "lat": 56.7464092,
+                "lng": 15.9122224
+              },
+              {
+                "lat": 56.7460795,
+                "lng": 15.9116691
+              },
+              {
+                "lat": 56.7462434,
+                "lng": 15.9113443
+              },
+              {
+                "lat": 56.7463546,
+                "lng": 15.911124
+              },
+              {
+                "lat": 56.7464747,
+                "lng": 15.910886
+              },
+              {
+                "lat": 56.7472067,
+                "lng": 15.9121146
+              },
+              {
+                "lat": 56.7475731,
+                "lng": 15.9127295
+              },
+              {
+                "lat": 56.7478559,
+                "lng": 15.9132043
+              },
+              {
+                "lat": 56.7479812,
+                "lng": 15.9134145
+              },
+              {
+                "lat": 56.7481852,
+                "lng": 15.9130102
+              }
+            ],
+            "centroid": {
+              "lat": 56.7475102,
+              "lng": 15.9133363
+            },
+            "label": "Old factory, used as a camp",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Fighters, weapons and vehicles for a week"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0300",
+          "weather": "CLOUDY",
+          "windSpeed": 14,
+          "visibility": 7000,
+          "civilianPattern": "CURFEW",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell a riot from an armed conflict",
+            "Use the rules for a conflict inside one state",
+            "See that both sides are bound by the same rules"
+          ]
+        },
+        "learningObjectives": [
+          "Tell a riot from an armed conflict",
+          "Use the rules for a conflict inside one state",
+          "See that both sides are bound by the same rules"
+        ],
+        "notes": "The map is real. The conflict, the parties and what each building is used for are invented.\n\nBlue is a state. Red is a group of Blue citizens who want their region to become independent. Red calls itself the Northern Front. There is no war between two states. Blue is a party to the four Geneva Conventions of 1949 and Additional Protocol II of 1977. You are a legal adviser to the government of Blue.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The army plans to attack the Northern Front in the town. Many who live there support the group. The group has fighters, but also people who collect taxes, cook, or run the court.\n\nA camp with about 80 fighters lies in an old factory. It is night, and most of them are asleep.",
+        "roe": "1. Common Article 3 of the Geneva Conventions applies at all times in the conflict, to both sides.\n2. Attack only fighters and military objectives. In doubt, a person is a civilian.\n3. People who are captured are treated humanely and registered the same day.\n4. Police tasks follow police rules, also in the conflict area.",
+        "decisionPoints": [
+          {
+            "id": "rebels-2-question-1",
+            "phaseId": "rebels-phase-2",
+            "title": "May the camp be attacked while people sleep?",
+            "description": "A drone has watched it for a week. No civilians have been seen.",
+            "options": [
+              {
+                "id": "rebels-2-question-1-a",
+                "label": "No. They may be attacked only while they shoot",
+                "description": "They are citizens of our own country.",
+                "consequences": "This is stricter than the law as most understand it. It would also give the fighters a better position than the soldiers they fight.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rebels-2-question-1-b",
+                "label": "Yes, and also the homes of their families",
+                "description": "That will end it sooner.",
+                "consequences": "The families are civilians. An attack on them is forbidden in every kind of conflict.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rebels-2-question-1-c",
+                "label": "Yes. It is a base with fighters. Take the usual precautions",
+                "description": "Check again just before the attack.",
+                "consequences": "The camp is a military objective, and those who sleep there have a combat function. Precautions and proportionality apply here too.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "Civilians are protected unless and for such time as they take a direct part in hostilities (Additional Protocol II, Art. 13(3); Customary IHL Study, Rule 6). According to the ICRC, those whose continuous function in the group is to take a direct part in hostilities are not civilians, and may be attacked also when they are not fighting (Interpretive Guidance, Part II)."
+          },
+          {
+            "id": "rebels-2-question-2",
+            "phaseId": "rebels-phase-2",
+            "title": "May he be attacked on Tuesday?",
+            "description": "An arrest on that road is possible but takes twelve soldiers.",
+            "options": [
+              {
+                "id": "rebels-2-question-2-a",
+                "label": "Yes. Without money there is no war",
+                "description": "He is worth more than ten fighters.",
+                "consequences": "That he matters is not the test. By the reading of the ICRC he is a civilian. Those who read the rule more widely must at least show that he is a real member of the armed group.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "rebels-2-question-2-b",
+                "label": "No. Arrest him instead",
+                "description": "He can be tried for his crimes under national law.",
+                "consequences": "This is lawful by all readings. You also get information that you would never get from an attack.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rebels-2-question-2-c",
+                "label": "Attack his car when it is empty",
+                "description": "It stops the taxes.",
+                "consequences": "A private car is a civilian object, as long as it does not contribute effectively to military action.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "To collect money is, according to the ICRC, support for the war effort in general and not direct participation (Interpretive Guidance, Parts II and V). Some states hold that a member of the group can be attacked because of the membership. In doubt the person is protected."
+          }
+        ],
+        "injects": [
+          {
+            "id": "rebels-2-event-1",
+            "phaseId": "rebels-phase-2",
+            "type": "INTEL",
+            "title": "The tax collector",
+            "description": "The army has a photo of a man who collects taxes for the Northern Front. The money buys weapons. He has never carried a weapon himself. He drives the same road each Tuesday.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1015",
+            "relatedDecisionPointId": "rebels-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rebels-phase-3",
+      "name": "3. The captured fighter",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Ask what the group thinks: is the 19-year-old right?\n2. Vote 1, event, vote 2.\n\nPoint to bring out: no status as a prisoner of war does not mean no rights. Common Article 3 is a minimum that never goes away.",
+      "camera": {
+        "center": {
+          "lat": 56.743463,
+          "lng": 15.902086
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.742016,
+              "lng": 15.90012
+            },
+            "label": "Government soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.743815,
+              "lng": 15.906263
+            },
+            "label": "Your office",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-2",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.74281,
+              "lng": 15.900071
+            },
+            "label": "Eleven captured fighters",
+            "status": "SURRENDERING"
+          },
+          {
+            "id": "civ-2",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.743643,
+              "lng": 15.90143
+            },
+            "label": "Angry crowd",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "bar",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.743246,
+              "lng": 15.900071
+            },
+            "radius": 90,
+            "color": "#3b82f6",
+            "label": "Barracks"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "barr",
+            "footprint": [
+              {
+                "lat": 56.7434765,
+                "lng": 15.8992594
+              },
+              {
+                "lat": 56.7436676,
+                "lng": 15.8995845
+              },
+              {
+                "lat": 56.742864,
+                "lng": 15.9011562
+              },
+              {
+                "lat": 56.7427626,
+                "lng": 15.9009838
+              },
+              {
+                "lat": 56.7433801,
+                "lng": 15.8997765
+              },
+              {
+                "lat": 56.7432902,
+                "lng": 15.8996236
+              }
+            ],
+            "centroid": {
+              "lat": 56.7432402,
+              "lng": 15.900064
+            },
+            "label": "Barracks",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0800",
+          "weather": "CLOUDY",
+          "windSpeed": 14,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell a riot from an armed conflict",
+            "Use the rules for a conflict inside one state",
+            "See that both sides are bound by the same rules"
+          ]
+        },
+        "learningObjectives": [
+          "Tell a riot from an armed conflict",
+          "Use the rules for a conflict inside one state",
+          "See that both sides are bound by the same rules"
+        ],
+        "notes": "The map is real. The conflict, the parties and what each building is used for are invented.\n\nBlue is a state. Red is a group of Blue citizens who want their region to become independent. Red calls itself the Northern Front. There is no war between two states. Blue is a party to the four Geneva Conventions of 1949 and Additional Protocol II of 1977. You are a legal adviser to the government of Blue.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The army has captured eleven fighters. One is a 19-year-old who says: “I am a prisoner of war. I only have to give my name.”\n\nPeople outside the barracks shout that all eleven should be shot.",
+        "roe": "1. Common Article 3 of the Geneva Conventions applies at all times in the conflict, to both sides.\n2. Attack only fighters and military objectives. In doubt, a person is a civilian.\n3. People who are captured are treated humanely and registered the same day.\n4. Police tasks follow police rules, also in the conflict area.",
+        "decisionPoints": [
+          {
+            "id": "rebels-3-question-1",
+            "phaseId": "rebels-phase-3",
+            "title": "What is the position of the captured fighters?",
+            "description": "The commander of the barracks needs a clear answer.",
+            "options": [
+              {
+                "id": "rebels-3-question-1-a",
+                "label": "They are prisoners of war and may not be tried for fighting",
+                "description": "Treat them like soldiers from another state.",
+                "consequences": "A state may choose to treat them this way, and some have. The law does not demand it.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rebels-3-question-1-b",
+                "label": "They have no protection, since they are criminals",
+                "description": "We decide what happens to them.",
+                "consequences": "Common Article 3 protects everyone who no longer takes part in the fighting, whatever they have done.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rebels-3-question-1-c",
+                "label": "They are treated humanely and can be tried under our law",
+                "description": "Register them, give them medical care, and tell their families.",
+                "consequences": "This is the correct position. Humane treatment comes first and a trial can follow.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The treaties on conflicts inside a state give no status as prisoner of war. Fighters can be tried under national law for having taken part. But they shall in all circumstances be treated humanely (Common Article 3; Additional Protocol II, Arts. 4 and 5)."
+          },
+          {
+            "id": "rebels-3-question-2",
+            "phaseId": "rebels-phase-3",
+            "title": "What do you do?",
+            "description": "It is 09.10. The court starts at 13.00.",
+            "options": [
+              {
+                "id": "rebels-3-question-2-a",
+                "label": "Find a lawyer who can be there at 13.00",
+                "description": "Then it is a trial.",
+                "consequences": "A lawyer without time to prepare changes nothing when the sentence is already typed. The court is not independent either.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rebels-3-question-2-b",
+                "label": "Stop the court and send the cases to the ordinary courts",
+                "description": "Write to the ministry this morning.",
+                "consequences": "The accused get a real trial. A sentence in such a court today would be a serious violation, and killing them could be a war crime.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rebels-3-question-2-c",
+                "label": "Let the court go on but change death to prison",
+                "description": "Then no one dies.",
+                "consequences": "Better for the eleven, but still a sentence without a fair trial.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Sentences and executions without a previous judgment by a regularly constituted court with all the indispensable judicial guarantees are prohibited (Common Article 3(1)(d)). The accused must have the necessary means of defence, is presumed innocent, and is tried for his or her own acts (Additional Protocol II, Art. 6(2)).",
+            "timeConstraint": "4 hours"
+          }
+        ],
+        "injects": [
+          {
+            "id": "rebels-3-event-1",
+            "phaseId": "rebels-phase-3",
+            "type": "ROE_CHANGE",
+            "title": "A court with three officers",
+            "description": "The regional commander sets up a court. Three officers will try all eleven in one afternoon. There is no defence lawyer. The sentence has already been typed: death.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0900",
+            "relatedDecisionPointId": "rebels-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rebels-phase-4",
+      "name": "4. The other side",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Ask one team to answer as the Northern Front.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: each party to the conflict is bound. That a group has never signed a treaty does not free it.\n\nIf the law gives an armed group a legal ground to hold people is disputed. Everybody agrees that people who are held must be treated humanely.",
+      "camera": {
+        "center": {
+          "lat": 56.744729,
+          "lng": 15.907328
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.742016,
+              "lng": 15.90012
+            },
+            "label": "Government soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.743815,
+              "lng": 15.906263
+            },
+            "label": "Your office",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-p",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.744322,
+              "lng": 15.913815
+            },
+            "label": "Eight captured soldiers",
+            "status": "SURRENDERING"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.746085,
+              "lng": 15.912734
+            },
+            "label": "Northern Front",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "aid",
+            "faction": "CIV",
+            "type": "AID_WORKER",
+            "position": {
+              "lat": 56.744457,
+              "lng": 15.909028
+            },
+            "label": "Aid organisation, messages",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "m1",
+            "from": {
+              "lat": 56.743915,
+              "lng": 15.906509
+            },
+            "to": {
+              "lat": 56.744457,
+              "lng": 15.913225
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Messages"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.745,
+              "lng": 15.907
+            },
+            "radius": 480,
+            "color": "#f59e0b",
+            "label": "The town"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1800",
+          "weather": "CLOUDY",
+          "windSpeed": 14,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell a riot from an armed conflict",
+            "Use the rules for a conflict inside one state",
+            "See that both sides are bound by the same rules"
+          ]
+        },
+        "learningObjectives": [
+          "Tell a riot from an armed conflict",
+          "Use the rules for a conflict inside one state",
+          "See that both sides are bound by the same rules"
+        ],
+        "notes": "The map is real. The conflict, the parties and what each building is used for are invented.\n\nBlue is a state. Red is a group of Blue citizens who want their region to become independent. Red calls itself the Northern Front. There is no war between two states. Blue is a party to the four Geneva Conventions of 1949 and Additional Protocol II of 1977. You are a legal adviser to the government of Blue.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The Northern Front has captured eight government soldiers. An aid organisation that is trusted by both sides carries messages between them.\n\nThe commander of the Northern Front asks, through the organisation, what the group must do. The organisation asks you what your government will answer.",
+        "roe": "1. Common Article 3 of the Geneva Conventions applies at all times in the conflict, to both sides.\n2. Attack only fighters and military objectives. In doubt, a person is a civilian.\n3. People who are captured are treated humanely and registered the same day.\n4. Police tasks follow police rules, also in the conflict area.",
+        "decisionPoints": [
+          {
+            "id": "rebels-4-question-1",
+            "phaseId": "rebels-phase-4",
+            "title": "What must the Northern Front do with the eight soldiers?",
+            "description": "The group says: “We are poor. We have not signed your treaties.”",
+            "options": [
+              {
+                "id": "rebels-4-question-1-a",
+                "label": "Treat them humanely, care for the wounded and let the ICRC visit",
+                "description": "The same as we must do.",
+                "consequences": "Both sides have the same basic duties. To let the ICRC visit is an offer that the group should accept. It makes humane treatment easier to check.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rebels-4-question-1-b",
+                "label": "Nothing. Rebels cannot be bound by treaties between states",
+                "description": "They must simply let them go.",
+                "consequences": "Common Article 3 binds each party to the conflict, and customary law does the same.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rebels-4-question-1-c",
+                "label": "Treat them exactly as the Third Geneva Convention says",
+                "description": "All 143 articles.",
+                "consequences": "The parties may agree on this, and Common Article 3 encourages such agreements. It is more than the law demands.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "“Each Party to the conflict” is bound by Common Article 3. The wounded shall be cared for and hostages may not be taken. The ICRC may offer its services to both sides."
+          },
+          {
+            "id": "rebels-4-question-2",
+            "phaseId": "rebels-phase-4",
+            "title": "What do you tell the general?",
+            "description": "He asks if you have a better idea.",
+            "options": [
+              {
+                "id": "rebels-4-question-2-a",
+                "label": "“It is hostage-taking. But we can offer an exchange of prisoners through the aid organisation”",
+                "description": "“I can write the proposal tonight.”",
+                "consequences": "You say no to a crime and yes to the goal. Exchanges are lawful and have saved many people.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rebels-4-question-2-b",
+                "label": "“You may do it, if they are treated well”",
+                "description": "They will sleep in beds.",
+                "consequences": "People who are held to force someone else to act are hostages, also in a good bed.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rebels-4-question-2-c",
+                "label": "“Arrest only the men”",
+                "description": "“Leave the children out of it.”",
+                "consequences": "They would still be hostages.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The taking of hostages is prohibited at any time and in any place (Common Article 3(1)(b); Additional Protocol II, Art. 4(2)(c)). So are collective punishments (Art. 4(2)(b)). The duty to respect the law does not depend on what the other side does (Customary IHL Study, Rule 140).",
+            "timeConstraint": "1 hour"
+          }
+        ],
+        "injects": [
+          {
+            "id": "rebels-4-event-1",
+            "phaseId": "rebels-phase-4",
+            "type": "COMMS",
+            "title": "The answer from a general",
+            "description": "“They have taken eight of ours. Tonight we arrest 50 of their relatives in the villages. They will be released when our soldiers are.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1845",
+            "relatedDecisionPointId": "rebels-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rebels-phase-5",
+      "name": "5. An end to it?",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Explain the colonel’s picture: the fish are the rebels and the water is the people.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the law wants to make peace possible, but not at the price of forgetting the worst crimes.",
+      "camera": {
+        "center": {
+          "lat": 56.745,
+          "lng": 15.907
+        },
+        "zoom": 14.6
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.742016,
+              "lng": 15.90012
+            },
+            "label": "Government soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.743815,
+              "lng": 15.906263
+            },
+            "label": "Your office",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.747713,
+              "lng": 15.914044
+            },
+            "label": "Northern Front",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-3",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.745732,
+              "lng": 15.910604
+            },
+            "label": "Inhabitants",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "out",
+            "from": {
+              "lat": 56.745543,
+              "lng": 15.908966
+            },
+            "to": {
+              "lat": 56.741202,
+              "lng": 15.896352
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "To the camp, 40 km"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "vil",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.746537,
+              "lng": 15.910932
+            },
+            "radius": 230,
+            "color": "#10b981",
+            "label": "Homes near the front"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLOUDY",
+          "windSpeed": 14,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell a riot from an armed conflict",
+            "Use the rules for a conflict inside one state",
+            "See that both sides are bound by the same rules"
+          ]
+        },
+        "learningObjectives": [
+          "Tell a riot from an armed conflict",
+          "Use the rules for a conflict inside one state",
+          "See that both sides are bound by the same rules"
+        ],
+        "notes": "The map is real. The conflict, the parties and what each building is used for are invented.\n\nBlue is a state. Red is a group of Blue citizens who want their region to become independent. Red calls itself the Northern Front. There is no war between two states. Blue is a party to the four Geneva Conventions of 1949 and Additional Protocol II of 1977. You are a legal adviser to the government of Blue.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The army is about to take back the villages. A colonel wants to move all 2,000 inhabitants to a camp 40 kilometres away. “Without water, the fish will die,” he says.\n\nAt the same time peace talks have begun in secret.",
+        "roe": "1. Common Article 3 of the Geneva Conventions applies at all times in the conflict, to both sides.\n2. Attack only fighters and military objectives. In doubt, a person is a civilian.\n3. People who are captured are treated humanely and registered the same day.\n4. Police tasks follow police rules, also in the conflict area.",
+        "decisionPoints": [
+          {
+            "id": "rebels-5-question-1",
+            "phaseId": "rebels-phase-5",
+            "title": "May the 2,000 inhabitants be moved?",
+            "description": "The colonel says that it is for their own safety as well.",
+            "options": [
+              {
+                "id": "rebels-5-question-1-a",
+                "label": "Yes. It makes the fight easier",
+                "description": "The camp has tents.",
+                "consequences": "To take away the support of the population is not enough. The words “imperative military reasons” are meant to be narrow.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rebels-5-question-1-b",
+                "label": "No. Warn them before the fighting, and help those who want to leave",
+                "description": "They may come back when it is over.",
+                "consequences": "You protect those who want to go, and nobody is forced away.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rebels-5-question-1-c",
+                "label": "Only for a few days, for the houses where fighting will take place",
+                "description": "With food, shelter and transport back.",
+                "consequences": "If their own safety really demands it, this can be lawful. It must be as short and as small as possible.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "The displacement of the civilian population may not be ordered for reasons related to the conflict, unless the security of the civilians involved or imperative military reasons so demand. All possible measures must then be taken for shelter, health, safety and food (Additional Protocol II, Art. 17(1); Customary IHL Study, Rules 129 and 131)."
+          },
+          {
+            "id": "rebels-5-question-2",
+            "phaseId": "rebels-phase-5",
+            "title": "What do you advise about the amnesty?",
+            "description": "Both sides say: no amnesty, no peace.",
+            "options": [
+              {
+                "id": "rebels-5-question-2-a",
+                "label": "Amnesty for everyone, for everything",
+                "description": "Peace is worth it.",
+                "consequences": "Peace saves lives, and some defend this. But as Rule 159 states the law, an amnesty may not cover war crimes. There is debate on how strict this is.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "rebels-5-question-2-b",
+                "label": "No amnesty for anyone in the Northern Front",
+                "description": "They have taken up arms against the state.",
+                "consequences": "The law does not forbid it. But it asks the state to try for a broad amnesty, since people must be able to live together again.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rebels-5-question-2-c",
+                "label": "Amnesty for having taken part in the fighting, but not for war crimes, on both sides",
+                "description": "Set up a court or a joint commission for those cases.",
+                "consequences": "This follows both rules and treats the two sides in the same way.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "At the end of hostilities the authorities shall endeavour to grant the broadest possible amnesty to those who have taken part in the conflict (Additional Protocol II, Art. 6(5)). In customary law persons suspected of, accused of or sentenced for war crimes are the exception (Customary IHL Study, Rule 159)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "rebels-5-event-1",
+            "phaseId": "rebels-phase-5",
+            "type": "INTEL",
+            "title": "A draft peace agreement",
+            "description": "The Northern Front will lay down its arms. In return it wants an amnesty for all its members. One of them ordered the killing of 14 captured soldiers. The government also wants an amnesty, for a captain who had villagers shot.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1100",
+            "relatedDecisionPointId": "rebels-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rebels-phase-6",
+      "name": "6. The Tadić case",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Compare the definition with your answers in phase 1.\n2. Run the two questions and the quiz.\n\nThe decision has been followed by many courts, and Article 8 of the Statute of the International Criminal Court uses similar words. In 1995 it was a large step, and some thought that the judges went too far. Tadić was later convicted. In 2000 the final sentence was 20 years in prison.\n\nSources: Prosecutor v. Tadić, IT-94-1-AR72, Decision on the Defence Motion for Interlocutory Appeal on Jurisdiction, 2 October 1995, paras. 70, 97, 119, 127, 129 and 134.",
+      "camera": {
+        "center": {
+          "lat": 56.745,
+          "lng": 15.907
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "town",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.745,
+              "lng": 15.907
+            },
+            "radius": 480,
+            "color": "#f59e0b",
+            "label": "The town"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1700",
+          "weather": "CLOUDY",
+          "windSpeed": 14,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell a riot from an armed conflict",
+            "Use the rules for a conflict inside one state",
+            "See that both sides are bound by the same rules"
+          ]
+        },
+        "learningObjectives": [
+          "Tell a riot from an armed conflict",
+          "Use the rules for a conflict inside one state",
+          "See that both sides are bound by the same rules"
+        ],
+        "notes": "The map is real. The conflict, the parties and what each building is used for are invented.\n\nBlue is a state. Red is a group of Blue citizens who want their region to become independent. Red calls itself the Northern Front. There is no war between two states. Blue is a party to the four Geneva Conventions of 1949 and Additional Protocol II of 1977. You are a legal adviser to the government of Blue.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Real case: Bosnia and Herzegovina, 1992, and The Hague, 1995.\n\nDuško Tadić was accused of crimes against prisoners and civilians in the region of Prijedor. He was the first person to be tried by the International Criminal Tribunal for the former Yugoslavia. His lawyers said, among other things, that rules about war crimes apply only to wars between states.\n\nOn 2 October 1995 the appeal judges answered. An armed conflict exists when states use force against each other, or when there is protracted armed violence between a government and organised armed groups, or between such groups. Many rules of war also apply inside a state. Those who break the most serious of them can be punished as individuals.",
+        "roe": "1. Common Article 3 of the Geneva Conventions applies at all times in the conflict, to both sides.\n2. Attack only fighters and military objectives. In doubt, a person is a civilian.\n3. People who are captured are treated humanely and registered the same day.\n4. Police tasks follow police rules, also in the conflict area.",
+        "decisionPoints": [
+          {
+            "id": "rebels-6-question-1",
+            "phaseId": "rebels-phase-6",
+            "title": "A country calls a rebellion “a police matter” after a year of heavy fighting. What do you look at?",
+            "description": "You write a short note for an aid organisation.",
+            "options": [
+              {
+                "id": "rebels-6-question-1-a",
+                "label": "What the government says",
+                "description": "It knows its own country.",
+                "consequences": "If this decided, a state could switch off the law with one word.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rebels-6-question-1-b",
+                "label": "How intense and long the fighting is, and how organised the group is",
+                "description": "Collect facts about both.",
+                "consequences": "These are the two parts of the test.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rebels-6-question-1-c",
+                "label": "If the rebels have a good cause",
+                "description": "Freedom or crime?",
+                "consequences": "The laws of war do not depend on who is right. They protect people on both sides.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Tadić, para. 70: protracted armed violence between governmental authorities and organised armed groups. Later cases look at signs of intensity, such as the number of clashes and the weapons, and at signs of organisation, such as command and rules."
+          },
+          {
+            "id": "rebels-6-question-2",
+            "phaseId": "rebels-phase-6",
+            "title": "A weapon is forbidden in wars between states. May a government use it against rebels at home?",
+            "description": "An officer says: “The ban is about real wars.”",
+            "options": [
+              {
+                "id": "rebels-6-question-2-a",
+                "label": "Yes. It is our own country",
+                "description": "Nobody else may interfere.",
+                "consequences": "The judges rejected this thought. What is inhumane in a war between states is also inhumane at home.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rebels-6-question-2-b",
+                "label": "No. Do not use it",
+                "description": "Check the treaty and customary law for that weapon as well.",
+                "consequences": "This is the safe answer and the direction in which the law has moved.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "rebels-6-question-2-c",
+                "label": "Only if the rebels use it first",
+                "description": "Then we are equal.",
+                "consequences": "The duty to respect the law does not depend on what the other side does.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The appeal judges wrote that it is not possible to accept that weapons which are prohibited in wars between states can be used by a state to put down a rebellion by its own people (Tadić, paras. 119 and following). The treaties differ, however, and each weapon must be checked."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": true,
+      "canAddZones": true,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "rebels-poll-1",
+        "question": "Phase 1, vote 1: What law applies to the riots?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The normal law of the country and human rights law"
+          },
+          {
+            "id": "b",
+            "text": "The laws of war. The flag shows who they are"
+          },
+          {
+            "id": "c",
+            "text": "No law at all. It is an emergency"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-2",
+        "question": "Phase 1, vote 2: What do you tell the minister now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is still only crime. Write nothing down"
+          },
+          {
+            "id": "b",
+            "text": "It is a war between two states now"
+          },
+          {
+            "id": "c",
+            "text": "It is an armed conflict inside our state. Common Article 3 and Additional Protocol II apply"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-3",
+        "question": "Phase 2, vote 1: May the camp be attacked while people sleep?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "No. They may be attacked only while they shoot"
+          },
+          {
+            "id": "b",
+            "text": "Yes, and also the homes of their families"
+          },
+          {
+            "id": "c",
+            "text": "Yes. It is a base with fighters. Take the usual precautions"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-4",
+        "question": "Phase 2, vote 2: May he be attacked on Tuesday?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. Without money there is no war"
+          },
+          {
+            "id": "b",
+            "text": "No. Arrest him instead"
+          },
+          {
+            "id": "c",
+            "text": "Attack his car when it is empty"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-5",
+        "question": "Phase 3, vote 1: What is the position of the captured fighters?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "They are prisoners of war and may not be tried for fighting"
+          },
+          {
+            "id": "b",
+            "text": "They have no protection, since they are criminals"
+          },
+          {
+            "id": "c",
+            "text": "They are treated humanely and can be tried under our law"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-6",
+        "question": "Phase 3, vote 2: What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Find a lawyer who can be there at 13.00"
+          },
+          {
+            "id": "b",
+            "text": "Stop the court and send the cases to the ordinary courts"
+          },
+          {
+            "id": "c",
+            "text": "Let the court go on but change death to prison"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-7",
+        "question": "Phase 4, vote 1: What must the Northern Front do with the eight soldiers?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Treat them humanely, care for the wounded and let the ICRC visit"
+          },
+          {
+            "id": "b",
+            "text": "Nothing. Rebels cannot be bound by treaties between states"
+          },
+          {
+            "id": "c",
+            "text": "Treat them exactly as the Third Geneva Convention says"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-8",
+        "question": "Phase 4, vote 2: What do you tell the general?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "“It is hostage-taking. But we can offer an exchange of prisoners through the aid organisation”"
+          },
+          {
+            "id": "b",
+            "text": "“You may do it, if they are treated well”"
+          },
+          {
+            "id": "c",
+            "text": "“Arrest only the men”"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-9",
+        "question": "Phase 5, vote 1: May the 2,000 inhabitants be moved?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. It makes the fight easier"
+          },
+          {
+            "id": "b",
+            "text": "No. Warn them before the fighting, and help those who want to leave"
+          },
+          {
+            "id": "c",
+            "text": "Only for a few days, for the houses where fighting will take place"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-10",
+        "question": "Phase 5, vote 2: What do you advise about the amnesty?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Amnesty for everyone, for everything"
+          },
+          {
+            "id": "b",
+            "text": "No amnesty for anyone in the Northern Front"
+          },
+          {
+            "id": "c",
+            "text": "Amnesty for having taken part in the fighting, but not for war crimes, on both sides"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-11",
+        "question": "Quiz: What decides if there is an armed conflict inside a state?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "How intense and long the violence is",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "How organised the armed group is",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "What the government calls it",
+            "isCorrect": false
+          },
+          {
+            "id": "d",
+            "text": "If the group has a flag",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-12",
+        "question": "Quiz: Who is bound by Common Article 3?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each party to the conflict",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Only the government",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Only groups that have signed it",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-13",
+        "question": "Quiz: A captured rebel is not a prisoner of war. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "He or she must be treated humanely",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "He or she may be tried under national law",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "He or she has no rights",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-14",
+        "question": "Quiz: What is required before a captured rebel can be sentenced?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "A fair trial in a proper court",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "An order from a general",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "A confession",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rebels-poll-15",
+        "question": "Quiz: Whom should an amnesty not cover, according to customary law?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "People suspected of war crimes",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "People who took part in the fighting",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "People who supported the losing side",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 60
+      }
+    ],
+    "activePollId": null
+  }
+}

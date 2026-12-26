@@ -67,6 +67,8 @@ interface AdvisorPanelProps {
     onClearActivityLog?: () => void;
     /** When presenting, pushes a decision card to the class as a live poll. */
     onPushPoll?: (poll: Poll) => void;
+    /** Absent in the last phase. */
+    onNextPhase?: () => void;
 }
 
 /**
@@ -95,6 +97,7 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
     mcpEditLog = [],
     onClearActivityLog,
     onPushPoll,
+    onNextPhase,
 }) => {
     const isReadOnlyMirror = interactionMode === 'readOnlyMirror';
     const [isOpen, setIsOpen] = useState(() => Boolean(defaultOpen || openRequestId > 0));
@@ -650,7 +653,7 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
                                             <div className="min-w-0">
                                                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-400">Learn Session</p>
                                                 <h3 className={`mt-1 text-sm font-semibold ${textColor}`}>{session.title}</h3>
-                                                {!isCollapsed && <p className={`mt-1 text-xs ${textMuted}`}>{session.summary}</p>}
+                                                {!isCollapsed && <p className={`mt-1 max-h-56 overflow-y-auto whitespace-pre-line text-xs leading-relaxed custom-scrollbar ${textMuted}`}>{(!isReadOnlyMirror && scenarioSession?.summary) || session.summary}</p>}
                                             </div>
                                             <div className="flex shrink-0 items-center gap-2">
                                                 <span className={`rounded-full px-2 py-1 text-[10px] font-bold uppercase tracking-wide ${session.status === 'completed' ? 'bg-emerald-600 text-white' : uiTheme === 'LIGHT' ? 'bg-white text-emerald-700 border border-emerald-200' : 'bg-white/10 text-emerald-300 border border-emerald-500/20'}`}>
@@ -677,6 +680,12 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
                                             </div>
                                         )}
                                     </div>
+
+                                    {session.debrief && (
+                                        <div role="status" className={`border-b px-4 py-3 text-xs leading-relaxed ${isLight ? 'border-emerald-100 bg-gray-50 text-gray-700' : 'border-emerald-500/20 bg-black/20 text-gray-300'}`}>
+                                            <span className="font-semibold">Last answer:</span> {session.debrief}
+                                        </div>
+                                    )}
 
                                     {isCollapsed ? null : currentCard ? (
                                         <div className="space-y-3 px-4 py-4">
@@ -711,11 +720,6 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
                                                 <h4 className={`text-sm font-semibold ${textColor}`}>{currentCard.title}</h4>
                                                 <p className={`mt-1 text-xs leading-relaxed ${textMuted}`}>{currentCard.description}</p>
                                             </div>
-                                            {currentCard.legalImplications && (
-                                                <div className={`rounded-lg border px-3 py-2 text-xs ${uiTheme === 'LIGHT' ? 'border-gray-200 bg-gray-50 text-gray-700' : 'border-white/10 bg-black/20 text-gray-300'}`}>
-                                                    <span className="font-semibold">Legal focus:</span> {currentCard.legalImplications}
-                                                </div>
-                                            )}
                                             {currentCard.options && currentCard.options.length > 0 ? (
                                                 <div className="space-y-2">
                                                     {!isReadOnlyMirror && (
@@ -775,14 +779,13 @@ const AdvisorPanel: React.FC<AdvisorPanelProps> = ({
                                                     ))}
                                                 </div>
                                             )}
+                                            {onNextPhase && !isReadOnlyMirror && (
+                                                <button type="button" onClick={onNextPhase} className="w-full rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90">
+                                                    Next phase
+                                                </button>
+                                            )}
                                         </div>
                                     ) : null}
-                                </div>
-                            )}
-
-                            {session?.debrief && (
-                                <div role="status" className={`rounded-lg border px-3 py-2 text-xs leading-relaxed ${isLight ? 'border-gray-200 bg-gray-50 text-gray-700' : 'border-white/10 bg-black/20 text-gray-300'}`}>
-                                    <span className="font-semibold">Last answer:</span> {session.debrief}
                                 </div>
                             )}
 

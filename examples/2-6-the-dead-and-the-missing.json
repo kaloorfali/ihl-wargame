@@ -1,0 +1,1607 @@
+{
+  "scenarioName": "2.6 The dead and the missing",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "dead-phase-1",
+      "name": "1. The morning after the fight",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes. Say at the start that the exercise is about death, and that anyone may leave the room for a while.\n1. Vote 1.\n2. Read the event and run vote 2.\n3. Ask why an army would want its soldiers to follow these rules also for its own sake.\n\nPoint to bring out: respect for the dead starts in the first hour, with small acts.",
+      "camera": {
+        "center": {
+          "lat": 56.27791,
+          "lng": 14.534294
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.277457,
+              "lng": 14.532029
+            },
+            "label": "Blue company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "med",
+            "faction": "BLUE",
+            "type": "MEDIC",
+            "position": {
+              "lat": 56.277819,
+              "lng": 14.533728
+            },
+            "label": "Medical team",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "down",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.277537,
+              "lng": 14.536511
+            },
+            "label": "People lying on the ground, both sides",
+            "status": "INCAPACITATED"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "search",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.27791,
+              "lng": 14.535427
+            },
+            "radius": 200,
+            "color": "#f59e0b",
+            "label": "Area to search"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "fac",
+            "footprint": [
+              {
+                "lat": 56.2786035,
+                "lng": 14.5312578
+              },
+              {
+                "lat": 56.2780206,
+                "lng": 14.5311462
+              },
+              {
+                "lat": 56.2780139,
+                "lng": 14.5312592
+              },
+              {
+                "lat": 56.2779076,
+                "lng": 14.5312389
+              },
+              {
+                "lat": 56.2778592,
+                "lng": 14.5320615
+              },
+              {
+                "lat": 56.2784435,
+                "lng": 14.532173
+              },
+              {
+                "lat": 56.2784697,
+                "lng": 14.531729
+              },
+              {
+                "lat": 56.2785745,
+                "lng": 14.531749
+              }
+            ],
+            "centroid": {
+              "lat": 56.2782366,
+              "lng": 14.5315768
+            },
+            "label": "Factory",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0500",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 5000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know what must be done for the dead after a fight",
+            "Record what families need in order to get an answer",
+            "Keep these duties also when the enemy does not"
+          ]
+        },
+        "learningObjectives": [
+          "Know what must be done for the dead after a fight",
+          "Record what families need in order to get an answer",
+          "Keep these duties also when the enemy does not"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA hard fight in a small factory town has ended. Blue holds the town. There are dead soldiers from both sides and some dead civilians. Families on both sides have begun to ask questions.\n\nThis exercise has no targets. It is about what comes after.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A hard fight in a small factory town has ended. Blue holds the town. There are dead soldiers from both sides and some dead civilians. Families on both sides have begun to ask questions.\n\nThis exercise has no targets. It is about what comes after.\n\nIt is five o’clock in the morning. The shooting stopped two hours ago. Around the factory lie people from both sides. Some may still be alive.\n\nYou have one medical team and forty tired soldiers. It will be a hot day.",
+        "roe": "1. After every fight: first the wounded, then the dead, on both sides.\n2. Nothing is taken from the dead except to identify them and to send home to the family.\n3. No pictures of the dead, except for the official record.\n4. No body is buried before it has been examined and recorded.",
+        "decisionPoints": [
+          {
+            "id": "dead-1-question-1",
+            "phaseId": "dead-phase-1",
+            "title": "What is your first order?",
+            "description": "Red has moved back three kilometres. Nobody is shooting.",
+            "options": [
+              {
+                "id": "dead-1-question-1-a",
+                "label": "Search the whole area, first for the living and then for the dead, on both sides",
+                "description": "Mark where each one is found.",
+                "consequences": "This is the order that the law and common sense give. The place where a person is found will be important later.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dead-1-question-1-b",
+                "label": "Collect the Blue dead. Red can fetch its own",
+                "description": "They are not far away.",
+                "consequences": "The duty covers all, without distinction. Red cannot come here now, and some of the people may still be alive.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dead-1-question-1-c",
+                "label": "Let the soldiers sleep and begin tonight",
+                "description": "They have fought for two days.",
+                "consequences": "The rule says without delay. Wounded people can die during the day, and the heat will make it harder to identify the dead. Take turns.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "After an engagement, the Parties shall without delay take all possible measures to search for and collect the wounded, and to search for the dead and prevent that they are robbed (GC I, Art. 15). For civilians, see GC IV, Art. 16. Rule 112 of the ICRC study says the same for all the dead."
+          },
+          {
+            "id": "dead-1-question-2",
+            "phaseId": "dead-phase-1",
+            "title": "What do you do about the two soldiers?",
+            "description": "Both are good soldiers and lost a friend last night.",
+            "options": [
+              {
+                "id": "dead-1-question-2-a",
+                "label": "Take the watch, record it with the body, have the picture removed, and report both",
+                "description": "Talk to the whole company the same morning.",
+                "consequences": "You make good what can be made good and show where the limit is. The watch belongs to a family.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dead-1-question-2-b",
+                "label": "Speak with them in private and leave it there",
+                "description": "They have been through enough.",
+                "consequences": "Care for them is right. But an act that may be a war crime has to be reported and looked into (AP I, Art. 87).",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dead-1-question-2-c",
+                "label": "Let him keep the watch as war booty",
+                "description": "It belonged to the enemy.",
+                "consequences": "War booty is military equipment that belongs to the enemy state. A private watch is private property.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The dead must be protected against robbery and ill-treatment (GC I, Art. 15; Customary IHL Study, Rule 113). Valuables shall be collected and sent on to the family (GC I, Art. 16). To rob the dead is pillage, a war crime."
+          }
+        ],
+        "injects": [
+          {
+            "id": "dead-1-event-1",
+            "phaseId": "dead-phase-1",
+            "type": "COMMS",
+            "title": "A watch and a photo",
+            "description": "A corporal finds two things. One soldier has taken a watch from a dead Red officer. Another has taken a smiling picture of himself next to a body and sent it to his friends.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "0620",
+            "relatedDecisionPointId": "dead-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dead-phase-2",
+      "name": "2. Names",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Before the vote, let each team list what they would write down about one person.\n2. Compare with GC I, Art. 16: country, number, name, date of birth, date and place of death, cause of death.\n3. Vote 1, event, vote 2.\n\nPoint to bring out: ten minutes of writing today can spare a family forty years of waiting. Phase 6 shows that this has happened.",
+      "camera": {
+        "center": {
+          "lat": 56.276915,
+          "lng": 14.533647
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "med",
+            "faction": "BLUE",
+            "type": "MEDIC",
+            "position": {
+              "lat": 56.27592,
+              "lng": 14.530233
+            },
+            "label": "Doctor",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.275389,
+              "lng": 14.531058
+            },
+            "label": "Soldiers who write the records",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "carry",
+            "from": {
+              "lat": 56.277774,
+              "lng": 14.536511
+            },
+            "to": {
+              "lat": 56.27592,
+              "lng": 14.530735
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "The dead are carried here"
+          }
+        ],
+        "annotations": [
+          {
+            "id": "n",
+            "position": {
+              "lat": 56.278543,
+              "lng": 14.53834
+            },
+            "text": "The place is recorded for each person",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "search",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.277774,
+              "lng": 14.536511
+            },
+            "radius": 90,
+            "color": "#f59e0b",
+            "label": "Where most of them were found"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "hall",
+            "footprint": [
+              {
+                "lat": 56.2762347,
+                "lng": 14.5306438
+              },
+              {
+                "lat": 56.2761594,
+                "lng": 14.5309957
+              },
+              {
+                "lat": 56.2756601,
+                "lng": 14.5306491
+              },
+              {
+                "lat": 56.2756892,
+                "lng": 14.5305132
+              },
+              {
+                "lat": 56.2754307,
+                "lng": 14.5303337
+              },
+              {
+                "lat": 56.2754437,
+                "lng": 14.5302728
+              },
+              {
+                "lat": 56.2752969,
+                "lng": 14.5301708
+              },
+              {
+                "lat": 56.275366,
+                "lng": 14.5298483
+              },
+              {
+                "lat": 56.2754697,
+                "lng": 14.5299204
+              },
+              {
+                "lat": 56.2755223,
+                "lng": 14.5296747
+              },
+              {
+                "lat": 56.2757986,
+                "lng": 14.5298667
+              },
+              {
+                "lat": 56.2757801,
+                "lng": 14.5299532
+              },
+              {
+                "lat": 56.2758562,
+                "lng": 14.530006
+              },
+              {
+                "lat": 56.2758474,
+                "lng": 14.5300475
+              },
+              {
+                "lat": 56.2758384,
+                "lng": 14.5300894
+              },
+              {
+                "lat": 56.2761625,
+                "lng": 14.5303145
+              },
+              {
+                "lat": 56.2761105,
+                "lng": 14.5305576
+              }
+            ],
+            "centroid": {
+              "lat": 56.2757451,
+              "lng": 14.5302269
+            },
+            "label": "Cool hall",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1200",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 5000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know what must be done for the dead after a fight",
+            "Record what families need in order to get an answer",
+            "Keep these duties also when the enemy does not"
+          ]
+        },
+        "learningObjectives": [
+          "Know what must be done for the dead after a fight",
+          "Record what families need in order to get an answer",
+          "Keep these duties also when the enemy does not"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA hard fight in a small factory town has ended. Blue holds the town. There are dead soldiers from both sides and some dead civilians. Families on both sides have begun to ask questions.\n\nThis exercise has no targets. It is about what comes after.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "By noon you have found 23 dead: 9 Blue soldiers, 11 Red soldiers and 3 civilians. Most of the soldiers have identity discs. Two Red soldiers have none.\n\nThe bodies are in a cool hall. You decide what is written down.",
+        "roe": "1. After every fight: first the wounded, then the dead, on both sides.\n2. Nothing is taken from the dead except to identify them and to send home to the family.\n3. No pictures of the dead, except for the official record.\n4. No body is buried before it has been examined and recorded.",
+        "decisionPoints": [
+          {
+            "id": "dead-2-question-1",
+            "phaseId": "dead-phase-2",
+            "title": "What do you do with the identity discs?",
+            "description": "Each disc is double and can be broken in two halves.",
+            "options": [
+              {
+                "id": "dead-2-question-1-a",
+                "label": "Collect all the discs in a box and send them to headquarters",
+                "description": "Then nothing gets lost.",
+                "consequences": "If nothing stays with the bodies, no one will know later who lies in which grave.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dead-2-question-1-b",
+                "label": "Leave one half with the body, and send the other half with the papers and belongings",
+                "description": "Seal each packet and write a list of what is in it.",
+                "consequences": "This is exactly what the Convention says. The body can still be identified if the papers are lost.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dead-2-question-1-c",
+                "label": "Leave the Red discs untouched and write nothing",
+                "description": "That is Red’s task.",
+                "consequences": "You have the bodies, so you have the duty to record. The information must be sent to Red through the information bureau.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "One half of the double disc, or the whole disc if it is single, shall stay with the body (GC I, Art. 17). The other half shall be sent on with papers, letters and other things of value to the family (Art. 16)."
+          },
+          {
+            "id": "dead-2-question-2",
+            "phaseId": "dead-phase-2",
+            "title": "What do you do about the two without discs?",
+            "description": "The doctor has two hours before the next task.",
+            "options": [
+              {
+                "id": "dead-2-question-2-a",
+                "label": "Write “unknown” and go on",
+                "description": "There is no name.",
+                "consequences": "You have a first name, a date and a tattoo. Each of them can lead to a name, if somebody writes it down.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dead-2-question-2-b",
+                "label": "Write “Jonas” on the grave",
+                "description": "The letter is clear.",
+                "consequences": "The letter may belong to someone else. A wrong name gives one family a false answer and leaves another without one. Record it as a clue.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dead-2-question-2-c",
+                "label": "Let the doctor examine both, and describe the letter, the ring, the tattoo, the clothes and the place where they were found",
+                "description": "Give each body a number that follows it to the grave.",
+                "consequences": "You have no name today, but you have kept every way to find it.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Burial shall follow after a careful examination, if possible by a doctor, to confirm death and establish identity (GC I, Art. 17). Everything that may help to identify the person shall be recorded (Art. 16; Customary IHL Study, Rule 116)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "dead-2-event-1",
+            "phaseId": "dead-phase-2",
+            "type": "INTEL",
+            "title": "No disc, but a letter",
+            "description": "One of the two Red soldiers without a disc has a letter in his pocket. It begins “Dear Jonas”. The other has a tattoo and a wedding ring with a date. An officer says: “We cannot find out more. Write unknown.”",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1330",
+            "relatedDecisionPointId": "dead-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dead-phase-3",
+      "name": "3. The burial",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Ask when a common grave could be right. (When circumstances really do not allow anything else.)\n2. Read the event and run vote 2.\n\nPoint to bring out: the grave must be possible to find, and the person in it must be possible to find.\n\nRemember that the rules differ a little: GC I, Art. 17 for soldiers who died on the battlefield, GC III, Art. 120 for prisoners of war and GC IV, Art. 130 for civilians who were interned.",
+      "camera": {
+        "center": {
+          "lat": 56.277457,
+          "lng": 14.535104
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "ENGINEER",
+            "position": {
+              "lat": 56.278362,
+              "lng": 14.53834
+            },
+            "label": "Engineers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "pri",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 56.279131,
+              "lng": 14.539472
+            },
+            "label": "Priest and people from the town",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "c",
+            "from": {
+              "lat": 56.27592,
+              "lng": 14.530735
+            },
+            "to": {
+              "lat": 56.278452,
+              "lng": 14.538502
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "From the hall to the cemetery"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "cem",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.278751,
+              "lng": 14.539472
+            },
+            "radius": 90,
+            "color": "#10b981",
+            "label": "Cemetery with room for 30 graves"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1600",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 5000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know what must be done for the dead after a fight",
+            "Record what families need in order to get an answer",
+            "Keep these duties also when the enemy does not"
+          ]
+        },
+        "learningObjectives": [
+          "Know what must be done for the dead after a fight",
+          "Record what families need in order to get an answer",
+          "Keep these duties also when the enemy does not"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA hard fight in a small factory town has ended. Blue holds the town. There are dead soldiers from both sides and some dead civilians. Families on both sides have begun to ask questions.\n\nThis exercise has no targets. It is about what comes after.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The hall is no longer cool. The doctor says that all the dead must be buried within two days.\n\nThe engineers offer to dig one long grave with a machine. The town has a cemetery with room for thirty graves.",
+        "roe": "1. After every fight: first the wounded, then the dead, on both sides.\n2. Nothing is taken from the dead except to identify them and to send home to the family.\n3. No pictures of the dead, except for the official record.\n4. No body is buried before it has been examined and recorded.",
+        "decisionPoints": [
+          {
+            "id": "dead-3-question-1",
+            "phaseId": "dead-phase-3",
+            "title": "How are the 23 dead buried?",
+            "description": "Digging separate graves takes until tomorrow evening.",
+            "options": [
+              {
+                "id": "dead-3-question-1-a",
+                "label": "One long grave for all",
+                "description": "It is fast, and they are equal in death.",
+                "consequences": "Two days are enough for separate graves. A common grave is only for cases where the circumstances leave no other way.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dead-3-question-1-b",
+                "label": "Separate marked graves in the cemetery, and a map with a number for each",
+                "description": "Ask a priest or another religious leader, if possible of their own faith.",
+                "consequences": "This follows the Convention, and there is time for it.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dead-3-question-1-c",
+                "label": "Burn the bodies to prevent disease",
+                "description": "It is more hygienic.",
+                "consequences": "Cremation is allowed only for imperative reasons of hygiene or for reasons of the person’s religion. The doctor has not said that burial is unsafe.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Burial or cremation shall be carried out individually as far as circumstances permit. Graves shall be respected, marked so that they can always be found, and if possible grouped by nationality (GC I, Art. 17). The dead shall be treated with respect (Customary IHL Study, Rule 115)."
+          },
+          {
+            "id": "dead-3-question-2",
+            "phaseId": "dead-phase-3",
+            "title": "What do you advise?",
+            "description": "You do not know if the pilots are well.",
+            "options": [
+              {
+                "id": "dead-3-question-2-a",
+                "label": "Offer to return him, and also the others if Red wants them. Raise the pilots as a separate question",
+                "description": "Let the Red Cross help.",
+                "consequences": "You act on the request without a price. The pilots have their own rights: Red must report their names and treat them well.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dead-3-question-2-b",
+                "label": "Refuse. He is buried here like everyone else",
+                "description": "No special treatment for generals.",
+                "consequences": "It is right that rank does not decide. But the Parties should try to return the dead who are asked for, so a flat no is hard to defend.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dead-3-question-2-c",
+                "label": "Return him only in exchange for the pilots",
+                "description": "It is a good chance.",
+                "consequences": "Exchanges have taken place, and some call them practical. But to use a dead person as a bargaining chip is hard to square with respect for the dead and the rights of the family.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "The Parties must endeavour to make the return of the dead easier when the other Party or the family asks for it, and they must return personal belongings (Customary IHL Study, Rule 114; compare AP I, Art. 34). The dead must be treated with respect. The treaties do not say that a return may never be part of an agreement, and states have exchanged bodies."
+          }
+        ],
+        "injects": [
+          {
+            "id": "dead-3-event-1",
+            "phaseId": "dead-phase-3",
+            "type": "COMMS",
+            "title": "Red asks for a body",
+            "description": "Red calls on the radio. One of the dead is the son of a Red general. Red wants the body back before the burial. Your commander says: “They can have him for our two pilots.” The pilots are prisoners of war in Red hands.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1740",
+            "relatedDecisionPointId": "dead-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dead-phase-4",
+      "name": "4. The phone that rings",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Let the phone ring in silence for some seconds before vote 1.\n2. Vote 1. Ask what the mother needs, and who is the right person to tell her.\n3. Read the event and run vote 2.\n\nPoint to bring out: the rules on the missing start from one idea, the right of families to know the fate of their relatives (AP I, Art. 32).\n\nPictures of the dead on the internet: some states say that they do it to inform families. Others say that it humiliates the dead and hurts the families. The law has no rule in clear words about this, only the duty of respect.",
+      "camera": {
+        "center": {
+          "lat": 56.278543,
+          "lng": 14.532029
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.277593,
+              "lng": 14.530104
+            },
+            "label": "Blue headquarters",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "icrc",
+            "faction": "CIV",
+            "type": "AID_WORKER",
+            "position": {
+              "lat": 56.278443,
+              "lng": 14.531058
+            },
+            "label": "Red Cross delegate",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "info",
+            "from": {
+              "lat": 56.277593,
+              "lng": 14.530104
+            },
+            "to": {
+              "lat": 56.280984,
+              "lng": 14.524586
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Information to the families on both sides"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "cem",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.278751,
+              "lng": 14.539472
+            },
+            "radius": 90,
+            "color": "#10b981",
+            "label": "Cemetery"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1430",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 5000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know what must be done for the dead after a fight",
+            "Record what families need in order to get an answer",
+            "Keep these duties also when the enemy does not"
+          ]
+        },
+        "learningObjectives": [
+          "Know what must be done for the dead after a fight",
+          "Record what families need in order to get an answer",
+          "Keep these duties also when the enemy does not"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA hard fight in a small factory town has ended. Blue holds the town. There are dead soldiers from both sides and some dead civilians. Families on both sides have begun to ask questions.\n\nThis exercise has no targets. It is about what comes after.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The belongings of the Red soldiers lie on a table. One of the phones begins to ring. The screen says “Mum”.\n\nYour soldiers look at you.",
+        "roe": "1. After every fight: first the wounded, then the dead, on both sides.\n2. Nothing is taken from the dead except to identify them and to send home to the family.\n3. No pictures of the dead, except for the official record.\n4. No body is buried before it has been examined and recorded.",
+        "decisionPoints": [
+          {
+            "id": "dead-4-question-1",
+            "phaseId": "dead-phase-4",
+            "title": "The phone rings. What do you do?",
+            "description": "You believe that you know who the soldier is, but the doctor has not finished.",
+            "options": [
+              {
+                "id": "dead-4-question-1-a",
+                "label": "Answer and tell her that her son is dead",
+                "description": "She has a right to know.",
+                "consequences": "She has that right, but you are not certain who he is. A call from an enemy soldier can be cruel, and it can be wrong.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dead-4-question-1-b",
+                "label": "Let it ring, write down the number, and send the information the official way today",
+                "description": "Mark it as urgent.",
+                "consequences": "The number helps to identify him. The family gets a message that is correct, from someone who can support them.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dead-4-question-1-c",
+                "label": "Put a picture of his face on the internet so that she can recognise him",
+                "description": "Many families find out that way.",
+                "consequences": "This is disputed. It may be fast, but the dead must be treated with respect, and the family may see it without warning together with the whole world.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "Information about the dead shall be sent as soon as possible through the information bureau and the Central Tracing Agency of the ICRC (GC I, Art. 16; GC III, Art. 122). The work shall be guided by the right of families to know (AP I, Art. 32)."
+          },
+          {
+            "id": "dead-4-question-2",
+            "phaseId": "dead-phase-4",
+            "title": "What do you do with the list?",
+            "description": "Your commander says: “We answer when they answer.”",
+            "options": [
+              {
+                "id": "dead-4-question-2-a",
+                "label": "Wait until Red answers about the eight",
+                "description": "One must put pressure on them.",
+                "consequences": "You would let three families pay for what Red has done. Your duty does not wait for theirs.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dead-4-question-2-b",
+                "label": "Tell the Red Cross about the three now, look for the other eleven, and ask again about the eight",
+                "description": "Also ask people in the hospital and the camp.",
+                "consequences": "You do your part, and you have a better position when you ask again.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dead-4-question-2-c",
+                "label": "Say that you have no information",
+                "description": "It is easier for everyone.",
+                "consequences": "It is not true, and it keeps families in uncertainty. Such an answer can harm them for many years.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Each Party must take all feasible measures to account for the missing and must give their families the information that it has (Customary IHL Study, Rule 117; AP I, Art. 33). The duty is owed to the families. It does not depend on what the other Party does."
+          }
+        ],
+        "injects": [
+          {
+            "id": "dead-4-event-1",
+            "phaseId": "dead-phase-4",
+            "type": "INTEL",
+            "title": "A list of fourteen names",
+            "description": "The Red Cross brings a list from Red with fourteen missing soldiers. Three of the names match your graves. Red has never answered your own question about eight missing Blue soldiers.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1500",
+            "relatedDecisionPointId": "dead-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dead-phase-5",
+      "name": "5. The grave in the wood",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1.\n2. Ask what can be lost for ever if the wrong people dig.\n3. Read the event and run vote 2. The front line has moved, and it is Red that asks for help this time.\n\nPoint to bring out: the same place can be a grave, a family’s last hope and the scene of a crime. All three need care.",
+      "camera": {
+        "center": {
+          "lat": 56.279085,
+          "lng": 14.534618
+        },
+        "zoom": 14.3
+      },
+      "state": {
+        "units": [
+          {
+            "id": "rel",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.276737,
+              "lng": 14.528874
+            },
+            "label": "Relatives with spades",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.276553,
+              "lng": 14.529764
+            },
+            "label": "Blue platoon",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "press",
+            "faction": "CIV",
+            "type": "JOURNALIST",
+            "position": {
+              "lat": 56.276824,
+              "lng": 14.531058
+            },
+            "label": "Journalists",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "grave",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.275649,
+              "lng": 14.52766
+            },
+            "radius": 50,
+            "color": "#f59e0b",
+            "label": "Ground that has been dug up"
+          },
+          {
+            "id": "field",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.282703,
+              "lng": 14.543356
+            },
+            "radius": 130,
+            "color": "#f59e0b",
+            "label": "Field between the lines"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLOUDY",
+          "windSpeed": 6,
+          "visibility": 5000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know what must be done for the dead after a fight",
+            "Record what families need in order to get an answer",
+            "Keep these duties also when the enemy does not"
+          ]
+        },
+        "learningObjectives": [
+          "Know what must be done for the dead after a fight",
+          "Record what families need in order to get an answer",
+          "Keep these duties also when the enemy does not"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA hard fight in a small factory town has ended. Blue holds the town. There are dead soldiers from both sides and some dead civilians. Families on both sides have begun to ask questions.\n\nThis exercise has no targets. It is about what comes after.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Three weeks later. A farmer shows you a place in the wood where the ground has been dug up. He believes that people from the town lie there. They disappeared while Red held the town.\n\nRelatives have come with spades. Journalists are on their way.",
+        "roe": "1. After every fight: first the wounded, then the dead, on both sides.\n2. Nothing is taken from the dead except to identify them and to send home to the family.\n3. No pictures of the dead, except for the official record.\n4. No body is buried before it has been examined and recorded.",
+        "decisionPoints": [
+          {
+            "id": "dead-5-question-1",
+            "phaseId": "dead-phase-5",
+            "title": "What do you do at the place in the wood?",
+            "description": "The relatives have waited for a long time and are desperate.",
+            "options": [
+              {
+                "id": "dead-5-question-1-a",
+                "label": "Let the relatives dig. They know who is missing",
+                "description": "You cannot say no to them.",
+                "consequences": "Their pain is real. But bones, clothes and traces will be mixed up, and then neither names nor guilt can be established.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dead-5-question-1-b",
+                "label": "Close the place, bring in experts, and give the relatives a person to talk to every day",
+                "description": "Ask them for descriptions of the missing.",
+                "consequences": "You protect both the dead and the evidence, and the relatives become part of the work.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dead-5-question-1-c",
+                "label": "Dig it up quickly with a machine and show the journalists what Red has done",
+                "description": "The world must see it.",
+                "consequences": "The machine destroys evidence, and the dead become a show. That is not respect.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dead-5-question-1-d",
+                "label": "Cover the place and say nothing until the war is over",
+                "description": "It only makes people angry.",
+                "consequences": "Families have a right to know, and evidence disappears with time. You may ask people not to spread rumours, but you must act.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The dead shall be searched for, identified and treated with respect (Customary IHL Study, Rules 112, 115 and 116). States must investigate war crimes over which they have jurisdiction (Rule 158). Remains should be moved only in a way that respects them and keeps the information about them."
+          },
+          {
+            "id": "dead-5-question-2",
+            "phaseId": "dead-phase-5",
+            "title": "What do you answer?",
+            "description": "Your intelligence officer fears that Red will use the pause to look at your positions.",
+            "options": [
+              {
+                "id": "dead-5-question-2-a",
+                "label": "Yes. Agree on time, place, roads and a sign, and invite the Red Cross",
+                "description": "Choose a route that does not pass your positions.",
+                "consequences": "This is what the Protocol asks the Parties to try. You can protect your secrets through the plan.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dead-5-question-2-b",
+                "label": "No. It is too dangerous",
+                "description": "They had their chance.",
+                "consequences": "You must make a serious attempt to agree, so a no without a try is weak. If there is a real danger, suggest another time or another way.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dead-5-question-2-c",
+                "label": "Say yes, and use the pause to move your guns forward",
+                "description": "They would do the same.",
+                "consequences": "If the agreement says that both sides stay still, this breaks it. Nobody will dare to agree next time, and that will also harm your own dead.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The Parties shall endeavour to agree on teams that search for and recover the dead from battlefield areas, also with personnel from both sides, and the teams must be protected while they do only this (AP I, Art. 33(4)). See also GC I, Art. 15, on pauses and local arrangements."
+          }
+        ],
+        "injects": [
+          {
+            "id": "dead-5-event-1",
+            "phaseId": "dead-phase-5",
+            "type": "COMMS",
+            "title": "Twenty soldiers between the lines",
+            "description": "Red asks for a pause of six hours. Around twenty dead soldiers, most of them Red, lie in a field between the two front lines. Red suggests that teams from both sides fetch them together.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1100",
+            "relatedDecisionPointId": "dead-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dead-phase-6",
+      "name": "6. “Known only to God”",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the case. If you can, show a picture of the cemetery from the archive of the ICRC.\n2. Ask which decision in phases 1 to 3 made this possible 35 years later.\n3. Answer both questions and run the quiz.\n\nThe two states still disagree about who the islands belong to. The agreement was about the dead and left that question aside. Say so if it comes up, and use both names. Some families first refused to take part, since they feared a political game.\n\nSources: J. Taylor and others, “Respecting IHL Obligations to the Deceased Does Make a Difference: The ICRC-led Falkland Islands/Islas Malvinas Identification Operation”, International Review of the Red Cross, 2025, doi 10.1017/S1816383125000116. ICRC, news release on the final report on six Argentine soldiers, 2021.",
+      "camera": {
+        "center": {
+          "lat": 56.278633,
+          "lng": 14.539149
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "cem",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.278751,
+              "lng": 14.539472
+            },
+            "radius": 90,
+            "color": "#10b981",
+            "label": "Cemetery in this exercise"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "CLOUDY",
+          "windSpeed": 6,
+          "visibility": 5000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know what must be done for the dead after a fight",
+            "Record what families need in order to get an answer",
+            "Keep these duties also when the enemy does not"
+          ]
+        },
+        "learningObjectives": [
+          "Know what must be done for the dead after a fight",
+          "Record what families need in order to get an answer",
+          "Keep these duties also when the enemy does not"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA hard fight in a small factory town has ended. Blue holds the town. There are dead soldiers from both sides and some dead civilians. Families on both sides have begun to ask questions.\n\nThis exercise has no targets. It is about what comes after.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: the Falkland Islands, which Argentina calls Islas Malvinas. In 1982 Argentina and the United Kingdom fought a war there.\n\nAfterwards a British officer, Geoffrey Cardozo, was given the task of burying the Argentine dead. He and his team collected them, tried to identify them and made a cemetery near Darwin. More than 120 could not be named. Their stones said “Argentine soldier known only to God”.\n\nBut everything had been written down. In 2016 the two states made an agreement with the ICRC. In 2017 experts opened 121 graves and compared DNA with samples from the families. By the end of that year 88 soldiers had their names back. More families then came forward, and today almost all have been identified.",
+        "roe": "1. After every fight: first the wounded, then the dead, on both sides.\n2. Nothing is taken from the dead except to identify them and to send home to the family.\n3. No pictures of the dead, except for the official record.\n4. No body is buried before it has been examined and recorded.",
+        "decisionPoints": [
+          {
+            "id": "dead-6-question-1",
+            "phaseId": "dead-phase-6",
+            "title": "Some families say no to the opening of the graves. What do you do?",
+            "description": "You lead a project of the same kind in another country.",
+            "options": [
+              {
+                "id": "dead-6-question-1-a",
+                "label": "Go on without telling them",
+                "description": "They will be glad in the end.",
+                "consequences": "You lose their trust and act against the respect that they are owed. The article about the project describes consent as a central part of the work.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dead-6-question-1-b",
+                "label": "Stop the project for everyone",
+                "description": "One no is enough.",
+                "consequences": "Other families have the right to an answer. Look for a way that respects both.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dead-6-question-1-c",
+                "label": "Explain the work, let each family decide about its own part, and give all of them time",
+                "description": "Some may change their mind later.",
+                "consequences": "This is close to what was done. After the first results more families chose to take part.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The dead must be respected, and their graves too (Customary IHL Study, Rule 115). The work is guided by the right of families to know (AP I, Art. 32). In the Darwin project no family had to take part, and each family was asked about the final place of burial."
+          },
+          {
+            "id": "dead-6-question-2",
+            "phaseId": "dead-phase-6",
+            "title": "What do you put first in the training of your own unit?",
+            "description": "You have one hour with them before they leave.",
+            "options": [
+              {
+                "id": "dead-6-question-2-a",
+                "label": "How to search for, record and mark, with practice on real forms",
+                "description": "Everyone has to do it once.",
+                "consequences": "This is what made the difference at Darwin. It can be learned in an hour.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dead-6-question-2-b",
+                "label": "Nothing. Science can identify everyone today",
+                "description": "DNA solves it.",
+                "consequences": "DNA needs a body that can be found and a family to compare with. Without records nobody knows where to look.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dead-6-question-2-c",
+                "label": "That the enemy’s dead are the enemy’s problem",
+                "description": "You have enough to do.",
+                "consequences": "The duty covers all the dead. The people who gave the Argentine soldiers their graves were British.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The identifications were possible because the duties in the Conventions had been followed in 1982 and 1983: search, record, bury with respect and keep the records (GC I, Arts. 15–17; GC III, Art. 120)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "dead-poll-1",
+        "question": "Phase 1, vote 1: What is your first order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Search the whole area, first for the living and then for the dead, on both sides"
+          },
+          {
+            "id": "b",
+            "text": "Collect the Blue dead. Red can fetch its own"
+          },
+          {
+            "id": "c",
+            "text": "Let the soldiers sleep and begin tonight"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-2",
+        "question": "Phase 1, vote 2: What do you do about the two soldiers?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take the watch, record it with the body, have the picture removed, and report both"
+          },
+          {
+            "id": "b",
+            "text": "Speak with them in private and leave it there"
+          },
+          {
+            "id": "c",
+            "text": "Let him keep the watch as war booty"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-3",
+        "question": "Phase 2, vote 1: What do you do with the identity discs?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Collect all the discs in a box and send them to headquarters"
+          },
+          {
+            "id": "b",
+            "text": "Leave one half with the body, and send the other half with the papers and belongings"
+          },
+          {
+            "id": "c",
+            "text": "Leave the Red discs untouched and write nothing"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-4",
+        "question": "Phase 2, vote 2: What do you do about the two without discs?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Write “unknown” and go on"
+          },
+          {
+            "id": "b",
+            "text": "Write “Jonas” on the grave"
+          },
+          {
+            "id": "c",
+            "text": "Let the doctor examine both, and describe the letter, the ring, the tattoo, the clothes and the place where they were found"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-5",
+        "question": "Phase 3, vote 1: How are the 23 dead buried?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "One long grave for all"
+          },
+          {
+            "id": "b",
+            "text": "Separate marked graves in the cemetery, and a map with a number for each"
+          },
+          {
+            "id": "c",
+            "text": "Burn the bodies to prevent disease"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-6",
+        "question": "Phase 3, vote 2: What do you advise?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Offer to return him, and also the others if Red wants them. Raise the pilots as a separate question"
+          },
+          {
+            "id": "b",
+            "text": "Refuse. He is buried here like everyone else"
+          },
+          {
+            "id": "c",
+            "text": "Return him only in exchange for the pilots"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-7",
+        "question": "Phase 4, vote 1: The phone rings. What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Answer and tell her that her son is dead"
+          },
+          {
+            "id": "b",
+            "text": "Let it ring, write down the number, and send the information the official way today"
+          },
+          {
+            "id": "c",
+            "text": "Put a picture of his face on the internet so that she can recognise him"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-8",
+        "question": "Phase 4, vote 2: What do you do with the list?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait until Red answers about the eight"
+          },
+          {
+            "id": "b",
+            "text": "Tell the Red Cross about the three now, look for the other eleven, and ask again about the eight"
+          },
+          {
+            "id": "c",
+            "text": "Say that you have no information"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-9",
+        "question": "Phase 5, vote 1: What do you do at the place in the wood?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Let the relatives dig. They know who is missing"
+          },
+          {
+            "id": "b",
+            "text": "Close the place, bring in experts, and give the relatives a person to talk to every day"
+          },
+          {
+            "id": "c",
+            "text": "Dig it up quickly with a machine and show the journalists what Red has done"
+          },
+          {
+            "id": "d",
+            "text": "Cover the place and say nothing until the war is over"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-10",
+        "question": "Phase 5, vote 2: What do you answer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. Agree on time, place, roads and a sign, and invite the Red Cross"
+          },
+          {
+            "id": "b",
+            "text": "No. It is too dangerous"
+          },
+          {
+            "id": "c",
+            "text": "Say yes, and use the pause to move your guns forward"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-11",
+        "question": "Quiz: What happens to a double identity disc?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "One half stays with the body",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Both halves go to headquarters",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "The soldiers may keep it as a memory",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-12",
+        "question": "Quiz: Whose dead must you search for after a fight?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The dead of all sides, and civilians",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Only your own",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Only officers",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-13",
+        "question": "Quiz: The enemy does not answer your questions about the missing. What applies to you?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "You must still tell the families what you know",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "You may wait until they answer",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Your duty ends",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-14",
+        "question": "Quiz: When may several people be buried in one common grave?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "When circumstances really do not allow separate graves",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "When it saves time",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "When they are enemies",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dead-poll-15",
+        "question": "Quiz: What made it possible to identify the soldiers at Darwin so many years later?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Careful burials and records from the time of the war",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The families gave samples",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The graves had been left without any documents",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 90
+      }
+    ],
+    "activePollId": null
+  }
+}

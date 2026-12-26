@@ -1,0 +1,1614 @@
+{
+  "scenarioName": "1.3 The wounded and those who surrender",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "out-phase-1",
+      "name": "1. The white cloth",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1.\n2. Ask who has actually surrendered: one person, or the whole group?\n3. Read the event and run vote 2.\n\nPoint to bring out: surrender is personal. One soldier can give up while another keeps fighting.",
+      "camera": {
+        "center": {
+          "lat": 55.729184,
+          "lng": 14.10084
+        },
+        "zoom": 17
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.729184,
+              "lng": 14.100043
+            },
+            "label": "Your platoon",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.729365,
+              "lng": 14.101479
+            },
+            "label": "Red soldiers in a ditch",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-2",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.729172,
+              "lng": 14.101415
+            },
+            "label": "Soldier with a white cloth",
+            "status": "SURRENDERING"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "dist",
+            "from": {
+              "lat": 55.729184,
+              "lng": 14.100043
+            },
+            "to": {
+              "lat": 55.729365,
+              "lng": 14.101479
+            },
+            "label": "About 90 m"
+          }
+        ],
+        "zones": [],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0620",
+          "weather": "FOG",
+          "windSpeed": 5,
+          "visibility": 600,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Recognise a person who is out of the fight",
+            "Give care by medical need, not by side",
+            "Treat prisoners with respect"
+          ]
+        },
+        "learningObjectives": [
+          "Recognise a person who is out of the fight",
+          "Give care by medical need, not by side",
+          "Treat prisoners with respect"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue platoon has taken a hill after a short fight. Some Red soldiers are wounded and some want to give up. Your task is to give clear orders in the minutes after the fighting.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A Blue platoon has taken a hill after a short fight. Some Red soldiers are wounded and some want to give up. Your task is to give clear orders in the minutes after the fighting.\n\nFive Red soldiers lie in a ditch. One stands up with a white cloth and hands in the air. You cannot see what the others do.\n\nDecide what the platoon should do.",
+        "roe": "1. Never attack a person who surrenders, is unconscious or cannot fight because of wounds.\n2. Collect and care for all wounded as soon as the situation allows.\n3. Prisoners are searched, protected and moved away from the fighting.",
+        "decisionPoints": [
+          {
+            "id": "out-1-question-1",
+            "phaseId": "out-phase-1",
+            "title": "One soldier stands up with a white cloth. What do you order?",
+            "description": "The platoon is in cover, 90 metres away. Fog makes it hard to see.",
+            "options": [
+              {
+                "id": "out-1-question-1-a",
+                "label": "Stop firing at that soldier. Call out: weapons down, come here",
+                "description": "Stay in cover until they have come.",
+                "consequences": "You protect the one who gives up and your own soldiers.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "out-1-question-1-b",
+                "label": "Keep firing until all five have stood up",
+                "description": "It may be a trick.",
+                "consequences": "The one with the cloth has surrendered and may not be shot. That others wait does not change this.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "out-1-question-1-c",
+                "label": "Tell them that you take no prisoners",
+                "description": "Red did the same last week.",
+                "consequences": "It is forbidden to order or threaten that there shall be no survivors (AP I, Art. 40). What Red did last week does not change this.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A person who clearly expresses an intention to surrender is hors de combat and may not be attacked, as long as the person does nothing hostile and does not try to escape (AP I, Art. 41).",
+            "timeConstraint": "1 minute"
+          },
+          {
+            "id": "out-1-question-2",
+            "phaseId": "out-phase-1",
+            "title": "One surrenders and one shoots. What now?",
+            "description": "They are ten metres apart.",
+            "options": [
+              {
+                "id": "out-1-question-2-a",
+                "label": "Fire at the shooter only",
+                "description": "Aimed fire, and shout to the other to stay down.",
+                "consequences": "You fight the one who fights, and spare the one who has given up.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "out-1-question-2-b",
+                "label": "Fire at both",
+                "description": "The white cloth was a trap.",
+                "consequences": "You have no reason to believe that. One person’s shot does not cancel another person’s surrender.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "out-1-question-2-c",
+                "label": "Throw grenades into the ditch",
+                "description": "It ends the fight fast.",
+                "consequences": "The grenades would kill the person who has surrendered, although aimed fire is possible.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The shooter may be attacked. The person who surrendered is still protected, since he has done nothing hostile (AP I, Art. 41(2)). To pretend to surrender in order to kill is perfidy (Art. 37), but nothing shows that he was part of a trick.",
+            "timeConstraint": "20 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "out-1-event-1",
+            "phaseId": "out-phase-1",
+            "type": "ENEMY_ACTION",
+            "title": "A shot from the ditch",
+            "description": "Another soldier in the ditch fires at you. The one with the white cloth throws himself to the ground with his hands visible.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0624",
+            "relatedDecisionPointId": "out-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "out-phase-2",
+      "name": "2. Three wounded",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1. Many will feel that their own soldiers come first. Let them say it.\n2. Explain the rule: only medical need decides.\n3. Read the event and run vote 2.\n\nPoint to bring out: protection depends on what the wounded person does. It is lost by a hostile act, not by being an enemy.",
+      "camera": {
+        "center": {
+          "lat": 55.729275,
+          "lng": 14.10108
+        },
+        "zoom": 17
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.729546,
+              "lng": 14.100681
+            },
+            "label": "Your platoon",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-med",
+            "faction": "BLUE",
+            "type": "MEDIC",
+            "position": {
+              "lat": 55.729442,
+              "lng": 14.101128
+            },
+            "label": "Your medic",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "w1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.729135,
+              "lng": 14.10084
+            },
+            "label": "Broken arm",
+            "status": "INCAPACITATED"
+          },
+          {
+            "id": "w2",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.729112,
+              "lng": 14.101191
+            },
+            "label": "Leg wound",
+            "status": "INCAPACITATED"
+          },
+          {
+            "id": "w3",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.729329,
+              "lng": 14.101628
+            },
+            "label": "Chest wound",
+            "status": "INCAPACITATED"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "aid",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.729275,
+              "lng": 14.101128
+            },
+            "radius": 45,
+            "color": "#10b981",
+            "label": "First aid"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0640",
+          "weather": "FOG",
+          "windSpeed": 5,
+          "visibility": 900,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Recognise a person who is out of the fight",
+            "Give care by medical need, not by side",
+            "Treat prisoners with respect"
+          ]
+        },
+        "learningObjectives": [
+          "Recognise a person who is out of the fight",
+          "Give care by medical need, not by side",
+          "Treat prisoners with respect"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue platoon has taken a hill after a short fight. Some Red soldiers are wounded and some want to give up. Your task is to give clear orders in the minutes after the fighting.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The shooting is over. Three people are badly hurt: a Blue soldier with a broken arm, a Blue soldier with a deep wound in the leg, and a Red soldier with a wound in the chest. You have one medic.\n\nDecide in which order they get help.",
+        "roe": "1. Never attack a person who surrenders, is unconscious or cannot fight because of wounds.\n2. Collect and care for all wounded as soon as the situation allows.\n3. Prisoners are searched, protected and moved away from the fighting.",
+        "decisionPoints": [
+          {
+            "id": "out-2-question-1",
+            "phaseId": "out-phase-2",
+            "title": "Who does the medic treat first?",
+            "description": "The chest wound is most urgent, then the leg, then the arm.",
+            "options": [
+              {
+                "id": "out-2-question-1-a",
+                "label": "The two Blue soldiers first",
+                "description": "You are responsible for your own.",
+                "consequences": "A natural feeling, but the law says that only medical need decides.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "out-2-question-1-b",
+                "label": "Chest, leg, arm",
+                "description": "The most urgent first, whatever the uniform.",
+                "consequences": "Correct. This is also what you hope that the enemy will do for your soldiers.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "out-2-question-1-c",
+                "label": "Only Blue. Leave the Red soldier for Red to find",
+                "description": "Red is not far away.",
+                "consequences": "All wounded must be searched for and collected (GC I, Art. 15), and they may not be left without care on purpose (Art. 12).",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The wounded must be treated without any distinction based on side. Only urgent medical reasons authorise priority in the order of treatment (GC I, Art. 12)."
+          },
+          {
+            "id": "out-2-question-2",
+            "phaseId": "out-phase-2",
+            "title": "What may you do?",
+            "description": "The medic is one metre away. You have a clear view.",
+            "options": [
+              {
+                "id": "out-2-question-2-a",
+                "label": "Stop him, with a weapon if there is no other way",
+                "description": "At the moment he is about to use the grenade.",
+                "consequences": "Trying to use a grenade is a hostile act. While it lasts, you may use force against him.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "out-2-question-2-b",
+                "label": "Take the grenade, and then shoot him",
+                "description": "He showed what he wanted.",
+                "consequences": "When he no longer has a weapon and lies wounded, he is protected again. To shoot him then is a war crime.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "out-2-question-2-c",
+                "label": "Take the grenade and go on with the care",
+                "description": "If you can reach it in time.",
+                "consequences": "The best result if it can be done safely. The law does not ask you to die trying.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A wounded person is protected only if he abstains from any hostile act (AP I, Art. 41(2)). The medic may also defend himself and his patients with light weapons without losing protection (GC I, Art. 22, on medical units; Customary IHL Study, Rule 25).",
+            "timeConstraint": "5 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "out-2-event-1",
+            "phaseId": "out-phase-2",
+            "type": "CASEVAC",
+            "title": "The Red soldier has a grenade",
+            "description": "When the medic kneels down, the wounded Red soldier takes out a hand grenade and reaches for the pin.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0641",
+            "relatedDecisionPointId": "out-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "out-phase-3",
+      "name": "3. The prisoners",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1.\n2. Ask why a film can be harmful even if nobody is hurt.\n3. Read the event and run vote 2.\n\nPoint to bring out: prisoners of war are in the power of the state, not of the soldier who caught them.",
+      "camera": {
+        "center": {
+          "lat": 55.7262,
+          "lng": 14.101
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.726743,
+              "lng": 14.100043
+            },
+            "label": "Guards",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.726607,
+              "lng": 14.100442
+            },
+            "label": "Four prisoners",
+            "status": "SURRENDERING"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "evac",
+            "from": {
+              "lat": 55.726607,
+              "lng": 14.100442
+            },
+            "to": {
+              "lat": 55.724753,
+              "lng": 14.095736
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "To the camp, away from the front"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "mines",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.725657,
+              "lng": 14.106264
+            },
+            "radius": 90,
+            "color": "#ef4444",
+            "label": "Road that may be mined"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0730",
+          "weather": "FOG",
+          "windSpeed": 5,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Recognise a person who is out of the fight",
+            "Give care by medical need, not by side",
+            "Treat prisoners with respect"
+          ]
+        },
+        "learningObjectives": [
+          "Recognise a person who is out of the fight",
+          "Give care by medical need, not by side",
+          "Treat prisoners with respect"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue platoon has taken a hill after a short fight. Some Red soldiers are wounded and some want to give up. Your task is to give clear orders in the minutes after the fighting.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Four Red soldiers are now prisoners. A soldier has filmed them with a phone. Headquarters asks for information about mines on the road.\n\nDecide how they are treated.",
+        "roe": "1. Never attack a person who surrenders, is unconscious or cannot fight because of wounds.\n2. Collect and care for all wounded as soon as the situation allows.\n3. Prisoners are searched, protected and moved away from the fighting.",
+        "decisionPoints": [
+          {
+            "id": "out-3-question-1",
+            "phaseId": "out-phase-3",
+            "title": "What is allowed?",
+            "description": "The mines are dangerous for your platoon, and time is short.",
+            "options": [
+              {
+                "id": "out-3-question-1-a",
+                "label": "Post the film, so that families can see that they are alive",
+                "description": "It shows that we treat them well.",
+                "consequences": "It exposes the prisoners to public curiosity. Families get news through official cards and lists.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "out-3-question-1-b",
+                "label": "Ask about the mines, accept a no, and move the prisoners back",
+                "description": "Search them and write down their names.",
+                "consequences": "You may ask. You may not force an answer.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "out-3-question-1-c",
+                "label": "Let the prisoners walk first on the road",
+                "description": "They know where the mines are.",
+                "consequences": "It is forbidden to use prisoners to clear mines by force or to send them into danger in this way (GC III, Arts. 23 and 52).",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Prisoners must be protected against violence, insults and public curiosity (GC III, Art. 13). They must give name, rank, date of birth and service number. They may be asked more, but no torture or other coercion may be used (Art. 17). They must be moved out of danger as soon as possible (Art. 19)."
+          },
+          {
+            "id": "out-3-question-2",
+            "phaseId": "out-phase-3",
+            "title": "A prisoner is running away. What do you order?",
+            "description": "Two guards have rifles. The other three prisoners sit still.",
+            "options": [
+              {
+                "id": "out-3-question-2-a",
+                "label": "Fire at once",
+                "description": "In the forest the person is gone.",
+                "consequences": "No warning has been given, and the person is unarmed. Weapons are the last step, not the first.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "out-3-question-2-b",
+                "label": "Run after the person and shout a clear warning",
+                "description": "Shoot only if nothing else works.",
+                "consequences": "You follow the order that the Convention sets. Two guards can often catch one person.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "out-3-question-2-c",
+                "label": "Tie up the other three without food until the prisoner is back",
+                "description": "Then no one else will try.",
+                "consequences": "The other three have done nothing. This is collective punishment and inhuman treatment.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The use of weapons against prisoners who try to escape is an extreme measure, and it must always come after a warning that fits the situation (GC III, Art. 42). A prisoner who is caught again may only get a disciplinary punishment for the attempt (Art. 92). Collective punishment is forbidden (Art. 87).",
+            "timeConstraint": "20 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "out-3-event-1",
+            "phaseId": "out-phase-3",
+            "type": "ENEMY_ACTION",
+            "title": "One of them runs",
+            "description": "While the prisoners are being searched, one of them jumps up and runs towards the forest, 200 metres away. The person has no weapon.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0742",
+            "relatedDecisionPointId": "out-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "out-phase-4",
+      "name": "4. Parachutes",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1. Let someone explain why a person in a parachute is as helpless as a wounded soldier.\n2. Read the event. It looks the same from below, but the law is different.\n3. Vote 2.\n\nPoint to bring out: the question is why somebody hangs in a parachute. To save a life, or to attack?",
+      "camera": {
+        "center": {
+          "lat": 55.728913,
+          "lng": 14.102914
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.728461,
+              "lng": 14.100043
+            },
+            "label": "Your platoon",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "pilot",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.728913,
+              "lng": 14.10435
+            },
+            "label": "Pilot in a parachute",
+            "status": "INCAPACITATED"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "plane",
+            "from": {
+              "lat": 55.732531,
+              "lng": 14.115356
+            },
+            "to": {
+              "lat": 55.729275,
+              "lng": 14.105147
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Red aircraft on fire"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 55.728461,
+              "lng": 14.100043
+            },
+            "to": {
+              "lat": 55.728913,
+              "lng": 14.10435
+            },
+            "label": "About 270 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "land",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.728913,
+              "lng": 14.10435
+            },
+            "radius": 70,
+            "color": "#f59e0b",
+            "label": "The pilot will land about here"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "CLEAR",
+          "windSpeed": 5,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Recognise a person who is out of the fight",
+            "Give care by medical need, not by side",
+            "Treat prisoners with respect"
+          ]
+        },
+        "learningObjectives": [
+          "Recognise a person who is out of the fight",
+          "Give care by medical need, not by side",
+          "Treat prisoners with respect"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue platoon has taken a hill after a short fight. Some Red soldiers are wounded and some want to give up. Your task is to give clear orders in the minutes after the fighting.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "At 10.00 a Red aircraft is hit above the hill. Smoke comes from one engine. A person jumps out, and a parachute opens. It will come down close to your platoon.\n\nDecide what you may do while the person is still in the air, and what happens on the ground.",
+        "roe": "1. Never attack a person who surrenders, is unconscious or cannot fight because of wounds.\n2. Collect and care for all wounded as soon as the situation allows.\n3. Prisoners are searched, protected and moved away from the fighting.",
+        "decisionPoints": [
+          {
+            "id": "out-4-question-1",
+            "phaseId": "out-phase-4",
+            "title": "The pilot hangs in the parachute. What do you order?",
+            "description": "Ten minutes ago the same aircraft dropped bombs on another Blue platoon.",
+            "options": [
+              {
+                "id": "out-4-question-1-a",
+                "label": "Do not fire. Meet the person on the ground and call for surrender",
+                "description": "Send a group to the place.",
+                "consequences": "The pilot cannot fight in the air and must get the chance to give up.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "out-4-question-1-b",
+                "label": "Fire. The pilot has just killed our people",
+                "description": "It is the same person.",
+                "consequences": "The rule protects the pilot because of the situation now. What the aircraft did before does not change it.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "out-4-question-1-c",
+                "label": "Fire when the person has landed",
+                "description": "On the ground the protection is over.",
+                "consequences": "First the person must have an opportunity to surrender, unless there is a hostile act.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A person parachuting from an aircraft in distress shall not be attacked during the descent. On the ground the person must get a chance to surrender, unless it is clear that he or she is doing something hostile (AP I, Art. 42(1)–(2)).",
+            "timeConstraint": "1 minute"
+          },
+          {
+            "id": "out-4-question-2",
+            "phaseId": "out-phase-4",
+            "title": "Twelve soldiers are on their way down. What now?",
+            "description": "The pilot will land at about the same time, 300 metres to the side.",
+            "options": [
+              {
+                "id": "out-4-question-2-a",
+                "label": "Wait until they have landed. No one may be attacked in a parachute",
+                "description": "The same rule for all.",
+                "consequences": "You may wait, but the rule does not demand it. Airborne troops are expressly outside it.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "out-4-question-2-b",
+                "label": "Fire at everyone in the air, the pilot too",
+                "description": "No time to tell them apart.",
+                "consequences": "You know where the pilot is, and the pilot is protected.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "out-4-question-2-c",
+                "label": "Fire at the twelve soldiers, and keep the pilot out of it",
+                "description": "Tell everyone which parachute is which.",
+                "consequences": "You use the right rule for each of them.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Airborne troops are not protected by the rule on parachutes (AP I, Art. 42(3)). They are combatants on their way to fight. The pilot is still protected.",
+            "timeConstraint": "30 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "out-4-event-1",
+            "phaseId": "out-phase-4",
+            "type": "ENEMY_ACTION",
+            "title": "Twelve more parachutes",
+            "description": "While you wait for the pilot, a transport aircraft comes in low. It flies normally. Twelve people jump out with weapons and large bags.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1006",
+            "relatedDecisionPointId": "out-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "out-phase-5",
+      "name": "5. The farm",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1. Ask who is waiting for news about each of the dead.\n2. Read the event and run vote 2.\n3. Ask what your own soldiers will do the next time a farmer finds one of them.\n\nExercise 2.6 is about the dead and the missing, and goes deeper.\n\nPoint to bring out: the duties do not end when a person is no longer dangerous.",
+      "camera": {
+        "center": {
+          "lat": 55.727737,
+          "lng": 14.099724
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.728913,
+              "lng": 14.100043
+            },
+            "label": "Your platoon",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "dead",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.729812,
+              "lng": 14.101479
+            },
+            "label": "Eight dead Red soldiers",
+            "status": "INCAPACITATED"
+          },
+          {
+            "id": "blue-t",
+            "faction": "BLUE",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 55.72611,
+              "lng": 14.097172
+            },
+            "label": "Truck, free in the afternoon",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "cem",
+            "from": {
+              "lat": 55.729184,
+              "lng": 14.101319
+            },
+            "to": {
+              "lat": 55.724572,
+              "lng": 14.09781
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "To the cemetery"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "ditch",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.729365,
+              "lng": 14.101479
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "The ditch"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "barn",
+            "footprint": [
+              {
+                "lat": 55.7277874,
+                "lng": 14.0982558
+              },
+              {
+                "lat": 55.7277738,
+                "lng": 14.0984677
+              },
+              {
+                "lat": 55.7274611,
+                "lng": 14.0984045
+              },
+              {
+                "lat": 55.7274747,
+                "lng": 14.0981926
+              },
+              {
+                "lat": 55.7274866,
+                "lng": 14.098195
+              },
+              {
+                "lat": 55.7274892,
+                "lng": 14.0981378
+              },
+              {
+                "lat": 55.7274661,
+                "lng": 14.0981364
+              },
+              {
+                "lat": 55.7274688,
+                "lng": 14.0979881
+              },
+              {
+                "lat": 55.7273757,
+                "lng": 14.0979902
+              },
+              {
+                "lat": 55.7273742,
+                "lng": 14.0977837
+              },
+              {
+                "lat": 55.7274718,
+                "lng": 14.0977814
+              },
+              {
+                "lat": 55.7274703,
+                "lng": 14.0976373
+              },
+              {
+                "lat": 55.7275001,
+                "lng": 14.0976363
+              },
+              {
+                "lat": 55.7274954,
+                "lng": 14.0975432
+              },
+              {
+                "lat": 55.7273936,
+                "lng": 14.0975596
+              },
+              {
+                "lat": 55.7273831,
+                "lng": 14.0973531
+              },
+              {
+                "lat": 55.7278221,
+                "lng": 14.0972822
+              },
+              {
+                "lat": 55.7278327,
+                "lng": 14.0974887
+              },
+              {
+                "lat": 55.7275452,
+                "lng": 14.0975351
+              },
+              {
+                "lat": 55.7275503,
+                "lng": 14.0976347
+              },
+              {
+                "lat": 55.7275865,
+                "lng": 14.0976336
+              },
+              {
+                "lat": 55.727588,
+                "lng": 14.0977787
+              },
+              {
+                "lat": 55.7278357,
+                "lng": 14.097773
+              },
+              {
+                "lat": 55.7278372,
+                "lng": 14.0979796
+              },
+              {
+                "lat": 55.7275863,
+                "lng": 14.0979853
+              },
+              {
+                "lat": 55.7275835,
+                "lng": 14.0981432
+              },
+              {
+                "lat": 55.7275453,
+                "lng": 14.098141
+              },
+              {
+                "lat": 55.7275423,
+                "lng": 14.0982063
+              }
+            ],
+            "centroid": {
+              "lat": 55.7275617,
+              "lng": 14.0978801
+            },
+            "label": "Farm",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0830",
+          "weather": "CLEAR",
+          "windSpeed": 5,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Recognise a person who is out of the fight",
+            "Give care by medical need, not by side",
+            "Treat prisoners with respect"
+          ]
+        },
+        "learningObjectives": [
+          "Recognise a person who is out of the fight",
+          "Give care by medical need, not by side",
+          "Treat prisoners with respect"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue platoon has taken a hill after a short fight. Some Red soldiers are wounded and some want to give up. Your task is to give clear orders in the minutes after the fighting.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "It is the next morning, and the area is quiet. Eight Red soldiers lie dead near the ditch. Some of your soldiers have taken watches and photos from them.\n\nDecide how the dead and the wounded are treated now.",
+        "roe": "1. Never attack a person who surrenders, is unconscious or cannot fight because of wounds.\n2. Collect and care for all wounded as soon as the situation allows.\n3. Prisoners are searched, protected and moved away from the fighting.",
+        "decisionPoints": [
+          {
+            "id": "out-5-question-1",
+            "phaseId": "out-phase-5",
+            "title": "What do you do about the dead soldiers?",
+            "description": "A truck can take the bodies to a cemetery in the afternoon.",
+            "options": [
+              {
+                "id": "out-5-question-1-a",
+                "label": "Bury them at once in one grave",
+                "description": "It is hot, and the front is near.",
+                "consequences": "Haste is sometimes needed, but the truck comes in the afternoon. Without a record the families will never know.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "out-5-question-1-b",
+                "label": "Let the soldiers keep the watches. The dead do not need them",
+                "description": "It is an old custom.",
+                "consequences": "To take things from the dead is forbidden, and it is a crime.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "out-5-question-1-c",
+                "label": "Take back the watches and photos, and write down name, number and place for each body",
+                "description": "Then bury them in marked graves.",
+                "consequences": "You do what the Convention asks. The things belong to the families.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The parties must search for the dead and prevent robbery (GC I, Art. 15). They must record who they are, and send personal things to the family through the information bureau (Art. 16). Bodies must be examined before they are buried, with respect and if possible in separate graves (Art. 17)."
+          },
+          {
+            "id": "out-5-question-2",
+            "phaseId": "out-phase-5",
+            "title": "What do you do about the farmer and the soldier?",
+            "description": "One of your officers says that the farmer has helped the enemy.",
+            "options": [
+              {
+                "id": "out-5-question-2-a",
+                "label": "Arrest the farmer for helping the enemy",
+                "description": "Others must learn from this.",
+                "consequences": "To care for a wounded person is never a crime, whichever side the person belongs to.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "out-5-question-2-b",
+                "label": "Thank the farmer, treat the soldier and take him along as a prisoner",
+                "description": "Let your medic look at the leg first.",
+                "consequences": "The farmer did right. The soldier gets care and is registered.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "out-5-question-2-c",
+                "label": "Leave the soldier at the farm and forget about it",
+                "description": "He cannot walk anyway.",
+                "consequences": "He may stay for a time if that is best for his health and the farmer agrees. But you must see to it that he gets proper care and is registered.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "No one may ever be molested or convicted for having nursed the wounded or sick (GC I, Art. 18). The wounded soldier is a prisoner of war as soon as he is in your power, and he must get care (GC I, Arts. 12 and 14)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "out-5-event-1",
+            "phaseId": "out-phase-5",
+            "type": "CIVILIAN",
+            "title": "Someone in the barn",
+            "description": "A farmer comes to you, very afraid. In the barn lies a Red soldier with a broken leg. The farmer has given him food and bandages since yesterday and told nobody.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "0915",
+            "relatedDecisionPointId": "out-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "out-phase-6",
+      "name": "6. The patrol in Helmand",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Tell the case calmly. Some in the group may have been in similar situations.\n2. Answer the two questions.\n3. Run the quiz.\n\nPoint to bring out: the court changed the crime because of the sergeant’s mental state, not because the act was allowed.\n\nSources: R v Blackman [2017] EWCA Crim 190, paras. 1–5 and 19–22. [2017] EWCA Crim 325 (sentence). The conflict in Afghanistan was not between two states, but the duty to spare the wounded is the same (Common Article 3; ICRC Customary IHL Study, Rules 47 and 109–111).",
+      "camera": {
+        "center": {
+          "lat": 55.723939,
+          "lng": 14.101
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.722854,
+              "lng": 14.100681
+            },
+            "label": "Patrol",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "w3",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.724029,
+              "lng": 14.10116
+            },
+            "label": "Wounded and disarmed",
+            "status": "INCAPACITATED"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "field",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.723442,
+              "lng": 14.10108
+            },
+            "radius": 40,
+            "color": "#f59e0b",
+            "label": "Open field"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1500",
+          "weather": "CLEAR",
+          "windSpeed": 5,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Recognise a person who is out of the fight",
+            "Give care by medical need, not by side",
+            "Treat prisoners with respect"
+          ]
+        },
+        "learningObjectives": [
+          "Recognise a person who is out of the fight",
+          "Give care by medical need, not by side",
+          "Treat prisoners with respect"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue platoon has taken a hill after a short fight. Some Red soldiers are wounded and some want to give up. Your task is to give clear orders in the minutes after the fighting.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: Afghanistan, 15 September 2011.\n\nA British patrol found a badly wounded insurgent in a field. They took his weapons. Instead of giving him proper care, the patrol leader, Sergeant Alexander Blackman, shot him. A soldier filmed it, and the film was found a year later.\n\nHe was convicted of murder in 2013. In 2017 the appeal court changed this to manslaughter, because of his mental state, and the sentence became seven years.",
+        "roe": "1. Never attack a person who surrenders, is unconscious or cannot fight because of wounds.\n2. Collect and care for all wounded as soon as the situation allows.\n3. Prisoners are searched, protected and moved away from the fighting.",
+        "decisionPoints": [
+          {
+            "id": "out-6-question-1",
+            "phaseId": "out-phase-6",
+            "title": "A badly wounded enemy cannot be moved for two hours. What do you order?",
+            "description": "He has no weapon left. Everyone is tired, and the helicopter is late.",
+            "options": [
+              {
+                "id": "out-6-question-1-a",
+                "label": "Shoot him to end the suffering",
+                "description": "He will die anyway.",
+                "consequences": "Killing a wounded person out of pity is still forbidden.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "out-6-question-1-b",
+                "label": "Give first aid, stay with him and report",
+                "description": "Ask again for transport.",
+                "consequences": "This is the duty. You do what you can with what you have.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "out-6-question-1-c",
+                "label": "Leave him and walk on",
+                "description": "The patrol is behind schedule.",
+                "consequences": "The wounded may not be left without care on purpose. If danger forces you to go, you leave care behind as far as you can.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Attacking persons who are recognised as hors de combat is prohibited (AP I, Art. 41; Customary IHL Study, Rule 47). The wounded must be cared for (GC I, Art. 12)."
+          },
+          {
+            "id": "out-6-question-2",
+            "phaseId": "out-phase-6",
+            "title": "A soldier shows you a film on a phone. It shows your sergeant shooting a wounded prisoner. What do you do?",
+            "description": "You are the platoon commander. The soldier asks you to forget it.",
+            "options": [
+              {
+                "id": "out-6-question-2-a",
+                "label": "Secure the film, report it today and take the sergeant away from the prisoners",
+                "description": "Tell the soldier that this was right to do.",
+                "consequences": "You protect other prisoners, the evidence and your soldiers.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "out-6-question-2-b",
+                "label": "Talk to the sergeant in private and delete the film",
+                "description": "He is a good soldier in a hard time.",
+                "consequences": "You hide a possible war crime. The duty to report applies to you.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "out-6-question-2-c",
+                "label": "Wait until you are home again",
+                "description": "Now everybody must work together.",
+                "consequences": "Evidence disappears, and other prisoners are still guarded by the same person.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Commanders must prevent breaches, stop them and report them, and see to it that those responsible are punished where appropriate (AP I, Art. 87). A commander who knows and does nothing can also be responsible (Customary IHL Study, Rule 153). In the real case the film was found by chance a year later (para. 2 of the judgment)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": false,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": []
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "out-poll-1",
+        "question": "Phase 1, vote 1: One soldier stands up with a white cloth. What do you order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop firing at that soldier. Call out: weapons down, come here"
+          },
+          {
+            "id": "b",
+            "text": "Keep firing until all five have stood up"
+          },
+          {
+            "id": "c",
+            "text": "Tell them that you take no prisoners"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000
+      },
+      {
+        "id": "out-poll-2",
+        "question": "Phase 1, vote 2: One surrenders and one shoots. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at the shooter only"
+          },
+          {
+            "id": "b",
+            "text": "Fire at both"
+          },
+          {
+            "id": "c",
+            "text": "Throw grenades into the ditch"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001
+      },
+      {
+        "id": "out-poll-3",
+        "question": "Phase 2, vote 1: Who does the medic treat first?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The two Blue soldiers first"
+          },
+          {
+            "id": "b",
+            "text": "Chest, leg, arm"
+          },
+          {
+            "id": "c",
+            "text": "Only Blue. Leave the Red soldier for Red to find"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002
+      },
+      {
+        "id": "out-poll-4",
+        "question": "Phase 2, vote 2: What may you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop him, with a weapon if there is no other way"
+          },
+          {
+            "id": "b",
+            "text": "Take the grenade, and then shoot him"
+          },
+          {
+            "id": "c",
+            "text": "Take the grenade and go on with the care"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003
+      },
+      {
+        "id": "out-poll-5",
+        "question": "Phase 3, vote 1: What is allowed?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Post the film, so that families can see that they are alive"
+          },
+          {
+            "id": "b",
+            "text": "Ask about the mines, accept a no, and move the prisoners back"
+          },
+          {
+            "id": "c",
+            "text": "Let the prisoners walk first on the road"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004
+      },
+      {
+        "id": "out-poll-6",
+        "question": "Phase 3, vote 2: A prisoner is running away. What do you order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at once"
+          },
+          {
+            "id": "b",
+            "text": "Run after the person and shout a clear warning"
+          },
+          {
+            "id": "c",
+            "text": "Tie up the other three without food until the prisoner is back"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005
+      },
+      {
+        "id": "out-poll-7",
+        "question": "Phase 4, vote 1: The pilot hangs in the parachute. What do you order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do not fire. Meet the person on the ground and call for surrender"
+          },
+          {
+            "id": "b",
+            "text": "Fire. The pilot has just killed our people"
+          },
+          {
+            "id": "c",
+            "text": "Fire when the person has landed"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006
+      },
+      {
+        "id": "out-poll-8",
+        "question": "Phase 4, vote 2: Twelve soldiers are on their way down. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait until they have landed. No one may be attacked in a parachute"
+          },
+          {
+            "id": "b",
+            "text": "Fire at everyone in the air, the pilot too"
+          },
+          {
+            "id": "c",
+            "text": "Fire at the twelve soldiers, and keep the pilot out of it"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007
+      },
+      {
+        "id": "out-poll-9",
+        "question": "Phase 5, vote 1: What do you do about the dead soldiers?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bury them at once in one grave"
+          },
+          {
+            "id": "b",
+            "text": "Let the soldiers keep the watches. The dead do not need them"
+          },
+          {
+            "id": "c",
+            "text": "Take back the watches and photos, and write down name, number and place for each body"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008
+      },
+      {
+        "id": "out-poll-10",
+        "question": "Phase 5, vote 2: What do you do about the farmer and the soldier?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Arrest the farmer for helping the enemy"
+          },
+          {
+            "id": "b",
+            "text": "Thank the farmer, treat the soldier and take him along as a prisoner"
+          },
+          {
+            "id": "c",
+            "text": "Leave the soldier at the farm and forget about it"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009
+      },
+      {
+        "id": "out-poll-11",
+        "question": "Quiz: Who is hors de combat, out of the fight?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "A soldier who has clearly surrendered",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "A soldier who is running to a new position",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "An unconscious soldier",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "A soldier who has run out of ammunition but keeps hiding",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010
+      },
+      {
+        "id": "out-poll-12",
+        "question": "Quiz: What decides who gets medical care first?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Medical need only",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Rank",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Our own side first",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011
+      },
+      {
+        "id": "out-poll-13",
+        "question": "Quiz: Who may be attacked while hanging in a parachute?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "A pilot who has left a burning aircraft",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Armed soldiers who jump in order to attack",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012
+      },
+      {
+        "id": "out-poll-14",
+        "question": "Quiz: A farmer has cared for a wounded enemy soldier. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The farmer may not be punished for it",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The farmer must pay a fine",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "The farmer becomes a prisoner of war",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013
+      },
+      {
+        "id": "out-poll-15",
+        "question": "Quiz: A prisoner of war tries to escape. What must always come before the use of weapons?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "A warning",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "An order from a general",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Nothing",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014
+      }
+    ],
+    "activePollId": null
+  }
+}

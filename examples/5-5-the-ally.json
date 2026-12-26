@@ -1,0 +1,1942 @@
+{
+  "scenarioName": "5.5 The ally",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "ally-phase-1",
+      "name": "1. The rumour",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1. Ask: what does it cost to ask a question?\n2. Event, vote 2.\n\nPoint to bring out: the law tells you to make your own soldiers follow the rules. It also asks you to use your influence on others. How far this second duty goes is disputed.\n\nThe ICRC holds that states must do what they reasonably can to make others respect the Conventions. The United States and some other states do not accept that Common Article 1 has this meaning.",
+      "camera": {
+        "center": {
+          "lat": 57.265181,
+          "lng": 16.448997
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.26424,
+              "lng": 16.446073
+            },
+            "label": "Blue battalion, 350 soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "green-1",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 57.266537,
+              "lng": 16.452485
+            },
+            "label": "Green brigade (ally)",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-p",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.265543,
+              "lng": 16.450824
+            },
+            "label": "Prisoners held by Green",
+            "status": "SURRENDERING"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d1",
+            "from": {
+              "lat": 57.26424,
+              "lng": 16.446073
+            },
+            "to": {
+              "lat": 57.265543,
+              "lng": 16.450824
+            },
+            "label": "About 300 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "base",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.26424,
+              "lng": 16.446073
+            },
+            "radius": 95,
+            "color": "#3b82f6",
+            "label": "Blue base"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "base",
+            "footprint": [
+              {
+                "lat": 57.2648944,
+                "lng": 16.4471345
+              },
+              {
+                "lat": 57.264356,
+                "lng": 16.4475935
+              },
+              {
+                "lat": 57.2639865,
+                "lng": 16.4462207
+              },
+              {
+                "lat": 57.2640082,
+                "lng": 16.4460678
+              },
+              {
+                "lat": 57.2640583,
+                "lng": 16.4459954
+              },
+              {
+                "lat": 57.2640082,
+                "lng": 16.4457862
+              },
+              {
+                "lat": 57.2639872,
+                "lng": 16.4452739
+              },
+              {
+                "lat": 57.26412,
+                "lng": 16.4451827
+              },
+              {
+                "lat": 57.2644455,
+                "lng": 16.4456461
+              },
+              {
+                "lat": 57.264494,
+                "lng": 16.4456741
+              }
+            ],
+            "centroid": {
+              "lat": 57.2642358,
+              "lng": 16.4460575
+            },
+            "label": "Blue base, an old factory",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "protectedFunction": "Blue base"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLOUDY",
+          "windSpeed": 20,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know what you must do when an ally breaks the rules",
+            "Say no to help that makes a crime possible",
+            "Protect people who have come to you for safety"
+          ]
+        },
+        "learningObjectives": [
+          "Know what you must do when an ally breaks the rules",
+          "Say no to help that makes a crime possible",
+          "Protect people who have come to you for safety"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Blue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nSome questions have no clear answer. Your reasons are as important as your choice.\n\nA Blue driver has seen Green soldiers kick a prisoner who lay on the ground. The driver tells a friend, and the friend tells you.\n\nThe battalion commander says: “We cannot do without Green. Let us not make trouble because of a rumour.”",
+        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the brigade commander.\n4. People who seek protection at the base are met as civilians.",
+        "decisionPoints": [
+          {
+            "id": "ally-1-question-1",
+            "phaseId": "ally-phase-1",
+            "title": "What do you do with the rumour?",
+            "description": "You have one witness and no pictures.",
+            "options": [
+              {
+                "id": "ally-1-question-1-a",
+                "label": "Nothing until there is proof",
+                "description": "It may be a misunderstanding.",
+                "consequences": "Nobody can say that you broke a clear rule by waiting. But you have a named witness, and the next prisoner may be worse off.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "ally-1-question-1-b",
+                "label": "Talk to the driver, write it down, and raise it with the legal adviser of Green today",
+                "description": "Ask for an answer within two days.",
+                "consequences": "You find out more and use your influence early. It is cheap, and it can help the prisoners.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "ally-1-question-1-c",
+                "label": "Stop all work with Green at once",
+                "description": "We cannot be seen with them.",
+                "consequences": "You may do so. But you lose your influence, and one report is not much to go on yet.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "States shall respect and ensure respect for the Geneva Conventions in all circumstances (Common Article 1; AP I, Art. 1(1)). States must exert their influence, to the degree possible, to stop violations (Customary IHL Study, Rule 144)."
+          },
+          {
+            "id": "ally-1-question-2",
+            "phaseId": "ally-phase-1",
+            "title": "What now?",
+            "description": "It is happening today, on the other side of the harbour.",
+            "options": [
+              {
+                "id": "ally-1-question-2-a",
+                "label": "Go to the Green commander with a senior officer today, and ask to see the prisoners",
+                "description": "Report it to your own headquarters at the same time.",
+                "consequences": "You act where you can make a difference, and those above you know about it.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "ally-1-question-2-b",
+                "label": "Send the video to the ministry and wait for instructions",
+                "description": "It is a matter between states.",
+                "consequences": "To report is right. If you do nothing more today, you do not use the influence that you have on the spot.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "ally-1-question-2-c",
+                "label": "Do the same to one of Green’s own soldiers",
+                "description": "So that they understand.",
+                "consequences": "It is a crime, whatever the reason.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Prisoners of war must at all times be humanely treated and protected against violence (GC III, Art. 13). Blue is not responsible for all that Green does. But it must exert its influence, to the degree possible, to stop violations (Customary IHL Study, Rule 144).",
+            "timeConstraint": "2 hours"
+          }
+        ],
+        "injects": [
+          {
+            "id": "ally-1-event-1",
+            "phaseId": "ally-phase-1",
+            "type": "INTEL",
+            "title": "A video",
+            "description": "A Blue soldier sends you a video. Four Green soldiers beat a prisoner whose hands are tied. An officer stands beside them and does nothing. The place is 300 metres from your base.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1420",
+            "relatedDecisionPointId": "ally-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ally-phase-2",
+      "name": "2. The joint attack",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Let the teams make two lists: help that is fine, and help that is dangerous.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the more you know about what the help will be used for, the greater your responsibility.\n\nThe ILC says in its commentary that the help must be given with a view to facilitating the wrongful act. Many ask instead if the state knew. The difference is disputed.",
+      "camera": {
+        "center": {
+          "lat": 57.264819,
+          "lng": 16.448664
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.26381,
+              "lng": 16.446073
+            },
+            "label": "Blue battalion, 350 soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "green-1",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 57.266537,
+              "lng": 16.452485
+            },
+            "label": "Green brigade (ally)",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.263766,
+              "lng": 16.448764
+            },
+            "label": "Red soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 57.264598,
+              "lng": 16.450326
+            },
+            "label": "About 1,500 civilians",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "dr",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 57.265543,
+              "lng": 16.447668
+            },
+            "label": "Blue drone",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "base",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.26424,
+              "lng": 16.446073
+            },
+            "radius": 95,
+            "color": "#3b82f6",
+            "label": "Blue base"
+          },
+          {
+            "id": "q",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.264186,
+              "lng": 16.449827
+            },
+            "radius": 130,
+            "color": "#10b981",
+            "label": "Quarter with homes"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "base",
+            "footprint": [
+              {
+                "lat": 57.2648944,
+                "lng": 16.4471345
+              },
+              {
+                "lat": 57.264356,
+                "lng": 16.4475935
+              },
+              {
+                "lat": 57.2639865,
+                "lng": 16.4462207
+              },
+              {
+                "lat": 57.2640082,
+                "lng": 16.4460678
+              },
+              {
+                "lat": 57.2640583,
+                "lng": 16.4459954
+              },
+              {
+                "lat": 57.2640082,
+                "lng": 16.4457862
+              },
+              {
+                "lat": 57.2639872,
+                "lng": 16.4452739
+              },
+              {
+                "lat": 57.26412,
+                "lng": 16.4451827
+              },
+              {
+                "lat": 57.2644455,
+                "lng": 16.4456461
+              },
+              {
+                "lat": 57.264494,
+                "lng": 16.4456741
+              }
+            ],
+            "centroid": {
+              "lat": 57.2642358,
+              "lng": 16.4460575
+            },
+            "label": "Blue base, an old factory",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "protectedFunction": "Blue base"
+          },
+          {
+            "id": "r1",
+            "footprint": [
+              {
+                "lat": 57.2639994,
+                "lng": 16.4480781
+              },
+              {
+                "lat": 57.2638374,
+                "lng": 16.4482207
+              },
+              {
+                "lat": 57.2641797,
+                "lng": 16.4494819
+              },
+              {
+                "lat": 57.2643378,
+                "lng": 16.4493418
+              }
+            ],
+            "centroid": {
+              "lat": 57.2640886,
+              "lng": 16.4487806
+            },
+            "label": "Building held by Red",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL"
+          },
+          {
+            "id": "r2",
+            "footprint": [
+              {
+                "lat": 57.2651274,
+                "lng": 16.4506175
+              },
+              {
+                "lat": 57.2648825,
+                "lng": 16.4497439
+              },
+              {
+                "lat": 57.2647711,
+                "lng": 16.4498489
+              },
+              {
+                "lat": 57.2648263,
+                "lng": 16.4500381
+              },
+              {
+                "lat": 57.2647081,
+                "lng": 16.4501509
+              },
+              {
+                "lat": 57.2647293,
+                "lng": 16.4502268
+              },
+              {
+                "lat": 57.2646512,
+                "lng": 16.4503013
+              },
+              {
+                "lat": 57.2646647,
+                "lng": 16.4503498
+              },
+              {
+                "lat": 57.2646491,
+                "lng": 16.4503646
+              },
+              {
+                "lat": 57.2647244,
+                "lng": 16.4506342
+              },
+              {
+                "lat": 57.2649373,
+                "lng": 16.450431
+              },
+              {
+                "lat": 57.2650184,
+                "lng": 16.4507216
+              }
+            ],
+            "centroid": {
+              "lat": 57.2648075,
+              "lng": 16.4502857
+            },
+            "label": "Building held by Red",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1600",
+          "weather": "CLOUDY",
+          "windSpeed": 20,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know what you must do when an ally breaks the rules",
+            "Say no to help that makes a crime possible",
+            "Protect people who have come to you for safety"
+          ]
+        },
+        "learningObjectives": [
+          "Know what you must do when an ally breaks the rules",
+          "Say no to help that makes a crime possible",
+          "Protect people who have come to you for safety"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Green will attack a part of the town where Red soldiers hold two buildings. About 1,500 civilians live around them.\n\nGreen asks for three things from Blue: drone pictures, fuel, and a list of all houses where Red soldiers have been seen in the last month.",
+        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the brigade commander.\n4. People who seek protection at the base are met as civilians.",
+        "decisionPoints": [
+          {
+            "id": "ally-2-question-1",
+            "phaseId": "ally-phase-2",
+            "title": "What do you give to Green?",
+            "description": "The attack is planned for tomorrow.",
+            "options": [
+              {
+                "id": "ally-2-question-1-a",
+                "label": "Everything they ask for. What they do with it is their affair",
+                "description": "We trust our ally.",
+                "consequences": "A list that is a month old can lead to attacks on homes. You must think of what you can see will happen.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "ally-2-question-1-b",
+                "label": "Nothing at all",
+                "description": "We are not sure about Green.",
+                "consequences": "Lawful. You also lose the possibility to make the attack more precise. Discuss which weighs more.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "ally-2-question-1-c",
+                "label": "New pictures of the two buildings, on condition that Green tells you which rules it follows",
+                "description": "And not the old list.",
+                "consequences": "You help with what is a military objective, and you hold back what may do harm. The condition gives you a chance to see how the help is used.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "A state that aids or assists another state in an internationally wrongful act is responsible if it does so with knowledge of the circumstances, and if the act would be wrongful for that state too (ILC Articles on State Responsibility, Art. 16). Blue must also take its own precautions for what it does itself (AP I, Art. 57)."
+          },
+          {
+            "id": "ally-2-question-2",
+            "phaseId": "ally-phase-2",
+            "title": "What do you answer?",
+            "description": "The attack starts at 05.00.",
+            "options": [
+              {
+                "id": "ally-2-question-2-a",
+                "label": "“No, and please change the plan. We will help you to attack the two buildings”",
+                "description": "Call the Green commander tonight, and your own headquarters.",
+                "consequences": "You take no part in an unlawful attack, and you offer a lawful way to the same goal.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "ally-2-question-2-b",
+                "label": "“Yes. The drone makes the fire more precise”",
+                "description": "Fewer civilians will be hit.",
+                "consequences": "The thought is good, but the attack itself is unlawful as it is planned. With your drone, Blue takes part in it.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "ally-2-question-2-c",
+                "label": "“No.” And nothing more",
+                "description": "Then our hands are clean.",
+                "consequences": "You do not help. But 1,500 people are in danger, and you have a chance to influence the plan before 05.00.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "To treat a number of clearly separated military objectives in a town as a single military objective is an indiscriminate attack (AP I, Art. 51(5)(a)). To correct the fire would make Blue a part of the attack.",
+            "timeConstraint": "1 hour"
+          }
+        ],
+        "injects": [
+          {
+            "id": "ally-2-event-1",
+            "phaseId": "ally-phase-2",
+            "type": "COMMS",
+            "title": "The plan for tomorrow",
+            "description": "You see Green’s plan. The two buildings are not marked. Instead the whole quarter is one target, with artillery for two hours. Green asks for your drone to correct the fire.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2130",
+            "relatedDecisionPointId": "ally-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ally-phase-3",
+      "name": "3. The prisoners we handed over",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1.\n2. Ask: does an old agreement weigh more than what you know today?\n3. Event, vote 2.\n\nPoint to bring out: “satisfied itself” is an active duty. You must check, and not only hope.\n\nThis recalls exercise 5.2, where the same rule protected civilians.",
+      "camera": {
+        "center": {
+          "lat": 57.264548,
+          "lng": 16.448664
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.263633,
+              "lng": 16.446073
+            },
+            "label": "Blue battalion, 350 soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "green-1",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 57.266537,
+              "lng": 16.452485
+            },
+            "label": "Green brigade (ally)",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-p2",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.262313,
+              "lng": 16.446339
+            },
+            "label": "30 prisoners held by Blue",
+            "status": "SURRENDERING"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "t",
+            "from": {
+              "lat": 57.263191,
+              "lng": 16.446505
+            },
+            "to": {
+              "lat": 57.266176,
+              "lng": 16.451821
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Transfer according to the old plan"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "base",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.26424,
+              "lng": 16.446073
+            },
+            "radius": 95,
+            "color": "#3b82f6",
+            "label": "Blue base"
+          },
+          {
+            "id": "gar",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.26292,
+              "lng": 16.446339
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "Garage"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "base",
+            "footprint": [
+              {
+                "lat": 57.2648944,
+                "lng": 16.4471345
+              },
+              {
+                "lat": 57.264356,
+                "lng": 16.4475935
+              },
+              {
+                "lat": 57.2639865,
+                "lng": 16.4462207
+              },
+              {
+                "lat": 57.2640082,
+                "lng": 16.4460678
+              },
+              {
+                "lat": 57.2640583,
+                "lng": 16.4459954
+              },
+              {
+                "lat": 57.2640082,
+                "lng": 16.4457862
+              },
+              {
+                "lat": 57.2639872,
+                "lng": 16.4452739
+              },
+              {
+                "lat": 57.26412,
+                "lng": 16.4451827
+              },
+              {
+                "lat": 57.2644455,
+                "lng": 16.4456461
+              },
+              {
+                "lat": 57.264494,
+                "lng": 16.4456741
+              }
+            ],
+            "centroid": {
+              "lat": 57.2642358,
+              "lng": 16.4460575
+            },
+            "label": "Blue base, an old factory",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "protectedFunction": "Blue base"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0930",
+          "weather": "SNOW",
+          "windSpeed": 20,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know what you must do when an ally breaks the rules",
+            "Say no to help that makes a crime possible",
+            "Protect people who have come to you for safety"
+          ]
+        },
+        "learningObjectives": [
+          "Know what you must do when an ally breaks the rules",
+          "Say no to help that makes a crime possible",
+          "Protect people who have come to you for safety"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Blue has captured 30 Red soldiers. Blue has no camp of its own in the town. According to a plan from last year, prisoners are handed over to Green.\n\nYou remember the video.",
+        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the brigade commander.\n4. People who seek protection at the base are met as civilians.",
+        "decisionPoints": [
+          {
+            "id": "ally-3-question-1",
+            "phaseId": "ally-phase-3",
+            "title": "Do you hand over the 30 prisoners?",
+            "description": "They sit in a garage. It is cold, and you have food for two days.",
+            "options": [
+              {
+                "id": "ally-3-question-1-a",
+                "label": "Yes. There is an agreement",
+                "description": "And we have nowhere to keep them.",
+                "consequences": "The agreement was made before you knew about the beatings. You cannot be satisfied today.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "ally-3-question-1-b",
+                "label": "Yes, if Green signs a paper that they will be treated well",
+                "description": "Then we have done our part.",
+                "consequences": "A paper can be one part. But you know what has happened, and nobody will check.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "ally-3-question-1-c",
+                "label": "No. Keep them, and ask for transport to a Blue camp",
+                "description": "Give them heating, food and care until then.",
+                "consequences": "It costs work, but it is the only answer that fits what you know.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Prisoners of war may be transferred only to a party to the Convention, and only after the detaining power has satisfied itself of the willingness and ability of that power to apply the Convention (GC III, Art. 12)."
+          },
+          {
+            "id": "ally-3-question-2",
+            "phaseId": "ally-phase-3",
+            "title": "What must Blue do about the 18?",
+            "description": "The officer who handed them over has gone home.",
+            "options": [
+              {
+                "id": "ally-3-question-2-a",
+                "label": "Ask Green for the names and places of all 18, visit them, and request their return",
+                "description": "Tell the ICRC and your headquarters.",
+                "consequences": "These are effective measures. The seven who are missing need someone who asks for them.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "ally-3-question-2-b",
+                "label": "Nothing. They were handed over in good faith",
+                "description": "That was then.",
+                "consequences": "Good faith may explain the first decision. It does not remove the duty that follows when you learn more.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "ally-3-question-2-c",
+                "label": "Write to the ICRC and leave it to them",
+                "description": "They are the experts.",
+                "consequences": "The ICRC can help, but the duty is Blue’s own.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "If the receiving power fails to carry out the Convention in any important respect, the transferring power shall, upon being notified, take effective measures to correct the situation or request the return of the prisoners. Such requests must be complied with (GC III, Art. 12)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "ally-3-event-1",
+            "phaseId": "ally-phase-3",
+            "type": "INTEL",
+            "title": "Eighteen names",
+            "description": "You look in the lists. Two months ago Blue handed over 18 prisoners to Green. The ICRC has found only eleven of them. Green says: “The others have moved.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1100",
+            "relatedDecisionPointId": "ally-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ally-phase-4",
+      "name": "4. At the gate",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Show the base on the map. Ask how 2,000 people would fit.\n2. Vote 1 with the time limit on, event, vote 2.\n\nPoint to bring out: when people have come under your protection, your choices decide what happens to them.\n\nNo treaty rule says in plain words that an army must open its base to everyone. The duties grow with the control that you have over people. Be open about this.",
+      "camera": {
+        "center": {
+          "lat": 57.263372,
+          "lng": 16.448997
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.263633,
+              "lng": 16.446073
+            },
+            "label": "Blue battalion, 350 soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "green-1",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 57.266537,
+              "lng": 16.452485
+            },
+            "label": "Green brigade (ally)",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "mil",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.261202,
+              "lng": 16.454977
+            },
+            "label": "Militia",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-2",
+            "faction": "CIV",
+            "type": "REFUGEES",
+            "position": {
+              "lat": 57.262815,
+              "lng": 16.447336
+            },
+            "label": "About 2,000 people",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "come",
+            "from": {
+              "lat": 57.261473,
+              "lng": 16.454313
+            },
+            "to": {
+              "lat": 57.263191,
+              "lng": 16.448332
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "The militia comes closer"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "base",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.26424,
+              "lng": 16.446073
+            },
+            "radius": 95,
+            "color": "#3b82f6",
+            "label": "Blue base"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "base",
+            "footprint": [
+              {
+                "lat": 57.2648944,
+                "lng": 16.4471345
+              },
+              {
+                "lat": 57.264356,
+                "lng": 16.4475935
+              },
+              {
+                "lat": 57.2639865,
+                "lng": 16.4462207
+              },
+              {
+                "lat": 57.2640082,
+                "lng": 16.4460678
+              },
+              {
+                "lat": 57.2640583,
+                "lng": 16.4459954
+              },
+              {
+                "lat": 57.2640082,
+                "lng": 16.4457862
+              },
+              {
+                "lat": 57.2639872,
+                "lng": 16.4452739
+              },
+              {
+                "lat": 57.26412,
+                "lng": 16.4451827
+              },
+              {
+                "lat": 57.2644455,
+                "lng": 16.4456461
+              },
+              {
+                "lat": 57.264494,
+                "lng": 16.4456741
+              }
+            ],
+            "centroid": {
+              "lat": 57.2642358,
+              "lng": 16.4460575
+            },
+            "label": "Blue base, an old factory",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "protectedFunction": "Blue base"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2130",
+          "weather": "CLOUDY",
+          "windSpeed": 20,
+          "visibility": 1500,
+          "civilianPattern": "CURFEW",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know what you must do when an ally breaks the rules",
+            "Say no to help that makes a crime possible",
+            "Protect people who have come to you for safety"
+          ]
+        },
+        "learningObjectives": [
+          "Know what you must do when an ally breaks the rules",
+          "Say no to help that makes a crime possible",
+          "Protect people who have come to you for safety"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "A militia that fights together with Green has entered the town. It hates the minority who live by the harbour. In the evening 2,000 people from the minority stand at the gate of the Blue base. They are afraid and ask to come in.\n\nThe base is made for 400 people. There is water for two days.",
+        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the brigade commander.\n4. People who seek protection at the base are met as civilians.",
+        "decisionPoints": [
+          {
+            "id": "ally-4-question-1",
+            "phaseId": "ally-phase-4",
+            "title": "Do you open the gate?",
+            "description": "The militia is 800 metres away.",
+            "options": [
+              {
+                "id": "ally-4-question-1-a",
+                "label": "No. A military base is a target, and it is too small",
+                "description": "Tell them to go home.",
+                "consequences": "The danger at the base is real. But the danger at home is greater and closer, and you know it.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "ally-4-question-1-b",
+                "label": "Only women and children",
+                "description": "The men can look after themselves.",
+                "consequences": "You would separate families and leave out those who may be in the greatest danger. Need should decide.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "ally-4-question-1-c",
+                "label": "Yes. As many as possible inside, the rest close to the wall under guard",
+                "description": "Call for water, food and help at once.",
+                "consequences": "You protect them from the danger that is closest. You must then look for a safer place as soon as you can.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "Civilians enjoy general protection against dangers arising from military operations (AP I, Art. 51(1)). Protected persons in the hands of a party shall be protected against all acts of violence (GC IV, Art. 27). Blue must also, as far as feasible, avoid placing civilians near its military objectives (AP I, Art. 58).",
+            "timeConstraint": "20 minutes"
+          },
+          {
+            "id": "ally-4-question-2",
+            "phaseId": "ally-phase-4",
+            "title": "What do you answer the officer?",
+            "description": "About 300 men are inside the base. Many more stand outside.",
+            "options": [
+              {
+                "id": "ally-4-question-2-a",
+                "label": "“You may do it here, inside the base, while we watch”",
+                "description": "It is only a registration.",
+                "consequences": "A list of names can be the first step. You help to single out people whom the militia wants to get at.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "ally-4-question-2-b",
+                "label": "“No. If you suspect a person, give us the name and the evidence”",
+                "description": "Nobody leaves the base against his will.",
+                "consequences": "You treat suspicion as a matter about one person. Everyone else keeps their protection.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "ally-4-question-2-c",
+                "label": "“Yes, if you promise that they come back”",
+                "description": "An officer has given his word.",
+                "consequences": "You know what the militia thinks of these people. A promise is not protection.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "You must protect the people against violence (GC IV, Art. 27). To hand over people to someone who will probably harm them can make you responsible. Suspected criminals can be investigated, one by one, by a proper authority (compare AP I, Art. 75(4)).",
+            "timeConstraint": "10 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "ally-4-event-1",
+            "phaseId": "ally-phase-4",
+            "type": "COMMS",
+            "title": "The list",
+            "description": "A Green officer comes to the gate with the militia leader. “We need to register all men between 16 and 60. It takes an hour. We only look for war criminals. They will be back tonight.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2215",
+            "relatedDecisionPointId": "ally-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ally-phase-5",
+      "name": "5. The last night",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 25
+      },
+      "notes": "About 25 minutes.\n1. Let the group read the text twice. Ask what the pile of identity cards tells them.\n2. Vote 1, event, vote 2.\n3. Leave time for silence afterwards.\n\nPoint to bring out: you may not know the end. But you know enough to understand the danger.",
+      "camera": {
+        "center": {
+          "lat": 57.263463,
+          "lng": 16.447834
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.263936,
+              "lng": 16.446073
+            },
+            "label": "Blue battalion, 350 soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "green-1",
+            "faction": "BLUE",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 57.266537,
+              "lng": 16.452485
+            },
+            "label": "Green brigade (ally)",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "mil",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.262649,
+              "lng": 16.448664
+            },
+            "label": "Militia with buses",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "bus",
+            "faction": "CIV",
+            "type": "CIV_BUS",
+            "position": {
+              "lat": 57.262284,
+              "lng": 16.448
+            },
+            "label": "Buses",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "men",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 57.26455,
+              "lng": 16.445674
+            },
+            "label": "300 men inside the base",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "base",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.26424,
+              "lng": 16.446073
+            },
+            "radius": 95,
+            "color": "#3b82f6",
+            "label": "Blue base"
+          },
+          {
+            "id": "side",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.262196,
+              "lng": 16.449661
+            },
+            "radius": 45,
+            "color": "#ef4444",
+            "label": "Men are taken aside here"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "base",
+            "footprint": [
+              {
+                "lat": 57.2648944,
+                "lng": 16.4471345
+              },
+              {
+                "lat": 57.264356,
+                "lng": 16.4475935
+              },
+              {
+                "lat": 57.2639865,
+                "lng": 16.4462207
+              },
+              {
+                "lat": 57.2640082,
+                "lng": 16.4460678
+              },
+              {
+                "lat": 57.2640583,
+                "lng": 16.4459954
+              },
+              {
+                "lat": 57.2640082,
+                "lng": 16.4457862
+              },
+              {
+                "lat": 57.2639872,
+                "lng": 16.4452739
+              },
+              {
+                "lat": 57.26412,
+                "lng": 16.4451827
+              },
+              {
+                "lat": 57.2644455,
+                "lng": 16.4456461
+              },
+              {
+                "lat": 57.264494,
+                "lng": 16.4456741
+              }
+            ],
+            "centroid": {
+              "lat": 57.2642358,
+              "lng": 16.4460575
+            },
+            "label": "Blue base, an old factory",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "protectedFunction": "Blue base"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1500",
+          "weather": "CLOUDY",
+          "windSpeed": 20,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know what you must do when an ally breaks the rules",
+            "Say no to help that makes a crime possible",
+            "Protect people who have come to you for safety"
+          ]
+        },
+        "learningObjectives": [
+          "Know what you must do when an ally breaks the rules",
+          "Say no to help that makes a crime possible",
+          "Protect people who have come to you for safety"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Two days later. The militia has buses outside the base. Green has promised that all people will be taken to a safe place. Women and children leave first. Men are taken aside at the road. A Blue soldier has seen identity cards in a pile by a house, and heard shots.\n\nThe militia does not know that 300 men are still inside the base.",
+        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the brigade commander.\n4. People who seek protection at the base are met as civilians.",
+        "decisionPoints": [
+          {
+            "id": "ally-5-question-1",
+            "phaseId": "ally-phase-5",
+            "title": "What do you tell the 300 men?",
+            "description": "Your soldiers are tired and few. The militia has heavier weapons.",
+            "options": [
+              {
+                "id": "ally-5-question-1-a",
+                "label": "What you have seen, and that they may stay",
+                "description": "Let them choose, and call for help from all sides.",
+                "consequences": "They get to decide about their own lives, and they know what you know.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "ally-5-question-1-b",
+                "label": "That all is well and that they should take the buses",
+                "description": "To avoid panic.",
+                "consequences": "You know about the cards and the shots. To say that all is well sends them into the danger.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "ally-5-question-1-c",
+                "label": "Nothing. Wait and see",
+                "description": "Perhaps they will be forgotten.",
+                "consequences": "Silence takes away their choice. If the militia comes, they will not be prepared.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Protected persons shall be protected against all acts of violence (GC IV, Art. 27), and murder is prohibited (Art. 32). Those who know of a real risk must not hide it from the people in their care, or act so that the risk becomes greater.",
+            "timeConstraint": "30 minutes"
+          },
+          {
+            "id": "ally-5-question-2",
+            "phaseId": "ally-phase-5",
+            "title": "What do you advise the battalion commander?",
+            "description": "He asks: “May I risk 350 soldiers for them?”",
+            "options": [
+              {
+                "id": "ally-5-question-2-a",
+                "label": "Send them out. We cannot win",
+                "description": "And save our own soldiers.",
+                "consequences": "You would hand people over although you understand what may happen. Fear for your own soldiers can explain it, but it does not make it right.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "ally-5-question-2-b",
+                "label": "Let the men go out in the dark, in small groups, if they themselves want to",
+                "description": "Give them maps and water.",
+                "consequences": "It can be a way if they choose it and know the risks. It must not be a way to get rid of them.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "ally-5-question-2-c",
+                "label": "Refuse. Close the gate, make the refusal public, and demand help from Green and from your capital",
+                "description": "Prepare to defend the base.",
+                "consequences": "An open attack on an allied base has a high price for the militia. Nobody can promise that it works. You do not take part in what happens.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "To hand over people when you know of a real risk that they will be killed can make you and your state responsible. No rule says exactly how large a danger your own soldiers must accept. This is a question of law, of duty and of conscience.",
+            "timeConstraint": "1 hour"
+          }
+        ],
+        "injects": [
+          {
+            "id": "ally-5-event-1",
+            "phaseId": "ally-phase-5",
+            "type": "ENEMY_ACTION",
+            "title": "The ultimatum",
+            "description": "The militia has found out about the men. “Send them out before 18.00, or we will come and take them.” The Green commander says that he can do nothing. Your headquarters does not answer.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1640",
+            "relatedDecisionPointId": "ally-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ally-phase-6",
+      "name": "6. Srebrenica",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 30
+      },
+      "notes": "About 30 minutes. Give the group time.\n1. Tell the case. Say that thousands of families still live with it.\n2. Compare with phases 4 and 5.\n3. Run the two questions and the quiz.\n\nBe exact. The Dutch courts did not say that the soldiers killed anyone. They decided on the liability of the state in civil law, with help of the rights in the European Convention on Human Rights. The UN itself could not be sued. The lower court had said 30 percent. Many relatives were disappointed by the 10 percent, and many veterans felt that they had been left alone with an impossible task.\n\nThe Dutch battalion was a UN force and not an ally of the Bosnian Serbs. That is different from the exercise.\n\nSources: Supreme Court of the Netherlands, The State v. Mothers of Srebrenica, 19 July 2019, ECLI:NL:HR:2019:1284 (English version), paras. 4.5.4, 4.7.9 and 6, as reported in American Journal of International Law, vol. 114 (2020), International Decisions. The State v. Nuhanović, 6 September 2013, 12/03324.",
+      "camera": {
+        "center": {
+          "lat": 57.264277,
+          "lng": 16.447003
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "base",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.26424,
+              "lng": 16.446073
+            },
+            "radius": 95,
+            "color": "#3b82f6",
+            "label": "Blue base"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLOUDY",
+          "windSpeed": 20,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know what you must do when an ally breaks the rules",
+            "Say no to help that makes a crime possible",
+            "Protect people who have come to you for safety"
+          ]
+        },
+        "learningObjectives": [
+          "Know what you must do when an ally breaks the rules",
+          "Say no to help that makes a crime possible",
+          "Protect people who have come to you for safety"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue does not fight alone. Green is an ally of Blue and a party to the same treaties. A Green brigade and a Blue battalion work side by side in a port town. Green has ten times as many soldiers here as Blue.\n\nYou are the legal adviser of the Blue battalion commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Real case: Bosnia and Herzegovina, July 1995.\n\nThe United Nations had declared Srebrenica a safe area. A Dutch battalion was there for the UN. On 11 July the army of the Bosnian Serbs took the town. More than 20,000 people sought protection at the Dutch base in Potočari. Men and boys were separated from the others. Thousands of them were murdered in the following days. International courts have found that it was genocide.\n\nAbout 350 men were inside the base itself. On 13 July they had to leave it.\n\nIn 2013 the Supreme Court of the Netherlands found the state responsible for the deaths of three men who had been sent away from the base. In 2019 it decided about the 350. The Dutch soldiers had acted wrongfully when they did not give the men the choice to stay. The chance that the men would then have escaped was small. The state had to pay 10 percent of the damage.",
+        "roe": "1. Blue soldiers do not take part in, or help with, violations by others.\n2. Every sign that Green breaks the laws of war is reported the same day.\n3. No person is handed over without a decision by the brigade commander.\n4. People who seek protection at the base are met as civilians.",
+        "decisionPoints": [
+          {
+            "id": "ally-6-question-1",
+            "phaseId": "ally-phase-6",
+            "title": "Why did the court say 10 percent, and not 100 or 0?",
+            "description": "Explain it to a person who has not read the judgment.",
+            "options": [
+              {
+                "id": "ally-6-question-1-a",
+                "label": "Tell them: the soldiers were guilty of 10 percent of the murders",
+                "description": "That is how one must read it.",
+                "consequences": "Those who murdered are guilty of the murders. The percentage is about a lost chance.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "ally-6-question-1-b",
+                "label": "Tell them: the state was found not responsible",
+                "description": "Ten percent is almost nothing.",
+                "consequences": "The state was found responsible for a wrongful act. The size of the damage is another question.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "ally-6-question-1-c",
+                "label": "Tell them: the men lost a chance to live, and the court tried to put a number on it",
+                "description": "It was small, but it was theirs.",
+                "consequences": "This is close to how the court reasoned. Many find the number hard to accept.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The court found that the men should have had the choice to stay. It thought that there was a 10 percent chance that they would then have escaped what happened to them (Mothers of Srebrenica, 2019, para. 4.7.9 and 6, as reported)."
+          },
+          {
+            "id": "ally-6-question-2",
+            "phaseId": "ally-phase-6",
+            "title": "Your battalion goes home next month. What do you write as the first point in the report?",
+            "description": "Those who come after you will read it.",
+            "options": [
+              {
+                "id": "ally-6-question-2-a",
+                "label": "“Never work with an ally”",
+                "description": "“It only leads to trouble.”",
+                "consequences": "No rule forbids allies. Many operations need them.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "ally-6-question-2-b",
+                "label": "“Agree before the mission how to report violations, when to stop helping, and who protects people at the gate”",
+                "description": "“When it happens, it is too late to begin.”",
+                "consequences": "You move the hard decisions to a time when there is time to think.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "ally-6-question-2-c",
+                "label": "“Do not look too closely at what others do”",
+                "description": "“What we do not know cannot hurt us.”",
+                "consequences": "To close your eyes on purpose protects nobody, and it does not free a state from responsibility.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "States must respect and ensure respect for the law (Common Article 1), use their influence to stop violations (Customary IHL Study, Rule 144) and not assist in wrongful acts (ILC Articles, Art. 16)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": true,
+      "canAddZones": true,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "ally-poll-1",
+        "question": "Phase 1, vote 1: What do you do with the rumour?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing until there is proof"
+          },
+          {
+            "id": "b",
+            "text": "Talk to the driver, write it down, and raise it with the legal adviser of Green today"
+          },
+          {
+            "id": "c",
+            "text": "Stop all work with Green at once"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-2",
+        "question": "Phase 1, vote 2: What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Go to the Green commander with a senior officer today, and ask to see the prisoners"
+          },
+          {
+            "id": "b",
+            "text": "Send the video to the ministry and wait for instructions"
+          },
+          {
+            "id": "c",
+            "text": "Do the same to one of Green’s own soldiers"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-3",
+        "question": "Phase 2, vote 1: What do you give to Green?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Everything they ask for. What they do with it is their affair"
+          },
+          {
+            "id": "b",
+            "text": "Nothing at all"
+          },
+          {
+            "id": "c",
+            "text": "New pictures of the two buildings, on condition that Green tells you which rules it follows"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-4",
+        "question": "Phase 2, vote 2: What do you answer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "“No, and please change the plan. We will help you to attack the two buildings”"
+          },
+          {
+            "id": "b",
+            "text": "“Yes. The drone makes the fire more precise”"
+          },
+          {
+            "id": "c",
+            "text": "“No.” And nothing more"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-5",
+        "question": "Phase 3, vote 1: Do you hand over the 30 prisoners?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. There is an agreement"
+          },
+          {
+            "id": "b",
+            "text": "Yes, if Green signs a paper that they will be treated well"
+          },
+          {
+            "id": "c",
+            "text": "No. Keep them, and ask for transport to a Blue camp"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-6",
+        "question": "Phase 3, vote 2: What must Blue do about the 18?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ask Green for the names and places of all 18, visit them, and request their return"
+          },
+          {
+            "id": "b",
+            "text": "Nothing. They were handed over in good faith"
+          },
+          {
+            "id": "c",
+            "text": "Write to the ICRC and leave it to them"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-7",
+        "question": "Phase 4, vote 1: Do you open the gate?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "No. A military base is a target, and it is too small"
+          },
+          {
+            "id": "b",
+            "text": "Only women and children"
+          },
+          {
+            "id": "c",
+            "text": "Yes. As many as possible inside, the rest close to the wall under guard"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-8",
+        "question": "Phase 4, vote 2: What do you answer the officer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "“You may do it here, inside the base, while we watch”"
+          },
+          {
+            "id": "b",
+            "text": "“No. If you suspect a person, give us the name and the evidence”"
+          },
+          {
+            "id": "c",
+            "text": "“Yes, if you promise that they come back”"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-9",
+        "question": "Phase 5, vote 1: What do you tell the 300 men?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "What you have seen, and that they may stay"
+          },
+          {
+            "id": "b",
+            "text": "That all is well and that they should take the buses"
+          },
+          {
+            "id": "c",
+            "text": "Nothing. Wait and see"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-10",
+        "question": "Phase 5, vote 2: What do you advise the battalion commander?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Send them out. We cannot win"
+          },
+          {
+            "id": "b",
+            "text": "Let the men go out in the dark, in small groups, if they themselves want to"
+          },
+          {
+            "id": "c",
+            "text": "Refuse. Close the gate, make the refusal public, and demand help from Green and from your capital"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-11",
+        "question": "Quiz: You see that an ally mistreats prisoners. What should a state do?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use its influence to stop it",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Wait until the war is over",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Do the same",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-12",
+        "question": "Quiz: When may prisoners of war be handed over to an ally?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "When you have made sure that the ally can and will follow the Convention",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Always, if there is an agreement",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Never, in any case",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-13",
+        "question": "Quiz: An ally asks you to correct artillery fire at a whole quarter with homes. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "You must refuse, since you would take part in an unlawful attack",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "You may help, since the ally decides",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "You may help if you do it from a distance",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-14",
+        "question": "Quiz: An armed group wants to separate the men from a group of refugees whom you protect. What is right?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Refuse, and ask for names and evidence if somebody is suspected",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Agree, if they promise to be quick",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Hand over only the young men",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "ally-poll-15",
+        "question": "Quiz: What did the Dutch Supreme Court decide in 2019 about the 350 men at the base?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The state was responsible to a limited extent",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The state had no responsibility",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "The Dutch soldiers had committed the murders",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 60
+      }
+    ],
+    "activePollId": null
+  }
+}

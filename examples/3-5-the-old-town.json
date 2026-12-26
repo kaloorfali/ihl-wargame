@@ -1,0 +1,2692 @@
+{
+  "scenarioName": "3.5 The old town",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "culture-phase-1",
+      "name": "1. Movement in the tower",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1.\n2. Ask who may know what goes on in the tower.\n3. Read the event and run vote 2.\n\nPoint to bring out: cultural property may be attacked only in very rare cases, and the decision is lifted to a higher level.\n\nThe Second Protocol, Art. 6: the property has by its function been made into a military objective, there is no feasible alternative, an officer at the level of battalion commander or higher decides, and a warning is given when circumstances permit.",
+      "camera": {
+        "center": {
+          "lat": 58.44592,
+          "lng": 14.89312
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "ARMOR",
+            "position": {
+              "lat": 58.443478,
+              "lng": 14.898614
+            },
+            "label": "Blue tank company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 58.448724,
+              "lng": 14.889687
+            },
+            "label": "Red soldiers in the Old Town",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "road",
+            "from": {
+              "lat": 58.442393,
+              "lng": 14.901017
+            },
+            "to": {
+              "lat": 58.445287,
+              "lng": 14.89621
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "The road that Blue needs"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "old",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 58.448181,
+              "lng": 14.889343
+            },
+            "radius": 360,
+            "color": "#f59e0b",
+            "label": "Old Town"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "church",
+            "footprint": [
+              {
+                "lat": 58.4471953,
+                "lng": 14.8882785
+              },
+              {
+                "lat": 58.447185,
+                "lng": 14.8883032
+              },
+              {
+                "lat": 58.4471225,
+                "lng": 14.8884525
+              },
+              {
+                "lat": 58.4470996,
+                "lng": 14.888507
+              },
+              {
+                "lat": 58.447139,
+                "lng": 14.8885673
+              },
+              {
+                "lat": 58.447089,
+                "lng": 14.8886867
+              },
+              {
+                "lat": 58.4470437,
+                "lng": 14.8886174
+              },
+              {
+                "lat": 58.447005,
+                "lng": 14.8887099
+              },
+              {
+                "lat": 58.4468127,
+                "lng": 14.8884156
+              },
+              {
+                "lat": 58.4469218,
+                "lng": 14.8881553
+              },
+              {
+                "lat": 58.4469865,
+                "lng": 14.8880007
+              },
+              {
+                "lat": 58.4469972,
+                "lng": 14.8879753
+              },
+              {
+                "lat": 58.4470209,
+                "lng": 14.8880116
+              }
+            ],
+            "centroid": {
+              "lat": 58.4470476,
+              "lng": 14.8883601
+            },
+            "label": "Church with a tower",
+            "legalStatus": "PROTECTED_RELIGIOUS",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "UNKNOWN",
+            "source": "MANUAL",
+            "protectedFunction": "Church"
+          },
+          {
+            "id": "museum",
+            "footprint": [
+              {
+                "lat": 58.4461095,
+                "lng": 14.8880649
+              },
+              {
+                "lat": 58.4458353,
+                "lng": 14.8886051
+              },
+              {
+                "lat": 58.4458653,
+                "lng": 14.8886607
+              },
+              {
+                "lat": 58.4457897,
+                "lng": 14.8888097
+              },
+              {
+                "lat": 58.4457597,
+                "lng": 14.8887541
+              },
+              {
+                "lat": 58.4456483,
+                "lng": 14.8889738
+              },
+              {
+                "lat": 58.4455915,
+                "lng": 14.8888685
+              },
+              {
+                "lat": 58.4455564,
+                "lng": 14.8888035
+              },
+              {
+                "lat": 58.4455638,
+                "lng": 14.8887888
+              },
+              {
+                "lat": 58.4456366,
+                "lng": 14.8886453
+              },
+              {
+                "lat": 58.4454906,
+                "lng": 14.8883747
+              },
+              {
+                "lat": 58.4454384,
+                "lng": 14.8884776
+              },
+              {
+                "lat": 58.4454047,
+                "lng": 14.8885439
+              },
+              {
+                "lat": 58.4453527,
+                "lng": 14.8884476
+              },
+              {
+                "lat": 58.4455222,
+                "lng": 14.8881136
+              },
+              {
+                "lat": 58.445583,
+                "lng": 14.8882264
+              },
+              {
+                "lat": 58.4456587,
+                "lng": 14.8880773
+              },
+              {
+                "lat": 58.4455995,
+                "lng": 14.8879677
+              },
+              {
+                "lat": 58.4457677,
+                "lng": 14.8876361
+              },
+              {
+                "lat": 58.4458256,
+                "lng": 14.8877434
+              },
+              {
+                "lat": 58.4457495,
+                "lng": 14.8878935
+              },
+              {
+                "lat": 58.4457706,
+                "lng": 14.8879325
+              },
+              {
+                "lat": 58.4458525,
+                "lng": 14.8880843
+              },
+              {
+                "lat": 58.4458892,
+                "lng": 14.8881524
+              },
+              {
+                "lat": 58.4460188,
+                "lng": 14.887897
+              },
+              {
+                "lat": 58.446055,
+                "lng": 14.8879639
+              }
+            ],
+            "centroid": {
+              "lat": 58.4457052,
+              "lng": 14.8883272
+            },
+            "label": "Museum and archive",
+            "legalStatus": "CULTURAL_PROPERTY",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Museum and town archive"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0700",
+          "weather": "CLEAR",
+          "windSpeed": 10,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know which special rules protect cultural property and places of worship",
+            "Decide what may be done when the enemy uses such a place",
+            "Stop looting and protect collections that must be moved"
+          ]
+        },
+        "learningObjectives": [
+          "Know which special rules protect cultural property and places of worship",
+          "Decide what may be done when the enemy uses such a place",
+          "Stop looting and protect collections that must be moved"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue battalion stands outside a town with an old centre. There are narrow streets, a church, a museum and an archive with documents from the Middle Ages. About 1,500 people still live in the Old Town.\n\nIn this exercise, Blue and Red are also bound by the Hague Convention of 1954 on cultural property and its Second Protocol of 1999. The buildings on the map have invented uses.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A Blue battalion stands outside a town with an old centre. There are narrow streets, a church, a museum and an archive with documents from the Middle Ages. About 1,500 people still live in the Old Town.\n\nIn this exercise, Blue and Red are also bound by the Hague Convention of 1954 on cultural property and its Second Protocol of 1999. The buildings on the map have invented uses.\n\nRed soldiers hold the Old Town. This morning Blue’s guards saw something move at the top of the church tower. Half an hour later Red shells fell close to your vehicles.\n\nThe tank company asks for permission to fire at the tower.",
+        "roe": "1. No fire into the Old Town without a decision by the battalion commander.\n2. No Blue soldier uses a church, a museum or an archive for military purposes.\n3. Nothing is taken from the Old Town.\n4. Every hit in the Old Town is reported within one hour, whoever fired.",
+        "decisionPoints": [
+          {
+            "id": "culture-1-question-1",
+            "phaseId": "culture-phase-1",
+            "title": "May the tanks fire at the tower?",
+            "description": "The guard says: “A person, or a flag. I am not sure.”",
+            "options": [
+              {
+                "id": "culture-1-question-1-a",
+                "label": "Yes, one shell as a warning",
+                "description": "The tower is strong.",
+                "consequences": "A shell into the tower is an attack on a protected building on the basis of a guess.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "culture-1-question-1-b",
+                "label": "No. Move the vehicles out of sight, and find out what happens in the tower",
+                "description": "Use a drone and ask people who have left the town.",
+                "consequences": "You protect your soldiers now and get the facts that the decision needs.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "culture-1-question-1-c",
+                "label": "Yes, since the shells came after the movement",
+                "description": "There must be a connection.",
+                "consequences": "It is possible, but two events after each other prove nothing. The doubt speaks for the church.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "In case of doubt, a place of worship shall be presumed not to be used for military action (AP I, Art. 52(3)). Each Party shall do everything feasible to verify that the target is not protected cultural property (Second Protocol, Art. 7(a))."
+          },
+          {
+            "id": "culture-1-question-2",
+            "phaseId": "culture-phase-1",
+            "title": "What do you advise the battalion commander?",
+            "description": "The battalion needs the road for three hours.",
+            "options": [
+              {
+                "id": "culture-1-question-2-a",
+                "label": "Bring down the tower with artillery",
+                "description": "Red has itself to blame.",
+                "consequences": "Red has broken the rules by using the tower. That does not free Blue from its own duties, and smoke can do the job.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "culture-1-question-2-b",
+                "label": "Send a warning and fire at the tower with one precise weapon in an hour",
+                "description": "The commander has decided it himself.",
+                "consequences": "The level of decision and the warning are right. But as long as smoke gives a similar result, the attack is not imperatively required.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "culture-1-question-2-c",
+                "label": "Use smoke on the road, and demand that Red leaves the tower",
+                "description": "Keep the question open if the smoke does not work.",
+                "consequences": "There is a feasible alternative, so the tower may not be attacked now.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The tower is now used for military action. Even so, the duty to respect cultural property may be waived only when military necessity imperatively requires it (Hague Convention, Art. 4(2)), which means that there is no feasible alternative with a similar military advantage (Second Protocol, Art. 6(a)).",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "culture-1-event-1",
+            "phaseId": "culture-phase-1",
+            "type": "INTEL",
+            "title": "Two men with a radio",
+            "description": "The drone shows two Red soldiers with binoculars and a radio in the tower. Each time they speak, Red’s guns fire at the road. There are people in the houses around the church. Your engineers say that smoke could hide the road for as long as you need it.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0830",
+            "relatedDecisionPointId": "culture-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "culture-phase-2",
+      "name": "2. Mortars in the yard",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Let a team measure 75 metres from the mortars in each direction and count the houses.\n2. Vote 1.\n3. Read the event and run vote 2.\n\nPoint to bring out: the mortars are a lawful target wherever they stand. What the law limits is how you attack them.",
+      "camera": {
+        "center": {
+          "lat": 58.446915,
+          "lng": 14.893463
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 58.442936,
+              "lng": 14.901017
+            },
+            "label": "Blue battery",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-m",
+            "faction": "RED",
+            "type": "MORTAR",
+            "position": {
+              "lat": 58.449944,
+              "lng": 14.890614
+            },
+            "label": "Red mortars in a yard",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "dm",
+            "from": {
+              "lat": 58.449944,
+              "lng": 14.890614
+            },
+            "to": {
+              "lat": 58.445712,
+              "lng": 14.88833
+            },
+            "label": "To the museum"
+          }
+        ],
+        "zones": [
+          {
+            "id": "old",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 58.448181,
+              "lng": 14.889343
+            },
+            "radius": 360,
+            "color": "#f59e0b",
+            "label": "Old Town"
+          },
+          {
+            "id": "spread",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 58.449944,
+              "lng": 14.890614
+            },
+            "radius": 75,
+            "color": "#ef4444",
+            "label": "Spread of the battery"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "church",
+            "footprint": [
+              {
+                "lat": 58.4471953,
+                "lng": 14.8882785
+              },
+              {
+                "lat": 58.447185,
+                "lng": 14.8883032
+              },
+              {
+                "lat": 58.4471225,
+                "lng": 14.8884525
+              },
+              {
+                "lat": 58.4470996,
+                "lng": 14.888507
+              },
+              {
+                "lat": 58.447139,
+                "lng": 14.8885673
+              },
+              {
+                "lat": 58.447089,
+                "lng": 14.8886867
+              },
+              {
+                "lat": 58.4470437,
+                "lng": 14.8886174
+              },
+              {
+                "lat": 58.447005,
+                "lng": 14.8887099
+              },
+              {
+                "lat": 58.4468127,
+                "lng": 14.8884156
+              },
+              {
+                "lat": 58.4469218,
+                "lng": 14.8881553
+              },
+              {
+                "lat": 58.4469865,
+                "lng": 14.8880007
+              },
+              {
+                "lat": 58.4469972,
+                "lng": 14.8879753
+              },
+              {
+                "lat": 58.4470209,
+                "lng": 14.8880116
+              }
+            ],
+            "centroid": {
+              "lat": 58.4470476,
+              "lng": 14.8883601
+            },
+            "label": "Church with a tower",
+            "legalStatus": "PROTECTED_RELIGIOUS",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "UNKNOWN",
+            "source": "MANUAL",
+            "protectedFunction": "Church"
+          },
+          {
+            "id": "museum",
+            "footprint": [
+              {
+                "lat": 58.4461095,
+                "lng": 14.8880649
+              },
+              {
+                "lat": 58.4458353,
+                "lng": 14.8886051
+              },
+              {
+                "lat": 58.4458653,
+                "lng": 14.8886607
+              },
+              {
+                "lat": 58.4457897,
+                "lng": 14.8888097
+              },
+              {
+                "lat": 58.4457597,
+                "lng": 14.8887541
+              },
+              {
+                "lat": 58.4456483,
+                "lng": 14.8889738
+              },
+              {
+                "lat": 58.4455915,
+                "lng": 14.8888685
+              },
+              {
+                "lat": 58.4455564,
+                "lng": 14.8888035
+              },
+              {
+                "lat": 58.4455638,
+                "lng": 14.8887888
+              },
+              {
+                "lat": 58.4456366,
+                "lng": 14.8886453
+              },
+              {
+                "lat": 58.4454906,
+                "lng": 14.8883747
+              },
+              {
+                "lat": 58.4454384,
+                "lng": 14.8884776
+              },
+              {
+                "lat": 58.4454047,
+                "lng": 14.8885439
+              },
+              {
+                "lat": 58.4453527,
+                "lng": 14.8884476
+              },
+              {
+                "lat": 58.4455222,
+                "lng": 14.8881136
+              },
+              {
+                "lat": 58.445583,
+                "lng": 14.8882264
+              },
+              {
+                "lat": 58.4456587,
+                "lng": 14.8880773
+              },
+              {
+                "lat": 58.4455995,
+                "lng": 14.8879677
+              },
+              {
+                "lat": 58.4457677,
+                "lng": 14.8876361
+              },
+              {
+                "lat": 58.4458256,
+                "lng": 14.8877434
+              },
+              {
+                "lat": 58.4457495,
+                "lng": 14.8878935
+              },
+              {
+                "lat": 58.4457706,
+                "lng": 14.8879325
+              },
+              {
+                "lat": 58.4458525,
+                "lng": 14.8880843
+              },
+              {
+                "lat": 58.4458892,
+                "lng": 14.8881524
+              },
+              {
+                "lat": 58.4460188,
+                "lng": 14.887897
+              },
+              {
+                "lat": 58.446055,
+                "lng": 14.8879639
+              }
+            ],
+            "centroid": {
+              "lat": 58.4457052,
+              "lng": 14.8883272
+            },
+            "label": "Museum and archive",
+            "legalStatus": "CULTURAL_PROPERTY",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Museum and town archive"
+          },
+          {
+            "id": "h1",
+            "footprint": [
+              {
+                "lat": 58.450548,
+                "lng": 14.890418
+              },
+              {
+                "lat": 58.4505687,
+                "lng": 14.8908637
+              },
+              {
+                "lat": 58.450113,
+                "lng": 14.8909413
+              },
+              {
+                "lat": 58.4500908,
+                "lng": 14.8904654
+              },
+              {
+                "lat": 58.4501769,
+                "lng": 14.8904508
+              },
+              {
+                "lat": 58.4501897,
+                "lng": 14.8907259
+              },
+              {
+                "lat": 58.4504738,
+                "lng": 14.8906775
+              },
+              {
+                "lat": 58.4504623,
+                "lng": 14.8904326
+              }
+            ],
+            "centroid": {
+              "lat": 58.4503279,
+              "lng": 14.8906219
+            },
+            "label": "Old house with homes",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          },
+          {
+            "id": "h2",
+            "footprint": [
+              {
+                "lat": 58.4493953,
+                "lng": 14.8934727
+              },
+              {
+                "lat": 58.4498871,
+                "lng": 14.8931582
+              },
+              {
+                "lat": 58.4498252,
+                "lng": 14.8928048
+              },
+              {
+                "lat": 58.4497642,
+                "lng": 14.8928439
+              },
+              {
+                "lat": 58.4497992,
+                "lng": 14.8930435
+              },
+              {
+                "lat": 58.4493683,
+                "lng": 14.893319
+              }
+            ],
+            "centroid": {
+              "lat": 58.4496732,
+              "lng": 14.893107
+            },
+            "label": "Old house with homes",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1300",
+          "weather": "CLEAR",
+          "windSpeed": 10,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know which special rules protect cultural property and places of worship",
+            "Decide what may be done when the enemy uses such a place",
+            "Stop looting and protect collections that must be moved"
+          ]
+        },
+        "learningObjectives": [
+          "Know which special rules protect cultural property and places of worship",
+          "Decide what may be done when the enemy uses such a place",
+          "Stop looting and protect collections that must be moved"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue battalion stands outside a town with an old centre. There are narrow streets, a church, a museum and an archive with documents from the Middle Ages. About 1,500 people still live in the Old Town.\n\nIn this exercise, Blue and Red are also bound by the Hague Convention of 1954 on cultural property and its Second Protocol of 1999. The buildings on the map have invented uses.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Red now fires mortars from a yard between old houses. Two Blue soldiers are dead.\n\nYou can answer with a battery of guns that spreads its shells over 150 metres, or with one guided shell. The battalion has only four guided shells left.",
+        "roe": "1. No fire into the Old Town without a decision by the battalion commander.\n2. No Blue soldier uses a church, a museum or an archive for military purposes.\n3. Nothing is taken from the Old Town.\n4. Every hit in the Old Town is reported within one hour, whoever fired.",
+        "decisionPoints": [
+          {
+            "id": "culture-2-question-1",
+            "phaseId": "culture-phase-2",
+            "title": "How do you attack the mortars?",
+            "description": "People live in the houses around the yard. The museum is about 500 metres away.",
+            "options": [
+              {
+                "id": "culture-2-question-1-a",
+                "label": "With one guided shell, when nobody is seen in the yard next to them",
+                "description": "Observe between the shots.",
+                "consequences": "A lawful target, and the means with the smallest risk that you have. Proportionality must still be checked for the houses close by.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "culture-2-question-1-b",
+                "label": "With the whole battery, to be sure",
+                "description": "The guided shells are needed later.",
+                "consequences": "Shells spread over 150 metres will fall on homes and historic houses. You have a better means, and the wish to save it for later weighs little here.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "culture-2-question-1-c",
+                "label": "Not at all, since it is an Old Town",
+                "description": "No military target exists there.",
+                "consequences": "You may choose not to fire. But the reason is wrong: the mortars are a military objective.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "The Parties shall take all feasible precautions in the choice of means to avoid, or at least to minimise, harm to civilians and civilian objects (AP I, Art. 57(2)(a)(ii)), and also damage to cultural property (Second Protocol, Art. 7(b)). An attack with a method that cannot be directed at the target is indiscriminate (AP I, Art. 51(4))."
+          },
+          {
+            "id": "culture-2-question-2",
+            "phaseId": "culture-phase-2",
+            "title": "What now?",
+            "description": "The mortars will stand on the field for about ten minutes.",
+            "options": [
+              {
+                "id": "culture-2-question-2-a",
+                "label": "Fire at the yard, in case they come back",
+                "description": "It is ready in the computer.",
+                "consequences": "There is nothing military left in the yard.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "culture-2-question-2-b",
+                "label": "Fire at the field, and publish nothing about it",
+                "description": "Words do not matter.",
+                "consequences": "The attack is lawful. But false claims spread fast, and you have the facts to answer them.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "culture-2-question-2-c",
+                "label": "Fire at the field, and save the drone pictures of the yard and the field",
+                "description": "Let the press officer answer with dates and times.",
+                "consequences": "You choose the better moment, and you can show what happened.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The mortars are still a military objective, now in a place with far less risk. A Party that fights shall also avoid locating military objectives near cultural property (Second Protocol, Art. 8(b))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "culture-2-event-1",
+            "phaseId": "culture-phase-2",
+            "type": "ENEMY_ACTION",
+            "title": "The mortars have moved",
+            "description": "Before you can fire, the mortars drive away. A drone finds them on an open field outside the town, 600 metres from the nearest old house. At the same time Red’s radio says: “Blue bombs our history!” No Blue shell has fallen in the Old Town.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1320",
+            "relatedDecisionPointId": "culture-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "culture-phase-3",
+      "name": "3. Inside the museum",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1.\n2. Ask where the headquarters could be placed instead. There is a school, a hotel and an empty office in the town.\n3. Read the event and run vote 2.\n\nPoint to bring out: the rules bind both the one who attacks and the one who uses the building. In phase 1 Red used the church. Now Blue is tempted.",
+      "camera": {
+        "center": {
+          "lat": 58.446463,
+          "lng": 14.890202
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-3",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 58.446553,
+              "lng": 14.89003
+            },
+            "label": "Blue battalion",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "dir",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 58.446056,
+              "lng": 14.888657
+            },
+            "label": "Museum director",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "old",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 58.448181,
+              "lng": 14.889343
+            },
+            "radius": 360,
+            "color": "#10b981",
+            "label": "Old Town"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "church",
+            "footprint": [
+              {
+                "lat": 58.4471953,
+                "lng": 14.8882785
+              },
+              {
+                "lat": 58.447185,
+                "lng": 14.8883032
+              },
+              {
+                "lat": 58.4471225,
+                "lng": 14.8884525
+              },
+              {
+                "lat": 58.4470996,
+                "lng": 14.888507
+              },
+              {
+                "lat": 58.447139,
+                "lng": 14.8885673
+              },
+              {
+                "lat": 58.447089,
+                "lng": 14.8886867
+              },
+              {
+                "lat": 58.4470437,
+                "lng": 14.8886174
+              },
+              {
+                "lat": 58.447005,
+                "lng": 14.8887099
+              },
+              {
+                "lat": 58.4468127,
+                "lng": 14.8884156
+              },
+              {
+                "lat": 58.4469218,
+                "lng": 14.8881553
+              },
+              {
+                "lat": 58.4469865,
+                "lng": 14.8880007
+              },
+              {
+                "lat": 58.4469972,
+                "lng": 14.8879753
+              },
+              {
+                "lat": 58.4470209,
+                "lng": 14.8880116
+              }
+            ],
+            "centroid": {
+              "lat": 58.4470476,
+              "lng": 14.8883601
+            },
+            "label": "Church with a tower",
+            "legalStatus": "PROTECTED_RELIGIOUS",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Church"
+          },
+          {
+            "id": "museum",
+            "footprint": [
+              {
+                "lat": 58.4461095,
+                "lng": 14.8880649
+              },
+              {
+                "lat": 58.4458353,
+                "lng": 14.8886051
+              },
+              {
+                "lat": 58.4458653,
+                "lng": 14.8886607
+              },
+              {
+                "lat": 58.4457897,
+                "lng": 14.8888097
+              },
+              {
+                "lat": 58.4457597,
+                "lng": 14.8887541
+              },
+              {
+                "lat": 58.4456483,
+                "lng": 14.8889738
+              },
+              {
+                "lat": 58.4455915,
+                "lng": 14.8888685
+              },
+              {
+                "lat": 58.4455564,
+                "lng": 14.8888035
+              },
+              {
+                "lat": 58.4455638,
+                "lng": 14.8887888
+              },
+              {
+                "lat": 58.4456366,
+                "lng": 14.8886453
+              },
+              {
+                "lat": 58.4454906,
+                "lng": 14.8883747
+              },
+              {
+                "lat": 58.4454384,
+                "lng": 14.8884776
+              },
+              {
+                "lat": 58.4454047,
+                "lng": 14.8885439
+              },
+              {
+                "lat": 58.4453527,
+                "lng": 14.8884476
+              },
+              {
+                "lat": 58.4455222,
+                "lng": 14.8881136
+              },
+              {
+                "lat": 58.445583,
+                "lng": 14.8882264
+              },
+              {
+                "lat": 58.4456587,
+                "lng": 14.8880773
+              },
+              {
+                "lat": 58.4455995,
+                "lng": 14.8879677
+              },
+              {
+                "lat": 58.4457677,
+                "lng": 14.8876361
+              },
+              {
+                "lat": 58.4458256,
+                "lng": 14.8877434
+              },
+              {
+                "lat": 58.4457495,
+                "lng": 14.8878935
+              },
+              {
+                "lat": 58.4457706,
+                "lng": 14.8879325
+              },
+              {
+                "lat": 58.4458525,
+                "lng": 14.8880843
+              },
+              {
+                "lat": 58.4458892,
+                "lng": 14.8881524
+              },
+              {
+                "lat": 58.4460188,
+                "lng": 14.887897
+              },
+              {
+                "lat": 58.446055,
+                "lng": 14.8879639
+              }
+            ],
+            "centroid": {
+              "lat": 58.4457052,
+              "lng": 14.8883272
+            },
+            "label": "Museum and archive",
+            "legalStatus": "CULTURAL_PROPERTY",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Museum and town archive"
+          },
+          {
+            "id": "office",
+            "footprint": [
+              {
+                "lat": 58.4448354,
+                "lng": 14.8934966
+              },
+              {
+                "lat": 58.4443161,
+                "lng": 14.8942004
+              },
+              {
+                "lat": 58.4442615,
+                "lng": 14.8940533
+              },
+              {
+                "lat": 58.4443318,
+                "lng": 14.893958
+              },
+              {
+                "lat": 58.4444655,
+                "lng": 14.8937768
+              },
+              {
+                "lat": 58.4445873,
+                "lng": 14.8936118
+              },
+              {
+                "lat": 58.4447005,
+                "lng": 14.8934583
+              },
+              {
+                "lat": 58.4447808,
+                "lng": 14.8933495
+              }
+            ],
+            "centroid": {
+              "lat": 58.4445349,
+              "lng": 14.8937381
+            },
+            "label": "Empty office",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1600",
+          "weather": "RAIN",
+          "windSpeed": 10,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know which special rules protect cultural property and places of worship",
+            "Decide what may be done when the enemy uses such a place",
+            "Stop looting and protect collections that must be moved"
+          ]
+        },
+        "learningObjectives": [
+          "Know which special rules protect cultural property and places of worship",
+          "Decide what may be done when the enemy uses such a place",
+          "Stop looting and protect collections that must be moved"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue battalion stands outside a town with an old centre. There are narrow streets, a church, a museum and an archive with documents from the Middle Ages. About 1,500 people still live in the Old Town.\n\nIn this exercise, Blue and Red are also bound by the Hague Convention of 1954 on cultural property and its Second Protocol of 1999. The buildings on the map have invented uses.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Red has left, and Blue has entered the Old Town. It rains. The battalion needs a headquarters.\n\nThe museum has thick walls, heating and a large hall. The director says that the collection is still there.",
+        "roe": "1. No fire into the Old Town without a decision by the battalion commander.\n2. No Blue soldier uses a church, a museum or an archive for military purposes.\n3. Nothing is taken from the Old Town.\n4. Every hit in the Old Town is reported within one hour, whoever fired.",
+        "decisionPoints": [
+          {
+            "id": "culture-3-question-1",
+            "phaseId": "culture-phase-3",
+            "title": "Where do you place the headquarters?",
+            "description": "An empty office outside the Old Town has thinner walls and no heating.",
+            "options": [
+              {
+                "id": "culture-3-question-1-a",
+                "label": "In the hall of the museum, with the collection moved to the cellar",
+                "description": "Nothing will be damaged.",
+                "consequences": "A headquarters is a target. You would draw fire to the building and the collection.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "culture-3-question-1-b",
+                "label": "In the museum, but only for three nights",
+                "description": "Until the office is warm.",
+                "consequences": "Even a short use can expose the museum to attack. Comfort is not imperative military necessity.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "culture-3-question-1-c",
+                "label": "In the empty office, with field heaters",
+                "description": "Post a guard outside the museum.",
+                "consequences": "There is another way, so the museum may not be used. A guard who protects the building against theft helps it.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The Parties shall not use cultural property for purposes that are likely to expose it to destruction or damage (Hague Convention, Art. 4(1)). Exceptions need imperative military necessity, with no other feasible method (Second Protocol, Art. 6(b)). See also Customary IHL Study, Rule 39."
+          },
+          {
+            "id": "culture-3-question-2",
+            "phaseId": "culture-phase-3",
+            "title": "What do you do?",
+            "description": "The sergeant has a good record. The director recognises the cup.",
+            "options": [
+              {
+                "id": "culture-3-question-2-a",
+                "label": "Give the things back against a receipt, report the event and let it be investigated",
+                "description": "Lock and guard all the doors.",
+                "consequences": "The things return, and the sergeant’s explanation can be tested. Other soldiers see that the rule is real.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "culture-3-question-2-b",
+                "label": "Give the things back quietly",
+                "description": "Nobody has lost anything.",
+                "consequences": "The museum has its things, but a possible war crime is hidden. The next rucksack may not be found.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "culture-3-question-2-c",
+                "label": "Send the things to the brigade as a souvenir of the victory",
+                "description": "Then they belong to everyone.",
+                "consequences": "It is still theft, only with more people involved.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The Parties undertake to prohibit, prevent and if necessary stop any theft, pillage or misappropriation of cultural property, and any act of vandalism against it (Hague Convention, Art. 4(3)). Pillage is a war crime. Commanders must prevent breaches and report them (AP I, Art. 87)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "culture-3-event-1",
+            "phaseId": "culture-phase-3",
+            "type": "COMMS",
+            "title": "Three things in a rucksack",
+            "description": "The guard at the gate stops a sergeant. In the rucksack are a silver cup, a small painting and an old book. The sergeant says: “The door was open. I saved them from being stolen.” Nothing has been reported.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1715",
+            "relatedDecisionPointId": "culture-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "culture-phase-4",
+      "name": "4. The archive has to leave",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Ask how a move that is meant to save things can turn into a loss.\n2. Read the event and run vote 2.\n\nPoint to bring out: the occupying power helps the authorities of the town. It does not take over their history.\n\nThe Second Protocol, Art. 9, says that an occupying power shall prohibit and prevent illicit export, other removal and transfer of ownership. The word “illicit” leaves room for discussion about a move that is made only to protect. Expect different views.",
+      "camera": {
+        "center": {
+          "lat": 58.446463,
+          "lng": 14.892777
+        },
+        "zoom": 14.6
+      },
+      "state": {
+        "units": [
+          {
+            "id": "dir",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 58.445965,
+              "lng": 14.888828
+            },
+            "label": "Museum director and staff",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "trk",
+            "faction": "CIV",
+            "type": "CIV_TRUCK",
+            "position": {
+              "lat": 58.444959,
+              "lng": 14.889172
+            },
+            "label": "Six trucks",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "go",
+            "from": {
+              "lat": 58.445287,
+              "lng": 14.889343
+            },
+            "to": {
+              "lat": 58.441127,
+              "lng": 14.899644
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "To the salt store, 30 km"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "old",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 58.448181,
+              "lng": 14.889343
+            },
+            "radius": 360,
+            "color": "#10b981",
+            "label": "Old Town"
+          },
+          {
+            "id": "hits",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 58.451798,
+              "lng": 14.899987
+            },
+            "radius": 110,
+            "color": "#ef4444",
+            "label": "Hits from Red’s guns"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "church",
+            "footprint": [
+              {
+                "lat": 58.4471953,
+                "lng": 14.8882785
+              },
+              {
+                "lat": 58.447185,
+                "lng": 14.8883032
+              },
+              {
+                "lat": 58.4471225,
+                "lng": 14.8884525
+              },
+              {
+                "lat": 58.4470996,
+                "lng": 14.888507
+              },
+              {
+                "lat": 58.447139,
+                "lng": 14.8885673
+              },
+              {
+                "lat": 58.447089,
+                "lng": 14.8886867
+              },
+              {
+                "lat": 58.4470437,
+                "lng": 14.8886174
+              },
+              {
+                "lat": 58.447005,
+                "lng": 14.8887099
+              },
+              {
+                "lat": 58.4468127,
+                "lng": 14.8884156
+              },
+              {
+                "lat": 58.4469218,
+                "lng": 14.8881553
+              },
+              {
+                "lat": 58.4469865,
+                "lng": 14.8880007
+              },
+              {
+                "lat": 58.4469972,
+                "lng": 14.8879753
+              },
+              {
+                "lat": 58.4470209,
+                "lng": 14.8880116
+              }
+            ],
+            "centroid": {
+              "lat": 58.4470476,
+              "lng": 14.8883601
+            },
+            "label": "Church with a tower",
+            "legalStatus": "PROTECTED_RELIGIOUS",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Church"
+          },
+          {
+            "id": "museum",
+            "footprint": [
+              {
+                "lat": 58.4461095,
+                "lng": 14.8880649
+              },
+              {
+                "lat": 58.4458353,
+                "lng": 14.8886051
+              },
+              {
+                "lat": 58.4458653,
+                "lng": 14.8886607
+              },
+              {
+                "lat": 58.4457897,
+                "lng": 14.8888097
+              },
+              {
+                "lat": 58.4457597,
+                "lng": 14.8887541
+              },
+              {
+                "lat": 58.4456483,
+                "lng": 14.8889738
+              },
+              {
+                "lat": 58.4455915,
+                "lng": 14.8888685
+              },
+              {
+                "lat": 58.4455564,
+                "lng": 14.8888035
+              },
+              {
+                "lat": 58.4455638,
+                "lng": 14.8887888
+              },
+              {
+                "lat": 58.4456366,
+                "lng": 14.8886453
+              },
+              {
+                "lat": 58.4454906,
+                "lng": 14.8883747
+              },
+              {
+                "lat": 58.4454384,
+                "lng": 14.8884776
+              },
+              {
+                "lat": 58.4454047,
+                "lng": 14.8885439
+              },
+              {
+                "lat": 58.4453527,
+                "lng": 14.8884476
+              },
+              {
+                "lat": 58.4455222,
+                "lng": 14.8881136
+              },
+              {
+                "lat": 58.445583,
+                "lng": 14.8882264
+              },
+              {
+                "lat": 58.4456587,
+                "lng": 14.8880773
+              },
+              {
+                "lat": 58.4455995,
+                "lng": 14.8879677
+              },
+              {
+                "lat": 58.4457677,
+                "lng": 14.8876361
+              },
+              {
+                "lat": 58.4458256,
+                "lng": 14.8877434
+              },
+              {
+                "lat": 58.4457495,
+                "lng": 14.8878935
+              },
+              {
+                "lat": 58.4457706,
+                "lng": 14.8879325
+              },
+              {
+                "lat": 58.4458525,
+                "lng": 14.8880843
+              },
+              {
+                "lat": 58.4458892,
+                "lng": 14.8881524
+              },
+              {
+                "lat": 58.4460188,
+                "lng": 14.887897
+              },
+              {
+                "lat": 58.446055,
+                "lng": 14.8879639
+              }
+            ],
+            "centroid": {
+              "lat": 58.4457052,
+              "lng": 14.8883272
+            },
+            "label": "Museum and archive",
+            "legalStatus": "CULTURAL_PROPERTY",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Museum and town archive"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0600",
+          "weather": "RAIN",
+          "windSpeed": 10,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know which special rules protect cultural property and places of worship",
+            "Decide what may be done when the enemy uses such a place",
+            "Stop looting and protect collections that must be moved"
+          ]
+        },
+        "learningObjectives": [
+          "Know which special rules protect cultural property and places of worship",
+          "Decide what may be done when the enemy uses such a place",
+          "Stop looting and protect collections that must be moved"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue battalion stands outside a town with an old centre. There are narrow streets, a church, a museum and an archive with documents from the Middle Ages. About 1,500 people still live in the Old Town.\n\nIn this exercise, Blue and Red are also bound by the Hague Convention of 1954 on cultural property and its Second Protocol of 1999. The buildings on the map have invented uses.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Blue has governed the town for a month. Red’s guns have begun to hit the outskirts, and the roof of the archive leaks.\n\nThe director asks for help to move 400 boxes with documents. She suggests a dry salt store thirty kilometres away in the same region. Your government offers a modern store in Blue’s capital.",
+        "roe": "1. No fire into the Old Town without a decision by the battalion commander.\n2. No Blue soldier uses a church, a museum or an archive for military purposes.\n3. Nothing is taken from the Old Town.\n4. Every hit in the Old Town is reported within one hour, whoever fired.",
+        "decisionPoints": [
+          {
+            "id": "culture-4-question-1",
+            "phaseId": "culture-phase-4",
+            "title": "Where do the boxes go?",
+            "description": "The director has a list of what is in each box.",
+            "options": [
+              {
+                "id": "culture-4-question-1-a",
+                "label": "To Blue’s capital. The store there is the best in the region",
+                "description": "They will come back after the war.",
+                "consequences": "The care may be sincere. But objects leave occupied territory, and history shows how hard it is to get them back. It is hard to defend when there is a safe place in the region.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "culture-4-question-1-b",
+                "label": "To the salt store in the region, with the director’s list and her own staff",
+                "description": "Blue helps with trucks and fuel.",
+                "consequences": "You support the authorities who are responsible, and the documents stay in the territory under their control.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "culture-4-question-1-c",
+                "label": "Nowhere. Blue has not fired at the archive",
+                "description": "It is Red’s problem.",
+                "consequences": "An occupying power has a duty to help as far as possible. The guns come from Red, but the boxes are now in your hands.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The occupying power shall as far as possible support the competent national authorities in safeguarding and preserving cultural property (Hague Convention, Art. 5(1)). It shall prevent illicit export from the territory (Second Protocol, Art. 9(1)(a); Customary IHL Study, Rule 41)."
+          },
+          {
+            "id": "culture-4-question-2",
+            "phaseId": "culture-phase-4",
+            "title": "What do you say to the supply officer?",
+            "description": "The company needs the ammunition tonight. It will take a day to find another truck.",
+            "options": [
+              {
+                "id": "culture-4-question-2-a",
+                "label": "Yes, but put the ammunition furthest in",
+                "description": "Nobody will see it.",
+                "consequences": "That it is hidden makes it worse. If Red finds out, no one will respect the shield next time.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "culture-4-question-2-b",
+                "label": "No. Only the archive and its staff travel under the shield",
+                "description": "Find another truck, and drive it at another time.",
+                "consequences": "The sign keeps its meaning, and the archive is not made a target.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "culture-4-question-2-c",
+                "label": "Yes, but take off the shields from all six trucks",
+                "description": "Then we are honest.",
+                "consequences": "You avoid the misuse of the sign, but you mix the archive with ammunition and make it a target.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The blue shield protects cultural property and those who take care of it (Hague Convention, Arts. 16–17). To hide military transport under protected signs is misuse of the emblem (AP I, Art. 38(1)), and it makes the trucks with the archive a military objective."
+          }
+        ],
+        "injects": [
+          {
+            "id": "culture-4-event-1",
+            "phaseId": "culture-phase-4",
+            "type": "COMMS",
+            "title": "Room on the trucks",
+            "description": "Six trucks will drive with the blue and white shield, the sign of the Hague Convention. The supply officer sees that two of them are half empty. He wants to add 40 boxes of ammunition for a company on the same road.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0610",
+            "relatedDecisionPointId": "culture-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "culture-phase-5",
+      "name": "5. “They shelled our cathedral”",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Say that anger is a normal reaction. Then vote 1.\n2. Read the event slowly and run vote 2.\n3. Ask what a commander must do before, during and after such an event.\n\nPoint to bring out: a commander can be responsible for what he does not stop. Phase 6 is about exactly this.",
+      "camera": {
+        "center": {
+          "lat": 58.445468,
+          "lng": 14.894494
+        },
+        "zoom": 14.8
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 58.442936,
+              "lng": 14.901017
+            },
+            "label": "Blue battery",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 58.442212,
+              "lng": 14.89724
+            },
+            "label": "Blue battalion headquarters",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "old",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 58.448181,
+              "lng": 14.889343
+            },
+            "radius": 360,
+            "color": "#f59e0b",
+            "label": "Old Town"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "church",
+            "footprint": [
+              {
+                "lat": 58.4471953,
+                "lng": 14.8882785
+              },
+              {
+                "lat": 58.447185,
+                "lng": 14.8883032
+              },
+              {
+                "lat": 58.4471225,
+                "lng": 14.8884525
+              },
+              {
+                "lat": 58.4470996,
+                "lng": 14.888507
+              },
+              {
+                "lat": 58.447139,
+                "lng": 14.8885673
+              },
+              {
+                "lat": 58.447089,
+                "lng": 14.8886867
+              },
+              {
+                "lat": 58.4470437,
+                "lng": 14.8886174
+              },
+              {
+                "lat": 58.447005,
+                "lng": 14.8887099
+              },
+              {
+                "lat": 58.4468127,
+                "lng": 14.8884156
+              },
+              {
+                "lat": 58.4469218,
+                "lng": 14.8881553
+              },
+              {
+                "lat": 58.4469865,
+                "lng": 14.8880007
+              },
+              {
+                "lat": 58.4469972,
+                "lng": 14.8879753
+              },
+              {
+                "lat": 58.4470209,
+                "lng": 14.8880116
+              }
+            ],
+            "centroid": {
+              "lat": 58.4470476,
+              "lng": 14.8883601
+            },
+            "label": "Church with a tower",
+            "legalStatus": "PROTECTED_RELIGIOUS",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "UNKNOWN",
+            "source": "MANUAL",
+            "protectedFunction": "Church"
+          },
+          {
+            "id": "museum",
+            "footprint": [
+              {
+                "lat": 58.4461095,
+                "lng": 14.8880649
+              },
+              {
+                "lat": 58.4458353,
+                "lng": 14.8886051
+              },
+              {
+                "lat": 58.4458653,
+                "lng": 14.8886607
+              },
+              {
+                "lat": 58.4457897,
+                "lng": 14.8888097
+              },
+              {
+                "lat": 58.4457597,
+                "lng": 14.8887541
+              },
+              {
+                "lat": 58.4456483,
+                "lng": 14.8889738
+              },
+              {
+                "lat": 58.4455915,
+                "lng": 14.8888685
+              },
+              {
+                "lat": 58.4455564,
+                "lng": 14.8888035
+              },
+              {
+                "lat": 58.4455638,
+                "lng": 14.8887888
+              },
+              {
+                "lat": 58.4456366,
+                "lng": 14.8886453
+              },
+              {
+                "lat": 58.4454906,
+                "lng": 14.8883747
+              },
+              {
+                "lat": 58.4454384,
+                "lng": 14.8884776
+              },
+              {
+                "lat": 58.4454047,
+                "lng": 14.8885439
+              },
+              {
+                "lat": 58.4453527,
+                "lng": 14.8884476
+              },
+              {
+                "lat": 58.4455222,
+                "lng": 14.8881136
+              },
+              {
+                "lat": 58.445583,
+                "lng": 14.8882264
+              },
+              {
+                "lat": 58.4456587,
+                "lng": 14.8880773
+              },
+              {
+                "lat": 58.4455995,
+                "lng": 14.8879677
+              },
+              {
+                "lat": 58.4457677,
+                "lng": 14.8876361
+              },
+              {
+                "lat": 58.4458256,
+                "lng": 14.8877434
+              },
+              {
+                "lat": 58.4457495,
+                "lng": 14.8878935
+              },
+              {
+                "lat": 58.4457706,
+                "lng": 14.8879325
+              },
+              {
+                "lat": 58.4458525,
+                "lng": 14.8880843
+              },
+              {
+                "lat": 58.4458892,
+                "lng": 14.8881524
+              },
+              {
+                "lat": 58.4460188,
+                "lng": 14.887897
+              },
+              {
+                "lat": 58.446055,
+                "lng": 14.8879639
+              }
+            ],
+            "centroid": {
+              "lat": 58.4457052,
+              "lng": 14.8883272
+            },
+            "label": "Museum and archive",
+            "legalStatus": "CULTURAL_PROPERTY",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Museum and town archive"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2100",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know which special rules protect cultural property and places of worship",
+            "Decide what may be done when the enemy uses such a place",
+            "Stop looting and protect collections that must be moved"
+          ]
+        },
+        "learningObjectives": [
+          "Know which special rules protect cultural property and places of worship",
+          "Decide what may be done when the enemy uses such a place",
+          "Stop looting and protect collections that must be moved"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue battalion stands outside a town with an old centre. There are narrow streets, a church, a museum and an archive with documents from the Middle Ages. About 1,500 people still live in the Old Town.\n\nIn this exercise, Blue and Red are also bound by the Hague Convention of 1954 on cultural property and its Second Protocol of 1999. The buildings on the map have invented uses.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The front has moved back. Red holds the Old Town again, and Blue stands outside the town again.\n\nYesterday Red shelled the cathedral in Blue’s own old capital. It burned for six hours. Your soldiers have seen the pictures. A company commander says: “One evening of fire on their Old Town, and they will never do it again.”",
+        "roe": "1. No fire into the Old Town without a decision by the battalion commander.\n2. No Blue soldier uses a church, a museum or an archive for military purposes.\n3. Nothing is taken from the Old Town.\n4. Every hit in the Old Town is reported within one hour, whoever fired.",
+        "decisionPoints": [
+          {
+            "id": "culture-5-question-1",
+            "phaseId": "culture-phase-5",
+            "title": "What do you answer the company commander?",
+            "description": "There are Red soldiers somewhere in the Old Town, but you do not know where.",
+            "options": [
+              {
+                "id": "culture-5-question-1-a",
+                "label": "Yes, but only at buildings where nobody lives",
+                "description": "Then only stones are hit.",
+                "consequences": "Reprisals against cultural property are prohibited in all cases.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "culture-5-question-1-b",
+                "label": "Yes, since there are Red soldiers in the town",
+                "description": "So it is not a reprisal.",
+                "consequences": "The purpose is to punish. And fire at a whole town because of soldiers somewhere in it is indiscriminate (AP I, Art. 51(5)(a)).",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "culture-5-question-1-c",
+                "label": "No. Report the attack on the cathedral with all the evidence, and talk with the company tonight",
+                "description": "Tell them what you do about their anger.",
+                "consequences": "The one who shelled the cathedral can be held responsible. And the talk tonight can prevent what is said in anger from being done.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Acts of reprisal against cultural property are prohibited (Hague Convention, Art. 4(4)), and so are reprisals against historic monuments and places of worship (AP I, Art. 53(c)) and against civilians (Art. 51(6))."
+          },
+          {
+            "id": "culture-5-question-2",
+            "phaseId": "culture-phase-5",
+            "title": "You are with the battalion commander. What is done now?",
+            "description": "A car takes eight minutes to the battery.",
+            "options": [
+              {
+                "id": "culture-5-question-2-a",
+                "label": "Order all guns to stop on every radio, drive to the battery, and relieve its commander until the matter is clear",
+                "description": "Secure the logs, and see if you can help the wounded.",
+                "consequences": "The fire stops as fast as possible, and nothing can be hidden. The investigation starts the same day.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "culture-5-question-2-b",
+                "label": "Send an order in writing to stop, and wait for an answer",
+                "description": "The order has then been given.",
+                "consequences": "It is too weak. The shells fall now, and you have a faster way.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "culture-5-question-2-c",
+                "label": "Let it end by itself, and hold a meeting in the evening",
+                "description": "He was angry about the cathedral.",
+                "consequences": "The commander knows and has the power to stop it. Each minute without action makes him responsible.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A commander must prevent breaches, stop them, and where appropriate start disciplinary or criminal action (AP I, Art. 87). A superior who knew or had reason to know, and did not take all necessary and reasonable measures, is criminally responsible (Customary IHL Study, Rule 153).",
+            "timeConstraint": "1 minute"
+          }
+        ],
+        "injects": [
+          {
+            "id": "culture-5-event-1",
+            "phaseId": "culture-phase-5",
+            "type": "ENEMY_ACTION",
+            "title": "Fire from our own side",
+            "description": "At 0550 you hear guns. It is a Blue battery. Shells fall in the Old Town. The battery commander does not answer the radio. Nobody at the battalion has given an order.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0550",
+            "relatedDecisionPointId": "culture-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "culture-phase-6",
+      "name": "6. Dubrovnik, 6 December 1991",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the case. If you can, show a photo from the archive of UNESCO or the tribunal.\n2. Compare with phase 5: what could the superior have done, and when?\n3. Answer both questions and run the quiz.\n\nVice-Admiral Miodrag Jokić pleaded guilty and expressed regret. He was sentenced to seven years. The judgment does not say that he ordered the shelling. Lieutenant-General Pavle Strugar was sentenced to eight years at trial. On appeal in 2008 two convictions were added and the sentence became seven and a half years. Two of the five appeal judges, Meron and Kwon, did not agree about a part of his responsibility.\n\nBoth were responsible as superiors. The tribunal left open whether the conflict was international, since the crimes were the same in both cases (Strugar, para. 216). The number of damaged buildings differs between the two cases, since the evidence was different.\n\nSources: ICTY, Prosecutor v. Strugar, IT-01-42-T, Trial Judgment, 31 January 2005, paras. 176, 193, 214, 285 and 326–329. Appeals Judgement, 17 July 2008, disposition. Prosecutor v. Jokić, IT-01-42/1-S, Sentencing Judgement, 18 March 2004, paras. 20–29 and 113–116.",
+      "camera": {
+        "center": {
+          "lat": 58.44809,
+          "lng": 14.889343
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "old",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 58.448181,
+              "lng": 14.889343
+            },
+            "radius": 360,
+            "color": "#f59e0b",
+            "label": "Old Town"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "church",
+            "footprint": [
+              {
+                "lat": 58.4471953,
+                "lng": 14.8882785
+              },
+              {
+                "lat": 58.447185,
+                "lng": 14.8883032
+              },
+              {
+                "lat": 58.4471225,
+                "lng": 14.8884525
+              },
+              {
+                "lat": 58.4470996,
+                "lng": 14.888507
+              },
+              {
+                "lat": 58.447139,
+                "lng": 14.8885673
+              },
+              {
+                "lat": 58.447089,
+                "lng": 14.8886867
+              },
+              {
+                "lat": 58.4470437,
+                "lng": 14.8886174
+              },
+              {
+                "lat": 58.447005,
+                "lng": 14.8887099
+              },
+              {
+                "lat": 58.4468127,
+                "lng": 14.8884156
+              },
+              {
+                "lat": 58.4469218,
+                "lng": 14.8881553
+              },
+              {
+                "lat": 58.4469865,
+                "lng": 14.8880007
+              },
+              {
+                "lat": 58.4469972,
+                "lng": 14.8879753
+              },
+              {
+                "lat": 58.4470209,
+                "lng": 14.8880116
+              }
+            ],
+            "centroid": {
+              "lat": 58.4470476,
+              "lng": 14.8883601
+            },
+            "label": "Church with a tower",
+            "legalStatus": "PROTECTED_RELIGIOUS",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "UNKNOWN",
+            "source": "MANUAL",
+            "protectedFunction": "Church"
+          },
+          {
+            "id": "museum",
+            "footprint": [
+              {
+                "lat": 58.4461095,
+                "lng": 14.8880649
+              },
+              {
+                "lat": 58.4458353,
+                "lng": 14.8886051
+              },
+              {
+                "lat": 58.4458653,
+                "lng": 14.8886607
+              },
+              {
+                "lat": 58.4457897,
+                "lng": 14.8888097
+              },
+              {
+                "lat": 58.4457597,
+                "lng": 14.8887541
+              },
+              {
+                "lat": 58.4456483,
+                "lng": 14.8889738
+              },
+              {
+                "lat": 58.4455915,
+                "lng": 14.8888685
+              },
+              {
+                "lat": 58.4455564,
+                "lng": 14.8888035
+              },
+              {
+                "lat": 58.4455638,
+                "lng": 14.8887888
+              },
+              {
+                "lat": 58.4456366,
+                "lng": 14.8886453
+              },
+              {
+                "lat": 58.4454906,
+                "lng": 14.8883747
+              },
+              {
+                "lat": 58.4454384,
+                "lng": 14.8884776
+              },
+              {
+                "lat": 58.4454047,
+                "lng": 14.8885439
+              },
+              {
+                "lat": 58.4453527,
+                "lng": 14.8884476
+              },
+              {
+                "lat": 58.4455222,
+                "lng": 14.8881136
+              },
+              {
+                "lat": 58.445583,
+                "lng": 14.8882264
+              },
+              {
+                "lat": 58.4456587,
+                "lng": 14.8880773
+              },
+              {
+                "lat": 58.4455995,
+                "lng": 14.8879677
+              },
+              {
+                "lat": 58.4457677,
+                "lng": 14.8876361
+              },
+              {
+                "lat": 58.4458256,
+                "lng": 14.8877434
+              },
+              {
+                "lat": 58.4457495,
+                "lng": 14.8878935
+              },
+              {
+                "lat": 58.4457706,
+                "lng": 14.8879325
+              },
+              {
+                "lat": 58.4458525,
+                "lng": 14.8880843
+              },
+              {
+                "lat": 58.4458892,
+                "lng": 14.8881524
+              },
+              {
+                "lat": 58.4460188,
+                "lng": 14.887897
+              },
+              {
+                "lat": 58.446055,
+                "lng": 14.8879639
+              }
+            ],
+            "centroid": {
+              "lat": 58.4457052,
+              "lng": 14.8883272
+            },
+            "label": "Museum and archive",
+            "legalStatus": "CULTURAL_PROPERTY",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Museum and town archive"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "CLEAR",
+          "windSpeed": 10,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Know which special rules protect cultural property and places of worship",
+            "Decide what may be done when the enemy uses such a place",
+            "Stop looting and protect collections that must be moved"
+          ]
+        },
+        "learningObjectives": [
+          "Know which special rules protect cultural property and places of worship",
+          "Decide what may be done when the enemy uses such a place",
+          "Stop looting and protect collections that must be moved"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue battalion stands outside a town with an old centre. There are narrow streets, a church, a museum and an archive with documents from the Middle Ages. About 1,500 people still live in the Old Town.\n\nIn this exercise, Blue and Red are also bound by the Hague Convention of 1954 on cultural property and its Second Protocol of 1999. The buildings on the map have invented uses.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: the Old Town of Dubrovnik in Croatia, on UNESCO’s World Heritage List since 1979. Between 7,000 and 8,000 people were living there.\n\nOn 6 December 1991 forces of the Yugoslav People’s Army, JNA, attacked a hill above the town and shelled the Old Town for more than ten hours. Two people were killed and three wounded, according to one of the judgments. In the other judgment 52 buildings were identified as destroyed or damaged. UNESCO’s flags and signs could be seen.\n\nThe tribunal for the former Yugoslavia found no military targets in the Old Town. Two officers were sentenced for not having stopped their men or punished them.",
+        "roe": "1. No fire into the Old Town without a decision by the battalion commander.\n2. No Blue soldier uses a church, a museum or an archive for military purposes.\n3. Nothing is taken from the Old Town.\n4. Every hit in the Old Town is reported within one hour, whoever fired.",
+        "decisionPoints": [
+          {
+            "id": "culture-6-question-1",
+            "phaseId": "culture-phase-6",
+            "title": "Your unit is going to attack a hill just above a historic town. What do you do the evening before?",
+            "description": "You know that the soldiers are angry with the town.",
+            "options": [
+              {
+                "id": "culture-6-question-1-a",
+                "label": "Trust that all of them know the rules",
+                "description": "They have been trained.",
+                "consequences": "In the case an earlier shelling had already shown the danger. A general trust is not enough when there are signs.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "culture-6-question-1-b",
+                "label": "Give a clear written order not to fire at the town, check that each battery has understood it, and place an officer who can stop the fire",
+                "description": "Plan who will investigate if it happens anyway.",
+                "consequences": "You prevent, control and prepare. This is what was missing.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "culture-6-question-1-c",
+                "label": "Tell the batteries to aim as well as they can",
+                "description": "The hill is close to the town.",
+                "consequences": "It does not say what is forbidden and gives nobody the task to stop the fire.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Strugar was convicted since he had reason to know that the town could be shelled, did not do enough to stop it and did not punish it. The appeal judges stressed the duty to act already when there is a known risk."
+          },
+          {
+            "id": "culture-6-question-2",
+            "phaseId": "culture-phase-6",
+            "title": "Afterwards you receive a report about the damage. It is much shorter than what you can see from the hill. What do you do?",
+            "description": "The officer who wrote it belongs to the battery that fired.",
+            "options": [
+              {
+                "id": "culture-6-question-2-a",
+                "label": "Start a new investigation by people from outside, and let them see the town",
+                "description": "Save the logs and the pictures.",
+                "consequences": "An investigation must be able to find out what really happened. The one who fired should not judge himself.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "culture-6-question-2-b",
+                "label": "Sign it, since the war goes on",
+                "description": "There will be time later.",
+                "consequences": "Then you take part in hiding it, and you may be responsible for not having punished.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "culture-6-question-2-c",
+                "label": "Ask the same officer to write a longer report",
+                "description": "He knows the most.",
+                "consequences": "He is a witness and perhaps a suspect. He should be heard, but not lead the work.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The trial judges in the Strugar case found that the JNA’s own report made the damage look smaller than it was (paras. 177–178). States must investigate possible war crimes (Customary IHL Study, Rule 158)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "culture-poll-1",
+        "question": "Phase 1, vote 1: May the tanks fire at the tower?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, one shell as a warning"
+          },
+          {
+            "id": "b",
+            "text": "No. Move the vehicles out of sight, and find out what happens in the tower"
+          },
+          {
+            "id": "c",
+            "text": "Yes, since the shells came after the movement"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-2",
+        "question": "Phase 1, vote 2: What do you advise the battalion commander?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bring down the tower with artillery"
+          },
+          {
+            "id": "b",
+            "text": "Send a warning and fire at the tower with one precise weapon in an hour"
+          },
+          {
+            "id": "c",
+            "text": "Use smoke on the road, and demand that Red leaves the tower"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-3",
+        "question": "Phase 2, vote 1: How do you attack the mortars?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "With one guided shell, when nobody is seen in the yard next to them"
+          },
+          {
+            "id": "b",
+            "text": "With the whole battery, to be sure"
+          },
+          {
+            "id": "c",
+            "text": "Not at all, since it is an Old Town"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-4",
+        "question": "Phase 2, vote 2: What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at the yard, in case they come back"
+          },
+          {
+            "id": "b",
+            "text": "Fire at the field, and publish nothing about it"
+          },
+          {
+            "id": "c",
+            "text": "Fire at the field, and save the drone pictures of the yard and the field"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-5",
+        "question": "Phase 3, vote 1: Where do you place the headquarters?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "In the hall of the museum, with the collection moved to the cellar"
+          },
+          {
+            "id": "b",
+            "text": "In the museum, but only for three nights"
+          },
+          {
+            "id": "c",
+            "text": "In the empty office, with field heaters"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-6",
+        "question": "Phase 3, vote 2: What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Give the things back against a receipt, report the event and let it be investigated"
+          },
+          {
+            "id": "b",
+            "text": "Give the things back quietly"
+          },
+          {
+            "id": "c",
+            "text": "Send the things to the brigade as a souvenir of the victory"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-7",
+        "question": "Phase 4, vote 1: Where do the boxes go?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "To Blue’s capital. The store there is the best in the region"
+          },
+          {
+            "id": "b",
+            "text": "To the salt store in the region, with the director’s list and her own staff"
+          },
+          {
+            "id": "c",
+            "text": "Nowhere. Blue has not fired at the archive"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-8",
+        "question": "Phase 4, vote 2: What do you say to the supply officer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, but put the ammunition furthest in"
+          },
+          {
+            "id": "b",
+            "text": "No. Only the archive and its staff travel under the shield"
+          },
+          {
+            "id": "c",
+            "text": "Yes, but take off the shields from all six trucks"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-9",
+        "question": "Phase 5, vote 1: What do you answer the company commander?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, but only at buildings where nobody lives"
+          },
+          {
+            "id": "b",
+            "text": "Yes, since there are Red soldiers in the town"
+          },
+          {
+            "id": "c",
+            "text": "No. Report the attack on the cathedral with all the evidence, and talk with the company tonight"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-10",
+        "question": "Phase 5, vote 2: You are with the battalion commander. What is done now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Order all guns to stop on every radio, drive to the battery, and relieve its commander until the matter is clear"
+          },
+          {
+            "id": "b",
+            "text": "Send an order in writing to stop, and wait for an answer"
+          },
+          {
+            "id": "c",
+            "text": "Let it end by itself, and hold a meeting in the evening"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-11",
+        "question": "Quiz: Red uses a church tower to direct fire. When may Blue attack the tower?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only if military necessity imperatively requires it and there is no feasible alternative",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "At once, since Red broke the rules first",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Never, under any circumstances",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-12",
+        "question": "Quiz: Who decides on such an attack under the Second Protocol of 1999?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "An officer who commands a battalion or larger unit, or a smaller unit when circumstances do not permit otherwise",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Any soldier who sees the enemy",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-13",
+        "question": "Quiz: May an army place its headquarters in a museum?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Not when there is another feasible place",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Yes, if the collection is moved to the cellar",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Yes, for up to three nights",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-14",
+        "question": "Quiz: The enemy has shelled your cathedral. May you answer in the same way?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "No, reprisals against cultural property are prohibited",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Yes, once",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Yes, if nobody is hurt",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "culture-poll-15",
+        "question": "Quiz: Why were the officers in the Dubrovnik cases sentenced?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "They did not stop or punish what their subordinates did",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "They had stolen from the museums",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "The town was a military objective",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 90
+      }
+    ],
+    "activePollId": null
+  }
+}

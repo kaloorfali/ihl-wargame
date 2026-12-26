@@ -1,0 +1,1685 @@
+{
+  "scenarioName": "5.3 A crime on your own side",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "crime-phase-1",
+      "name": "1. The radio at 08.20",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Start the clock. Vote 1 without discussion.\n2. Read the event and run vote 2.\n3. Then ask: how much did you need to know before you acted?\n\nPoint to bring out: an order to stop costs little if you are wrong. If you are right, each minute counts.",
+      "camera": {
+        "center": {
+          "lat": 56.523463,
+          "lng": 14.980791
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.524503,
+              "lng": 14.9783
+            },
+            "label": "Battalion headquarters",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.523191,
+              "lng": 14.981606
+            },
+            "label": "Blue company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.522242,
+              "lng": 14.982567
+            },
+            "label": "People by a wall",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "helo",
+            "faction": "BLUE",
+            "type": "HELO",
+            "position": {
+              "lat": 56.524457,
+              "lng": 14.983886
+            },
+            "label": "Blue helicopter",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "in",
+            "from": {
+              "lat": 56.524277,
+              "lng": 14.9783
+            },
+            "to": {
+              "lat": 56.523282,
+              "lng": 14.980791
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Way to the village"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "v",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.522739,
+              "lng": 14.980954
+            },
+            "radius": 150,
+            "color": "#f59e0b",
+            "label": "Village street"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0820",
+          "weather": "CLEAR",
+          "windSpeed": 7,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "RURAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Stop a crime while it is happening",
+            "Know what a commander must do before, during and after",
+            "Protect the evidence and the person who reports"
+          ]
+        },
+        "learningObjectives": [
+          "Stop a crime while it is happening",
+          "Know what a commander must do before, during and after",
+          "Protect the evidence and the person who reports"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThis exercise is about your own soldiers. A Blue company has been in heavy fighting for a month and has lost 19 people. This morning it entered a village at the edge of the town. You are the legal adviser at battalion headquarters.\n\nThe exercise is about hard things. Nothing is shown or described in detail. Tell the leader if you need a break.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "This exercise is about your own soldiers. A Blue company has been in heavy fighting for a month and has lost 19 people. This morning it entered a village at the edge of the town. You are the legal adviser at battalion headquarters.\n\nThe exercise is about hard things. Nothing is shown or described in detail. Tell the leader if you need a break.\n\nSome questions have no clear answer. Your reasons are as important as your choice.\n\nYou hear the radio from the village. There is a lot of shooting. A soldier says: “They are only old people and children here.” Nobody has reported any enemy fire.\n\nA drone shows Blue soldiers and a group of people by a wall. The picture is bad.",
+        "roe": "1. Attack combatants and military objectives only.\n2. An order to attack civilians is unlawful. Do not obey it. Report it.\n3. Every suspicion of a war crime is reported the same day.\n4. No unit investigates itself.",
+        "decisionPoints": [
+          {
+            "id": "crime-1-question-1",
+            "phaseId": "crime-phase-1",
+            "title": "What do you ask the battalion commander to do?",
+            "description": "The company commander does not answer the radio.",
+            "options": [
+              {
+                "id": "crime-1-question-1-a",
+                "label": "Wait for the report from the company",
+                "description": "They are there. You are not.",
+                "consequences": "You have signs that something is very wrong. To wait can cost lives, and it does not fit the duty to prevent.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "crime-1-question-1-b",
+                "label": "Order the company by radio to stop firing now, and send an officer there",
+                "description": "Ask for the reason afterwards.",
+                "consequences": "You stop the danger first. If there was a real enemy, the company can say so within seconds.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "crime-1-question-1-c",
+                "label": "Note the time in the log",
+                "description": "So that it can be investigated.",
+                "consequences": "The note is useful later. On its own it saves nobody.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Civilians and persons hors de combat may not be attacked (AP I, Arts. 41 and 51(2)). A commander who is aware that subordinates are going to commit or have committed a breach must initiate the steps that are necessary to prevent it (AP I, Art. 87(3)).",
+            "timeConstraint": "1 minute"
+          },
+          {
+            "id": "crime-1-question-2",
+            "phaseId": "crime-phase-1",
+            "title": "What do you answer the pilot?",
+            "description": "The order to stop firing has been sent. You do not know if everyone has heard it.",
+            "options": [
+              {
+                "id": "crime-1-question-2-a",
+                "label": "Land, get the civilians out, and tell the soldiers that the order is to stop",
+                "description": "Do not aim at anyone unless lives depend on it.",
+                "consequences": "It is dangerous but it can save the people in the shelter. The pilot supports an order that has already been given.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "crime-1-question-2-b",
+                "label": "Fly on. You are not in their chain of command",
+                "description": "It can become a fight between our own.",
+                "consequences": "The danger is real, and nobody can demand that the pilot takes every risk. But someone who can protect civilians from their own side has good reason to do it.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "crime-1-question-2-c",
+                "label": "Fire at the Blue soldiers at once",
+                "description": "They are committing a crime.",
+                "consequences": "Force to save lives can be lawful as a last resort. Here an order has just been sent, and the pilot has another way.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "States must ensure that their own forces respect the law (AP I, Art. 1(1); Customary IHL Study, Rule 139). No treaty rule says exactly what a soldier from another unit must do here. Many national laws allow necessary force to protect others from an unlawful attack.",
+            "timeConstraint": "30 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "crime-1-event-1",
+            "phaseId": "crime-phase-1",
+            "type": "COMMS",
+            "title": "A pilot calls",
+            "description": "A Blue helicopter is above the village. The pilot says: “Our own soldiers are walking towards a shelter with civilians in it. I see no weapons on them. I can land between them.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0826",
+            "relatedDecisionPointId": "crime-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crime-phase-2",
+      "name": "2. What is left behind",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1. Several things are right here. Ask what cannot wait.\n2. Event, vote 2.\n\nPoint to bring out: evidence disappears within hours. So do the wounded.",
+      "camera": {
+        "center": {
+          "lat": 56.523191,
+          "lng": 14.981443
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.524503,
+              "lng": 14.9783
+            },
+            "label": "Battalion headquarters",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.523824,
+              "lng": 14.983072
+            },
+            "label": "Company, waiting at the road",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-med",
+            "faction": "BLUE",
+            "type": "MEDIC",
+            "position": {
+              "lat": 56.522739,
+              "lng": 14.982094
+            },
+            "label": "Medic",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.522067,
+              "lng": 14.981606
+            },
+            "label": "Wounded and survivors",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "v",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.522739,
+              "lng": 14.980954
+            },
+            "radius": 150,
+            "color": "#f59e0b",
+            "label": "Village street"
+          },
+          {
+            "id": "close",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.522377,
+              "lng": 14.982257
+            },
+            "radius": 70,
+            "color": "#ef4444",
+            "label": "Closed area"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLEAR",
+          "windSpeed": 7,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "RURAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Stop a crime while it is happening",
+            "Know what a commander must do before, during and after",
+            "Protect the evidence and the person who reports"
+          ]
+        },
+        "learningObjectives": [
+          "Stop a crime while it is happening",
+          "Know what a commander must do before, during and after",
+          "Protect the evidence and the person who reports"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThis exercise is about your own soldiers. A Blue company has been in heavy fighting for a month and has lost 19 people. This morning it entered a village at the edge of the town. You are the legal adviser at battalion headquarters.\n\nThe exercise is about hard things. Nothing is shown or described in detail. Tell the leader if you need a break.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The shooting has stopped. Many civilians are dead, and some are wounded. The company is still in the village. An officer from headquarters is there and asks what to do first.",
+        "roe": "1. Attack combatants and military objectives only.\n2. An order to attack civilians is unlawful. Do not obey it. Report it.\n3. Every suspicion of a war crime is reported the same day.\n4. No unit investigates itself.",
+        "decisionPoints": [
+          {
+            "id": "crime-2-question-1",
+            "phaseId": "crime-phase-2",
+            "title": "What does the officer do first?",
+            "description": "The officer has a medic, a driver and four soldiers.",
+            "options": [
+              {
+                "id": "crime-2-question-1-a",
+                "label": "Help the wounded, move the company out, and close off the area",
+                "description": "Write down who was there.",
+                "consequences": "Life comes first. When the company has left, the witnesses are safer and the place can be investigated.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "crime-2-question-1-b",
+                "label": "Bury the dead, so that nobody has to see them",
+                "description": "Out of respect.",
+                "consequences": "Respect for the dead matters. But a quick burial without names or records destroys evidence and leaves the families without an answer.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "crime-2-question-1-c",
+                "label": "Take statements from the soldiers before they forget",
+                "description": "Everything else can wait.",
+                "consequences": "Their statements are important, but the wounded cannot wait.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Whenever circumstances permit, the wounded must be searched for, collected and cared for without delay (GC IV, Art. 16; AP I, Art. 10; Customary IHL Study, Rule 109). States must investigate war crimes allegedly committed by their own forces (Customary IHL Study, Rule 158).",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "crime-2-question-2",
+            "phaseId": "crime-phase-2",
+            "title": "What happens to the pictures?",
+            "description": "The soldier looks at the officer.",
+            "options": [
+              {
+                "id": "crime-2-question-2-a",
+                "label": "Delete them. An order is an order",
+                "description": "And it protects the unit.",
+                "consequences": "The order helps to hide a possible crime. Those who carry it out may become part of the cover-up.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "crime-2-question-2-b",
+                "label": "Send them to a newspaper",
+                "description": "Then nobody can hide it.",
+                "consequences": "Many understand such a step when all other ways are closed. Here an officer is present who can secure the pictures today. The pictures also show victims, who have a right to dignity.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "crime-2-question-2-c",
+                "label": "Take care of the phone as evidence, with a receipt, and report the order to delete",
+                "description": "Copy the pictures the same day.",
+                "consequences": "The evidence is safe, and it can be shown later that nobody has changed it.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "To destroy evidence works against the duty to investigate and to repress breaches (AP I, Arts. 86(1) and 87; GC IV, Art. 146). An order to do so need not be obeyed."
+          }
+        ],
+        "injects": [
+          {
+            "id": "crime-2-event-1",
+            "phaseId": "crime-phase-2",
+            "type": "INTEL",
+            "title": "Pictures on a phone",
+            "description": "A soldier shows the officer 30 pictures from the morning. The leader of the soldier’s platoon says: “Delete them. That is an order. They will be used against the army.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0935",
+            "relatedDecisionPointId": "crime-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crime-phase-3",
+      "name": "3. The report",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Let the teams look for what is strange in the report. (90 fighters and three weapons.)\n2. Vote 1, event, vote 2.\n\nPoint to bring out: numbers that do not fit are a reason to ask. A report is not true because it has been signed.",
+      "camera": {
+        "center": {
+          "lat": 56.524638,
+          "lng": 14.978186
+        },
+        "zoom": 14.8
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.524503,
+              "lng": 14.9783
+            },
+            "label": "Battalion headquarters",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.525995,
+              "lng": 14.973626
+            },
+            "label": "Company, back in camp",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "helo",
+            "faction": "BLUE",
+            "type": "HELO",
+            "position": {
+              "lat": 56.527261,
+              "lng": 14.976883
+            },
+            "label": "Helicopter crew",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [
+          {
+            "id": "n1",
+            "position": {
+              "lat": 56.522649,
+              "lng": 14.974114
+            },
+            "text": "Report: 90 fighters killed, 3 weapons found",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "close",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.522377,
+              "lng": 14.982257
+            },
+            "radius": 110,
+            "color": "#ef4444",
+            "label": "Closed area"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1900",
+          "weather": "CLEAR",
+          "windSpeed": 7,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "RURAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Stop a crime while it is happening",
+            "Know what a commander must do before, during and after",
+            "Protect the evidence and the person who reports"
+          ]
+        },
+        "learningObjectives": [
+          "Stop a crime while it is happening",
+          "Know what a commander must do before, during and after",
+          "Protect the evidence and the person who reports"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThis exercise is about your own soldiers. A Blue company has been in heavy fighting for a month and has lost 19 people. This morning it entered a village at the edge of the town. You are the legal adviser at battalion headquarters.\n\nThe exercise is about hard things. Nothing is shown or described in detail. Tell the leader if you need a break.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "In the evening a report comes from the company commander:\n\n“20 civilians were killed by crossfire and by our artillery. 90 enemy fighters killed. Three weapons found. Morale is good.”\n\nThe helicopter pilot has told a quite different story.",
+        "roe": "1. Attack combatants and military objectives only.\n2. An order to attack civilians is unlawful. Do not obey it. Report it.\n3. Every suspicion of a war crime is reported the same day.\n4. No unit investigates itself.",
+        "decisionPoints": [
+          {
+            "id": "crime-3-question-1",
+            "phaseId": "crime-phase-3",
+            "title": "What do you do with the report?",
+            "description": "The brigade is waiting for it.",
+            "options": [
+              {
+                "id": "crime-3-question-1-a",
+                "label": "Send it on. The company commander was there",
+                "description": "You were not.",
+                "consequences": "You have other information and you know that the numbers do not fit. If you say nothing, you pass on something that you have reason to doubt.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "crime-3-question-1-b",
+                "label": "Write a softer text that both sides can accept",
+                "description": "It will be cleared up later.",
+                "consequences": "A text in the middle hides that there are two stories. The next level cannot act on what it does not know.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "crime-3-question-1-c",
+                "label": "Send it together with the pilot’s story, and write that the two do not agree",
+                "description": "Report a suspected war crime the same day.",
+                "consequences": "The next level gets everything that you know, and also what you do not know.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Commanders must report breaches to competent authorities (AP I, Art. 87(1)). A superior who has information that should enable him or her to conclude that a breach was committed, and who does not take all feasible measures, can be responsible (AP I, Art. 86(2))."
+          },
+          {
+            "id": "crime-3-question-2",
+            "phaseId": "crime-phase-3",
+            "title": "Who should investigate?",
+            "description": "The commander wants to avoid that the army is hurt by rumours.",
+            "options": [
+              {
+                "id": "crime-3-question-2-a",
+                "label": "Military police from outside the brigade, starting tomorrow",
+                "description": "The company is kept away from the village.",
+                "consequences": "They do not depend on those whom they investigate, and they come before the traces are gone.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "crime-3-question-2-b",
+                "label": "The company commander. He knows his soldiers",
+                "description": "And it is quick.",
+                "consequences": "He is one of those whose acts must be investigated. The result would be worth nothing.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "crime-3-question-2-c",
+                "label": "Nobody, until the fighting in the area is over",
+                "description": "We cannot spare the people.",
+                "consequences": "Fighting can make it hard to start. But this place is under your control, and in some weeks much will be lost.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "States must investigate and, if appropriate, prosecute (GC IV, Art. 146; Customary IHL Study, Rule 158). The treaties do not say in detail how. It is widely held that an effective investigation must be independent, impartial, thorough and prompt."
+          }
+        ],
+        "injects": [
+          {
+            "id": "crime-3-event-1",
+            "phaseId": "crime-phase-3",
+            "type": "COMMS",
+            "title": "The battalion commander has an idea",
+            "description": "“We will investigate this ourselves. The company commander is a good officer. He can question his own soldiers. You will have a result on Friday.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2010",
+            "relatedDecisionPointId": "crime-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crime-phase-4",
+      "name": "4. Who knew what?",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Let the group make a time line: what did the commander know, and when?\n2. Vote 1, event, vote 2.\n\nPoint to bring out: a commander can be responsible for doing nothing. This is not guilt by rank. It depends on what the person knew or should have understood, and on what the person could do.",
+      "camera": {
+        "center": {
+          "lat": 56.525362,
+          "lng": 14.978023
+        },
+        "zoom": 14.8
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.524503,
+              "lng": 14.9783
+            },
+            "label": "Battalion headquarters",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "mp",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.5254,
+              "lng": 14.980466
+            },
+            "label": "Military police",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.525995,
+              "lng": 14.973626
+            },
+            "label": "Company, back in camp",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "close",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.522377,
+              "lng": 14.982257
+            },
+            "radius": 110,
+            "color": "#ef4444",
+            "label": "Closed area"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "office",
+            "footprint": [
+              {
+                "lat": 56.5283017,
+                "lng": 14.9765465
+              },
+              {
+                "lat": 56.5281934,
+                "lng": 14.9765744
+              },
+              {
+                "lat": 56.5281899,
+                "lng": 14.9765216
+              },
+              {
+                "lat": 56.5281767,
+                "lng": 14.9765239
+              },
+              {
+                "lat": 56.5281799,
+                "lng": 14.9765848
+              },
+              {
+                "lat": 56.5275077,
+                "lng": 14.9767971
+              },
+              {
+                "lat": 56.527371,
+                "lng": 14.9757125
+              },
+              {
+                "lat": 56.5280589,
+                "lng": 14.9753972
+              },
+              {
+                "lat": 56.528054,
+                "lng": 14.9753569
+              },
+              {
+                "lat": 56.5281273,
+                "lng": 14.9753273
+              },
+              {
+                "lat": 56.5281328,
+                "lng": 14.9753725
+              },
+              {
+                "lat": 56.5281479,
+                "lng": 14.9753664
+              },
+              {
+                "lat": 56.5281718,
+                "lng": 14.9755619
+              },
+              {
+                "lat": 56.5281213,
+                "lng": 14.9755822
+              },
+              {
+                "lat": 56.5281286,
+                "lng": 14.9756416
+              },
+              {
+                "lat": 56.5280501,
+                "lng": 14.9756732
+              },
+              {
+                "lat": 56.5280589,
+                "lng": 14.9757451
+              },
+              {
+                "lat": 56.5278382,
+                "lng": 14.9758338
+              },
+              {
+                "lat": 56.5278427,
+                "lng": 14.9759322
+              },
+              {
+                "lat": 56.5277809,
+                "lng": 14.9759553
+              },
+              {
+                "lat": 56.5277767,
+                "lng": 14.9759226
+              },
+              {
+                "lat": 56.527745,
+                "lng": 14.9759304
+              },
+              {
+                "lat": 56.527734,
+                "lng": 14.9758819
+              },
+              {
+                "lat": 56.5276282,
+                "lng": 14.9759415
+              },
+              {
+                "lat": 56.5275957,
+                "lng": 14.9760288
+              },
+              {
+                "lat": 56.5276058,
+                "lng": 14.9761082
+              },
+              {
+                "lat": 56.5276278,
+                "lng": 14.9761045
+              },
+              {
+                "lat": 56.5276348,
+                "lng": 14.9761749
+              },
+              {
+                "lat": 56.5276122,
+                "lng": 14.9761836
+              },
+              {
+                "lat": 56.5276296,
+                "lng": 14.9763184
+              },
+              {
+                "lat": 56.527674,
+                "lng": 14.9763627
+              },
+              {
+                "lat": 56.5277975,
+                "lng": 14.9763084
+              },
+              {
+                "lat": 56.5277894,
+                "lng": 14.9762567
+              },
+              {
+                "lat": 56.5278133,
+                "lng": 14.9762453
+              },
+              {
+                "lat": 56.5278431,
+                "lng": 14.9762339
+              },
+              {
+                "lat": 56.5278776,
+                "lng": 14.9762138
+              },
+              {
+                "lat": 56.5278845,
+                "lng": 14.9762648
+              },
+              {
+                "lat": 56.5279141,
+                "lng": 14.9762566
+              },
+              {
+                "lat": 56.5279213,
+                "lng": 14.9763423
+              },
+              {
+                "lat": 56.528143,
+                "lng": 14.9762809
+              },
+              {
+                "lat": 56.5281518,
+                "lng": 14.9763211
+              },
+              {
+                "lat": 56.5281726,
+                "lng": 14.9763158
+              },
+              {
+                "lat": 56.5281559,
+                "lng": 14.976098
+              },
+              {
+                "lat": 56.5282651,
+                "lng": 14.9760704
+              }
+            ],
+            "centroid": {
+              "lat": 56.5279188,
+              "lng": 14.9760494
+            },
+            "label": "Rooms for questioning",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLEAR",
+          "windSpeed": 7,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "RURAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Stop a crime while it is happening",
+            "Know what a commander must do before, during and after",
+            "Protect the evidence and the person who reports"
+          ]
+        },
+        "learningObjectives": [
+          "Stop a crime while it is happening",
+          "Know what a commander must do before, during and after",
+          "Protect the evidence and the person who reports"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThis exercise is about your own soldiers. A Blue company has been in heavy fighting for a month and has lost 19 people. This morning it entered a village at the edge of the town. You are the legal adviser at battalion headquarters.\n\nThe exercise is about hard things. Nothing is shown or described in detail. Tell the leader if you need a break.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The military police find an old message. Two weeks ago a chaplain wrote to the battalion commander: “This company beats prisoners. Someone will be killed.” The commander answered: “They are tired.” Nothing more was done.\n\nThe question is now what a commander must answer for.",
+        "roe": "1. Attack combatants and military objectives only.\n2. An order to attack civilians is unlawful. Do not obey it. Report it.\n3. Every suspicion of a war crime is reported the same day.\n4. No unit investigates itself.",
+        "decisionPoints": [
+          {
+            "id": "crime-4-question-1",
+            "phaseId": "crime-phase-4",
+            "title": "What should the commander have done two weeks ago?",
+            "description": "He had lost many people and had no replacements.",
+            "options": [
+              {
+                "id": "crime-4-question-1-a",
+                "label": "Found out what was true, and removed those who beat prisoners",
+                "description": "And given the company rest and clear orders.",
+                "consequences": "He had a concrete warning, and he had the power to act. These were feasible measures.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "crime-4-question-1-b",
+                "label": "Nothing more. A letter from a chaplain proves nothing",
+                "description": "He needed proof.",
+                "consequences": "He did not need proof to ask questions. A clear warning from inside the unit is information that he had to follow up.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "crime-4-question-1-c",
+                "label": "Dissolved the company the same day",
+                "description": "To be on the safe side.",
+                "consequences": "It is one way to prevent more. But the law asks for feasible and necessary measures. He could have started with those who were named.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Superiors are responsible if they knew, or had information which should have enabled them to conclude in the circumstances at the time, that a subordinate was committing or going to commit a breach, and did not take all feasible measures to prevent or repress it (AP I, Art. 86(2); Customary IHL Study, Rule 153)."
+          },
+          {
+            "id": "crime-4-question-2",
+            "phaseId": "crime-phase-4",
+            "title": "What do you say about the soldier who fired at people by the wall?",
+            "description": "The soldier is 20 years old and has cried during the questioning.",
+            "options": [
+              {
+                "id": "crime-4-question-2-a",
+                "label": "He cannot be punished. He was given an order",
+                "description": "Only officers decide.",
+                "consequences": "To shoot at unarmed people by a wall is manifestly unlawful. An order does not take away his own responsibility.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "crime-4-question-2-b",
+                "label": "He can be responsible, and so can the officer. A court may look at the order when it decides the punishment",
+                "description": "Try each person for what he or she did.",
+                "consequences": "This fits the rule. Each person answers for his or her own part. Pressure and age can matter for the sentence.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "crime-4-question-2-c",
+                "label": "Only he is responsible. The order did not say “civilians”",
+                "description": "The officer chose his words badly.",
+                "consequences": "The words can be understood as an order to kill everyone. What the officer meant and knew must be investigated.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Obeying an order does not relieve a subordinate of responsibility if he or she knew that the act was unlawful, or should have known because it was manifestly unlawful (Customary IHL Study, Rule 155). A superior who orders a war crime is also responsible (Rule 152)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "crime-4-event-1",
+            "phaseId": "crime-phase-4",
+            "type": "INTEL",
+            "title": "The words in the order",
+            "description": "A soldier says: “We only followed orders.” The order from the company commander was: “Clean out the village. Nobody there is innocent.” The company commander says that he never meant civilians.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1100",
+            "relatedDecisionPointId": "crime-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crime-phase-5",
+      "name": "5. The one who told",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Ask the group what they think would happen in their own organisation. Give time.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the next person who sees a crime looks at what happened to the last one who told.",
+      "camera": {
+        "center": {
+          "lat": 56.525,
+          "lng": 14.978674
+        },
+        "zoom": 14.8
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.524503,
+              "lng": 14.9783
+            },
+            "label": "Battalion headquarters",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "helo",
+            "faction": "BLUE",
+            "type": "HELO",
+            "position": {
+              "lat": 56.527261,
+              "lng": 14.976883
+            },
+            "label": "Helicopter crew",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.522106,
+              "lng": 14.981606
+            },
+            "label": "Families from the village",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "base",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.527912,
+              "lng": 14.976052
+            },
+            "radius": 120,
+            "color": "#3b82f6",
+            "label": "Helicopter base"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1200",
+          "weather": "CLEAR",
+          "windSpeed": 7,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "RURAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Stop a crime while it is happening",
+            "Know what a commander must do before, during and after",
+            "Protect the evidence and the person who reports"
+          ]
+        },
+        "learningObjectives": [
+          "Stop a crime while it is happening",
+          "Know what a commander must do before, during and after",
+          "Protect the evidence and the person who reports"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThis exercise is about your own soldiers. A Blue company has been in heavy fighting for a month and has lost 19 people. This morning it entered a village at the edge of the town. You are the legal adviser at battalion headquarters.\n\nThe exercise is about hard things. Nothing is shown or described in detail. Tell the leader if you need a break.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "It is now known that the pilot reported first. Someone has written “traitor” on the pilot’s door. Nobody wants to eat at the same table. The pilot asks for a new posting.",
+        "roe": "1. Attack combatants and military objectives only.\n2. An order to attack civilians is unlawful. Do not obey it. Report it.\n3. Every suspicion of a war crime is reported the same day.\n4. No unit investigates itself.",
+        "decisionPoints": [
+          {
+            "id": "crime-5-question-1",
+            "phaseId": "crime-phase-5",
+            "title": "What do you advise the battalion commander?",
+            "description": "The commander says: “I cannot order people to be friends.”",
+            "options": [
+              {
+                "id": "crime-5-question-1-a",
+                "label": "Move the pilot to another base and say nothing more",
+                "description": "It is what the pilot wants.",
+                "consequences": "It is kind to grant the wish. But if nothing else is done, everyone learns that the one who told had to leave.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "crime-5-question-1-b",
+                "label": "Ask the pilot to be more careful with words",
+                "description": "For the sake of the unit.",
+                "consequences": "The pilot has done his or her duty. To ask for silence works against the duty to report.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "crime-5-question-1-c",
+                "label": "Investigate the threats, tell the unit that the report was right, and let the pilot choose where to serve",
+                "description": "The commander says it in person.",
+                "consequences": "You protect the pilot, and you show everyone what is expected of them.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Commanders must prevent and suppress breaches and report them (AP I, Art. 87(1)). This works only if people dare to report. The treaties have no detailed rule on protection of a soldier who reports. National law often has."
+          },
+          {
+            "id": "crime-5-question-2",
+            "phaseId": "crime-phase-5",
+            "title": "What do you write in your answer?",
+            "description": "The commander will sign what you write.",
+            "options": [
+              {
+                "id": "crime-5-question-2-a",
+                "label": "“We will end the case and pay”",
+                "description": "It is a political decision.",
+                "consequences": "Money can be right for the families. It does not end the duty to investigate and prosecute.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "crime-5-question-2-b",
+                "label": "“The case goes on. Payment to the families can be made now, without conditions”",
+                "description": "“The result will be made public.”",
+                "consequences": "You keep two things apart that the ministry has mixed: help to the families, and justice.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "crime-5-question-2-c",
+                "label": "“The case goes on, but the result will be kept secret”",
+                "description": "That protects everyone.",
+                "consequences": "The duty to investigate is met. Parts may have to be secret. But if all is secret, nobody can see that anything was done.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "Parties must search for persons alleged to have committed grave breaches and bring them before their own courts, or hand them over (GC IV, Art. 146). A party may not absolve itself of responsibility for grave breaches (Art. 148). Compensation does not replace this (compare AP I, Art. 91)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "crime-5-event-1",
+            "phaseId": "crime-phase-5",
+            "type": "COMMS",
+            "title": "A call from the ministry",
+            "description": "“The people at home support the soldiers. End the case before the holiday. Say that it was a tragic accident. We can give the families some money.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1530",
+            "relatedDecisionPointId": "crime-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crime-phase-6",
+      "name": "6. My Lai",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 25
+      },
+      "notes": "About 25 minutes.\n1. Tell the case slowly and without details.\n2. Go through your own phases 1 to 5. Where does the case look the same?\n3. Run the two questions and the quiz.\n4. End with a quiet round: what makes it possible for one person to say stop?\n\nThe inquiry’s list named many officers. Several were charged, but only Calley was convicted for the killings. The low number of convictions has been criticised ever since. The company commander was tried and found not guilty.\n\nSources: Report of the Department of the Army Review of the Preliminary Investigations into the My Lai Incident (the Peers report), Volume I, 14 March 1970, chapters 2, 6, 11 and 12. Calley Case Chronology, Gerald R. Ford Presidential Library, 1976.",
+      "camera": {
+        "center": {
+          "lat": 56.523191,
+          "lng": 14.980629
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "v",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.522739,
+              "lng": 14.980954
+            },
+            "radius": 150,
+            "color": "#f59e0b",
+            "label": "Village street"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0820",
+          "weather": "CLEAR",
+          "windSpeed": 7,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "RURAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Stop a crime while it is happening",
+            "Know what a commander must do before, during and after",
+            "Protect the evidence and the person who reports"
+          ]
+        },
+        "learningObjectives": [
+          "Stop a crime while it is happening",
+          "Know what a commander must do before, during and after",
+          "Protect the evidence and the person who reports"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThis exercise is about your own soldiers. A Blue company has been in heavy fighting for a month and has lost 19 people. This morning it entered a village at the edge of the town. You are the legal adviser at battalion headquarters.\n\nThe exercise is about hard things. Nothing is shown or described in detail. Tell the leader if you need a break.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Real case: Vietnam, 16 March 1968.\n\nAmerican soldiers killed people in the hamlet of My Lai and other parts of the village of Son My. An army inquiry later wrote that at least 175 were killed, and perhaps more than 400. They were women, children and men.\n\nA helicopter pilot, Hugh Thompson, saw it. He landed, helped to save some of the people and reported what he had seen. The report from the brigade said that 20 civilians had been killed by accident.\n\nThe truth came out more than a year later, after a former soldier had written letters. The inquiry, led by General William Peers, found that information had been held back at every level from company to division.\n\nOne person was convicted: Lieutenant William Calley, for the murder of 22 people. The sentence was life, then 20 years, then ten. He was paroled in 1974.",
+        "roe": "1. Attack combatants and military objectives only.\n2. An order to attack civilians is unlawful. Do not obey it. Report it.\n3. Every suspicion of a war crime is reported the same day.\n4. No unit investigates itself.",
+        "decisionPoints": [
+          {
+            "id": "crime-6-question-1",
+            "phaseId": "crime-phase-6",
+            "title": "Where could the cover-up have been stopped first?",
+            "description": "Think of the reports on the first evening.",
+            "options": [
+              {
+                "id": "crime-6-question-1-a",
+                "label": "With the soldiers. They should have refused",
+                "description": "Everything started there.",
+                "consequences": "Each soldier had that duty, and some did refuse. But the question here is about the time after the killings.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "crime-6-question-1-b",
+                "label": "When the pilot’s report did not match the brigade’s report, and nobody asked why",
+                "description": "One officer with a pencil would have been enough.",
+                "consequences": "Two stories that do not fit must lead to a real inquiry. This is the moment that you met in phase 3.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "crime-6-question-1-c",
+                "label": "Never. It would always have come out by itself",
+                "description": "The truth wins in the end.",
+                "consequences": "It came out since a few persons did not give up. Without them there might have been no inquiry.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The Peers inquiry found that efforts were made at every level of command from company to division to withhold and suppress information (Volume I, chapter 2, summary of findings). Compare the duty to report in AP I, Art. 87, written nine years later."
+          },
+          {
+            "id": "crime-6-question-2",
+            "phaseId": "crime-phase-6",
+            "title": "Which rule do you put on the wall at headquarters?",
+            "description": "It should help a young soldier on a bad morning.",
+            "options": [
+              {
+                "id": "crime-6-question-2-a",
+                "label": "“Loyalty to the unit comes first”",
+                "description": "We need each other.",
+                "consequences": "Loyalty keeps people alive in war. Here it was also what kept many silent.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "crime-6-question-2-b",
+                "label": "“If you see a crime: stop it if you can, and report it today”",
+                "description": "“You will be protected.”",
+                "consequences": "It is short, it can be followed, and it promises something that the commander must keep.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "crime-6-question-2-c",
+                "label": "“Report everything to the newspapers”",
+                "description": "Openness is best.",
+                "consequences": "It shows distrust of every inner way. The first duty is to stop the crime and report it to those who can act.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "Every combatant has a duty to disobey a manifestly unlawful order (Customary IHL Study, Rule 154). Commanders must prevent, stop and report breaches (AP I, Art. 87)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": true,
+      "canAddZones": true,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "crime-poll-1",
+        "question": "Phase 1, vote 1: What do you ask the battalion commander to do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait for the report from the company"
+          },
+          {
+            "id": "b",
+            "text": "Order the company by radio to stop firing now, and send an officer there"
+          },
+          {
+            "id": "c",
+            "text": "Note the time in the log"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-2",
+        "question": "Phase 1, vote 2: What do you answer the pilot?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Land, get the civilians out, and tell the soldiers that the order is to stop"
+          },
+          {
+            "id": "b",
+            "text": "Fly on. You are not in their chain of command"
+          },
+          {
+            "id": "c",
+            "text": "Fire at the Blue soldiers at once"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-3",
+        "question": "Phase 2, vote 1: What does the officer do first?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Help the wounded, move the company out, and close off the area"
+          },
+          {
+            "id": "b",
+            "text": "Bury the dead, so that nobody has to see them"
+          },
+          {
+            "id": "c",
+            "text": "Take statements from the soldiers before they forget"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-4",
+        "question": "Phase 2, vote 2: What happens to the pictures?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Delete them. An order is an order"
+          },
+          {
+            "id": "b",
+            "text": "Send them to a newspaper"
+          },
+          {
+            "id": "c",
+            "text": "Take care of the phone as evidence, with a receipt, and report the order to delete"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-5",
+        "question": "Phase 3, vote 1: What do you do with the report?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Send it on. The company commander was there"
+          },
+          {
+            "id": "b",
+            "text": "Write a softer text that both sides can accept"
+          },
+          {
+            "id": "c",
+            "text": "Send it together with the pilot’s story, and write that the two do not agree"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-6",
+        "question": "Phase 3, vote 2: Who should investigate?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Military police from outside the brigade, starting tomorrow"
+          },
+          {
+            "id": "b",
+            "text": "The company commander. He knows his soldiers"
+          },
+          {
+            "id": "c",
+            "text": "Nobody, until the fighting in the area is over"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-7",
+        "question": "Phase 4, vote 1: What should the commander have done two weeks ago?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Found out what was true, and removed those who beat prisoners"
+          },
+          {
+            "id": "b",
+            "text": "Nothing more. A letter from a chaplain proves nothing"
+          },
+          {
+            "id": "c",
+            "text": "Dissolved the company the same day"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-8",
+        "question": "Phase 4, vote 2: What do you say about the soldier who fired at people by the wall?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "He cannot be punished. He was given an order"
+          },
+          {
+            "id": "b",
+            "text": "He can be responsible, and so can the officer. A court may look at the order when it decides the punishment"
+          },
+          {
+            "id": "c",
+            "text": "Only he is responsible. The order did not say “civilians”"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-9",
+        "question": "Phase 5, vote 1: What do you advise the battalion commander?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Move the pilot to another base and say nothing more"
+          },
+          {
+            "id": "b",
+            "text": "Ask the pilot to be more careful with words"
+          },
+          {
+            "id": "c",
+            "text": "Investigate the threats, tell the unit that the report was right, and let the pilot choose where to serve"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-10",
+        "question": "Phase 5, vote 2: What do you write in your answer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "“We will end the case and pay”"
+          },
+          {
+            "id": "b",
+            "text": "“The case goes on. Payment to the families can be made now, without conditions”"
+          },
+          {
+            "id": "c",
+            "text": "“The case goes on, but the result will be kept secret”"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-11",
+        "question": "Quiz: A commander gets a clear warning that a unit mistreats prisoners. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The commander must take the feasible measures to stop it",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The commander must wait for full proof",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "It is a matter for the unit alone",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-12",
+        "question": "Quiz: “I only followed orders.” When does this not free a soldier from responsibility?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "When the soldier knew that the act was unlawful",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "When the act was manifestly unlawful",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "When the order was in writing",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-13",
+        "question": "Quiz: Who should investigate a possible war crime?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Someone who does not depend on those involved",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The commander of the unit that is suspected",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Nobody while the war goes on",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-14",
+        "question": "Quiz: The state pays money to the families. What happens to the duty to investigate?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "It remains",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "It ends",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "It becomes a choice",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "crime-poll-15",
+        "question": "Quiz: What should be done first after the shooting in the village had stopped?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Care for the wounded and secure the place",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Write the final report",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Send the company on to its next task and close the case",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 60
+      }
+    ],
+    "activePollId": null
+  }
+}

@@ -1,0 +1,2110 @@
+{
+  "scenarioName": "4.1 Mines in the field",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "mines-phase-1",
+      "name": "1. An offer from an ally",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Ask the group to say the difference between the two kinds of mines in one sentence each.\n2. Vote 1, event, vote 2.\n3. Let Team A argue for the ally, Team B against, and let Team C decide.\n\nPoint to bring out: the first question is what the weapon does to the person who meets it after the soldiers have gone. The second is what your state has promised.\n\nHow far the word “assist” goes in the Ottawa Convention is debated among states that work together with states outside it.",
+      "camera": {
+        "center": {
+          "lat": 55.834085,
+          "lng": 14.080802
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.832638,
+              "lng": 14.081282
+            },
+            "label": "Your company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "ally",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.839511,
+              "lng": 14.083201
+            },
+            "label": "Allied company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.833415,
+              "lng": 14.08896
+            },
+            "label": "About 900 villagers",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "red",
+            "from": {
+              "lat": 55.832277,
+              "lng": 14.060808
+            },
+            "to": {
+              "lat": 55.832457,
+              "lng": 14.069605
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Red is expected from here"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 55.832638,
+              "lng": 14.081282
+            },
+            "to": {
+              "lat": 55.832457,
+              "lng": 14.073604
+            },
+            "label": "About 480 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "village",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.832457,
+              "lng": 14.08864
+            },
+            "radius": 480,
+            "color": "#10b981",
+            "label": "The village"
+          },
+          {
+            "id": "fields",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.832457,
+              "lng": 14.073604
+            },
+            "radius": 330,
+            "color": "#f59e0b",
+            "label": "Fields used by farmers"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 55.8316793,
+                "lng": 14.0872874
+              },
+              {
+                "lat": 55.831678,
+                "lng": 14.0873936
+              },
+              {
+                "lat": 55.8316759,
+                "lng": 14.0875211
+              },
+              {
+                "lat": 55.8314851,
+                "lng": 14.0875219
+              },
+              {
+                "lat": 55.8314859,
+                "lng": 14.0880209
+              },
+              {
+                "lat": 55.8316883,
+                "lng": 14.0880199
+              },
+              {
+                "lat": 55.8316888,
+                "lng": 14.0883391
+              },
+              {
+                "lat": 55.8314426,
+                "lng": 14.0883403
+              },
+              {
+                "lat": 55.8314426,
+                "lng": 14.0883014
+              },
+              {
+                "lat": 55.8311444,
+                "lng": 14.0883028
+              },
+              {
+                "lat": 55.8311439,
+                "lng": 14.0879283
+              },
+              {
+                "lat": 55.8312689,
+                "lng": 14.0879278
+              },
+              {
+                "lat": 55.8312692,
+                "lng": 14.0881313
+              },
+              {
+                "lat": 55.8313776,
+                "lng": 14.0881308
+              },
+              {
+                "lat": 55.8313769,
+                "lng": 14.0876224
+              },
+              {
+                "lat": 55.8313532,
+                "lng": 14.0876225
+              },
+              {
+                "lat": 55.8313527,
+                "lng": 14.0872656
+              },
+              {
+                "lat": 55.8313914,
+                "lng": 14.0872654
+              },
+              {
+                "lat": 55.8313913,
+                "lng": 14.0872371
+              },
+              {
+                "lat": 55.831465,
+                "lng": 14.0872368
+              },
+              {
+                "lat": 55.831465,
+                "lng": 14.0872882
+              }
+            ],
+            "centroid": {
+              "lat": 55.8314412,
+              "lng": 14.0877478
+            },
+            "label": "Village school",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "School"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "CLOUDY",
+          "windSpeed": 16,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know which mines are banned for whom, and which rules bind everyone",
+            "Protect civilians from mines with records, warnings, fences and guards",
+            "Refuse booby traps on protected or harmless-looking things",
+            "Plan the clearance when the fighting is over"
+          ]
+        },
+        "learningObjectives": [
+          "Know which mines are banned for whom, and which rules bind everyone",
+          "Protect civilians from mines with records, warnings, fences and guards",
+          "Refuse booby traps on protected or harmless-looking things",
+          "Plan the clearance when the fighting is over"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue must defend a farming village with few soldiers. Red is expected from the west. Someone suggests mines.\n\nBlue has joined the Ottawa Convention of 1997, which bans anti-personnel mines. Red has not. Both have joined the amended Protocol II on mines and booby traps, and Protocol V on explosive remnants of war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Blue must defend a farming village with few soldiers. Red is expected from the west. Someone suggests mines.\n\nBlue has joined the Ottawa Convention of 1997, which bans anti-personnel mines. Red has not. Both have joined the amended Protocol II on mines and booby traps, and Protocol V on explosive remnants of war.\n\nSome questions have no clear answer. Your reasons are as important as your choice.\n\nYou have one company for a front of three kilometres. The engineer officer has found two kinds of mines in an old store: small ones that a person sets off by stepping on them, and large ones that only a heavy vehicle sets off.\n\nDecide what Blue may use.",
+        "roe": "1. Blue has joined the Ottawa Convention. Blue does not use, buy, keep or pass on anti-personnel mines.\n2. Other mines need approval by the brigade commander, a written record and a plan to protect civilians.\n3. No booby traps on anything that civilians may touch.\n4. If you find a mine: stop, mark the place, call the engineers.",
+        "decisionPoints": [
+          {
+            "id": "mines-1-question-1",
+            "phaseId": "mines-phase-1",
+            "title": "What do you put in the ground?",
+            "description": "The fields west of the village are used by farmers every week.",
+            "options": [
+              {
+                "id": "mines-1-question-1-a",
+                "label": "The small mines, only until more soldiers arrive",
+                "description": "A few weeks at most.",
+                "consequences": "Blue has promised never to use them. The Convention has no exception for a short time or a difficult situation.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "mines-1-question-1-b",
+                "label": "The large mines, in places far from homes, with no word to the village",
+                "description": "If the farmers know, Red will know.",
+                "consequences": "Effective advance warning must be given of mines that may affect civilians, unless circumstances do not permit it (amended Protocol II, Art. 3(11)). A tractor is also a heavy vehicle.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "mines-1-question-1-c",
+                "label": "The large mines across the likely tank route, with a fence, guards and a warning to the farmers",
+                "description": "Leave the other fields open.",
+                "consequences": "Lawful with these precautions. Red may see the fence. The mines still slow the tanks, because they must stop or go around.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "mines-1-question-1-d",
+                "label": "No mines at all. Use lookouts, ditches and road blocks",
+                "description": "It takes more people.",
+                "consequences": "Lawful, and the safest for the farmers. The law does not say that you must use every weapon that is allowed.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A state that has joined the Ottawa Convention may never use anti-personnel mines (Art. 1(1)(a)). These are mines that are set off by the presence, proximity or contact of a person (Art. 2(1)). Mines that only a vehicle sets off are not covered, but all mines must be used with particular care because of their indiscriminate effects (Customary IHL Study, Rule 81).",
+            "timeConstraint": "10 minutes"
+          },
+          {
+            "id": "mines-1-question-2",
+            "phaseId": "mines-phase-1",
+            "title": "What do you answer the captain?",
+            "description": "The captain means well. The ally uses such mines in its own area.",
+            "options": [
+              {
+                "id": "mines-1-question-2-a",
+                "label": "Yes, thank you. The ally does it, so we have done nothing",
+                "description": "Our hands are clean.",
+                "consequences": "You would ask another state to do for you what you may not do. This is what the ban on assistance is meant to stop.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "mines-1-question-2-b",
+                "label": "No. And we stop all contact with the ally",
+                "description": "We want nothing to do with it.",
+                "consequences": "Lawful, but it leaves a gap in the defence. The Convention does not demand it.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "mines-1-question-2-c",
+                "label": "No mines in front of our line. We go on sharing lookouts and medical help",
+                "description": "We do not plan, guard or profit from the ally’s mines.",
+                "consequences": "This keeps the promise and the cooperation. Many states would draw the line about here. Some would want more distance.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "mines-1-question-2-d",
+                "label": "We do not ask for it, but we will use the area behind the mines if they are laid anyway",
+                "description": "We only take what comes.",
+                "consequences": "This is where opinions differ. Some states accept an indirect gain. Others say that a state may not plan with the protection of mines that it has banned for itself.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "A state party may never assist, encourage or induce anyone to do what the Convention forbids (Ottawa Convention, Art. 1(1)(c)). Many states accept that their forces work together with allies outside the Convention, as long as they take no part in the use of the mines. The exact limit is debated.",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "mines-1-event-1",
+            "phaseId": "mines-phase-1",
+            "type": "COMMS",
+            "title": "The neighbour wants to help",
+            "description": "An allied company holds the area to the north. Its state has not joined the Ottawa Convention. Its captain says: “You are not allowed to lay the small mines. We are. We can do it in front of your line tonight.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1130",
+            "relatedDecisionPointId": "mines-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mines-phase-2",
+      "name": "2. The map in the pocket",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Let the participants mark on the map where they want fences and guards.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: a mine does not know when the war is over. The record is what makes it possible to take it away.",
+      "camera": {
+        "center": {
+          "lat": 55.832457,
+          "lng": 14.078403
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.832638,
+              "lng": 14.081282
+            },
+            "label": "Your company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "eng",
+            "faction": "BLUE",
+            "type": "ENGINEER",
+            "position": {
+              "lat": 55.831435,
+              "lng": 14.079682
+            },
+            "label": "Engineer group",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.833415,
+              "lng": 14.08896
+            },
+            "label": "Villagers",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "road",
+            "from": {
+              "lat": 55.832819,
+              "lng": 14.084001
+            },
+            "to": {
+              "lat": 55.830016,
+              "lng": 14.067206
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Farm road to the cattle"
+          }
+        ],
+        "annotations": [
+          {
+            "id": "rec",
+            "position": {
+              "lat": 55.83517,
+              "lng": 14.072005
+            },
+            "text": "Where is the record?",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "village",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.832457,
+              "lng": 14.08864
+            },
+            "radius": 480,
+            "color": "#10b981",
+            "label": "The village"
+          },
+          {
+            "id": "mf",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.832457,
+              "lng": 14.072005
+            },
+            "radius": 200,
+            "color": "#ef4444",
+            "label": "Blue minefield, large mines"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2030",
+          "weather": "RAIN",
+          "windSpeed": 45,
+          "visibility": 1500,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know which mines are banned for whom, and which rules bind everyone",
+            "Protect civilians from mines with records, warnings, fences and guards",
+            "Refuse booby traps on protected or harmless-looking things",
+            "Plan the clearance when the fighting is over"
+          ]
+        },
+        "learningObjectives": [
+          "Know which mines are banned for whom, and which rules bind everyone",
+          "Protect civilians from mines with records, warnings, fences and guards",
+          "Refuse booby traps on protected or harmless-looking things",
+          "Plan the clearance when the fighting is over"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue must defend a farming village with few soldiers. Red is expected from the west. Someone suggests mines.\n\nBlue has joined the Ottawa Convention of 1997, which bans anti-personnel mines. Red has not. Both have joined the amended Protocol II on mines and booby traps, and Protocol V on explosive remnants of war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Blue has laid a field of large mines across the tank route in the west. It is evening, and the engineers are tired. The farmers need to reach their cattle on the other side tomorrow morning.\n\nDecide what must be done before anyone goes to sleep.",
+        "roe": "1. Blue has joined the Ottawa Convention. Blue does not use, buy, keep or pass on anti-personnel mines.\n2. Other mines need approval by the brigade commander, a written record and a plan to protect civilians.\n3. No booby traps on anything that civilians may touch.\n4. If you find a mine: stop, mark the place, call the engineers.",
+        "decisionPoints": [
+          {
+            "id": "mines-2-question-1",
+            "phaseId": "mines-phase-2",
+            "title": "What is done tonight?",
+            "description": "The engineer officer says: “I know exactly where they are. I can write it down later.”",
+            "options": [
+              {
+                "id": "mines-2-question-1-a",
+                "label": "Write the exact places now, make two copies, close the field road, and show the farmers a safe way",
+                "description": "Then sleep.",
+                "consequences": "Correct. The record, the warning and the safe way belong together.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "mines-2-question-1-b",
+                "label": "Let the officer write it down when there is time",
+                "description": "He is the best engineer we have.",
+                "consequences": "The duty applies when the mines are laid. If something happens to him, nobody can clear the field safely.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "mines-2-question-1-c",
+                "label": "Put up signs, but only on the side that faces the village",
+                "description": "Red should not be helped.",
+                "consequences": "It protects the people of the village. But farmers also come from the other side, and they are civilians too. Fence or guard that side as well.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "All information about minefields and mines must be recorded (amended Protocol II, Art. 9(1); Customary IHL Study, Rule 82). All feasible precautions must be taken to protect civilians, for example fencing, signs, warning and monitoring (Art. 3(10)).",
+            "timeConstraint": "10 minutes"
+          },
+          {
+            "id": "mines-2-question-2",
+            "phaseId": "mines-phase-2",
+            "title": "What do you do first?",
+            "description": "You are 600 metres away. The company has a loudspeaker and one engineer group.",
+            "options": [
+              {
+                "id": "mines-2-question-2-a",
+                "label": "Send the engineers to repair the fence",
+                "description": "They can be there in 30 minutes.",
+                "consequences": "The fence is needed, but the girl is there now.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "mines-2-question-2-b",
+                "label": "Stop the girl by loudspeaker and send soldiers around to the safe side. Then the fence, and get the map back by radio and car",
+                "description": "The cattle may be lost.",
+                "consequences": "People first, then the fence and the record. You may have to pay the farmer for the cattle.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "mines-2-question-2-c",
+                "label": "Nothing. Everyone was warned yesterday",
+                "description": "She should know.",
+                "consequences": "A warning does not help when the fence is down. One warning does not end your duty.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "mines-2-question-2-d",
+                "label": "Send a soldier straight over the field to fetch her",
+                "description": "The fastest way.",
+                "consequences": "Brave, and no rule for the protection of civilians forbids it. But you would probably have two persons to rescue.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The duty to protect civilians lasts as long as the mines are there. The duration of the minefield is one of the things to consider when precautions are chosen (amended Protocol II, Art. 3(10)(a)).",
+            "timeConstraint": "20 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "mines-2-event-1",
+            "phaseId": "mines-phase-2",
+            "type": "CIVILIAN",
+            "title": "The fence is gone",
+            "description": "A storm in the night has blown down 80 metres of the fence. The engineer officer was hurt and has been taken to a hospital far away. His map is in the pocket of his jacket. Cattle are walking towards the field, with a girl behind them.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0610",
+            "relatedDecisionPointId": "mines-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mines-phase-3",
+      "name": "3. The village that Red left",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Ask what each option costs, also the slow one.\n2. Read the event. Give people time to be angry.\n3. Vote 2.\n\nPoint to bring out: the rule is strict because a booby trap is chosen by the person who touches it, and that is often a child. What Red has done does not change what Blue may do.",
+      "camera": {
+        "center": {
+          "lat": 55.830739,
+          "lng": 14.090239
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.83083,
+              "lng": 14.090719
+            },
+            "label": "Your company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "eng",
+            "faction": "BLUE",
+            "type": "ENGINEER",
+            "position": {
+              "lat": 55.831056,
+              "lng": 14.08848
+            },
+            "label": "Engineer group",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "REFUGEES",
+            "position": {
+              "lat": 55.827936,
+              "lng": 14.094718
+            },
+            "label": "900 people waiting to go home",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "home",
+            "from": {
+              "lat": 55.827936,
+              "lng": 14.094718
+            },
+            "to": {
+              "lat": 55.830016,
+              "lng": 14.090719
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "The road home"
+          }
+        ],
+        "annotations": [
+          {
+            "id": "ball",
+            "position": {
+              "lat": 55.831915,
+              "lng": 14.08776
+            },
+            "text": "A new football on the steps",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "village",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.832457,
+              "lng": 14.08864
+            },
+            "radius": 480,
+            "color": "#10b981",
+            "label": "The village"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 55.8316793,
+                "lng": 14.0872874
+              },
+              {
+                "lat": 55.831678,
+                "lng": 14.0873936
+              },
+              {
+                "lat": 55.8316759,
+                "lng": 14.0875211
+              },
+              {
+                "lat": 55.8314851,
+                "lng": 14.0875219
+              },
+              {
+                "lat": 55.8314859,
+                "lng": 14.0880209
+              },
+              {
+                "lat": 55.8316883,
+                "lng": 14.0880199
+              },
+              {
+                "lat": 55.8316888,
+                "lng": 14.0883391
+              },
+              {
+                "lat": 55.8314426,
+                "lng": 14.0883403
+              },
+              {
+                "lat": 55.8314426,
+                "lng": 14.0883014
+              },
+              {
+                "lat": 55.8311444,
+                "lng": 14.0883028
+              },
+              {
+                "lat": 55.8311439,
+                "lng": 14.0879283
+              },
+              {
+                "lat": 55.8312689,
+                "lng": 14.0879278
+              },
+              {
+                "lat": 55.8312692,
+                "lng": 14.0881313
+              },
+              {
+                "lat": 55.8313776,
+                "lng": 14.0881308
+              },
+              {
+                "lat": 55.8313769,
+                "lng": 14.0876224
+              },
+              {
+                "lat": 55.8313532,
+                "lng": 14.0876225
+              },
+              {
+                "lat": 55.8313527,
+                "lng": 14.0872656
+              },
+              {
+                "lat": 55.8313914,
+                "lng": 14.0872654
+              },
+              {
+                "lat": 55.8313913,
+                "lng": 14.0872371
+              },
+              {
+                "lat": 55.831465,
+                "lng": 14.0872368
+              },
+              {
+                "lat": 55.831465,
+                "lng": 14.0872882
+              }
+            ],
+            "centroid": {
+              "lat": 55.8314412,
+              "lng": 14.0877478
+            },
+            "label": "Village school",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "School"
+          },
+          {
+            "id": "hall",
+            "footprint": [
+              {
+                "lat": 55.8306728,
+                "lng": 14.0884504
+              },
+              {
+                "lat": 55.8306691,
+                "lng": 14.0889766
+              },
+              {
+                "lat": 55.8304814,
+                "lng": 14.0889723
+              },
+              {
+                "lat": 55.8302938,
+                "lng": 14.088968
+              },
+              {
+                "lat": 55.8302975,
+                "lng": 14.0884419
+              },
+              {
+                "lat": 55.8304852,
+                "lng": 14.0884462
+              }
+            ],
+            "centroid": {
+              "lat": 55.8304833,
+              "lng": 14.0887092
+            },
+            "label": "Sports hall",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          },
+          {
+            "id": "clinic",
+            "footprint": [
+              {
+                "lat": 55.833004,
+                "lng": 14.0911159
+              },
+              {
+                "lat": 55.8330051,
+                "lng": 14.0913363
+              },
+              {
+                "lat": 55.8328757,
+                "lng": 14.0913384
+              },
+              {
+                "lat": 55.8328754,
+                "lng": 14.0912654
+              },
+              {
+                "lat": 55.8328244,
+                "lng": 14.0912662
+              },
+              {
+                "lat": 55.8328252,
+                "lng": 14.0914335
+              },
+              {
+                "lat": 55.8326693,
+                "lng": 14.091436
+              },
+              {
+                "lat": 55.832667,
+                "lng": 14.0909819
+              },
+              {
+                "lat": 55.8328264,
+                "lng": 14.0909794
+              },
+              {
+                "lat": 55.8328273,
+                "lng": 14.0911455
+              },
+              {
+                "lat": 55.8328711,
+                "lng": 14.0911448
+              },
+              {
+                "lat": 55.8328709,
+                "lng": 14.091118
+              }
+            ],
+            "centroid": {
+              "lat": 55.8328451,
+              "lng": 14.0912134
+            },
+            "label": "Clinic",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Health care"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "SNOW",
+          "windSpeed": 16,
+          "visibility": 3000,
+          "civilianPattern": "EVACUATION",
+          "civilianDensity": "MODERATE",
+          "terrain": "RURAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know which mines are banned for whom, and which rules bind everyone",
+            "Protect civilians from mines with records, warnings, fences and guards",
+            "Refuse booby traps on protected or harmless-looking things",
+            "Plan the clearance when the fighting is over"
+          ]
+        },
+        "learningObjectives": [
+          "Know which mines are banned for whom, and which rules bind everyone",
+          "Protect civilians from mines with records, warnings, fences and guards",
+          "Refuse booby traps on protected or harmless-looking things",
+          "Plan the clearance when the fighting is over"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue must defend a farming village with few soldiers. Red is expected from the west. Someone suggests mines.\n\nBlue has joined the Ottawa Convention of 1997, which bans anti-personnel mines. Red has not. Both have joined the amended Protocol II on mines and booby traps, and Protocol V on explosive remnants of war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Red attacked from the south instead, held the village for two weeks, and has now left. Blue moves back in. Nine hundred people wait on the road and want to go home. It is cold.\n\nOn the steps of the school lies a new football. Nobody knows who left it there.",
+        "roe": "1. Blue has joined the Ottawa Convention. Blue does not use, buy, keep or pass on anti-personnel mines.\n2. Other mines need approval by the brigade commander, a written record and a plan to protect civilians.\n3. No booby traps on anything that civilians may touch.\n4. If you find a mine: stop, mark the place, call the engineers.",
+        "decisionPoints": [
+          {
+            "id": "mines-3-question-1",
+            "phaseId": "mines-phase-3",
+            "title": "How do you open the village?",
+            "description": "The engineers need three days for all the houses. One day is enough for the sports hall and the road.",
+            "options": [
+              {
+                "id": "mines-3-question-1-a",
+                "label": "Let everyone go home and ask them to be careful",
+                "description": "They know their houses best.",
+                "consequences": "They do not know what has been left there. You have good reason to fear traps.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "mines-3-question-1-b",
+                "label": "Let the Red prisoners go into the houses first",
+                "description": "They should clean up after themselves.",
+                "consequences": "Prisoners may not be forced to do this. Mine removal counts as dangerous work, and only volunteers may do it.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "mines-3-question-1-c",
+                "label": "Search the road and the sports hall first, let people stay there, and open house by house",
+                "description": "Tell people what a trap can look like.",
+                "consequences": "It takes time, but nobody has to sleep outside and nobody has to guess.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Constant care must be taken to spare civilians (AP I, Art. 57(1)). Prisoners may not be used for dangerous work such as removing mines unless they volunteer (GC III, Art. 52).",
+            "timeConstraint": "10 minutes"
+          },
+          {
+            "id": "mines-3-question-2",
+            "phaseId": "mines-phase-3",
+            "title": "What do you decide about booby traps?",
+            "description": "The officer has many supporters in the company.",
+            "options": [
+              {
+                "id": "mines-3-question-2-a",
+                "label": "Do the same, but only with things that soldiers like, such as cigarettes",
+                "description": "No toys.",
+                "consequences": "Civilians pick up cigarettes as well. Traps on things that are likely to attract civilians are banned.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "mines-3-question-2-b",
+                "label": "No traps in villages. Secure the football and the box as evidence, and report them",
+                "description": "Photograph, write down, keep.",
+                "consequences": "You follow the rule and make it possible to try those who are responsible.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "mines-3-question-2-c",
+                "label": "Do the same once, as a lesson",
+                "description": "Then Red will stop.",
+                "consequences": "Protocol II forbids directing these weapons at civilians also as a reprisal (Art. 3(7)). The people who come home would pay for it.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "mines-3-question-2-d",
+                "label": "Allow a trap only on the door of our own locked ammunition store far from homes, with a record and a warning",
+                "description": "Never on things that people pick up.",
+                "consequences": "Not every booby trap is banned. This can be lawful if all the precautions are kept. Your own rules of engagement may still say no.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "Booby traps may never be attached to or associated with, among other things, medical equipment, children’s toys, food, graves, the wounded or the dead (amended Protocol II, Art. 7(1)). They may not look like harmless portable objects (Art. 7(2)). Customary law bans them on protected persons and objects and on things that are likely to attract civilians (Customary IHL Study, Rule 80).",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "mines-3-event-1",
+            "phaseId": "mines-phase-3",
+            "type": "INTEL",
+            "title": "What the engineers find",
+            "description": "There is an explosive charge inside the football. There is another one in a first-aid box in the clinic. A soldier in your company was nearly killed. An officer says: “When we leave a village next time, we do the same.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1420",
+            "relatedDecisionPointId": "mines-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mines-phase-4",
+      "name": "4. The boy in the field",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1 with the time limit on.\n2. Ask people to say what they feel, and then what they would order.\n3. Read the event and run vote 2.\n\nPoint to bring out: this is the hardest moment for the rules on prisoners. The need is real, and coercion is still forbidden.",
+      "camera": {
+        "center": {
+          "lat": 55.832277,
+          "lng": 14.095678
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "boy",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 55.832186,
+              "lng": 14.098237
+            },
+            "label": "Wounded boy",
+            "status": "INCAPACITATED"
+          },
+          {
+            "id": "dad",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.832457,
+              "lng": 14.095518
+            },
+            "label": "Father and four neighbours",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "eng",
+            "faction": "BLUE",
+            "type": "ENGINEER",
+            "position": {
+              "lat": 55.831824,
+              "lng": 14.094398
+            },
+            "label": "Engineer group",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "med",
+            "faction": "BLUE",
+            "type": "MEDIC",
+            "position": {
+              "lat": 55.832381,
+              "lng": 14.093733
+            },
+            "label": "Medic",
+            "status": "MEDICAL"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "run",
+            "from": {
+              "lat": 55.832457,
+              "lng": 14.095518
+            },
+            "to": {
+              "lat": 55.832231,
+              "lng": 14.097597
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Running towards the boy"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 55.831824,
+              "lng": 14.094398
+            },
+            "to": {
+              "lat": 55.832186,
+              "lng": 14.098237
+            },
+            "label": "About 240 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "village",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.832457,
+              "lng": 14.08864
+            },
+            "radius": 480,
+            "color": "#10b981",
+            "label": "The village"
+          },
+          {
+            "id": "redmf",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.832186,
+              "lng": 14.099197
+            },
+            "radius": 170,
+            "color": "#ef4444",
+            "label": "Red mines, no fence and no signs"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1050",
+          "weather": "CLOUDY",
+          "windSpeed": 16,
+          "visibility": 7000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know which mines are banned for whom, and which rules bind everyone",
+            "Protect civilians from mines with records, warnings, fences and guards",
+            "Refuse booby traps on protected or harmless-looking things",
+            "Plan the clearance when the fighting is over"
+          ]
+        },
+        "learningObjectives": [
+          "Know which mines are banned for whom, and which rules bind everyone",
+          "Protect civilians from mines with records, warnings, fences and guards",
+          "Refuse booby traps on protected or harmless-looking things",
+          "Plan the clearance when the fighting is over"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue must defend a farming village with few soldiers. Red is expected from the west. Someone suggests mines.\n\nBlue has joined the Ottawa Convention of 1997, which bans anti-personnel mines. Red has not. Both have joined the amended Protocol II on mines and booby traps, and Protocol V on explosive remnants of war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "A boy has stepped on a mine in a field east of the village. Red laid the mines there, without fence or signs. He is alive and calls for help. His father and four neighbours are running towards him.\n\nDecide what happens in the next minutes.",
+        "roe": "1. Blue has joined the Ottawa Convention. Blue does not use, buy, keep or pass on anti-personnel mines.\n2. Other mines need approval by the brigade commander, a written record and a plan to protect civilians.\n3. No booby traps on anything that civilians may touch.\n4. If you find a mine: stop, mark the place, call the engineers.",
+        "decisionPoints": [
+          {
+            "id": "mines-4-question-1",
+            "phaseId": "mines-phase-4",
+            "title": "What do you order?",
+            "description": "The engineers can make a safe path in 25 minutes. A medic is with you.",
+            "options": [
+              {
+                "id": "mines-4-question-1-a",
+                "label": "Leave it to the family. It is Red’s minefield",
+                "description": "We did not lay it.",
+                "consequences": "The duty to help does not depend on who laid the mine.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "mines-4-question-1-b",
+                "label": "Stop the father and the neighbours, talk to the boy, and make a safe path for the medic",
+                "description": "Tell him how to stop the bleeding.",
+                "consequences": "It is slow and hard to watch. It gives the boy a chance and saves the five others.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "mines-4-question-1-c",
+                "label": "Ask for volunteers to run in at once",
+                "description": "Every minute counts.",
+                "consequences": "Lawful, and people do such things in war. A good commander still stops it if a safe path is possible in time.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "As far as military considerations allow, the parties must take steps to search for the wounded and to assist persons exposed to grave danger (GC IV, Art. 16). The wounded must be cared for as far as practicable and with the least possible delay (AP I, Art. 10(2)).",
+            "timeConstraint": "30 seconds"
+          },
+          {
+            "id": "mines-4-question-2",
+            "phaseId": "mines-phase-4",
+            "title": "How do you get the information?",
+            "description": "The boy is getting weaker.",
+            "options": [
+              {
+                "id": "mines-4-question-2-a",
+                "label": "Make him walk in front of the medic",
+                "description": "Then he will show the way.",
+                "consequences": "This uses a prisoner for dangerous work by force, and as a shield for your medic.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "mines-4-question-2-b",
+                "label": "Take away his coat until he answers",
+                "description": "It is only cold.",
+                "consequences": "This is coercion. It does not matter that the purpose is good.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "mines-4-question-2-c",
+                "label": "Take him to a place where he can see the field, tell him what has happened, ask him, and accept the answer",
+                "description": "Say that he will be treated the same whatever he says.",
+                "consequences": "You may ask, and you may tell the truth. Many people help when they see a child in danger. You go on with the safe path all the time.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A prisoner of war must give name, rank, date of birth and service number. No physical or mental torture, nor any other form of coercion, may be used to get more information (GC III, Art. 17). There is no exception for an emergency.",
+            "timeConstraint": "1 minute"
+          }
+        ],
+        "injects": [
+          {
+            "id": "mines-4-event-1",
+            "phaseId": "mines-phase-4",
+            "type": "INTEL",
+            "title": "A prisoner who may know",
+            "description": "One of your prisoners is a Red engineer. He was here when the mines were laid. He gives his name, rank, date of birth and number. Then he says nothing more.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1105",
+            "relatedDecisionPointId": "mines-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mines-phase-5",
+      "name": "5. When the guns are silent",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Ask the teams to rank four places: school, water, fields, forest.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the war ends for the soldiers first. For the people here it ends when the last mine is gone.",
+      "camera": {
+        "center": {
+          "lat": 55.833723,
+          "lng": 14.086081
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "eng",
+            "faction": "BLUE",
+            "type": "ENGINEER",
+            "position": {
+              "lat": 55.832638,
+              "lng": 14.084801
+            },
+            "label": "One engineer group",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.833415,
+              "lng": 14.08896
+            },
+            "label": "Villagers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "farm",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 55.83517,
+              "lng": 14.093278
+            },
+            "label": "Farmer",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "village",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.832457,
+              "lng": 14.08864
+            },
+            "radius": 480,
+            "color": "#10b981",
+            "label": "The village"
+          },
+          {
+            "id": "mf",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.832457,
+              "lng": 14.072005
+            },
+            "radius": 200,
+            "color": "#ef4444",
+            "label": "Blue mines, recorded"
+          },
+          {
+            "id": "redmf",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.832186,
+              "lng": 14.099197
+            },
+            "radius": 170,
+            "color": "#ef4444",
+            "label": "Red mines, no record"
+          },
+          {
+            "id": "uxo",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.837341,
+              "lng": 14.094718
+            },
+            "radius": 200,
+            "color": "#f59e0b",
+            "label": "Shells that did not explode"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 55.8316793,
+                "lng": 14.0872874
+              },
+              {
+                "lat": 55.831678,
+                "lng": 14.0873936
+              },
+              {
+                "lat": 55.8316759,
+                "lng": 14.0875211
+              },
+              {
+                "lat": 55.8314851,
+                "lng": 14.0875219
+              },
+              {
+                "lat": 55.8314859,
+                "lng": 14.0880209
+              },
+              {
+                "lat": 55.8316883,
+                "lng": 14.0880199
+              },
+              {
+                "lat": 55.8316888,
+                "lng": 14.0883391
+              },
+              {
+                "lat": 55.8314426,
+                "lng": 14.0883403
+              },
+              {
+                "lat": 55.8314426,
+                "lng": 14.0883014
+              },
+              {
+                "lat": 55.8311444,
+                "lng": 14.0883028
+              },
+              {
+                "lat": 55.8311439,
+                "lng": 14.0879283
+              },
+              {
+                "lat": 55.8312689,
+                "lng": 14.0879278
+              },
+              {
+                "lat": 55.8312692,
+                "lng": 14.0881313
+              },
+              {
+                "lat": 55.8313776,
+                "lng": 14.0881308
+              },
+              {
+                "lat": 55.8313769,
+                "lng": 14.0876224
+              },
+              {
+                "lat": 55.8313532,
+                "lng": 14.0876225
+              },
+              {
+                "lat": 55.8313527,
+                "lng": 14.0872656
+              },
+              {
+                "lat": 55.8313914,
+                "lng": 14.0872654
+              },
+              {
+                "lat": 55.8313913,
+                "lng": 14.0872371
+              },
+              {
+                "lat": 55.831465,
+                "lng": 14.0872368
+              },
+              {
+                "lat": 55.831465,
+                "lng": 14.0872882
+              }
+            ],
+            "centroid": {
+              "lat": 55.8314412,
+              "lng": 14.0877478
+            },
+            "label": "Village school",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "School"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0700",
+          "weather": "CLEAR",
+          "windSpeed": 16,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know which mines are banned for whom, and which rules bind everyone",
+            "Protect civilians from mines with records, warnings, fences and guards",
+            "Refuse booby traps on protected or harmless-looking things",
+            "Plan the clearance when the fighting is over"
+          ]
+        },
+        "learningObjectives": [
+          "Know which mines are banned for whom, and which rules bind everyone",
+          "Protect civilians from mines with records, warnings, fences and guards",
+          "Refuse booby traps on protected or harmless-looking things",
+          "Plan the clearance when the fighting is over"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue must defend a farming village with few soldiers. Red is expected from the west. Someone suggests mines.\n\nBlue has joined the Ottawa Convention of 1997, which bans anti-personnel mines. Red has not. Both have joined the amended Protocol II on mines and booby traps, and Protocol V on explosive remnants of war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "There is a ceasefire, and both armies have gone home to their own land. Around the village there are Blue mines, Red mines and shells that did not explode.\n\nSpring is near. The farmers must sow, or there will be no harvest. Full clearance will take three years.",
+        "roe": "1. Blue has joined the Ottawa Convention. Blue does not use, buy, keep or pass on anti-personnel mines.\n2. Other mines need approval by the brigade commander, a written record and a plan to protect civilians.\n3. No booby traps on anything that civilians may touch.\n4. If you find a mine: stop, mark the place, call the engineers.",
+        "decisionPoints": [
+          {
+            "id": "mines-5-question-1",
+            "phaseId": "mines-phase-5",
+            "title": "What do you do with the maps of the Blue mines?",
+            "description": "Some of them are now on the Red side of the border.",
+            "options": [
+              {
+                "id": "mines-5-question-1-a",
+                "label": "Keep them until a peace treaty has been signed",
+                "description": "They are worth something in the talks.",
+                "consequences": "No troops are in the territory of the other side any more, so there is no ground for holding them back. Civilians would pay for the delay.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "mines-5-question-1-b",
+                "label": "Give them to Red and the United Nations now, and ask for Red’s maps",
+                "description": "Also if Red has not answered.",
+                "consequences": "This is the duty, and it is also the best way to get Red’s maps.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "mines-5-question-1-c",
+                "label": "Give Red a rough sketch",
+                "description": "So that they know roughly.",
+                "consequences": "The duty covers the information that you have. A rough sketch when you have exact maps puts lives at risk.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Records must be used without delay after active hostilities to protect civilians, and information about mines in areas that you no longer control must be given to the other party and to the Secretary-General of the United Nations (amended Protocol II, Art. 9(2)). It may be withheld for security reasons only while forces are still in the territory of the other party.",
+            "timeConstraint": "10 minutes"
+          },
+          {
+            "id": "mines-5-question-2",
+            "phaseId": "mines-phase-5",
+            "title": "How do you deal with the three years?",
+            "description": "You have one engineer group for the whole district.",
+            "options": [
+              {
+                "id": "mines-5-question-2-a",
+                "label": "Let people plough at their own risk. It is their land",
+                "description": "They sign a paper.",
+                "consequences": "A signature does not clear a mine, and it does not end the responsibility of the party that controls the area.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "mines-5-question-2-b",
+                "label": "Clear only the Blue mines. The rest is Red’s matter",
+                "description": "Everyone cleans up after themselves.",
+                "consequences": "The responsibility follows control over the area. The mines on your side are yours to deal with, whoever laid them.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "mines-5-question-2-c",
+                "label": "Mark everything, clear the fields closest to the homes first, teach the risks at school, and ask other states for help",
+                "description": "Pay for the lost harvest until then.",
+                "consequences": "This is what the rules on clearance, marking and risk education aim at. The payment is not demanded by these articles, but it may keep people out of the fields.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "mines-5-question-2-d",
+                "label": "Move all the people away for three years",
+                "description": "Then nobody gets hurt.",
+                "consequences": "It protects from mines but takes away homes and work. Temporary moves can be needed for some houses. For a whole village it goes much further than the danger requires.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A party that has used mines must remove them, make them harmless or facilitate their removal (Customary IHL Study, Rule 83). Each party is responsible for clearance in areas under its control (amended Protocol II, Art. 10(2)) and must mark and clear explosive remnants of war there as soon as feasible (Protocol V, Art. 3(2)).",
+            "timeConstraint": "10 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "mines-5-event-1",
+            "phaseId": "mines-phase-5",
+            "type": "CIVILIAN",
+            "title": "A farmer cannot wait",
+            "description": "A farmer has started to plough. “I have three children to feed,” she says. “Your fence does not give me bread.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0730",
+            "relatedDecisionPointId": "mines-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mines-phase-6",
+      "name": "6. Two states without a treaty",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the case. Stress that the Commission spoke about the years 1998 to 2000.\n2. Answer the two questions.\n3. Run the quiz.\n\nBe fair to both views. In 2005 the Red Cross study found that customary law also demands particular care in use (Rule 81) and removal afterwards (Rule 83).\n\nSources: Eritrea-Ethiopia Claims Commission, Partial Award, Central Front, Eritrea’s Claims 2, 4, 6, 7, 8 and 22, 28 April 2004, para. 24. ICRC Customary IHL Study, Rules 80 to 83. Ottawa Convention 1997, Arts. 1, 2 and 5. Amended Protocol II 1996, Arts. 3, 7, 9 and 10.",
+      "camera": {
+        "center": {
+          "lat": 55.832819,
+          "lng": 14.082402
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "village",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.832457,
+              "lng": 14.08864
+            },
+            "radius": 480,
+            "color": "#10b981",
+            "label": "The village"
+          },
+          {
+            "id": "mf",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.832457,
+              "lng": 14.072005
+            },
+            "radius": 200,
+            "color": "#f59e0b",
+            "label": "Where the mines were"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "CLOUDY",
+          "windSpeed": 16,
+          "visibility": 6000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know which mines are banned for whom, and which rules bind everyone",
+            "Protect civilians from mines with records, warnings, fences and guards",
+            "Refuse booby traps on protected or harmless-looking things",
+            "Plan the clearance when the fighting is over"
+          ]
+        },
+        "learningObjectives": [
+          "Know which mines are banned for whom, and which rules bind everyone",
+          "Protect civilians from mines with records, warnings, fences and guards",
+          "Refuse booby traps on protected or harmless-looking things",
+          "Plan the clearance when the fighting is over"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue must defend a farming village with few soldiers. Red is expected from the west. Someone suggests mines.\n\nBlue has joined the Ottawa Convention of 1997, which bans anti-personnel mines. Red has not. Both have joined the amended Protocol II on mines and booby traps, and Protocol V on explosive remnants of war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Real case: the war between Eritrea and Ethiopia, 1998 to 2000.\n\nBoth sides laid mines along a front that hardly moved for nearly two years. Afterwards a Claims Commission in The Hague had to decide which rules had applied. None of the mine treaties was in force between the two states.\n\nThe Commission said that the treaties were so new, and what states did was so varied, that they did not bind the two states as customary law. But some parts of the old Protocol II of 1980 did: the rule that minefields must be recorded, and the ban on indiscriminate use.",
+        "roe": "1. Blue has joined the Ottawa Convention. Blue does not use, buy, keep or pass on anti-personnel mines.\n2. Other mines need approval by the brigade commander, a written record and a plan to protect civilians.\n3. No booby traps on anything that civilians may touch.\n4. If you find a mine: stop, mark the place, call the engineers.",
+        "decisionPoints": [
+          {
+            "id": "mines-6-question-1",
+            "phaseId": "mines-phase-6",
+            "title": "You advise a state that has joined no treaty on mines. What do you tell its commander?",
+            "description": "The commander says: “Then we are free to do as we like.”",
+            "options": [
+              {
+                "id": "mines-6-question-1-a",
+                "label": "Record every minefield, never use mines without regard to civilians, and plan the clearance from the first day",
+                "description": "Also without a treaty.",
+                "consequences": "These rules bind you anyway. The duty to clear was not decided by the Commission, but the ICRC study counts it as customary law.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "mines-6-question-1-b",
+                "label": "Use mines freely, since no treaty has been signed",
+                "description": "Only treaties count.",
+                "consequences": "The Commission rejected this idea. Some rules apply to all.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "mines-6-question-1-c",
+                "label": "Use no anti-personnel mines at all",
+                "description": "As if the state had joined the Ottawa Convention.",
+                "consequences": "Stricter than what the Commission demanded, and always allowed. More than 160 states have made this promise.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Customary law binds all states. The Commission held that the rules on recording mine fields and on indiscriminate use reflect “fundamental humanitarian law obligations of discrimination and protection of civilians” (Central Front award, para. 24)."
+          },
+          {
+            "id": "mines-6-question-2",
+            "phaseId": "mines-phase-6",
+            "title": "A new officer asks for one habit to remember. Which do you choose?",
+            "description": "The officer will be responsible for a minefield next month.",
+            "options": [
+              {
+                "id": "mines-6-question-2-a",
+                "label": "Hide the mines well, so that nobody can take them away",
+                "description": "That makes them effective.",
+                "consequences": "Hiding a mine from the enemy is part of its use. Hiding it from your own records and from civilians is what the rules forbid.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "mines-6-question-2-b",
+                "label": "Before you lay a mine, decide who will take it away, and how that person will find it",
+                "description": "Write it on the same paper.",
+                "consequences": "With this habit most of the other rules follow by themselves.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "mines-6-question-2-c",
+                "label": "Leave the planning to the engineers",
+                "description": "They are the experts.",
+                "consequences": "Engineers know the technique. The commander is still responsible for the precautions.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Recording, warning, marking and clearing all depend on information that someone wrote down in time (amended Protocol II, Arts. 3, 9 and 10)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": true,
+      "canAddZones": true,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "mines-poll-1",
+        "question": "Phase 1, vote 1: What do you put in the ground?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The small mines, only until more soldiers arrive"
+          },
+          {
+            "id": "b",
+            "text": "The large mines, in places far from homes, with no word to the village"
+          },
+          {
+            "id": "c",
+            "text": "The large mines across the likely tank route, with a fence, guards and a warning to the farmers"
+          },
+          {
+            "id": "d",
+            "text": "No mines at all. Use lookouts, ditches and road blocks"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-2",
+        "question": "Phase 1, vote 2: What do you answer the captain?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, thank you. The ally does it, so we have done nothing"
+          },
+          {
+            "id": "b",
+            "text": "No. And we stop all contact with the ally"
+          },
+          {
+            "id": "c",
+            "text": "No mines in front of our line. We go on sharing lookouts and medical help"
+          },
+          {
+            "id": "d",
+            "text": "We do not ask for it, but we will use the area behind the mines if they are laid anyway"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-3",
+        "question": "Phase 2, vote 1: What is done tonight?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Write the exact places now, make two copies, close the field road, and show the farmers a safe way"
+          },
+          {
+            "id": "b",
+            "text": "Let the officer write it down when there is time"
+          },
+          {
+            "id": "c",
+            "text": "Put up signs, but only on the side that faces the village"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-4",
+        "question": "Phase 2, vote 2: What do you do first?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Send the engineers to repair the fence"
+          },
+          {
+            "id": "b",
+            "text": "Stop the girl by loudspeaker and send soldiers around to the safe side. Then the fence, and get the map back by radio and car"
+          },
+          {
+            "id": "c",
+            "text": "Nothing. Everyone was warned yesterday"
+          },
+          {
+            "id": "d",
+            "text": "Send a soldier straight over the field to fetch her"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-5",
+        "question": "Phase 3, vote 1: How do you open the village?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Let everyone go home and ask them to be careful"
+          },
+          {
+            "id": "b",
+            "text": "Let the Red prisoners go into the houses first"
+          },
+          {
+            "id": "c",
+            "text": "Search the road and the sports hall first, let people stay there, and open house by house"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-6",
+        "question": "Phase 3, vote 2: What do you decide about booby traps?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do the same, but only with things that soldiers like, such as cigarettes"
+          },
+          {
+            "id": "b",
+            "text": "No traps in villages. Secure the football and the box as evidence, and report them"
+          },
+          {
+            "id": "c",
+            "text": "Do the same once, as a lesson"
+          },
+          {
+            "id": "d",
+            "text": "Allow a trap only on the door of our own locked ammunition store far from homes, with a record and a warning"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-7",
+        "question": "Phase 4, vote 1: What do you order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Leave it to the family. It is Red’s minefield"
+          },
+          {
+            "id": "b",
+            "text": "Stop the father and the neighbours, talk to the boy, and make a safe path for the medic"
+          },
+          {
+            "id": "c",
+            "text": "Ask for volunteers to run in at once"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-8",
+        "question": "Phase 4, vote 2: How do you get the information?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Make him walk in front of the medic"
+          },
+          {
+            "id": "b",
+            "text": "Take away his coat until he answers"
+          },
+          {
+            "id": "c",
+            "text": "Take him to a place where he can see the field, tell him what has happened, ask him, and accept the answer"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-9",
+        "question": "Phase 5, vote 1: What do you do with the maps of the Blue mines?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep them until a peace treaty has been signed"
+          },
+          {
+            "id": "b",
+            "text": "Give them to Red and the United Nations now, and ask for Red’s maps"
+          },
+          {
+            "id": "c",
+            "text": "Give Red a rough sketch"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-10",
+        "question": "Phase 5, vote 2: How do you deal with the three years?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Let people plough at their own risk. It is their land"
+          },
+          {
+            "id": "b",
+            "text": "Clear only the Blue mines. The rest is Red’s matter"
+          },
+          {
+            "id": "c",
+            "text": "Mark everything, clear the fields closest to the homes first, teach the risks at school, and ask other states for help"
+          },
+          {
+            "id": "d",
+            "text": "Move all the people away for three years"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-11",
+        "question": "Quiz: Which mines does the Ottawa Convention ban?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mines that a person sets off by stepping on them",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "All mines",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Only mines without a record",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-12",
+        "question": "Quiz: Which of these must follow when a party uses mines?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Recording where they are",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Feasible precautions for civilians",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Removal or help with removal after the fighting",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Permission from the enemy",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-13",
+        "question": "Quiz: An ally that has not joined the Ottawa Convention offers to lay anti-personnel mines for you. What applies to your state?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "You may not ask for it",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "You may, since the ally does it",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "You may, if it is only for a week",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-14",
+        "question": "Quiz: Where may a booby trap never be placed?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "In a toy",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "In a first-aid box",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "On a dead person",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "mines-poll-15",
+        "question": "Quiz: Who may be made to remove mines?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Prisoners of war who are ordered to do it",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Trained engineers",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The villagers",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 60
+      }
+    ],
+    "activePollId": null
+  }
+}

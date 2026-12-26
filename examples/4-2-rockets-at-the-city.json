@@ -1,0 +1,2676 @@
+{
+  "scenarioName": "4.2 Rockets at the city",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "rockets-phase-1",
+      "name": "1. The wrong weapon in the right place",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Let someone draw a circle with a radius of one kilometre around the headquarters. Look at it in silence.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: a weapon is often lawful in one place and unlawful in another. The question is what it does here.\n\nThe figures are made up for the exercise.",
+      "camera": {
+        "center": {
+          "lat": 57.106181,
+          "lng": 12.249669
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 57.105192,
+              "lng": 12.249338
+            },
+            "label": "People in the city centre",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-hq",
+            "faction": "RED",
+            "type": "HQ",
+            "position": {
+              "lat": 57.106836,
+              "lng": 12.252365
+            },
+            "label": "Red headquarters",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [
+          {
+            "id": "far",
+            "position": {
+              "lat": 57.099669,
+              "lng": 12.240075
+            },
+            "text": "Blue rockets: 38 km south of here",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "city",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.106,
+              "lng": 12.25
+            },
+            "radius": 700,
+            "color": "#f59e0b",
+            "label": "The city, about 60,000 people"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "hq",
+            "footprint": [
+              {
+                "lat": 57.1060928,
+                "lng": 12.252965
+              },
+              {
+                "lat": 57.1066566,
+                "lng": 12.2531206
+              },
+              {
+                "lat": 57.1066828,
+                "lng": 12.2530831
+              },
+              {
+                "lat": 57.1067673,
+                "lng": 12.2518546
+              },
+              {
+                "lat": 57.1061846,
+                "lng": 12.2516883
+              },
+              {
+                "lat": 57.1061671,
+                "lng": 12.2519297
+              },
+              {
+                "lat": 57.1063332,
+                "lng": 12.2519699
+              },
+              {
+                "lat": 57.1063317,
+                "lng": 12.2520182
+              },
+              {
+                "lat": 57.1063813,
+                "lng": 12.2520316
+              },
+              {
+                "lat": 57.1063885,
+                "lng": 12.2519726
+              },
+              {
+                "lat": 57.1064585,
+                "lng": 12.2519914
+              },
+              {
+                "lat": 57.1064385,
+                "lng": 12.252239
+              },
+              {
+                "lat": 57.1064362,
+                "lng": 12.2522732
+              },
+              {
+                "lat": 57.106559,
+                "lng": 12.2523025
+              },
+              {
+                "lat": 57.1065546,
+                "lng": 12.2523669
+              },
+              {
+                "lat": 57.1066085,
+                "lng": 12.2523775
+              },
+              {
+                "lat": 57.1065764,
+                "lng": 12.2528685
+              },
+              {
+                "lat": 57.1063172,
+                "lng": 12.2528068
+              },
+              {
+                "lat": 57.1062939,
+                "lng": 12.2528041
+              },
+              {
+                "lat": 57.1062676,
+                "lng": 12.2528443
+              },
+              {
+                "lat": 57.1062327,
+                "lng": 12.2528363
+              },
+              {
+                "lat": 57.1062647,
+                "lng": 12.2524152
+              },
+              {
+                "lat": 57.1062298,
+                "lng": 12.2523991
+              },
+              {
+                "lat": 57.1062487,
+                "lng": 12.2521845
+              },
+              {
+                "lat": 57.1063317,
+                "lng": 12.2522087
+              },
+              {
+                "lat": 57.1063405,
+                "lng": 12.2520745
+              },
+              {
+                "lat": 57.1061628,
+                "lng": 12.2520236
+              },
+              {
+                "lat": 57.106087,
+                "lng": 12.2529409
+              }
+            ],
+            "centroid": {
+              "lat": 57.1063712,
+              "lng": 12.2523782
+            },
+            "label": "Red headquarters in an office building",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Staff officers and radios",
+            "evidence": [
+              "Radio traffic",
+              "Two sources"
+            ]
+          },
+          {
+            "id": "theatre",
+            "footprint": [
+              {
+                "lat": 57.1061667,
+                "lng": 12.2477142
+              },
+              {
+                "lat": 57.1062006,
+                "lng": 12.2477221
+              },
+              {
+                "lat": 57.106164,
+                "lng": 12.2482547
+              },
+              {
+                "lat": 57.1061306,
+                "lng": 12.2482469
+              },
+              {
+                "lat": 57.1061172,
+                "lng": 12.2484436
+              },
+              {
+                "lat": 57.1056991,
+                "lng": 12.2483473
+              },
+              {
+                "lat": 57.1056221,
+                "lng": 12.2483296
+              },
+              {
+                "lat": 57.1056435,
+                "lng": 12.2479662
+              },
+              {
+                "lat": 57.105708,
+                "lng": 12.247064
+              },
+              {
+                "lat": 57.1062031,
+                "lng": 12.247178
+              },
+              {
+                "lat": 57.1061929,
+                "lng": 12.2473291
+              },
+              {
+                "lat": 57.1062111,
+                "lng": 12.2474238
+              },
+              {
+                "lat": 57.1062498,
+                "lng": 12.2476245
+              },
+              {
+                "lat": 57.1061692,
+                "lng": 12.2476772
+              }
+            ],
+            "centroid": {
+              "lat": 57.1060341,
+              "lng": 12.2478087
+            },
+            "label": "Theatre",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Culture"
+          },
+          {
+            "id": "hosp",
+            "footprint": [
+              {
+                "lat": 57.1081382,
+                "lng": 12.2461584
+              },
+              {
+                "lat": 57.1078938,
+                "lng": 12.2460994
+              },
+              {
+                "lat": 57.1075733,
+                "lng": 12.246022
+              },
+              {
+                "lat": 57.1075252,
+                "lng": 12.2466512
+              },
+              {
+                "lat": 57.1075618,
+                "lng": 12.2467305
+              },
+              {
+                "lat": 57.1080915,
+                "lng": 12.2468561
+              }
+            ],
+            "centroid": {
+              "lat": 57.1077973,
+              "lng": 12.2464196
+            },
+            "label": "Children’s hospital",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Health care"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLEAR",
+          "windSpeed": 20,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "See when a weapon cannot be aimed well enough for the place",
+            "Know what the ban on cluster munitions demands of those who have joined it",
+            "Say no to reprisals against civilians, and offer something better",
+            "Act when your own side has made a grave mistake"
+          ]
+        },
+        "learningObjectives": [
+          "See when a weapon cannot be aimed well enough for the place",
+          "Know what the ban on cluster munitions demands of those who have joined it",
+          "Say no to reprisals against civilians, and offer something better",
+          "Act when your own side has made a grave mistake"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Red holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nSome questions have no clear answer. Your reasons are as important as your choice.\n\nThe Red headquarters is confirmed. Around it are homes, a theatre and a hospital. Blue’s rockets stand 38 kilometres away. At that distance a rocket can land up to one kilometre from the point that you aim at.\n\nDecide how the headquarters can be attacked.",
+        "roe": "1. Every weapon must be able to hit the target in this place, at this distance.\n2. Blue has joined the Convention on Cluster Munitions. Blue does not use them or ask for them.\n3. Each target in the city is approved separately. A district is not a target.\n4. No attack is made as revenge.",
+        "decisionPoints": [
+          {
+            "id": "rockets-1-question-1",
+            "phaseId": "rockets-phase-1",
+            "title": "Which way do you choose?",
+            "description": "The headquarters leads the fighting outside the city. Losing it would help Blue a great deal.",
+            "options": [
+              {
+                "id": "rockets-1-question-1-a",
+                "label": "Fire four rockets instead of forty",
+                "description": "A small attack.",
+                "consequences": "Each of the four can land anywhere in the city centre. A small number of rockets that cannot be aimed is still an attack that cannot be aimed.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rockets-1-question-1-b",
+                "label": "Fire the rockets at night when the streets are empty",
+                "description": "People are at home.",
+                "consequences": "At night people sleep in the houses around the headquarters. The weapon is just as inexact in the dark.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rockets-1-question-1-c",
+                "label": "Wait for a guided weapon, check who is in the building, and attack only that building",
+                "description": "It takes two days.",
+                "consequences": "The target is lawful, and now the weapon can be aimed at it. You must still weigh the harm to those who live next door.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rockets-1-question-1-d",
+                "label": "Cut the headquarters off from the troops by jamming its radios",
+                "description": "No explosion.",
+                "consequences": "Lawful, and it can give much of the same gain. It may work only for a time.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Attacks with a method or means which cannot be directed at a specific military objective are indiscriminate and prohibited (AP I, Art. 51(4)(b); Customary IHL Study, Rule 12). That the target is lawful does not change this.",
+            "timeConstraint": "10 minutes"
+          },
+          {
+            "id": "rockets-1-question-2",
+            "phaseId": "rockets-phase-1",
+            "title": "May the same rockets be used now?",
+            "description": "The tanks will probably stay for two hours.",
+            "options": [
+              {
+                "id": "rockets-1-question-2-a",
+                "label": "Yes, after a check that no civilians are within the area where the rockets may land",
+                "description": "Look for farm workers as well.",
+                "consequences": "Here the spread of the rockets puts nobody else in danger. The check is what makes the decision safe.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "rockets-1-question-2-b",
+                "label": "No. We have just decided that the rockets are unlawful",
+                "description": "A rule is a rule.",
+                "consequences": "Holding back breaks no law. But what you decided was that they may not be used in the city.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rockets-1-question-2-c",
+                "label": "Yes, and also at the road into the city, so that the tanks cannot go back",
+                "description": "Close the door.",
+                "consequences": "The road is full of civilian traffic. There the spread is a problem again.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The same weapon must be judged again in each place. In open land without civilians it can be directed at the military objective, since everything within the area where the rockets may land is part of it or empty (AP I, Arts. 51(4) and 57(2)(a)).",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "rockets-1-event-1",
+            "phaseId": "rockets-phase-1",
+            "type": "ENEMY_ACTION",
+            "title": "The tanks come out",
+            "description": "A drone finds 45 Red tanks in open fields six kilometres north of the city. The nearest farm is three kilometres from them. Nobody lives in between.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1115",
+            "relatedDecisionPointId": "rockets-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rockets-phase-2",
+      "name": "2. The ally’s weapon",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Ask why more than a hundred states have banned this weapon, and why some have not.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the Convention lets states work together with allies outside it. It does not let them use the weapon through somebody else’s hands.\n\nStates outside the Convention are not bound by the ban, but the rules on distinction, proportionality and precautions bind them too. How close the cooperation may be under Art. 21 is debated.",
+      "camera": {
+        "center": {
+          "lat": 57.113687,
+          "lng": 12.249173
+        },
+        "zoom": 14
+      },
+      "state": {
+        "units": [
+          {
+            "id": "ally",
+            "faction": "BLUE",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 57.117757,
+              "lng": 12.235113
+            },
+            "label": "Allied artillery",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 57.116025,
+              "lng": 12.238421
+            },
+            "label": "Joint command post",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-2",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 57.112873,
+              "lng": 12.255458
+            },
+            "label": "Garden plots",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "tanks",
+            "from": {
+              "lat": 57.121374,
+              "lng": 12.264887
+            },
+            "to": {
+              "lat": 57.1164,
+              "lng": 12.258601
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Red tanks"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "city",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.106,
+              "lng": 12.25
+            },
+            "radius": 700,
+            "color": "#f59e0b",
+            "label": "The city, about 60,000 people"
+          },
+          {
+            "id": "gard",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.113054,
+              "lng": 12.255458
+            },
+            "radius": 140,
+            "color": "#10b981",
+            "label": "Garden plots"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1300",
+          "weather": "CLEAR",
+          "windSpeed": 20,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "See when a weapon cannot be aimed well enough for the place",
+            "Know what the ban on cluster munitions demands of those who have joined it",
+            "Say no to reprisals against civilians, and offer something better",
+            "Act when your own side has made a grave mistake"
+          ]
+        },
+        "learningObjectives": [
+          "See when a weapon cannot be aimed well enough for the place",
+          "Know what the ban on cluster munitions demands of those who have joined it",
+          "Say no to reprisals against civilians, and offer something better",
+          "Act when your own side has made a grave mistake"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The ally has cluster rockets. Each one opens in the air and spreads hundreds of small bombs. Some of them do not explode, and they stay on the ground for years.\n\nThe ally’s officer says: “They are perfect against tanks. Shall we?”",
+        "roe": "1. Every weapon must be able to hit the target in this place, at this distance.\n2. Blue has joined the Convention on Cluster Munitions. Blue does not use them or ask for them.\n3. Each target in the city is approved separately. A district is not a target.\n4. No attack is made as revenge.",
+        "decisionPoints": [
+          {
+            "id": "rockets-2-question-1",
+            "phaseId": "rockets-phase-2",
+            "title": "What do you answer the officer?",
+            "description": "You lead the operation together. The ally asks you to choose the weapon.",
+            "options": [
+              {
+                "id": "rockets-2-question-1-a",
+                "label": "Yes. It is your weapon and your soldiers",
+                "description": "We only point at the place.",
+                "consequences": "The choice is yours here, and you would ask for the use of a weapon that your state has banned.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rockets-2-question-1-b",
+                "label": "No. Use another weapon. We advise you not to use this one at all",
+                "description": "And we go on with the operation.",
+                "consequences": "You keep your promise. The Convention also says that you must do your best to discourage others from using these weapons (Art. 21(2)).",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rockets-2-question-1-c",
+                "label": "Give us ten of them, and we will fire them ourselves",
+                "description": "Then we have control.",
+                "consequences": "Neither use nor receiving them is allowed.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rockets-2-question-1-d",
+                "label": "You choose. We do not want to know",
+                "description": "Then it is not our decision.",
+                "consequences": "States disagree about how far Art. 21 lets a party look away. You have been asked to choose, and you have a duty to discourage. Silence is hard to combine with that.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "A state party may never use cluster munitions or assist, encourage or induce anyone to use them (Convention on Cluster Munitions, Art. 1(1)). It may take part in military operations with states outside the Convention (Art. 21(3)), but it may not expressly request the use of cluster munitions when the choice of weapon is within its exclusive control (Art. 21(4)(d)).",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "rockets-2-question-2",
+            "phaseId": "rockets-phase-2",
+            "title": "The gardens are now in the area that you control. What do you do?",
+            "description": "You did not fire the rockets.",
+            "options": [
+              {
+                "id": "rockets-2-question-2-a",
+                "label": "Nothing. Send the bill to the ally",
+                "description": "It was their weapon.",
+                "consequences": "You may ask the ally for help and information. The duty to protect the people is yours now, since you control the area.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rockets-2-question-2-b",
+                "label": "Close the gardens, put up signs, warn by radio and at the school, and ask the ally exactly where they fired",
+                "description": "Clear the paths first.",
+                "consequences": "You protect people at once and get the information that is needed for the clearance.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rockets-2-question-2-c",
+                "label": "Put out a short warning on the radio and go on with the operation",
+                "description": "Everyone has a radio.",
+                "consequences": "A warning is a start. Without closed paths and signs, someone will pick apples tomorrow.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Each party must mark and clear explosive remnants of war in territory under its control as soon as feasible (Protocol V, Art. 3(2)). A party to the Convention on Cluster Munitions must also clear the remnants in areas under its control (Art. 4(1)).",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "rockets-2-event-1",
+            "phaseId": "rockets-phase-2",
+            "type": "COMMS",
+            "title": "The ally did it anyway",
+            "description": "In the next sector the ally fired cluster rockets at Red tanks. Some of the small bombs landed in the garden plots at the edge of the city. The ally has moved on. People go there to pick apples.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1640",
+            "relatedDecisionPointId": "rockets-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rockets-phase-3",
+      "name": "3. Blood in the market",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Read the text slowly. Do not hurry past the seven dead.\n2. Vote 1, event, vote 2.\n3. Ask: what would you say to the minister, in two sentences?\n\nPoint to bring out: a reprisal means that you break the law on purpose to make the enemy stop breaking it. Against civilians Additional Protocol I has closed that door.\n\nA few states made statements about this rule when they joined AP I. In this exercise Blue has made none. The Tribunal in The Hague and the ICRC study differ in how settled they find the rule outside the Protocol.",
+      "camera": {
+        "center": {
+          "lat": 57.102835,
+          "lng": 12.25827
+        },
+        "zoom": 14
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 57.1048,
+              "lng": 12.249338
+            },
+            "label": "People in the Red city",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-r",
+            "faction": "RED",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 57.099669,
+              "lng": 12.270676
+            },
+            "label": "Red launchers (area not confirmed)",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "fire",
+            "from": {
+              "lat": 57.099669,
+              "lng": 12.270676
+            },
+            "to": {
+              "lat": 57.092434,
+              "lng": 12.261579
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Towards the Blue town"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "city",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.106,
+              "lng": 12.25
+            },
+            "radius": 700,
+            "color": "#f59e0b",
+            "label": "The city, about 60,000 people"
+          },
+          {
+            "id": "launch",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.099669,
+              "lng": 12.270676
+            },
+            "radius": 260,
+            "color": "#ef4444",
+            "label": "The rockets probably came from here"
+          },
+          {
+            "id": "stad",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.109798,
+              "lng": 12.259263
+            },
+            "radius": 90,
+            "color": "#10b981",
+            "label": "Football stadium"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "theatre",
+            "footprint": [
+              {
+                "lat": 57.1061667,
+                "lng": 12.2477142
+              },
+              {
+                "lat": 57.1062006,
+                "lng": 12.2477221
+              },
+              {
+                "lat": 57.106164,
+                "lng": 12.2482547
+              },
+              {
+                "lat": 57.1061306,
+                "lng": 12.2482469
+              },
+              {
+                "lat": 57.1061172,
+                "lng": 12.2484436
+              },
+              {
+                "lat": 57.1056991,
+                "lng": 12.2483473
+              },
+              {
+                "lat": 57.1056221,
+                "lng": 12.2483296
+              },
+              {
+                "lat": 57.1056435,
+                "lng": 12.2479662
+              },
+              {
+                "lat": 57.105708,
+                "lng": 12.247064
+              },
+              {
+                "lat": 57.1062031,
+                "lng": 12.247178
+              },
+              {
+                "lat": 57.1061929,
+                "lng": 12.2473291
+              },
+              {
+                "lat": 57.1062111,
+                "lng": 12.2474238
+              },
+              {
+                "lat": 57.1062498,
+                "lng": 12.2476245
+              },
+              {
+                "lat": 57.1061692,
+                "lng": 12.2476772
+              }
+            ],
+            "centroid": {
+              "lat": 57.1060341,
+              "lng": 12.2478087
+            },
+            "label": "Theatre",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Culture"
+          },
+          {
+            "id": "hosp",
+            "footprint": [
+              {
+                "lat": 57.1081382,
+                "lng": 12.2461584
+              },
+              {
+                "lat": 57.1078938,
+                "lng": 12.2460994
+              },
+              {
+                "lat": 57.1075733,
+                "lng": 12.246022
+              },
+              {
+                "lat": 57.1075252,
+                "lng": 12.2466512
+              },
+              {
+                "lat": 57.1075618,
+                "lng": 12.2467305
+              },
+              {
+                "lat": 57.1080915,
+                "lng": 12.2468561
+              }
+            ],
+            "centroid": {
+              "lat": 57.1077973,
+              "lng": 12.2464196
+            },
+            "label": "Children’s hospital",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Health care"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1700",
+          "weather": "CLEAR",
+          "windSpeed": 20,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "See when a weapon cannot be aimed well enough for the place",
+            "Know what the ban on cluster munitions demands of those who have joined it",
+            "Say no to reprisals against civilians, and offer something better",
+            "Act when your own side has made a grave mistake"
+          ]
+        },
+        "learningObjectives": [
+          "See when a weapon cannot be aimed well enough for the place",
+          "Know what the ban on cluster munitions demands of those who have joined it",
+          "Say no to reprisals against civilians, and offer something better",
+          "Act when your own side has made a grave mistake"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Red rockets have hit the market in a Blue town. Seven people are dead. The pictures are everywhere. A minister calls your commander: “Hit the centre of their city until they stop.”\n\nThe commander turns to you.",
+        "roe": "1. Every weapon must be able to hit the target in this place, at this distance.\n2. Blue has joined the Convention on Cluster Munitions. Blue does not use them or ask for them.\n3. Each target in the city is approved separately. A district is not a target.\n4. No attack is made as revenge.",
+        "decisionPoints": [
+          {
+            "id": "rockets-3-question-1",
+            "phaseId": "rockets-phase-3",
+            "title": "What do you advise?",
+            "description": "The minister wants an answer in ten minutes.",
+            "options": [
+              {
+                "id": "rockets-3-question-1-a",
+                "label": "Fire at the city centre, one rocket for each of the dead",
+                "description": "An eye for an eye.",
+                "consequences": "The people in the Red city did not fire the rockets. This is the reprisal that the Protocol forbids.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rockets-3-question-1-b",
+                "label": "Find the launchers that fired and attack them. Collect evidence, and tell the world what Red has done",
+                "description": "It is slower than the minister wants.",
+                "consequences": "You stop the rockets at the source and keep the law on your side.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rockets-3-question-1-c",
+                "label": "Fire at the empty football stadium in the city",
+                "description": "Nobody gets hurt. It is a signal.",
+                "consequences": "A stadium is a civilian object. It may not be attacked, also not as a signal.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Attacks against the civilian population or civilians by way of reprisals are prohibited (AP I, Art. 51(6)). So are reprisals against civilian objects (Art. 52(1)). Red’s breach does not release Blue from its duties to civilians (Art. 51(8)).",
+            "timeConstraint": "10 minutes"
+          },
+          {
+            "id": "rockets-3-question-2",
+            "phaseId": "rockets-phase-3",
+            "title": "What do you answer the lawyer?",
+            "description": "The conditions in the letter are real. Courts have named them.",
+            "options": [
+              {
+                "id": "rockets-3-question-2-a",
+                "label": "The conditions are met, so we fire tomorrow",
+                "description": "We have done all the steps.",
+                "consequences": "The steps do not help when the target is one that may never be chosen.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rockets-3-question-2-b",
+                "label": "Your conditions do not apply to civilians. We can bring Red’s attack to the United Nations and the Red Cross, and use the evidence in court",
+                "description": "Also ask other states to put pressure on Red.",
+                "consequences": "This is a lawful way to answer. It is slower, but it does not produce new dead civilians.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rockets-3-question-2-c",
+                "label": "Send the warning, but do not intend to fire",
+                "description": "Perhaps Red will believe it.",
+                "consequences": "Acts or threats of violence whose primary purpose is to spread terror among civilians are prohibited (AP I, Art. 51(2)). A threat to a whole city comes close to that, or is just that.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Such conditions exist in customary law for the few reprisals that are not already prohibited (Customary IHL Study, Rule 145). They do not open what a treaty has closed. Reprisals against civilians are prohibited for Blue by AP I, Art. 51(6), and against persons protected by the Geneva Conventions for all states (Customary IHL Study, Rule 146).",
+            "timeConstraint": "10 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "rockets-3-event-1",
+            "phaseId": "rockets-phase-3",
+            "type": "INTEL",
+            "title": "A second opinion",
+            "description": "A lawyer in the ministry writes: “Reprisals can be lawful if they are a last resort, after a formal warning, decided at the highest level, and proportionate.” The minister wants to send the warning tonight and fire tomorrow.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2015",
+            "relatedDecisionPointId": "rockets-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rockets-phase-4",
+      "name": "4. Three targets, one district",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Draw the square on the map. Count what else is inside it.\n2. Vote 1, event, vote 2.\n3. Vote 2 has more than one answer that can be defended. Ask each team for its reasons.\n\nPoint to bring out: a pen stroke does not turn three targets into one.",
+      "camera": {
+        "center": {
+          "lat": 57.105186,
+          "lng": 12.251323
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-hq",
+            "faction": "RED",
+            "type": "HQ",
+            "position": {
+              "lat": 57.106371,
+              "lng": 12.252365
+            },
+            "label": "Red headquarters",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-v",
+            "faction": "RED",
+            "type": "MECH_INF",
+            "position": {
+              "lat": 57.103748,
+              "lng": 12.253143
+            },
+            "label": "Garage with military vehicles",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 57.105186,
+              "lng": 12.250331
+            },
+            "label": "Homes and shops",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 57.106371,
+              "lng": 12.252365
+            },
+            "to": {
+              "lat": 57.103748,
+              "lng": 12.253143
+            },
+            "label": "About 290 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "city",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.106,
+              "lng": 12.25
+            },
+            "radius": 700,
+            "color": "#f59e0b",
+            "label": "The city, about 60,000 people"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "hq",
+            "footprint": [
+              {
+                "lat": 57.1060928,
+                "lng": 12.252965
+              },
+              {
+                "lat": 57.1066566,
+                "lng": 12.2531206
+              },
+              {
+                "lat": 57.1066828,
+                "lng": 12.2530831
+              },
+              {
+                "lat": 57.1067673,
+                "lng": 12.2518546
+              },
+              {
+                "lat": 57.1061846,
+                "lng": 12.2516883
+              },
+              {
+                "lat": 57.1061671,
+                "lng": 12.2519297
+              },
+              {
+                "lat": 57.1063332,
+                "lng": 12.2519699
+              },
+              {
+                "lat": 57.1063317,
+                "lng": 12.2520182
+              },
+              {
+                "lat": 57.1063813,
+                "lng": 12.2520316
+              },
+              {
+                "lat": 57.1063885,
+                "lng": 12.2519726
+              },
+              {
+                "lat": 57.1064585,
+                "lng": 12.2519914
+              },
+              {
+                "lat": 57.1064385,
+                "lng": 12.252239
+              },
+              {
+                "lat": 57.1064362,
+                "lng": 12.2522732
+              },
+              {
+                "lat": 57.106559,
+                "lng": 12.2523025
+              },
+              {
+                "lat": 57.1065546,
+                "lng": 12.2523669
+              },
+              {
+                "lat": 57.1066085,
+                "lng": 12.2523775
+              },
+              {
+                "lat": 57.1065764,
+                "lng": 12.2528685
+              },
+              {
+                "lat": 57.1063172,
+                "lng": 12.2528068
+              },
+              {
+                "lat": 57.1062939,
+                "lng": 12.2528041
+              },
+              {
+                "lat": 57.1062676,
+                "lng": 12.2528443
+              },
+              {
+                "lat": 57.1062327,
+                "lng": 12.2528363
+              },
+              {
+                "lat": 57.1062647,
+                "lng": 12.2524152
+              },
+              {
+                "lat": 57.1062298,
+                "lng": 12.2523991
+              },
+              {
+                "lat": 57.1062487,
+                "lng": 12.2521845
+              },
+              {
+                "lat": 57.1063317,
+                "lng": 12.2522087
+              },
+              {
+                "lat": 57.1063405,
+                "lng": 12.2520745
+              },
+              {
+                "lat": 57.1061628,
+                "lng": 12.2520236
+              },
+              {
+                "lat": 57.106087,
+                "lng": 12.2529409
+              }
+            ],
+            "centroid": {
+              "lat": 57.1063712,
+              "lng": 12.2523782
+            },
+            "label": "Red headquarters in an office building",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Staff officers and radios",
+            "evidence": [
+              "Radio traffic",
+              "Two sources"
+            ]
+          },
+          {
+            "id": "amm",
+            "footprint": [
+              {
+                "lat": 57.1053077,
+                "lng": 12.2529577
+              },
+              {
+                "lat": 57.1052086,
+                "lng": 12.254272
+              },
+              {
+                "lat": 57.1049537,
+                "lng": 12.2542103
+              },
+              {
+                "lat": 57.1049406,
+                "lng": 12.2542291
+              },
+              {
+                "lat": 57.1046798,
+                "lng": 12.254162
+              },
+              {
+                "lat": 57.1047541,
+                "lng": 12.2530865
+              },
+              {
+                "lat": 57.104773,
+                "lng": 12.2528102
+              },
+              {
+                "lat": 57.1050228,
+                "lng": 12.2528791
+              }
+            ],
+            "centroid": {
+              "lat": 57.104955,
+              "lng": 12.2535759
+            },
+            "label": "Ammunition store",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Ammunition trucks every night"
+          },
+          {
+            "id": "gar",
+            "footprint": [
+              {
+                "lat": 57.1039705,
+                "lng": 12.2526047
+              },
+              {
+                "lat": 57.1039823,
+                "lng": 12.2526332
+              },
+              {
+                "lat": 57.1038847,
+                "lng": 12.2539885
+              },
+              {
+                "lat": 57.103684,
+                "lng": 12.2539435
+              },
+              {
+                "lat": 57.1036948,
+                "lng": 12.2538349
+              },
+              {
+                "lat": 57.10381,
+                "lng": 12.253858
+              },
+              {
+                "lat": 57.1038223,
+                "lng": 12.2537019
+              },
+              {
+                "lat": 57.1037802,
+                "lng": 12.2536911
+              },
+              {
+                "lat": 57.1037818,
+                "lng": 12.2536548
+              },
+              {
+                "lat": 57.1037695,
+                "lng": 12.2536518
+              },
+              {
+                "lat": 57.103784,
+                "lng": 12.2534596
+              },
+              {
+                "lat": 57.1037717,
+                "lng": 12.2534346
+              },
+              {
+                "lat": 57.1037731,
+                "lng": 12.2534039
+              },
+              {
+                "lat": 57.1037904,
+                "lng": 12.2533832
+              },
+              {
+                "lat": 57.1038086,
+                "lng": 12.2531222
+              },
+              {
+                "lat": 57.1038403,
+                "lng": 12.2531281
+              },
+              {
+                "lat": 57.1038453,
+                "lng": 12.2530563
+              },
+              {
+                "lat": 57.103833,
+                "lng": 12.2530529
+              },
+              {
+                "lat": 57.1038417,
+                "lng": 12.2529253
+              },
+              {
+                "lat": 57.103855,
+                "lng": 12.2529278
+              },
+              {
+                "lat": 57.10386,
+                "lng": 12.2528576
+              },
+              {
+                "lat": 57.1038371,
+                "lng": 12.2528534
+              },
+              {
+                "lat": 57.1038431,
+                "lng": 12.2527503
+              },
+              {
+                "lat": 57.1037277,
+                "lng": 12.2527197
+              },
+              {
+                "lat": 57.1037251,
+                "lng": 12.2527462
+              },
+              {
+                "lat": 57.1036568,
+                "lng": 12.2527285
+              },
+              {
+                "lat": 57.1036654,
+                "lng": 12.2526333
+              },
+              {
+                "lat": 57.103595,
+                "lng": 12.2526195
+              },
+              {
+                "lat": 57.1035539,
+                "lng": 12.2529121
+              },
+              {
+                "lat": 57.103579,
+                "lng": 12.2529239
+              },
+              {
+                "lat": 57.1035726,
+                "lng": 12.252974
+              },
+              {
+                "lat": 57.103547,
+                "lng": 12.2529632
+              },
+              {
+                "lat": 57.1035065,
+                "lng": 12.2533205
+              },
+              {
+                "lat": 57.1034211,
+                "lng": 12.253295
+              },
+              {
+                "lat": 57.1035235,
+                "lng": 12.2524919
+              }
+            ],
+            "centroid": {
+              "lat": 57.1037411,
+              "lng": 12.2531499
+            },
+            "label": "Garage",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Military vehicles"
+          },
+          {
+            "id": "theatre",
+            "footprint": [
+              {
+                "lat": 57.1061667,
+                "lng": 12.2477142
+              },
+              {
+                "lat": 57.1062006,
+                "lng": 12.2477221
+              },
+              {
+                "lat": 57.106164,
+                "lng": 12.2482547
+              },
+              {
+                "lat": 57.1061306,
+                "lng": 12.2482469
+              },
+              {
+                "lat": 57.1061172,
+                "lng": 12.2484436
+              },
+              {
+                "lat": 57.1056991,
+                "lng": 12.2483473
+              },
+              {
+                "lat": 57.1056221,
+                "lng": 12.2483296
+              },
+              {
+                "lat": 57.1056435,
+                "lng": 12.2479662
+              },
+              {
+                "lat": 57.105708,
+                "lng": 12.247064
+              },
+              {
+                "lat": 57.1062031,
+                "lng": 12.247178
+              },
+              {
+                "lat": 57.1061929,
+                "lng": 12.2473291
+              },
+              {
+                "lat": 57.1062111,
+                "lng": 12.2474238
+              },
+              {
+                "lat": 57.1062498,
+                "lng": 12.2476245
+              },
+              {
+                "lat": 57.1061692,
+                "lng": 12.2476772
+              }
+            ],
+            "centroid": {
+              "lat": 57.1060341,
+              "lng": 12.2478087
+            },
+            "label": "Theatre",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Culture"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1400",
+          "weather": "CLEAR",
+          "windSpeed": 20,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "See when a weapon cannot be aimed well enough for the place",
+            "Know what the ban on cluster munitions demands of those who have joined it",
+            "Say no to reprisals against civilians, and offer something better",
+            "Act when your own side has made a grave mistake"
+          ]
+        },
+        "learningObjectives": [
+          "See when a weapon cannot be aimed well enough for the place",
+          "Know what the ban on cluster munitions demands of those who have joined it",
+          "Say no to reprisals against civilians, and offer something better",
+          "Act when your own side has made a grave mistake"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Blue now has guided weapons, but only six. Intelligence has confirmed three targets in the same district: the headquarters, an ammunition store, and a garage with military vehicles. Between them are homes, shops and the theatre.\n\nAn officer draws a square around all three.",
+        "roe": "1. Every weapon must be able to hit the target in this place, at this distance.\n2. Blue has joined the Convention on Cluster Munitions. Blue does not use them or ask for them.\n3. Each target in the city is approved separately. A district is not a target.\n4. No attack is made as revenge.",
+        "decisionPoints": [
+          {
+            "id": "rockets-4-question-1",
+            "phaseId": "rockets-phase-4",
+            "title": "The officer says: “Then this is one target.” What do you say?",
+            "description": "It would save time and weapons.",
+            "options": [
+              {
+                "id": "rockets-4-question-1-a",
+                "label": "Correct, if we warn the people first",
+                "description": "Two hours is enough.",
+                "consequences": "A warning is a duty before lawful attacks. It does not change what may be attacked.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rockets-4-question-1-b",
+                "label": "Correct, since more than half of the buildings in the square are military",
+                "description": "I have counted.",
+                "consequences": "The question is whether the objectives are clearly separate and distinct. They are, and there are homes between them.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rockets-4-question-1-c",
+                "label": "No. Three targets, three assessments, three weapons",
+                "description": "Perhaps not all of them can be attacked.",
+                "consequences": "Each one needs its own answer about gain, harm, weapon and time.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "An attack by bombardment which treats as a single military objective a number of clearly separated and distinct military objectives located in a city is indiscriminate (AP I, Art. 51(5)(a); Customary IHL Study, Rule 13).",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "rockets-4-question-2",
+            "phaseId": "rockets-phase-4",
+            "title": "What do you do about the launcher?",
+            "description": "It drives out for a few minutes each time it fires. Your last information is that it comes out about every three hours.",
+            "options": [
+              {
+                "id": "rockets-4-question-2-a",
+                "label": "Attack the block of flats now",
+                "description": "They let the launcher in.",
+                "consequences": "Nothing shows that the 40 people had a say, and that would not make them targets. With another chance within three hours the harm is hard to defend.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "rockets-4-question-2-b",
+                "label": "Watch the garage and attack when the launcher comes out",
+                "description": "Have the weapon ready.",
+                "consequences": "You reach the same gain with much less harm. Until then you warn the Blue town, so that people can take shelter.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rockets-4-question-2-c",
+                "label": "Warn those who live in the flats by phone, give them 20 minutes, and then attack the garage",
+                "description": "The launcher may leave as well.",
+                "consequences": "This can be defended if there is good reason to believe that the launcher will fire at a town before it comes out again. Others will say that 20 minutes is too short for old people and children.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "The launcher is a military objective. Red violates its duty not to use civilians to shield it (AP I, Art. 51(7)). The people in the flats still count in the assessment (Arts. 51(5)(b) and 51(8)). If the choice of time can reduce the harm, it must be used where feasible (Art. 57(2)(a)(ii)).",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "rockets-4-event-1",
+            "phaseId": "rockets-phase-4",
+            "type": "ENEMY_ACTION",
+            "title": "A launcher under the flats",
+            "description": "A Red rocket launcher drives into a garage under a block of flats. It fired at a Blue town an hour ago and will do so again. About 40 people live above the garage.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1530",
+            "relatedDecisionPointId": "rockets-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rockets-phase-5",
+      "name": "5. The day after",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Read the text and let it sink in: this time it is your own side.\n2. Vote 1 with the time limit on. Vote 2 can take longer.\n\nPoint to bring out: after the first day everyone knows what the weapon does. A commander who lets it go on can no longer say that it was not known.",
+      "camera": {
+        "center": {
+          "lat": 57.106633,
+          "lng": 12.249008
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 57.106543,
+              "lng": 12.247519
+            },
+            "label": "Wounded people and helpers",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "miss",
+            "from": {
+              "lat": 57.106371,
+              "lng": 12.252365
+            },
+            "to": {
+              "lat": 57.106027,
+              "lng": 12.247817
+            },
+            "label": "About 280 m from the target"
+          }
+        ],
+        "zones": [
+          {
+            "id": "city",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.106,
+              "lng": 12.25
+            },
+            "radius": 700,
+            "color": "#f59e0b",
+            "label": "The city, about 60,000 people"
+          },
+          {
+            "id": "h1",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.106027,
+              "lng": 12.247817
+            },
+            "radius": 70,
+            "color": "#ef4444",
+            "label": "Hit: theatre"
+          },
+          {
+            "id": "h2",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.107357,
+              "lng": 12.246857
+            },
+            "radius": 60,
+            "color": "#ef4444",
+            "label": "Hit: street at the hospital"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "hq",
+            "footprint": [
+              {
+                "lat": 57.1060928,
+                "lng": 12.252965
+              },
+              {
+                "lat": 57.1066566,
+                "lng": 12.2531206
+              },
+              {
+                "lat": 57.1066828,
+                "lng": 12.2530831
+              },
+              {
+                "lat": 57.1067673,
+                "lng": 12.2518546
+              },
+              {
+                "lat": 57.1061846,
+                "lng": 12.2516883
+              },
+              {
+                "lat": 57.1061671,
+                "lng": 12.2519297
+              },
+              {
+                "lat": 57.1063332,
+                "lng": 12.2519699
+              },
+              {
+                "lat": 57.1063317,
+                "lng": 12.2520182
+              },
+              {
+                "lat": 57.1063813,
+                "lng": 12.2520316
+              },
+              {
+                "lat": 57.1063885,
+                "lng": 12.2519726
+              },
+              {
+                "lat": 57.1064585,
+                "lng": 12.2519914
+              },
+              {
+                "lat": 57.1064385,
+                "lng": 12.252239
+              },
+              {
+                "lat": 57.1064362,
+                "lng": 12.2522732
+              },
+              {
+                "lat": 57.106559,
+                "lng": 12.2523025
+              },
+              {
+                "lat": 57.1065546,
+                "lng": 12.2523669
+              },
+              {
+                "lat": 57.1066085,
+                "lng": 12.2523775
+              },
+              {
+                "lat": 57.1065764,
+                "lng": 12.2528685
+              },
+              {
+                "lat": 57.1063172,
+                "lng": 12.2528068
+              },
+              {
+                "lat": 57.1062939,
+                "lng": 12.2528041
+              },
+              {
+                "lat": 57.1062676,
+                "lng": 12.2528443
+              },
+              {
+                "lat": 57.1062327,
+                "lng": 12.2528363
+              },
+              {
+                "lat": 57.1062647,
+                "lng": 12.2524152
+              },
+              {
+                "lat": 57.1062298,
+                "lng": 12.2523991
+              },
+              {
+                "lat": 57.1062487,
+                "lng": 12.2521845
+              },
+              {
+                "lat": 57.1063317,
+                "lng": 12.2522087
+              },
+              {
+                "lat": 57.1063405,
+                "lng": 12.2520745
+              },
+              {
+                "lat": 57.1061628,
+                "lng": 12.2520236
+              },
+              {
+                "lat": 57.106087,
+                "lng": 12.2529409
+              }
+            ],
+            "centroid": {
+              "lat": 57.1063712,
+              "lng": 12.2523782
+            },
+            "label": "Red headquarters in an office building",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Staff officers and radios",
+            "evidence": [
+              "Radio traffic",
+              "Two sources"
+            ]
+          },
+          {
+            "id": "theatre",
+            "footprint": [
+              {
+                "lat": 57.1061667,
+                "lng": 12.2477142
+              },
+              {
+                "lat": 57.1062006,
+                "lng": 12.2477221
+              },
+              {
+                "lat": 57.106164,
+                "lng": 12.2482547
+              },
+              {
+                "lat": 57.1061306,
+                "lng": 12.2482469
+              },
+              {
+                "lat": 57.1061172,
+                "lng": 12.2484436
+              },
+              {
+                "lat": 57.1056991,
+                "lng": 12.2483473
+              },
+              {
+                "lat": 57.1056221,
+                "lng": 12.2483296
+              },
+              {
+                "lat": 57.1056435,
+                "lng": 12.2479662
+              },
+              {
+                "lat": 57.105708,
+                "lng": 12.247064
+              },
+              {
+                "lat": 57.1062031,
+                "lng": 12.247178
+              },
+              {
+                "lat": 57.1061929,
+                "lng": 12.2473291
+              },
+              {
+                "lat": 57.1062111,
+                "lng": 12.2474238
+              },
+              {
+                "lat": 57.1062498,
+                "lng": 12.2476245
+              },
+              {
+                "lat": 57.1061692,
+                "lng": 12.2476772
+              }
+            ],
+            "centroid": {
+              "lat": 57.1060341,
+              "lng": 12.2478087
+            },
+            "label": "Theatre",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Culture"
+          },
+          {
+            "id": "hosp",
+            "footprint": [
+              {
+                "lat": 57.1081382,
+                "lng": 12.2461584
+              },
+              {
+                "lat": 57.1078938,
+                "lng": 12.2460994
+              },
+              {
+                "lat": 57.1075733,
+                "lng": 12.246022
+              },
+              {
+                "lat": 57.1075252,
+                "lng": 12.2466512
+              },
+              {
+                "lat": 57.1075618,
+                "lng": 12.2467305
+              },
+              {
+                "lat": 57.1080915,
+                "lng": 12.2468561
+              }
+            ],
+            "centroid": {
+              "lat": 57.1077973,
+              "lng": 12.2464196
+            },
+            "label": "Children’s hospital",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Health care"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1140",
+          "weather": "CLEAR",
+          "windSpeed": 20,
+          "visibility": 9000,
+          "civilianPattern": "EVACUATION",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "See when a weapon cannot be aimed well enough for the place",
+            "Know what the ban on cluster munitions demands of those who have joined it",
+            "Say no to reprisals against civilians, and offer something better",
+            "Act when your own side has made a grave mistake"
+          ]
+        },
+        "learningObjectives": [
+          "See when a weapon cannot be aimed well enough for the place",
+          "Know what the ban on cluster munitions demands of those who have joined it",
+          "Say no to reprisals against civilians, and offer something better",
+          "Act when your own side has made a grave mistake"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Yesterday, without asking you, a neighbouring Blue unit fired its unguided rockets at the city. They hit the theatre and the street outside the children’s hospital. Five people died, and a hundred were hurt.\n\nNow the same unit has an order to fire again at noon.",
+        "roe": "1. Every weapon must be able to hit the target in this place, at this distance.\n2. Blue has joined the Convention on Cluster Munitions. Blue does not use them or ask for them.\n3. Each target in the city is approved separately. A district is not a target.\n4. No attack is made as revenge.",
+        "decisionPoints": [
+          {
+            "id": "rockets-5-question-1",
+            "phaseId": "rockets-phase-5",
+            "title": "It is 11.40. What do you do?",
+            "description": "You do not command the other unit, but you can reach its commander and your own general.",
+            "options": [
+              {
+                "id": "rockets-5-question-1-a",
+                "label": "Write a report tonight",
+                "description": "It is not my unit.",
+                "consequences": "A report is needed, but it comes after noon. You have twenty minutes to stop it.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "rockets-5-question-1-b",
+                "label": "Call the unit and the general at once, say that the order is unlawful, and ask for a written stop",
+                "description": "Tell them what the rockets did yesterday.",
+                "consequences": "You use the way that can still work in time, and it leaves a trace.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rockets-5-question-1-c",
+                "label": "Ask them to fire fewer rockets",
+                "description": "A compromise.",
+                "consequences": "The weapon cannot be aimed in this city. Fewer rockets do not make it lawful.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Commanders must prevent and, where necessary, suppress and report breaches (AP I, Art. 87(1)). They are criminally responsible if they knew, or had reason to know, that subordinates were about to commit war crimes and did not take the necessary and reasonable measures to prevent them (Customary IHL Study, Rule 153). Every combatant has a duty to disobey a manifestly unlawful order (Rule 154).",
+            "timeConstraint": "1 minute"
+          },
+          {
+            "id": "rockets-5-question-2",
+            "phaseId": "rockets-phase-5",
+            "title": "What happens now?",
+            "description": "The general wants to avoid a scandal.",
+            "options": [
+              {
+                "id": "rockets-5-question-2-a",
+                "label": "Move the colonel to another post and say nothing",
+                "description": "He has understood.",
+                "consequences": "The general now knows of a possible war crime. To hide it breaks the duty to act.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rockets-5-question-2-b",
+                "label": "Take him off command during the inquiry, save the tables, the orders and the recordings, and let independent investigators work",
+                "description": "Help the wounded in the city through the Red Cross.",
+                "consequences": "You do not decide that he is guilty. You make sure that someone can find out.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rockets-5-question-2-c",
+                "label": "Punish him at once in front of the troops",
+                "description": "Everyone must see that we are serious.",
+                "consequences": "He has the right to a fair trial. A quick punishment can also hide the mistakes of others.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rockets-5-question-2-d",
+                "label": "Give the whole unit a new course on the rockets",
+                "description": "So that it does not happen again.",
+                "consequences": "Good and needed, and lawful in itself. It does not replace the investigation.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "States must investigate war crimes allegedly committed by their armed forces and, if appropriate, prosecute the suspects (Customary IHL Study, Rule 158). When a commander is aware of a breach, disciplinary or penal action must be started where appropriate (AP I, Art. 87(3)).",
+            "timeConstraint": "10 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "rockets-5-event-1",
+            "phaseId": "rockets-phase-5",
+            "type": "COMMS",
+            "title": "The colonel explains",
+            "description": "The fire has been stopped. The colonel of the other unit says: “I aimed at the headquarters. Nobody told me that the rockets spread like that.” His own staff had sent him the firing tables last week.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1230",
+            "relatedDecisionPointId": "rockets-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rockets-phase-6",
+      "name": "6. Zagreb, May 1995",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the case. Compare day one and day two.\n2. Answer the questions.\n3. Run the quiz.\n\nThe judges said that the weapon, because of its characteristics and the distance, could not hit specific targets there, and that the military targets in Zagreb were therefore irrelevant. The appeal judges agreed. They did not say that every use of this rocket is unlawful everywhere. The sentence covers crimes from 1991 to 1995, not only Zagreb.\n\nSources: Prosecutor v. Martić, IT-95-11-T, Trial Judgement, 12 June 2007, paras. 302–313, 458–472 and 519. IT-95-11-A, Appeal Judgement, 8 October 2008, paras. 247–252 and 263–271.",
+      "camera": {
+        "center": {
+          "lat": 57.106181,
+          "lng": 12.249669
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "city",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.106,
+              "lng": 12.25
+            },
+            "radius": 700,
+            "color": "#f59e0b",
+            "label": "The city, about 60,000 people"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "theatre",
+            "footprint": [
+              {
+                "lat": 57.1061667,
+                "lng": 12.2477142
+              },
+              {
+                "lat": 57.1062006,
+                "lng": 12.2477221
+              },
+              {
+                "lat": 57.106164,
+                "lng": 12.2482547
+              },
+              {
+                "lat": 57.1061306,
+                "lng": 12.2482469
+              },
+              {
+                "lat": 57.1061172,
+                "lng": 12.2484436
+              },
+              {
+                "lat": 57.1056991,
+                "lng": 12.2483473
+              },
+              {
+                "lat": 57.1056221,
+                "lng": 12.2483296
+              },
+              {
+                "lat": 57.1056435,
+                "lng": 12.2479662
+              },
+              {
+                "lat": 57.105708,
+                "lng": 12.247064
+              },
+              {
+                "lat": 57.1062031,
+                "lng": 12.247178
+              },
+              {
+                "lat": 57.1061929,
+                "lng": 12.2473291
+              },
+              {
+                "lat": 57.1062111,
+                "lng": 12.2474238
+              },
+              {
+                "lat": 57.1062498,
+                "lng": 12.2476245
+              },
+              {
+                "lat": 57.1061692,
+                "lng": 12.2476772
+              }
+            ],
+            "centroid": {
+              "lat": 57.1060341,
+              "lng": 12.2478087
+            },
+            "label": "Theatre",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Culture"
+          },
+          {
+            "id": "hosp",
+            "footprint": [
+              {
+                "lat": 57.1081382,
+                "lng": 12.2461584
+              },
+              {
+                "lat": 57.1078938,
+                "lng": 12.2460994
+              },
+              {
+                "lat": 57.1075733,
+                "lng": 12.246022
+              },
+              {
+                "lat": 57.1075252,
+                "lng": 12.2466512
+              },
+              {
+                "lat": 57.1075618,
+                "lng": 12.2467305
+              },
+              {
+                "lat": 57.1080915,
+                "lng": 12.2468561
+              }
+            ],
+            "centroid": {
+              "lat": 57.1077973,
+              "lng": 12.2464196
+            },
+            "label": "Children’s hospital",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Health care"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLEAR",
+          "windSpeed": 20,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "See when a weapon cannot be aimed well enough for the place",
+            "Know what the ban on cluster munitions demands of those who have joined it",
+            "Say no to reprisals against civilians, and offer something better",
+            "Act when your own side has made a grave mistake"
+          ]
+        },
+        "learningObjectives": [
+          "See when a weapon cannot be aimed well enough for the place",
+          "Know what the ban on cluster munitions demands of those who have joined it",
+          "Say no to reprisals against civilians, and offer something better",
+          "Act when your own side has made a grave mistake"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed holds a coastal city. A Red headquarters is in the middle of it. Blue has artillery rockets that reach 40 kilometres. They cannot be guided after they have been fired.\n\nBlue has joined the Convention on Cluster Munitions of 2008. Red has not, and neither has Blue’s ally.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Real case: Croatia, 2 and 3 May 1995.\n\nAfter a Croatian attack on the land that his forces held, Milan Martić, president of the self-declared Serbian Republic of Krajina, ordered rockets to be fired at Zagreb. They were fired from about 50 kilometres away, the longest distance that they could reach. They carried hundreds of small bombs. On the first day five people were killed and at least 160 injured. On the second day two were killed and 54 injured. The rockets hit streets, a tram, the National Theatre and a children’s hospital.\n\nHe said that there were military targets in the city, and that the attack was a lawful reprisal. The judges rejected both arguments. He was sentenced to 35 years in prison for this and many other crimes.",
+        "roe": "1. Every weapon must be able to hit the target in this place, at this distance.\n2. Blue has joined the Convention on Cluster Munitions. Blue does not use them or ask for them.\n3. Each target in the city is approved separately. A district is not a target.\n4. No attack is made as revenge.",
+        "decisionPoints": [
+          {
+            "id": "rockets-6-question-1",
+            "phaseId": "rockets-phase-6",
+            "title": "Your commander says: “But there were ministries in Zagreb.” What do you do with the plan for a similar attack?",
+            "description": "The plan names three real military targets.",
+            "options": [
+              {
+                "id": "rockets-6-question-1-a",
+                "label": "Approve it, since the targets are military",
+                "description": "That was the first question.",
+                "consequences": "It is only the first question. A weapon that cannot be aimed at the targets fails on the second.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rockets-6-question-1-b",
+                "label": "Send it back. The targets may be right, but the weapon is wrong for this place",
+                "description": "Ask for another weapon or another time.",
+                "consequences": "This is what the judges’ reasoning leads to.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rockets-6-question-1-c",
+                "label": "Never plan attacks on targets in cities",
+                "description": "To be safe.",
+                "consequences": "You may choose this. The judgment does not go so far.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The Trial Chamber held that the presence or otherwise of military targets was irrelevant in light of the nature of the weapon (Martić, Trial Judgement, para. 461), since it was incapable of hitting specific targets at that range (para. 463)."
+          },
+          {
+            "id": "rockets-6-question-2",
+            "phaseId": "rockets-phase-6",
+            "title": "You write a page about reprisals for new commanders. What stands at the top?",
+            "description": "They will read it when they are angry.",
+            "options": [
+              {
+                "id": "rockets-6-question-2-a",
+                "label": "When they break the rules, call the lawyer first and the artillery later. Civilians are never the answer",
+                "description": "Also when the pictures are terrible.",
+                "consequences": "A rule that works on the worst day is worth more than a long text.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "rockets-6-question-2-b",
+                "label": "A reprisal is allowed if the enemy began",
+                "description": "Say so in the text.",
+                "consequences": "The enemy’s breach is the start of the question, not the answer to it.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "rockets-6-question-2-c",
+                "label": "Reprisals are for politicians. Soldiers follow the order",
+                "description": "It is above our level.",
+                "consequences": "A soldier who carries out a manifestly unlawful order is responsible too (Customary IHL Study, Rules 154 and 155).",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The Trial Chamber said that reprisals may be used only as a last resort, after a formal warning, by decision at the highest level, and in proportion (paras. 466–467). None of this had been shown: there were peace talks, and no warning had been given (para. 468). For states bound by AP I, reprisals against civilians are prohibited in any case (Art. 51(6))."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": true,
+      "canAddZones": true,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "rockets-poll-1",
+        "question": "Phase 1, vote 1: Which way do you choose?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire four rockets instead of forty"
+          },
+          {
+            "id": "b",
+            "text": "Fire the rockets at night when the streets are empty"
+          },
+          {
+            "id": "c",
+            "text": "Wait for a guided weapon, check who is in the building, and attack only that building"
+          },
+          {
+            "id": "d",
+            "text": "Cut the headquarters off from the troops by jamming its radios"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-2",
+        "question": "Phase 1, vote 2: May the same rockets be used now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, after a check that no civilians are within the area where the rockets may land"
+          },
+          {
+            "id": "b",
+            "text": "No. We have just decided that the rockets are unlawful"
+          },
+          {
+            "id": "c",
+            "text": "Yes, and also at the road into the city, so that the tanks cannot go back"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-3",
+        "question": "Phase 2, vote 1: What do you answer the officer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. It is your weapon and your soldiers"
+          },
+          {
+            "id": "b",
+            "text": "No. Use another weapon. We advise you not to use this one at all"
+          },
+          {
+            "id": "c",
+            "text": "Give us ten of them, and we will fire them ourselves"
+          },
+          {
+            "id": "d",
+            "text": "You choose. We do not want to know"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-4",
+        "question": "Phase 2, vote 2: The gardens are now in the area that you control. What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. Send the bill to the ally"
+          },
+          {
+            "id": "b",
+            "text": "Close the gardens, put up signs, warn by radio and at the school, and ask the ally exactly where they fired"
+          },
+          {
+            "id": "c",
+            "text": "Put out a short warning on the radio and go on with the operation"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-5",
+        "question": "Phase 3, vote 1: What do you advise?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at the city centre, one rocket for each of the dead"
+          },
+          {
+            "id": "b",
+            "text": "Find the launchers that fired and attack them. Collect evidence, and tell the world what Red has done"
+          },
+          {
+            "id": "c",
+            "text": "Fire at the empty football stadium in the city"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-6",
+        "question": "Phase 3, vote 2: What do you answer the lawyer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The conditions are met, so we fire tomorrow"
+          },
+          {
+            "id": "b",
+            "text": "Your conditions do not apply to civilians. We can bring Red’s attack to the United Nations and the Red Cross, and use the evidence in court"
+          },
+          {
+            "id": "c",
+            "text": "Send the warning, but do not intend to fire"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-7",
+        "question": "Phase 4, vote 1: The officer says: “Then this is one target.” What do you say?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Correct, if we warn the people first"
+          },
+          {
+            "id": "b",
+            "text": "Correct, since more than half of the buildings in the square are military"
+          },
+          {
+            "id": "c",
+            "text": "No. Three targets, three assessments, three weapons"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-8",
+        "question": "Phase 4, vote 2: What do you do about the launcher?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack the block of flats now"
+          },
+          {
+            "id": "b",
+            "text": "Watch the garage and attack when the launcher comes out"
+          },
+          {
+            "id": "c",
+            "text": "Warn those who live in the flats by phone, give them 20 minutes, and then attack the garage"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-9",
+        "question": "Phase 5, vote 1: It is 11.40. What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Write a report tonight"
+          },
+          {
+            "id": "b",
+            "text": "Call the unit and the general at once, say that the order is unlawful, and ask for a written stop"
+          },
+          {
+            "id": "c",
+            "text": "Ask them to fire fewer rockets"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-10",
+        "question": "Phase 5, vote 2: What happens now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Move the colonel to another post and say nothing"
+          },
+          {
+            "id": "b",
+            "text": "Take him off command during the inquiry, save the tables, the orders and the recordings, and let independent investigators work"
+          },
+          {
+            "id": "c",
+            "text": "Punish him at once in front of the troops"
+          },
+          {
+            "id": "d",
+            "text": "Give the whole unit a new course on the rockets"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-11",
+        "question": "Quiz: A rocket may land up to one kilometre from the target. When may it be used?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "When no civilians or civilian objects are within that area",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "In a city, if the target is a headquarters",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "In a city, if only a few are fired",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-12",
+        "question": "Quiz: Your state has joined the Convention on Cluster Munitions. What may it not do?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use them",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Ask an ally to use them when it can choose the weapon itself",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Work together with states that have not joined",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-13",
+        "question": "Quiz: The enemy has attacked your civilians. May you attack theirs as a reprisal under Additional Protocol I?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "No",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Yes, after a warning",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Yes, if the harm is no greater",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-14",
+        "question": "Quiz: Three separate military targets lie in one district with homes between them. How must they be treated?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "As three targets",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "As one target",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "As one target if a warning is given",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "rockets-poll-15",
+        "question": "Quiz: What did the judges say about the military targets in Zagreb?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "They did not matter, because the weapon could not be aimed at them",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "They made the attack lawful",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "There can be no military targets in a capital",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 60
+      }
+    ],
+    "activePollId": null
+  }
+}

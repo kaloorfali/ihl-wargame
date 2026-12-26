@@ -1,0 +1,1734 @@
+{
+  "scenarioName": "2.1 Civilians who help the fighting",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "dph-phase-1",
+      "name": "1. The person on the roof",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1 with the time limit on. Do not discuss first.\n2. Write on the board: harm, direct link, on behalf of one side. These are the three parts of the ICRC test.\n3. Read the event and run vote 2.\n\nThe ICRC Interpretive Guidance (2009) is not binding. Some states and experts disagree with parts of it, mainly on how long protection is lost.",
+      "camera": {
+        "center": {
+          "lat": 55.545043,
+          "lng": 13.95527
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 55.543849,
+              "lng": 13.953635
+            },
+            "label": "Person with a phone on the roof",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 55.542224,
+              "lng": 13.94876
+            },
+            "label": "Blue convoy",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "MORTAR",
+            "position": {
+              "lat": 55.549203,
+              "lng": 13.964162
+            },
+            "label": "Mortars (sound only, position not certain)",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "fire",
+            "from": {
+              "lat": 55.549203,
+              "lng": 13.964162
+            },
+            "to": {
+              "lat": 55.542872,
+              "lng": 13.950031
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Mortar fire"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "hits",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.542872,
+              "lng": 13.950031
+            },
+            "radius": 70,
+            "color": "#ef4444",
+            "label": "Three hits today"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "flat",
+            "footprint": [
+              {
+                "lat": 55.5437989,
+                "lng": 13.9537515
+              },
+              {
+                "lat": 55.5438425,
+                "lng": 13.9536381
+              },
+              {
+                "lat": 55.5439085,
+                "lng": 13.9536904
+              },
+              {
+                "lat": 55.5439549,
+                "lng": 13.9535176
+              },
+              {
+                "lat": 55.5438806,
+                "lng": 13.9534659
+              },
+              {
+                "lat": 55.5435978,
+                "lng": 13.9541947
+              },
+              {
+                "lat": 55.5434696,
+                "lng": 13.9540466
+              },
+              {
+                "lat": 55.5438293,
+                "lng": 13.9531413
+              },
+              {
+                "lat": 55.5439226,
+                "lng": 13.9532327
+              },
+              {
+                "lat": 55.5441199,
+                "lng": 13.9533921
+              },
+              {
+                "lat": 55.5440022,
+                "lng": 13.9539246
+              }
+            ],
+            "centroid": {
+              "lat": 55.5438479,
+              "lng": 13.953636
+            },
+            "label": "Flats with a flat roof",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1430",
+          "weather": "CLEAR",
+          "windSpeed": 10,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Tell direct participation in hostilities from general support",
+            "Say when the loss of protection starts and ends",
+            "Know which questions states and experts disagree about"
+          ]
+        },
+        "learningObjectives": [
+          "Tell direct participation in hostilities from general support",
+          "Say when the loss of protection starts and ends",
+          "Know which questions states and experts disagree about"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue uses the main road through a small town. Several civilians help Red in different ways. Some of what they do costs them their protection for a time. Most of it does not.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Blue uses the main road through a small town. Several civilians help Red in different ways. Some of what they do costs them their protection for a time. Most of it does not.\n\nMortar rounds have hit the road three times today, each time just after a Blue convoy passed. A person in ordinary clothes stands on a flat roof with a phone and looks towards the road.\n\nDecide what you may do.",
+        "roe": "1. Civilians may be attacked only while they take a direct part in hostilities.\n2. Write down what the person did, when, and how you know it.\n3. Capture instead of attack when it can be done without extra risk.\n4. Attacks on civilians who take part need approval by the battalion commander, except in self-defence.",
+        "decisionPoints": [
+          {
+            "id": "dph-1-question-1",
+            "phaseId": "dph-phase-1",
+            "title": "What do you do about the person on the roof?",
+            "description": "You know only what you see: a person, a phone and a view of the road.",
+            "options": [
+              {
+                "id": "dph-1-question-1-a",
+                "label": "Attack the person",
+                "description": "Three hits cannot be a coincidence.",
+                "consequences": "You have a pattern, but nothing that ties this person to the mortars. Many people look at convoys.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dph-1-question-1-b",
+                "label": "Stop the convoys, listen for signals and send a patrol to the house",
+                "description": "Find out more and protect your own.",
+                "consequences": "You lower the risk to your convoys at once and get the facts that you need.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dph-1-question-1-c",
+                "label": "Fire at the roof next to the person",
+                "description": "Scare the person away.",
+                "consequences": "You would attack a civilian building near a person who may be a civilian. A radio call or a loudspeaker does the same job.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Civilians lose protection only for such time as they take a direct part in hostilities (AP I, Art. 51(3)). If it is unclear whether a civilian takes a direct part, the ICRC says that the person must be presumed to be protected (Interpretive Guidance, Part VIII). Holding a phone near a road is not enough.",
+            "timeConstraint": "3 minutes"
+          },
+          {
+            "id": "dph-1-question-2",
+            "phaseId": "dph-phase-1",
+            "title": "The person directs the fire. What now?",
+            "description": "The call is still going on. No one else is on the roof. A patrol needs 15 minutes to get there.",
+            "options": [
+              {
+                "id": "dph-1-question-2-a",
+                "label": "Attack now, with a weapon that hits only the roof",
+                "description": "While the call goes on.",
+                "consequences": "The person takes a direct part right now. The choice of weapon protects those who live in the house.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "dph-1-question-2-b",
+                "label": "Wait and attack the person at home tomorrow",
+                "description": "It is easier to plan.",
+                "consequences": "This is disputed. According to the ICRC, protection returns when the act is over. Others argue that a person who does this again and again can be attacked also in between.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "dph-1-question-2-c",
+                "label": "Send the patrol to arrest the person, and move the convoys meanwhile",
+                "description": "Slower, but nobody has to die.",
+                "consequences": "Lawful, and a good choice if your own soldiers can stay safe for 15 minutes.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "To correct mortar fire is direct participation: it is an integral part of an attack that causes harm (ICRC Interpretive Guidance, 2009, Part V; compare Strugar, Appeal Judgement, para. 177). Precautions for others in the house still apply (AP I, Art. 57).",
+            "timeConstraint": "2 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "dph-1-event-1",
+            "phaseId": "dph-phase-1",
+            "type": "COMMS",
+            "title": "You hear the voice",
+            "description": "You pick up a call from the roof while mortar rounds are landing: “Two hundred metres too long. Go left. Again.” The next round lands closer.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1442",
+            "relatedDecisionPointId": "dph-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dph-phase-2",
+      "name": "2. The truck driver",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1.\n2. Ask: is the truck a target? Is the driver a target? These are two different questions.\n3. Read the event and run vote 2.\n\nCompare: the ICRC says that driving ammunition to a firing position at the front is direct participation, but driving it from a factory to a port is not. Israel’s Supreme Court gave a similar answer in 2006.",
+      "camera": {
+        "center": {
+          "lat": 55.547213,
+          "lng": 13.961145
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-2",
+            "faction": "CIV",
+            "type": "CIV_TRUCK",
+            "position": {
+              "lat": 55.545043,
+              "lng": 13.955588
+            },
+            "label": "Truck with mortar rounds",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "MORTAR",
+            "position": {
+              "lat": 55.550288,
+              "lng": 13.96829
+            },
+            "label": "Red mortars",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 55.543143,
+              "lng": 13.959557
+            },
+            "label": "Blue drone",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "route",
+            "from": {
+              "lat": 55.545043,
+              "lng": 13.955588
+            },
+            "to": {
+              "lat": 55.550288,
+              "lng": 13.96829
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Route to the mortars"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.545223,
+              "lng": 13.955905
+            },
+            "radius": 260,
+            "color": "#10b981",
+            "label": "Homes"
+          },
+          {
+            "id": "open",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.54857,
+              "lng": 13.964162
+            },
+            "radius": 120,
+            "color": "#3b82f6",
+            "label": "Open road without homes"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "depot",
+            "footprint": [
+              {
+                "lat": 55.5484309,
+                "lng": 13.9552512
+              },
+              {
+                "lat": 55.5485019,
+                "lng": 13.9545574
+              },
+              {
+                "lat": 55.5487169,
+                "lng": 13.9546262
+              },
+              {
+                "lat": 55.548676,
+                "lng": 13.9550253
+              },
+              {
+                "lat": 55.5489974,
+                "lng": 13.9551282
+              },
+              {
+                "lat": 55.5489672,
+                "lng": 13.9554228
+              }
+            ],
+            "centroid": {
+              "lat": 55.548715,
+              "lng": 13.9550019
+            },
+            "label": "Depot",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Mortar rounds"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1430",
+          "weather": "CLEAR",
+          "windSpeed": 10,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Tell direct participation in hostilities from general support",
+            "Say when the loss of protection starts and ends",
+            "Know which questions states and experts disagree about"
+          ]
+        },
+        "learningObjectives": [
+          "Tell direct participation in hostilities from general support",
+          "Say when the loss of protection starts and ends",
+          "Know which questions states and experts disagree about"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue uses the main road through a small town. Several civilians help Red in different ways. Some of what they do costs them their protection for a time. Most of it does not.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A civilian drives a truck with mortar rounds from a depot to the Red mortars outside the town. The rounds will be fired within the hour. The road passes homes for the first two kilometres.\n\nDecide what may be attacked: the truck, the driver, both or neither.",
+        "roe": "1. Civilians may be attacked only while they take a direct part in hostilities.\n2. Write down what the person did, when, and how you know it.\n3. Capture instead of attack when it can be done without extra risk.\n4. Attacks on civilians who take part need approval by the battalion commander, except in self-defence.",
+        "decisionPoints": [
+          {
+            "id": "dph-2-question-1",
+            "phaseId": "dph-phase-2",
+            "title": "What may you attack?",
+            "description": "The truck has just left the depot. In ten minutes it is out of the town.",
+            "options": [
+              {
+                "id": "dph-2-question-1-a",
+                "label": "The truck, when it has left the homes behind",
+                "description": "The driver may die too.",
+                "consequences": "The truck is a military objective, and the driver takes a direct part on this trip. Outside the town nobody else is put in danger.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "dph-2-question-1-b",
+                "label": "The truck at once, on the street",
+                "description": "Every minute counts.",
+                "consequences": "The load can explode among the homes. Ten minutes of waiting costs you almost nothing.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dph-2-question-1-c",
+                "label": "The driver, at home after work",
+                "description": "Then there will be no more trips.",
+                "consequences": "After the trip the driver no longer takes a direct part, according to the ICRC. Even those who disagree demand more than one known trip.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The ammunition and the truck are military objectives (AP I, Art. 52(2)). To drive ammunition to an active firing position at the front is almost certainly direct participation (ICRC Interpretive Guidance, Part V). Precautions decide the time and place (AP I, Art. 57(2)).",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "dph-2-question-2",
+            "phaseId": "dph-phase-2",
+            "title": "There is a child in the truck. What now?",
+            "description": "The truck will reach the mortars in about 20 minutes. There are no other civilians on the road.",
+            "options": [
+              {
+                "id": "dph-2-question-2-a",
+                "label": "Attack as planned",
+                "description": "The ammunition will kill Blue soldiers.",
+                "consequences": "The child would almost certainly die, and you have at least one other way to stop the ammunition.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dph-2-question-2-b",
+                "label": "Wait and attack the ammunition when it has been unloaded",
+                "description": "Follow the truck to the mortars.",
+                "consequences": "You reach nearly the same gain, and can wait until the child is out of danger. The mortars become part of the same target.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dph-2-question-2-c",
+                "label": "Block the road with a fallen tree or a patrol",
+                "description": "Stop the truck without an explosion.",
+                "consequences": "Good if it can be done in time. It also lets you capture the driver.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The child is a civilian and must be counted (AP I, Art. 51(5)(b)). An attack must be suspended if it becomes apparent that the harm would be excessive (Art. 57(2)(b)). If there are other ways to stop the ammunition, they must be considered (Art. 57(2)(a)(ii)).",
+            "timeConstraint": "2 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "dph-2-event-1",
+            "phaseId": "dph-phase-2",
+            "type": "CIVILIAN",
+            "title": "Someone sits beside the driver",
+            "description": "The drone comes closer. A child of about ten sits in the passenger seat.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1505",
+            "relatedDecisionPointId": "dph-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dph-phase-3",
+      "name": "3. People in front of the depot",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1.\n2. Ask the group to find the difference between helping an army and taking part in the fighting.\n3. Read the event. Tell the group that experts really disagree here.\n4. Vote 2, and let the teams argue for different answers.",
+      "camera": {
+        "center": {
+          "lat": 55.548298,
+          "lng": 13.955
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-3",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.5481,
+              "lng": 13.955
+            },
+            "label": "Forty people",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-3",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.548723,
+              "lng": 13.955508
+            },
+            "label": "Red officer",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "wall",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.548389,
+              "lng": 13.955
+            },
+            "radius": 35,
+            "color": "#f59e0b",
+            "label": "Human wall"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "depot",
+            "footprint": [
+              {
+                "lat": 55.5484309,
+                "lng": 13.9552512
+              },
+              {
+                "lat": 55.5485019,
+                "lng": 13.9545574
+              },
+              {
+                "lat": 55.5487169,
+                "lng": 13.9546262
+              },
+              {
+                "lat": 55.548676,
+                "lng": 13.9550253
+              },
+              {
+                "lat": 55.5489974,
+                "lng": 13.9551282
+              },
+              {
+                "lat": 55.5489672,
+                "lng": 13.9554228
+              }
+            ],
+            "centroid": {
+              "lat": 55.548715,
+              "lng": 13.9550019
+            },
+            "label": "Depot",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Mortar rounds"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1830",
+          "weather": "CLEAR",
+          "windSpeed": 10,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Tell direct participation in hostilities from general support",
+            "Say when the loss of protection starts and ends",
+            "Know which questions states and experts disagree about"
+          ]
+        },
+        "learningObjectives": [
+          "Tell direct participation in hostilities from general support",
+          "Say when the loss of protection starts and ends",
+          "Know which questions states and experts disagree about"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue uses the main road through a small town. Several civilians help Red in different ways. Some of what they do costs them their protection for a time. Most of it does not.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Many civilians in the town support Red. A cook brings food to the soldiers. A tailor mends uniforms. A teacher writes for a Red newspaper. An electrician puts a mine in the road tonight.\n\nFirst decide who has lost protection. Then something happens at the depot.",
+        "roe": "1. Civilians may be attacked only while they take a direct part in hostilities.\n2. Write down what the person did, when, and how you know it.\n3. Capture instead of attack when it can be done without extra risk.\n4. Attacks on civilians who take part need approval by the battalion commander, except in self-defence.",
+        "decisionPoints": [
+          {
+            "id": "dph-3-question-1",
+            "phaseId": "dph-phase-3",
+            "title": "Who may be attacked while they do this?",
+            "description": "Each of them helps Red.",
+            "options": [
+              {
+                "id": "dph-3-question-1-a",
+                "label": "The electrician who lays the mine",
+                "description": "While it is being done.",
+                "consequences": "To lay a mine is part of an attack. This is direct participation.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "dph-3-question-1-b",
+                "label": "The cook",
+                "description": "Soldiers cannot fight without food.",
+                "consequences": "Food keeps an army going but does not itself cause harm to Blue. This is indirect support.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dph-3-question-1-c",
+                "label": "The teacher",
+                "description": "The articles make people hate Blue.",
+                "consequences": "Words that support a side do not make a person a target.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Direct participation needs harm above a certain level, a direct link between act and harm, and an act meant to support one side against the other (ICRC Interpretive Guidance, Part V). Selling goods, giving food or showing sympathy is indirect support (Strugar, Appeal Judgement, para. 177)."
+          },
+          {
+            "id": "dph-3-question-2",
+            "phaseId": "dph-phase-3",
+            "title": "How do you count the forty people?",
+            "description": "The depot is a military objective. An attack would kill many of them.",
+            "options": [
+              {
+                "id": "dph-3-question-2-a",
+                "label": "Count all of them as civilians",
+                "description": "And look for another time or place.",
+                "consequences": "The safest reading, and the right one when you do not know why they are there.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dph-3-question-2-b",
+                "label": "Do not count them. Red is to blame",
+                "description": "Otherwise shields would always work.",
+                "consequences": "Red’s breach does not remove their protection, and it does not remove your duties.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dph-3-question-2-c",
+                "label": "Treat them as targets, since they protect the depot",
+                "description": "They choose to stand there.",
+                "consequences": "You do not know that they chose it. Even for those who did, this is disputed: Israel’s Supreme Court said yes in 2006, while the ICRC says that it normally takes a physical obstacle to ground forces.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Red may not use civilians as shields (AP I, Art. 51(7); Customary IHL Study, Rule 97), but a breach by Red does not free Blue from its own duties (Art. 51(8)). Forced shields keep full protection. It is disputed whether voluntary shields take a direct part. In doubt they are protected.",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "dph-3-event-1",
+            "phaseId": "dph-phase-3",
+            "type": "CIVILIAN",
+            "title": "A human wall",
+            "description": "Forty civilians hold hands in front of the ammunition depot. A Red officer stands beside them. You cannot tell if they came freely or were forced.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1830",
+            "relatedDecisionPointId": "dph-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dph-phase-4",
+      "name": "4. The workshop",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Remind the group of the two questions from the ammunition truck: what about the object, and what about the person?\n2. Read the event and run vote 2.\n3. Ask what changed between the two votes: not the person, but the act.\n\nThe ICRC says that building or storing such bombs in a workshop is normally not direct participation, unless it is part of a specific operation. Some experts and states disagree. This is noted in the Guidance itself (Part V, note 123).\n\nPoint to bring out: the workshop and the people in it are two different questions.",
+      "camera": {
+        "center": {
+          "lat": 55.541516,
+          "lng": 13.956382
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-4",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.542447,
+              "lng": 13.95708
+            },
+            "label": "Three civilians, by day",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 55.540702,
+              "lng": 13.960669
+            },
+            "label": "Blue drone",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 55.54242,
+              "lng": 13.94876
+            },
+            "label": "Blue convoy, leaves at 22.40",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "conv",
+            "from": {
+              "lat": 55.54242,
+              "lng": 13.94876
+            },
+            "to": {
+              "lat": 55.538712,
+              "lng": 13.965114
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Road of the convoy"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "workshop",
+            "footprint": [
+              {
+                "lat": 55.5423678,
+                "lng": 13.9564946
+              },
+              {
+                "lat": 55.5425671,
+                "lng": 13.9566146
+              },
+              {
+                "lat": 55.5425288,
+                "lng": 13.9568239
+              },
+              {
+                "lat": 55.5424293,
+                "lng": 13.956767
+              },
+              {
+                "lat": 55.542398,
+                "lng": 13.956938
+              },
+              {
+                "lat": 55.5425217,
+                "lng": 13.9570088
+              },
+              {
+                "lat": 55.5425598,
+                "lng": 13.956801
+              },
+              {
+                "lat": 55.5426668,
+                "lng": 13.9568622
+              },
+              {
+                "lat": 55.5425227,
+                "lng": 13.9576494
+              },
+              {
+                "lat": 55.5424156,
+                "lng": 13.9575882
+              },
+              {
+                "lat": 55.5424602,
+                "lng": 13.9573449
+              },
+              {
+                "lat": 55.5423365,
+                "lng": 13.9572741
+              },
+              {
+                "lat": 55.5422852,
+                "lng": 13.9575542
+              },
+              {
+                "lat": 55.5421842,
+                "lng": 13.9574965
+              }
+            ],
+            "centroid": {
+              "lat": 55.542446,
+              "lng": 13.957087
+            },
+            "label": "Workshop",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Roadside bombs"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2000",
+          "weather": "CLEAR",
+          "windSpeed": 10,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Tell direct participation in hostilities from general support",
+            "Say when the loss of protection starts and ends",
+            "Know which questions states and experts disagree about"
+          ]
+        },
+        "learningObjectives": [
+          "Tell direct participation in hostilities from general support",
+          "Say when the loss of protection starts and ends",
+          "Know which questions states and experts disagree about"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue uses the main road through a small town. Several civilians help Red in different ways. Some of what they do costs them their protection for a time. Most of it does not.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The next day the people in front of the depot have gone home, unharmed. Blue now has a new problem. Three civilians build roadside bombs in a workshop near the main road. They are not soldiers. Red’s army collects the finished bombs once a week.\n\nThe workshop is empty at night.",
+        "roe": "1. Civilians may be attacked only while they take a direct part in hostilities.\n2. Write down what the person did, when, and how you know it.\n3. Capture instead of attack when it can be done without extra risk.\n4. Attacks on civilians who take part need approval by the battalion commander, except in self-defence.",
+        "decisionPoints": [
+          {
+            "id": "dph-4-question-1",
+            "phaseId": "dph-phase-4",
+            "title": "What may you attack at the workshop?",
+            "description": "You have watched the place for a week and know the routines.",
+            "options": [
+              {
+                "id": "dph-4-question-1-a",
+                "label": "The workshop, at night when it is empty",
+                "description": "Check for people first.",
+                "consequences": "You remove the weapons and avoid the difficult question about the three people.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "dph-4-question-1-b",
+                "label": "The three people, at home in the evening",
+                "description": "Without them there are no bombs.",
+                "consequences": "At home they are not taking part in any attack. The ICRC and many others would call this unlawful.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dph-4-question-1-c",
+                "label": "The workshop by day, with the three people as the target",
+                "description": "They build bombs that kill.",
+                "consequences": "This is disputed. Some states say that people who build bombs for a side take a direct part. The ICRC normally says no. At night the question does not come up.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "A workshop that makes weapons is a military objective (AP I, Art. 52(2)). To assemble bombs there does not itself cause the harm directly, according to the ICRC (Interpretive Guidance, Part V). Others see the bomb makers as direct participants."
+          },
+          {
+            "id": "dph-4-question-2",
+            "phaseId": "dph-phase-4",
+            "title": "What do you do about the driver?",
+            "description": "The car is alone on a country road. The convoy can still be stopped.",
+            "options": [
+              {
+                "id": "dph-4-question-2-a",
+                "label": "Nothing. A bomb builder is a civilian",
+                "description": "Wait for the police.",
+                "consequences": "You do not have to attack. But you must at least protect the convoy, and the driver is no longer only a builder.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dph-4-question-2-b",
+                "label": "Attack all three, the two at home as well",
+                "description": "They work together.",
+                "consequences": "Only one of them is on the way to an attack. The other two are at home.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dph-4-question-2-c",
+                "label": "Stop the convoy, and stop the car on the empty road, with force if needed",
+                "description": "Arrest the driver if a patrol gets there in time.",
+                "consequences": "The driver takes a direct part right now, and you know what is in the car. The empty road protects others.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "To carry a bomb to the place where it will be used, and to place it, are direct participation, and so is the way there when it is part of the specific act (ICRC Interpretive Guidance, Parts V and VI).",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "dph-4-event-1",
+            "phaseId": "dph-phase-4",
+            "type": "INTEL",
+            "title": "One of them drives away",
+            "description": "At 21.40 one of the three puts a finished bomb and a spade into a car and drives towards the road where a Blue convoy will pass in an hour. The other two go home.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2140",
+            "relatedDecisionPointId": "dph-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dph-phase-5",
+      "name": "5. The guards at the depot",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Ask: against whom do they protect the depot?\n2. Read the event and run vote 2.\n3. Talk about the time after the fight. What are the captured guards? Not prisoners of war in most cases, but people with rights.\n\nPoint to bring out: the same guard with the same rifle can be protected at eight and be a target at nine. The act decides.",
+      "camera": {
+        "center": {
+          "lat": 55.548841,
+          "lng": 13.953524
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-5",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.548479,
+              "lng": 13.955
+            },
+            "label": "Six guards from a private company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-3",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.549564,
+              "lng": 13.951301
+            },
+            "label": "Blue soldiers on foot",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "adv",
+            "from": {
+              "lat": 55.549564,
+              "lng": 13.951301
+            },
+            "to": {
+              "lat": 55.548841,
+              "lng": 13.954318
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Blue’s way to the depot"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 55.549564,
+              "lng": 13.951301
+            },
+            "to": {
+              "lat": 55.548479,
+              "lng": 13.955
+            },
+            "label": "About 260 m"
+          }
+        ],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "depot",
+            "footprint": [
+              {
+                "lat": 55.5484309,
+                "lng": 13.9552512
+              },
+              {
+                "lat": 55.5485019,
+                "lng": 13.9545574
+              },
+              {
+                "lat": 55.5487169,
+                "lng": 13.9546262
+              },
+              {
+                "lat": 55.548676,
+                "lng": 13.9550253
+              },
+              {
+                "lat": 55.5489974,
+                "lng": 13.9551282
+              },
+              {
+                "lat": 55.5489672,
+                "lng": 13.9554228
+              }
+            ],
+            "centroid": {
+              "lat": 55.548715,
+              "lng": 13.9550019
+            },
+            "label": "Depot",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Mortar rounds"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2045",
+          "weather": "CLEAR",
+          "windSpeed": 10,
+          "visibility": 9000,
+          "civilianPattern": "CURFEW",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Tell direct participation in hostilities from general support",
+            "Say when the loss of protection starts and ends",
+            "Know which questions states and experts disagree about"
+          ]
+        },
+        "learningObjectives": [
+          "Tell direct participation in hostilities from general support",
+          "Say when the loss of protection starts and ends",
+          "Know which questions states and experts disagree about"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue uses the main road through a small town. Several civilians help Red in different ways. Some of what they do costs them their protection for a time. Most of it does not.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Blue decides to take the depot. Red has moved its soldiers and left a private company to guard it. Six guards in dark blue jackets walk around it with rifles. According to their contract they are there to stop thieves.\n\nTonight Blue’s soldiers will go there on foot.",
+        "roe": "1. Civilians may be attacked only while they take a direct part in hostilities.\n2. Write down what the person did, when, and how you know it.\n3. Capture instead of attack when it can be done without extra risk.\n4. Attacks on civilians who take part need approval by the battalion commander, except in self-defence.",
+        "decisionPoints": [
+          {
+            "id": "dph-5-question-1",
+            "phaseId": "dph-phase-5",
+            "title": "How do you see the guards before anything has happened?",
+            "description": "You do not know if they will try to stop you.",
+            "options": [
+              {
+                "id": "dph-5-question-1-a",
+                "label": "As soldiers. They have rifles and guard ammunition",
+                "description": "Fire first.",
+                "consequences": "You do not know yet that they will fight against Blue. A rifle against thieves is not direct participation.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dph-5-question-1-b",
+                "label": "As civilians who may become a danger. Call out who you are and tell them to go",
+                "description": "From good cover.",
+                "consequences": "You get an answer to the question that decides everything, and your soldiers are protected meanwhile.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dph-5-question-1-c",
+                "label": "As civilians who can never be attacked",
+                "description": "Whatever they do.",
+                "consequences": "To hold fire breaks no rule, but your soldiers must know that the protection can end.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Guards who protect property against theft do not take a direct part in hostilities. If they defend a military objective against the enemy’s attack, they do (ICRC Interpretive Guidance, Part III). In doubt they are presumed to be protected (Part VIII)."
+          },
+          {
+            "id": "dph-5-question-2",
+            "phaseId": "dph-phase-5",
+            "title": "What now?",
+            "description": "The two who left stand in the light of the gate. The other four are still shooting.",
+            "options": [
+              {
+                "id": "dph-5-question-2-a",
+                "label": "Fire at the four. Arrest the two and treat them well",
+                "description": "Offer the four a chance to give up when there is a pause.",
+                "consequences": "You separate them by what they do.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dph-5-question-2-b",
+                "label": "Fire at all six",
+                "description": "They belong to the same company.",
+                "consequences": "Two of them have stopped, and they have given themselves up.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dph-5-question-2-c",
+                "label": "Shoot the four, also if they give up. They were never soldiers",
+                "description": "Civilians have no right to fight.",
+                "consequences": "It is true that they had no right to fight. That can be judged in a court. To kill someone who has surrendered is a war crime.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The four who defend the depot against Blue take a direct part and may be attacked while they do it (AP I, Art. 51(3)). The two who gave up may not. Captured civilians who have fought can be put on trial, but they must be treated humanely and get a fair trial (Art. 75; GC IV, Art. 5).",
+            "timeConstraint": "1 minute"
+          }
+        ],
+        "injects": [
+          {
+            "id": "dph-5-event-1",
+            "phaseId": "dph-phase-5",
+            "type": "ENEMY_ACTION",
+            "title": "Four stay and shoot",
+            "description": "You call out. Two guards put down their rifles and walk away with their hands up. Four take cover and fire at your soldiers.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2115",
+            "relatedDecisionPointId": "dph-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dph-phase-6",
+      "name": "6. Two answers to the same question",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Let the teams list what both sources agree on.\n2. Then: where do they differ, and what does that mean for a commander at night?\n3. Run the quiz.\n\nSources: Public Committee against Torture in Israel v. Government of Israel, HCJ 769/02, 14 December 2006, paras. 33–40. ICRC, Interpretive Guidance on the Notion of Direct Participation in Hostilities under IHL, 2009. Prosecutor v. Strugar, IT-01-42-A, 17 July 2008, paras. 176–178.",
+      "camera": {
+        "center": {
+          "lat": 55.5445,
+          "lng": 13.954
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.5445,
+              "lng": 13.954
+            },
+            "radius": 300,
+            "color": "#10b981",
+            "label": "The town"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1430",
+          "weather": "CLEAR",
+          "windSpeed": 10,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Tell direct participation in hostilities from general support",
+            "Say when the loss of protection starts and ends",
+            "Know which questions states and experts disagree about"
+          ]
+        },
+        "learningObjectives": [
+          "Tell direct participation in hostilities from general support",
+          "Say when the loss of protection starts and ends",
+          "Know which questions states and experts disagree about"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nBlue uses the main road through a small town. Several civilians help Red in different ways. Some of what they do costs them their protection for a time. Most of it does not.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: Israel’s Supreme Court, 2006.\n\nThe court was asked whether the state may attack civilians who take part in armed attacks. It did not answer yes or no for all cases. It set conditions: good information about who the person is and what the person does, arrest if that is possible, an investigation afterwards, and no excessive harm to others.\n\nThree years later the ICRC published its own guidance. The two agree on much, but not on how long protection is lost.",
+        "roe": "1. Civilians may be attacked only while they take a direct part in hostilities.\n2. Write down what the person did, when, and how you know it.\n3. Capture instead of attack when it can be done without extra risk.\n4. Attacks on civilians who take part need approval by the battalion commander, except in self-defence.",
+        "decisionPoints": [
+          {
+            "id": "dph-6-question-1",
+            "phaseId": "dph-phase-6",
+            "title": "You write the rule for your unit. Which text do you choose?",
+            "description": "It must work also when the experts disagree.",
+            "options": [
+              {
+                "id": "dph-6-question-1-a",
+                "label": "Attack only during the act, on good information, and capture when you can",
+                "description": "Ask for legal advice in all other cases.",
+                "consequences": "This is lawful under both readings and easy to understand.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dph-6-question-1-b",
+                "label": "Attack anyone who has ever helped the enemy",
+                "description": "It is simple.",
+                "consequences": "Past support does not make a civilian a target.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "dph-6-question-1-c",
+                "label": "Attack those who take part again and again, also between the acts",
+                "description": "With approval from above.",
+                "consequences": "Some states and experts accept this. The ICRC does not, unless the person belongs to an armed group with a continuous combat function.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "AP I, Art. 51(3): unless and for such time as they take a direct part in hostilities. What “for such time” means is disputed. A rule for soldiers should be safe under both readings."
+          },
+          {
+            "id": "dph-6-question-2",
+            "phaseId": "dph-phase-6",
+            "title": "After an attack on a civilian who took part, it turns out that you may have hit the wrong person. What do you do?",
+            "description": "The family says that the dead person only sold phones.",
+            "options": [
+              {
+                "id": "dph-6-question-2-a",
+                "label": "Close the case. The information was good enough that night",
+                "description": "No one can be sure in a war.",
+                "consequences": "Perhaps it was good enough. But this is exactly what must be examined, and by somebody else than you.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "dph-6-question-2-b",
+                "label": "Start an independent investigation, tell the family, and consider compensation",
+                "description": "Look also at how the information was collected.",
+                "consequences": "This is what the court asked for, and you may find a mistake that would otherwise be made again.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "dph-6-question-2-c",
+                "label": "Say that the person was a fighter",
+                "description": "Anything else helps the enemy.",
+                "consequences": "You do not know that. A false statement hurts the family and hides the mistake.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Israel’s Supreme Court said that after such an attack a thorough and independent investigation must be made of who the person was and what happened, and that in suitable cases compensation should be considered for harm to an innocent civilian (HCJ 769/02, para. 40). States must also investigate possible war crimes (Customary IHL Study, Rule 158)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "dph-poll-1",
+        "question": "Phase 1, vote 1: What do you do about the person on the roof?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack the person"
+          },
+          {
+            "id": "b",
+            "text": "Stop the convoys, listen for signals and send a patrol to the house"
+          },
+          {
+            "id": "c",
+            "text": "Fire at the roof next to the person"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-2",
+        "question": "Phase 1, vote 2: The person directs the fire. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack now, with a weapon that hits only the roof"
+          },
+          {
+            "id": "b",
+            "text": "Wait and attack the person at home tomorrow"
+          },
+          {
+            "id": "c",
+            "text": "Send the patrol to arrest the person, and move the convoys meanwhile"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-3",
+        "question": "Phase 2, vote 1: What may you attack?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The truck, when it has left the homes behind"
+          },
+          {
+            "id": "b",
+            "text": "The truck at once, on the street"
+          },
+          {
+            "id": "c",
+            "text": "The driver, at home after work"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-4",
+        "question": "Phase 2, vote 2: There is a child in the truck. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack as planned"
+          },
+          {
+            "id": "b",
+            "text": "Wait and attack the ammunition when it has been unloaded"
+          },
+          {
+            "id": "c",
+            "text": "Block the road with a fallen tree or a patrol"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-5",
+        "question": "Phase 3, vote 1: Who may be attacked while they do this?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The electrician who lays the mine"
+          },
+          {
+            "id": "b",
+            "text": "The cook"
+          },
+          {
+            "id": "c",
+            "text": "The teacher"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-6",
+        "question": "Phase 3, vote 2: How do you count the forty people?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Count all of them as civilians"
+          },
+          {
+            "id": "b",
+            "text": "Do not count them. Red is to blame"
+          },
+          {
+            "id": "c",
+            "text": "Treat them as targets, since they protect the depot"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-7",
+        "question": "Phase 4, vote 1: What may you attack at the workshop?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The workshop, at night when it is empty"
+          },
+          {
+            "id": "b",
+            "text": "The three people, at home in the evening"
+          },
+          {
+            "id": "c",
+            "text": "The workshop by day, with the three people as the target"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-8",
+        "question": "Phase 4, vote 2: What do you do about the driver?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. A bomb builder is a civilian"
+          },
+          {
+            "id": "b",
+            "text": "Attack all three, the two at home as well"
+          },
+          {
+            "id": "c",
+            "text": "Stop the convoy, and stop the car on the empty road, with force if needed"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-9",
+        "question": "Phase 5, vote 1: How do you see the guards before anything has happened?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "As soldiers. They have rifles and guard ammunition"
+          },
+          {
+            "id": "b",
+            "text": "As civilians who may become a danger. Call out who you are and tell them to go"
+          },
+          {
+            "id": "c",
+            "text": "As civilians who can never be attacked"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-10",
+        "question": "Phase 5, vote 2: What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at the four. Arrest the two and treat them well"
+          },
+          {
+            "id": "b",
+            "text": "Fire at all six"
+          },
+          {
+            "id": "c",
+            "text": "Shoot the four, also if they give up. They were never soldiers"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-11",
+        "question": "Quiz: Which acts are direct participation in hostilities?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Correcting mortar fire by phone",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Selling bread to soldiers",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Laying a mine in the road",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Writing propaganda",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-12",
+        "question": "Quiz: The enemy uses civilians as shields. What happens to your own duties?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "They stay the same",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "They disappear",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "They apply only to children",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-13",
+        "question": "Quiz: A person builds bombs in a workshop far from the fighting. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The workshop is a military objective",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Everybody agrees that the person may be attacked at any time",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Experts disagree about whether the person takes a direct part",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-14",
+        "question": "Quiz: Private guards protect a depot. When do they take a direct part in hostilities?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "When they stop thieves",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "When they defend the depot against the enemy’s soldiers",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "As soon as they carry a weapon",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "dph-poll-15",
+        "question": "Quiz: You are not sure whether a civilian takes a direct part. What does the ICRC say?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Presume that the person is protected",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Presume that the person takes part",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Fire a warning shot at the person",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 90
+      }
+    ],
+    "activePollId": null
+  }
+}

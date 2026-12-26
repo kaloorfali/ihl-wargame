@@ -1,0 +1,1576 @@
+{
+  "scenarioName": "3.2 The fuel trucks",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "fuel-phase-1",
+      "name": "1. One source",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1 with the time limit on.\n2. Ask: what can the informant see, and from where? What can the drone not see?\n3. Read the event and run vote 2.\n\nPoint to bring out: the same person who says the same thing twice is still one source.",
+      "camera": {
+        "center": {
+          "lat": 56.096723,
+          "lng": 14.123534
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "t1",
+            "faction": "CIV",
+            "type": "CIV_TRUCK",
+            "position": {
+              "lat": 56.097336,
+              "lng": 14.124178
+            },
+            "label": "Fuel truck 1, stuck",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "t2",
+            "faction": "CIV",
+            "type": "CIV_TRUCK",
+            "position": {
+              "lat": 56.096401,
+              "lng": 14.124403
+            },
+            "label": "Fuel truck 2, stuck",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "who",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.097176,
+              "lng": 14.124081
+            },
+            "label": "Many warm shapes. Who are they?",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 56.098713,
+              "lng": 14.119186
+            },
+            "label": "Blue drone",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [
+          {
+            "id": "inf",
+            "position": {
+              "lat": 56.094643,
+              "lng": 14.117736
+            },
+            "text": "Informant: “Only fighters.” Where is he?",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "bar",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.096859,
+              "lng": 14.124258
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "Sandbank in the river"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2230",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "See the difference between many reports and many sources",
+            "Use time and other ways when there is no immediate danger",
+            "Know what must be done after an attack"
+          ]
+        },
+        "learningObjectives": [
+          "See the difference between many reports and many sources",
+          "Use time and other ways when there is no immediate danger",
+          "Know what must be done after an attack"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed fighters have taken two fuel trucks. When they tried to cross a river, the trucks got stuck on a sandbank, seven kilometres from your base. Yesterday there was a warning that Red may use vehicles as bombs against the base.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Red fighters have taken two fuel trucks. When they tried to cross a river, the trucks got stuck on a sandbank, seven kilometres from your base. Yesterday there was a warning that Red may use vehicles as bombs against the base.\n\n22.30. A local informant calls: only Red fighters are at the trucks, and no civilians. A drone shows many warm shapes on the sandbank. You cannot tell who they are.\n\nThe trucks are stuck. Decide what to do.",
+        "roe": "1. A target needs two sources that do not depend on each other.\n2. If your own forces are in danger right now, one source can be enough. Say clearly that this is the reason.\n3. Give a warning if the situation allows it.\n4. After an attack: help, count and report.",
+        "decisionPoints": [
+          {
+            "id": "fuel-1-question-1",
+            "phaseId": "fuel-phase-1",
+            "title": "Is this enough for an attack?",
+            "description": "The trucks have not moved for two hours.",
+            "options": [
+              {
+                "id": "fuel-1-question-1-a",
+                "label": "Yes. Attack before they get loose",
+                "description": "The informant has been right before.",
+                "consequences": "You have one source who cannot be checked, a picture that shows many people, and no hurry.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "fuel-1-question-1-b",
+                "label": "No. Send a patrol or a second drone, and find another source",
+                "description": "Ask the village elder by phone.",
+                "consequences": "You use the time that you have. If the trucks get loose, you will see it.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "fuel-1-question-1-c",
+                "label": "No. Let them go",
+                "description": "It is only fuel.",
+                "consequences": "Lawful, but the danger to the base has not been dealt with. Watching costs little.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Everything feasible must be done to verify that the target is a military objective and to find out what harm can be expected (AP I, Art. 57(2)(a)). What is feasible depends on time, and here you have time.",
+            "timeConstraint": "10 minutes"
+          },
+          {
+            "id": "fuel-1-question-2",
+            "phaseId": "fuel-phase-1",
+            "title": "Four calls say the same thing. What do you know now?",
+            "description": "Your officers are tired. One says: four reports are enough.",
+            "options": [
+              {
+                "id": "fuel-1-question-2-a",
+                "label": "Enough. Four reports",
+                "description": "They all agree.",
+                "consequences": "They agree since they come from one person, who is not there.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "fuel-1-question-2-b",
+                "label": "Less than before. He cannot see the river",
+                "description": "Look for someone who can.",
+                "consequences": "You have found out that your only source passes on what others say. That is important.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "fuel-1-question-2-c",
+                "label": "The same as before, but attack anyway to be safe",
+                "description": "The base must be protected.",
+                "consequences": "The trucks are stuck seven kilometres away. Right now they threaten nobody.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Verification is about the quality of the information, not the number of reports. Reports that come from the same person are not independent of each other (AP I, Art. 57(2)(a)(i)).",
+            "timeConstraint": "3 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "fuel-1-event-1",
+            "phaseId": "fuel-phase-1",
+            "type": "INTEL",
+            "title": "The informant calls again",
+            "description": "“I am sure. Only fighters.” This is the fourth call tonight. It turns out that he has spoken with someone else by phone and is not at the river himself.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0015",
+            "relatedDecisionPointId": "fuel-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuel-phase-2",
+      "name": "2. How to ask for an aircraft",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1. It looks like a question about a form. Ask what a pilot thinks when hearing that soldiers are under fire.\n2. Read the event and run vote 2.\n\nThis phase is close to the real case in phase 6. There the colonel declared “troops in contact” although no soldiers had met the enemy (Hanan, paras. 23 and 38). The pilots and the command centre also discussed 500-pound and 2,000-pound bombs (para. 23). The answers and the talk at the radio are invented.\n\nPoint to bring out: everybody after you decides on the facts that you give them.",
+      "camera": {
+        "center": {
+          "lat": 56.096,
+          "lng": 14.121279
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "t1",
+            "faction": "CIV",
+            "type": "CIV_TRUCK",
+            "position": {
+              "lat": 56.097677,
+              "lng": 14.124178
+            },
+            "label": "Fuel truck 1, stuck",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "t2",
+            "faction": "CIV",
+            "type": "CIV_TRUCK",
+            "position": {
+              "lat": 56.09606,
+              "lng": 14.124403
+            },
+            "label": "Fuel truck 2, stuck",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "who",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.097176,
+              "lng": 14.124081
+            },
+            "label": "Many warm shapes. Who are they?",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 56.098713,
+              "lng": 14.119186
+            },
+            "label": "Surveillance aircraft",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "air",
+            "faction": "BLUE",
+            "type": "FIXED_WING",
+            "position": {
+              "lat": 56.091478,
+              "lng": 14.110006
+            },
+            "label": "Two armed aircraft, 10 minutes away",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "fly",
+            "from": {
+              "lat": 56.091478,
+              "lng": 14.110006
+            },
+            "to": {
+              "lat": 56.096181,
+              "lng": 14.122567
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "On their way"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "bar",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.096859,
+              "lng": 14.124258
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "Sandbank in the river"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0030",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "See the difference between many reports and many sources",
+            "Use time and other ways when there is no immediate danger",
+            "Know what must be done after an attack"
+          ]
+        },
+        "learningObjectives": [
+          "See the difference between many reports and many sources",
+          "Use time and other ways when there is no immediate danger",
+          "Know what must be done after an attack"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed fighters have taken two fuel trucks. When they tried to cross a river, the trucks got stuck on a sandbank, seven kilometres from your base. Yesterday there was a warning that Red may use vehicles as bombs against the base.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "00.30. A surveillance aircraft has found the trucks. They are still stuck, and people are opening the taps to let some of the fuel out.\n\nYour colonel wants armed aircraft. According to the rules these come at once only if Blue soldiers are in contact with the enemy. No Blue soldiers are near the river.",
+        "roe": "1. A target needs two sources that do not depend on each other.\n2. If your own forces are in danger right now, one source can be enough. Say clearly that this is the reason.\n3. Give a warning if the situation allows it.\n4. After an attack: help, count and report.",
+        "decisionPoints": [
+          {
+            "id": "fuel-2-question-1",
+            "phaseId": "fuel-phase-2",
+            "title": "How do you ask for the aircraft?",
+            "description": "The officer at the radio has the form ready. One box says “own troops in contact”.",
+            "options": [
+              {
+                "id": "fuel-2-question-1-a",
+                "label": "Mark the box. The trucks may be used against us tomorrow",
+                "description": "It is almost true.",
+                "consequences": "The pilots will believe that soldiers are dying right now. They will take less time to check who is on the ground.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "fuel-2-question-1-b",
+                "label": "Tell it as it is: no contact, two stolen trucks, unknown persons",
+                "description": "Ask for an aircraft that can watch and wait.",
+                "consequences": "The pilots get the right picture and can plan for it. It may take longer, and you have time.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "fuel-2-question-1-c",
+                "label": "Do not ask at all",
+                "description": "Send a patrol at dawn.",
+                "consequences": "Lawful. You lose the chance to see more from the air, but nobody decides on a false basis.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Those who plan and decide on attacks must do everything feasible to verify the target and to choose the right precautions (AP I, Art. 57(2)(a)). They can only do that with true information. A false report is also a breach of your own rules.",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "fuel-2-question-2",
+            "phaseId": "fuel-phase-2",
+            "title": "What do you answer?",
+            "description": "You still do not know who the people on the sandbank are.",
+            "options": [
+              {
+                "id": "fuel-2-question-2-a",
+                "label": "The largest, to be certain",
+                "description": "One attack, and it is over.",
+                "consequences": "The largest bomb does more harm than the target needs, to people whom you have not identified.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "fuel-2-question-2-b",
+                "label": "The smaller ones. Then we are on the safe side",
+                "description": "A small bomb is a precaution.",
+                "consequences": "A smaller bomb is better than a large one. But it is still deadly for everybody on the sandbank, and you do not know who they are.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "fuel-2-question-2-c",
+                "label": "First help us to see who is there. We take the question of weapons after that",
+                "description": "Fly high and send us pictures.",
+                "consequences": "You take the questions in the right order.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The choice of weapon is a precaution (AP I, Art. 57(2)(a)(ii)). It comes after the question who is there, and it cannot replace that question.",
+            "timeConstraint": "3 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "fuel-2-event-1",
+            "phaseId": "fuel-phase-2",
+            "type": "COMMS",
+            "title": "Which bomb?",
+            "description": "01.00. Two armed aircraft are on their way. The pilots ask what they may be asked to use. They carry bombs of 500 pounds and of 2,000 pounds. The nearest houses are 850 metres away.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "0100",
+            "relatedDecisionPointId": "fuel-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuel-phase-3",
+      "name": "3. The question from the pilots",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Show the ring on the map. People inside it can be killed or badly hurt. (The size is made up for the exercise.)\n2. Vote 1. Let one team argue for each answer.\n3. Read the event and run vote 2. Expect many to change their vote. Ask them what changed it.\n\nPoint to bring out: fighters who escape are a real loss. The law asks if the harm is excessive compared with the gain. It does not say that the gain is zero.",
+      "camera": {
+        "center": {
+          "lat": 56.096814,
+          "lng": 14.125788
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "t1",
+            "faction": "CIV",
+            "type": "CIV_TRUCK",
+            "position": {
+              "lat": 56.097336,
+              "lng": 14.124178
+            },
+            "label": "Fuel truck 1, stuck",
+            "status": "ACTIVE",
+            "rangeMeters": 150,
+            "rangePurpose": "HARM_RADIUS"
+          },
+          {
+            "id": "t2",
+            "faction": "CIV",
+            "type": "CIV_TRUCK",
+            "position": {
+              "lat": 56.096401,
+              "lng": 14.124403
+            },
+            "label": "Fuel truck 2, stuck",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.096904,
+              "lng": 14.123695
+            },
+            "label": "Many people. Who are they?",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "air",
+            "faction": "BLUE",
+            "type": "FIXED_WING",
+            "position": {
+              "lat": 56.099437,
+              "lng": 14.118058
+            },
+            "label": "Two aircraft",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "walk",
+            "from": {
+              "lat": 56.09657,
+              "lng": 14.131264
+            },
+            "to": {
+              "lat": 56.096859,
+              "lng": 14.124983
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Movement on foot"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "bar",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.096859,
+              "lng": 14.124258
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "Sandbank in the river"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0110",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "See the difference between many reports and many sources",
+            "Use time and other ways when there is no immediate danger",
+            "Know what must be done after an attack"
+          ]
+        },
+        "learningObjectives": [
+          "See the difference between many reports and many sources",
+          "Use time and other ways when there is no immediate danger",
+          "Know what must be done after an attack"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed fighters have taken two fuel trucks. When they tried to cross a river, the trucks got stuck on a sandbank, seven kilometres from your base. Yesterday there was a warning that Red may use vehicles as bombs against the base.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "01.10. The two armed aircraft are above the river. The pilots ask: “Shall we fly low first, to scare people away?”\n\nThere is time for this. But then the fighters will also get away.\n\nDecide.",
+        "roe": "1. A target needs two sources that do not depend on each other.\n2. If your own forces are in danger right now, one source can be enough. Say clearly that this is the reason.\n3. Give a warning if the situation allows it.\n4. After an attack: help, count and report.",
+        "decisionPoints": [
+          {
+            "id": "fuel-3-question-1",
+            "phaseId": "fuel-phase-3",
+            "title": "What do you answer the pilots?",
+            "description": "No Blue soldiers are near the river. There is no fighting.",
+            "options": [
+              {
+                "id": "fuel-3-question-1-a",
+                "label": "Yes. Fly low first",
+                "description": "Accept that some fighters escape.",
+                "consequences": "The fuel is still a target afterwards, and those who are not fighters can leave.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "fuel-3-question-1-b",
+                "label": "No. Attack without a warning",
+                "description": "A surprise hits more fighters.",
+                "consequences": "This depends on how sure you can be that there are no civilians. With one uncertain source and no danger right now, it is hard to defend. In the real case a prosecutor reached a different conclusion, as you will see in phase 6.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "fuel-3-question-1-c",
+                "label": "Wait for daylight",
+                "description": "The trucks are not going anywhere.",
+                "consequences": "You will see who is there. The risk is that the fuel or the trucks disappear.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Effective advance warning shall be given of attacks which may affect civilians, unless circumstances do not permit (AP I, Art. 57(2)(c)). If you know that no civilians are there, no warning is needed. The question is whether you know.",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "fuel-3-question-2",
+            "phaseId": "fuel-phase-3",
+            "title": "What do you see, and what do you do?",
+            "description": "There may be 100 people. A few have rifles.",
+            "options": [
+              {
+                "id": "fuel-3-question-2-a",
+                "label": "Attack. The fuel must not reach Red",
+                "description": "They should not be there.",
+                "consequences": "The expected harm is now many civilians, perhaps children. The fuel is already being carried away as household fuel.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "fuel-3-question-2-b",
+                "label": "Stop the attack, fly low, and send a patrol at dawn",
+                "description": "Tell the village by phone to go home.",
+                "consequences": "You save lives and can still destroy the fuel when the sandbank is empty.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "fuel-3-question-2-c",
+                "label": "Attack only the truck that is farthest away, with a smaller bomb",
+                "description": "Fewer will be hurt.",
+                "consequences": "A smaller bomb is a precaution, but burning fuel spreads. With people this close, the harm can still be excessive.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "People who fetch fuel for their homes do not take a direct part in hostilities. They must be counted as civilians (AP I, Arts. 50(1) and 51(5)(b)). When the facts change, the attack must be assessed again (Art. 57(2)(b)).",
+            "timeConstraint": "2 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "fuel-3-event-1",
+            "phaseId": "fuel-phase-3",
+            "type": "CIVILIAN",
+            "title": "A better picture",
+            "description": "The aircraft sends a sharper picture. Many people carry cans. Some are small. They come on foot from the village and walk back again.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0135",
+            "relatedDecisionPointId": "fuel-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuel-phase-4",
+      "name": "4. The morning after",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Give the group a minute of silence to read.\n2. Vote 1.\n3. Ask what the families need to know, and what the army needs to learn.\n4. Read the event and run vote 2.\n\nPoint to bring out: the duties do not end when the bombs have fallen.",
+      "camera": {
+        "center": {
+          "lat": 56.096633,
+          "lng": 14.124178
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-med",
+            "faction": "BLUE",
+            "type": "MEDIC",
+            "position": {
+              "lat": 56.095638,
+              "lng": 14.121923
+            },
+            "label": "Blue medics",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.097266,
+              "lng": 14.125144
+            },
+            "label": "Families searching for their own",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "help",
+            "from": {
+              "lat": 56.095638,
+              "lng": 14.121923
+            },
+            "to": {
+              "lat": 56.096723,
+              "lng": 14.124017
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Help and investigation"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "bar",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.096859,
+              "lng": 14.124258
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "Sandbank in the river"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0600",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "See the difference between many reports and many sources",
+            "Use time and other ways when there is no immediate danger",
+            "Know what must be done after an attack"
+          ]
+        },
+        "learningObjectives": [
+          "See the difference between many reports and many sources",
+          "Use time and other ways when there is no immediate danger",
+          "Know what must be done after an attack"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed fighters have taken two fuel trucks. When they tried to cross a river, the trucks got stuck on a sandbank, seven kilometres from your base. Yesterday there was a warning that Red may use vehicles as bombs against the base.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Imagine that the attack was carried out anyway. At 06.00 the village says that many of the dead were not fighters. Some were children.\n\nDecide what you do now.",
+        "roe": "1. A target needs two sources that do not depend on each other.\n2. If your own forces are in danger right now, one source can be enough. Say clearly that this is the reason.\n3. Give a warning if the situation allows it.\n4. After an attack: help, count and report.",
+        "decisionPoints": [
+          {
+            "id": "fuel-4-question-1",
+            "phaseId": "fuel-phase-4",
+            "title": "What is your first order this morning?",
+            "description": "Journalists are already calling.",
+            "options": [
+              {
+                "id": "fuel-4-question-1-a",
+                "label": "Send medics and investigators, save all recordings, and tell the village what you are doing",
+                "description": "Say openly what you do not know yet.",
+                "consequences": "You help those who can still be helped and make it possible to find the truth.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "fuel-4-question-1-b",
+                "label": "Say that all the dead were fighters",
+                "description": "The informant said so.",
+                "consequences": "You do not know that. A false statement stops the search for the wounded and the truth.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "fuel-4-question-1-c",
+                "label": "Wait and see if anyone complains",
+                "description": "There is a lot to do.",
+                "consequences": "The duty to help and to investigate does not depend on a complaint.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Whenever circumstances permit, the wounded must be searched for, collected and cared for without delay and without distinction. This covers civilians as well as fighters (GC IV, Art. 16; AP I, Art. 10; Customary IHL Study, Rules 109 and 110). States must investigate possible war crimes by their own forces (Customary IHL Study, Rule 158)."
+          },
+          {
+            "id": "fuel-4-question-2",
+            "phaseId": "fuel-phase-4",
+            "title": "How do you count the dead?",
+            "description": "Your headquarters wants a number before the evening news.",
+            "options": [
+              {
+                "id": "fuel-4-question-2-a",
+                "label": "Report the list, say that it is being checked, and check it name by name",
+                "description": "With the village, the hospital and the recordings.",
+                "consequences": "You say what you know and what you do not know. The families get an answer some day.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "fuel-4-question-2-b",
+                "label": "Count all men over fifteen as fighters",
+                "description": "That is how it is usually done.",
+                "consequences": "Age and sex do not show that a person was a fighter. This makes the number look better but not true.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "fuel-4-question-2-c",
+                "label": "Report no civilians until there is proof",
+                "description": "The village is on the other side.",
+                "consequences": "It turns the rule around. In doubt a person is a civilian, also in a report.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "If there is doubt whether a person is a civilian, the person shall be considered to be a civilian (AP I, Art. 50(1)). The parties must also record information that helps to identify the dead (Customary IHL Study, Rule 116)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "fuel-4-event-1",
+            "phaseId": "fuel-phase-4",
+            "type": "CIVILIAN",
+            "title": "A list of names",
+            "description": "At noon the village elder gives you a paper with 60 names. “All of them came for fuel. Eleven were under fifteen.” Your informant still says that everybody was a fighter.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1200",
+            "relatedDecisionPointId": "fuel-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuel-phase-5",
+      "name": "5. One month later",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Compare with phase 1. Ask the group what is different this time. Let them list at least four things.\n2. Vote 1. Some will now say that you may never attack. Use that.\n3. Read the event and run vote 2.\n\nPoint to bring out: the rules do not always say no. They say: know what you do.",
+      "camera": {
+        "center": {
+          "lat": 56.092111,
+          "lng": 14.118863
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "t3",
+            "faction": "CIV",
+            "type": "CIV_TRUCK",
+            "position": {
+              "lat": 56.092684,
+              "lng": 14.119186
+            },
+            "label": "Stolen fuel truck",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-4",
+            "faction": "RED",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 56.091448,
+              "lng": 14.11983
+            },
+            "label": "Three Red army trucks",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-5",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.09184,
+              "lng": 14.118863
+            },
+            "label": "Red soldiers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-p",
+            "faction": "BLUE",
+            "type": "RECON",
+            "position": {
+              "lat": 56.093739,
+              "lng": 14.114193
+            },
+            "label": "Your patrol on the hill",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 56.09383,
+              "lng": 14.122567
+            },
+            "label": "Two Blue drones",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "leave",
+            "from": {
+              "lat": 56.09184,
+              "lng": 14.119991
+            },
+            "to": {
+              "lat": 56.087861,
+              "lng": 14.123534
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Expected way out"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "see",
+            "from": {
+              "lat": 56.093739,
+              "lng": 14.114193
+            },
+            "to": {
+              "lat": 56.092111,
+              "lng": 14.119024
+            },
+            "label": "About 350 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "forest",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.092021,
+              "lng": 14.119347
+            },
+            "radius": 80,
+            "color": "#f59e0b",
+            "label": "Forest road, no houses"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1400",
+          "weather": "CLOUDY",
+          "windSpeed": 6,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "See the difference between many reports and many sources",
+            "Use time and other ways when there is no immediate danger",
+            "Know what must be done after an attack"
+          ]
+        },
+        "learningObjectives": [
+          "See the difference between many reports and many sources",
+          "Use time and other ways when there is no immediate danger",
+          "Know what must be done after an attack"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed fighters have taken two fuel trucks. When they tried to cross a river, the trucks got stuck on a sandbank, seven kilometres from your base. Yesterday there was a warning that Red may use vehicles as bombs against the base.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Fighters have stolen a fuel truck again. This time it stands on a forest road in daylight, far from all houses. Fighters are filling the fuel into barrels on three army trucks.\n\nTwo drones have watched for two hours. A patrol of yours lies on the hill and sees the same thing. No villagers have come. Everybody in sight carries a weapon and wears Red uniform.",
+        "roe": "1. A target needs two sources that do not depend on each other.\n2. If your own forces are in danger right now, one source can be enough. Say clearly that this is the reason.\n3. Give a warning if the situation allows it.\n4. After an attack: help, count and report.",
+        "decisionPoints": [
+          {
+            "id": "fuel-5-question-1",
+            "phaseId": "fuel-phase-5",
+            "title": "May you attack this time?",
+            "description": "Your sources do not depend on each other, and one of them is on the ground.",
+            "options": [
+              {
+                "id": "fuel-5-question-1-a",
+                "label": "No. After last time we never attack a fuel truck again",
+                "description": "Too much can go wrong.",
+                "consequences": "You are free to choose this. But the law does not demand it, and Red will use the fuel against your soldiers.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "fuel-5-question-1-b",
+                "label": "Yes. Attack now, and keep looking until the last second",
+                "description": "The patrol can say stop.",
+                "consequences": "You have a verified target, and somebody who can see it all the time.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "fuel-5-question-1-c",
+                "label": "Yes, and the village that has not reported the theft too",
+                "description": "They must have known.",
+                "consequences": "Silence is not participation in hostilities. This would be punishment of civilians.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Fuel that is being loaded for an army is a military objective, and so are the soldiers and their trucks (AP I, Arts. 43(2) and 52(2)). You have verified the target (Art. 57(2)(a)(i)).",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "fuel-5-question-2",
+            "phaseId": "fuel-phase-5",
+            "title": "What do you do now?",
+            "description": "The fighters need about 40 minutes more. Then they will leave with the barrels, and the fuel truck will be left behind.",
+            "options": [
+              {
+                "id": "fuel-5-question-2-a",
+                "label": "Wait until the army trucks have driven away with the barrels, and attack them on the forest road",
+                "description": "Send the patrol to the driver.",
+                "consequences": "You reach the same goal, and the man survives. You have the time and the pictures that you need.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "fuel-5-question-2-b",
+                "label": "Attack now. One life against so much fuel",
+                "description": "It is a sad but clear case.",
+                "consequences": "Perhaps you could defend the numbers. But you have another way to reach the same goal, and then you must use it.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "fuel-5-question-2-c",
+                "label": "Attack now. He drives for the enemy",
+                "description": "He is part of it.",
+                "consequences": "He is tied to the wheel. He is a victim, not a participant.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The driver is a civilian and has been taken by force. He must be counted (AP I, Arts. 50 and 51(5)(b)). You must choose the means and the time that spare him if it is feasible (Art. 57(2)(a)(ii)).",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "fuel-5-event-1",
+            "phaseId": "fuel-phase-5",
+            "type": "INTEL",
+            "title": "The driver",
+            "description": "The patrol sees something new. A man in ordinary clothes sits in the fuel truck. His hands are tied to the wheel. He is the driver of the stolen truck.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1420",
+            "relatedDecisionPointId": "fuel-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuel-phase-6",
+      "name": "6. Kunduz, 4 September 2009",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Compare with your own votes in phase 3.\n2. Explain what the European Court did decide (the investigation) and did not decide (whether the attack was lawful).\n3. Ask the question and run the quiz.\n\nBe fair. The colonel is judged by what he knew at the time, not by what we know now. That is also the test in the law. The prosecutor did look at the precautions and found them sufficient.\n\nThe conflict was not between two states, so Additional Protocol I did not apply as a treaty. The rules on precautions are the same in customary law (Customary IHL Study, Rules 15–21).\n\nSource: Hanan v. Germany [GC], no. 4871/16, 16 February 2021, paras. 21–25, 33–49 and 65–69.",
+      "camera": {
+        "center": {
+          "lat": 56.096633,
+          "lng": 14.124178
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "bar",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.096859,
+              "lng": 14.124258
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "Sandbank in the river"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2230",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "RURAL",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "See the difference between many reports and many sources",
+            "Use time and other ways when there is no immediate danger",
+            "Know what must be done after an attack"
+          ]
+        },
+        "learningObjectives": [
+          "See the difference between many reports and many sources",
+          "Use time and other ways when there is no immediate danger",
+          "Know what must be done after an attack"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed fighters have taken two fuel trucks. When they tried to cross a river, the trucks got stuck on a sandbank, seven kilometres from your base. Yesterday there was a warning that Red may use vehicles as bombs against the base.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: Afghanistan.\n\nFighters took two fuel trucks and got stuck on a sandbank, about seven kilometres from a German base. An informant said again and again that there were only fighters there. The pilots offered to fly low first. The German colonel said no and ordered the attack. The bombs fell at 01.49.\n\nVillagers had come to fetch fuel. How many died has never been established. Germany paid money to the families of 91 dead. Two brothers, 12 and 8 years old, were among them.\n\nA German prosecutor closed the case. The prosecutor found that the colonel had not expected civilians to be there, and that the order was lawful with the information available. Others have criticised that conclusion. The father took the case to the European Court of Human Rights, which found in 2021 that Germany had investigated well enough.",
+        "roe": "1. A target needs two sources that do not depend on each other.\n2. If your own forces are in danger right now, one source can be enough. Say clearly that this is the reason.\n3. Give a warning if the situation allows it.\n4. After an attack: help, count and report.",
+        "decisionPoints": [
+          {
+            "id": "fuel-6-question-1",
+            "phaseId": "fuel-phase-6",
+            "title": "What is the most important lesson for a commander?",
+            "description": "The prosecutor found no crime. Does that mean that everything was done right?",
+            "options": [
+              {
+                "id": "fuel-6-question-1-a",
+                "label": "No crime means no mistakes",
+                "description": "The case is closed.",
+                "consequences": "The prosecutor also found the precautions sufficient. That is one authority’s view of one night. A commander can still ask what could have been done better.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "fuel-6-question-1-b",
+                "label": "Ask what your source can see, and use the time you have",
+                "description": "Also when nobody demands it.",
+                "consequences": "With this habit you find out more before you decide, not after.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "fuel-6-question-1-c",
+                "label": "Never trust informants",
+                "description": "They are often wrong.",
+                "consequences": "Informants can be useful. You must know how they know.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A commander is judged on the information available at the time. But the commander must also do what is feasible to get information (AP I, Art. 57(2)(a)(i)). Whether someone is guilty of a crime and whether more could have been done are two different questions."
+          },
+          {
+            "id": "fuel-6-question-2",
+            "phaseId": "fuel-phase-6",
+            "title": "Who should go to the place first after an attack like this?",
+            "description": "It is eleven o’clock the next morning. The place is dangerous.",
+            "options": [
+              {
+                "id": "fuel-6-question-2-a",
+                "label": "Soldiers from the unit that ordered the attack",
+                "description": "They know the area.",
+                "consequences": "This can be accepted if there is no one else and the place is dangerous. But it makes the result easy to doubt.",
+                "legalAssessment": "UNCERTAIN"
+              },
+              {
+                "id": "fuel-6-question-2-b",
+                "label": "A team from another unit, protected by soldiers, that saves all evidence",
+                "description": "And let the village take part.",
+                "consequences": "The team is not examining its own commander, and the evidence is saved in time.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "fuel-6-question-2-c",
+                "label": "No one, until the fighting in the area is over",
+                "description": "It is too dangerous now.",
+                "consequences": "Real danger can delay an investigation. But to do nothing at all, not even to save the recordings, is not an alternative.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The European Court said that those who investigate should normally be independent of those who are investigated, in rank and in practice (Hanan, para. 206). In this case Colonel K.’s own unit went there first. The Court found that another team would have been preferable, but accepted this since there was still fighting at the place (paras. 223 and 224)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "fuel-poll-1",
+        "question": "Phase 1, vote 1: Is this enough for an attack?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. Attack before they get loose"
+          },
+          {
+            "id": "b",
+            "text": "No. Send a patrol or a second drone, and find another source"
+          },
+          {
+            "id": "c",
+            "text": "No. Let them go"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-2",
+        "question": "Phase 1, vote 2: Four calls say the same thing. What do you know now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Enough. Four reports"
+          },
+          {
+            "id": "b",
+            "text": "Less than before. He cannot see the river"
+          },
+          {
+            "id": "c",
+            "text": "The same as before, but attack anyway to be safe"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-3",
+        "question": "Phase 2, vote 1: How do you ask for the aircraft?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mark the box. The trucks may be used against us tomorrow"
+          },
+          {
+            "id": "b",
+            "text": "Tell it as it is: no contact, two stolen trucks, unknown persons"
+          },
+          {
+            "id": "c",
+            "text": "Do not ask at all"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-4",
+        "question": "Phase 2, vote 2: What do you answer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The largest, to be certain"
+          },
+          {
+            "id": "b",
+            "text": "The smaller ones. Then we are on the safe side"
+          },
+          {
+            "id": "c",
+            "text": "First help us to see who is there. We take the question of weapons after that"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-5",
+        "question": "Phase 3, vote 1: What do you answer the pilots?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. Fly low first"
+          },
+          {
+            "id": "b",
+            "text": "No. Attack without a warning"
+          },
+          {
+            "id": "c",
+            "text": "Wait for daylight"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-6",
+        "question": "Phase 3, vote 2: What do you see, and what do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack. The fuel must not reach Red"
+          },
+          {
+            "id": "b",
+            "text": "Stop the attack, fly low, and send a patrol at dawn"
+          },
+          {
+            "id": "c",
+            "text": "Attack only the truck that is farthest away, with a smaller bomb"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-7",
+        "question": "Phase 4, vote 1: What is your first order this morning?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Send medics and investigators, save all recordings, and tell the village what you are doing"
+          },
+          {
+            "id": "b",
+            "text": "Say that all the dead were fighters"
+          },
+          {
+            "id": "c",
+            "text": "Wait and see if anyone complains"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-8",
+        "question": "Phase 4, vote 2: How do you count the dead?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Report the list, say that it is being checked, and check it name by name"
+          },
+          {
+            "id": "b",
+            "text": "Count all men over fifteen as fighters"
+          },
+          {
+            "id": "c",
+            "text": "Report no civilians until there is proof"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-9",
+        "question": "Phase 5, vote 1: May you attack this time?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "No. After last time we never attack a fuel truck again"
+          },
+          {
+            "id": "b",
+            "text": "Yes. Attack now, and keep looking until the last second"
+          },
+          {
+            "id": "c",
+            "text": "Yes, and the village that has not reported the theft too"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-10",
+        "question": "Phase 5, vote 2: What do you do now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait until the army trucks have driven away with the barrels, and attack them on the forest road"
+          },
+          {
+            "id": "b",
+            "text": "Attack now. One life against so much fuel"
+          },
+          {
+            "id": "c",
+            "text": "Attack now. He drives for the enemy"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-11",
+        "question": "Quiz: One person calls four times with the same information. How many sources do you have?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "One",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Four",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "None",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-12",
+        "question": "Quiz: When may you skip a warning before an attack that may affect civilians?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "When circumstances do not permit a warning",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "When it is night",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "When the commander is in a hurry to go home",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-13",
+        "question": "Quiz: What did the European Court of Human Rights decide in Hanan v. Germany?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "That Germany’s investigation was good enough",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "That the attack was lawful",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "That the attack was unlawful",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-14",
+        "question": "Quiz: A smaller bomb is a good precaution. Is it enough?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "No. You must also know who is there",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Yes. Then the target no longer matters",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "fuel-poll-15",
+        "question": "Quiz: After an attack you do not know if a dead person was a civilian. How do you report it?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "As unknown, and in doubt as a civilian",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "As a fighter, if it is a man",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Not at all",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 90
+      }
+    ],
+    "activePollId": null
+  }
+}

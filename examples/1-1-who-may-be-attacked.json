@@ -1,0 +1,2081 @@
+{
+  "scenarioName": "1.1 Who may be attacked?",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "who-phase-1",
+      "name": "1. The market square",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Let everyone look at the map for two minutes.\n2. Start vote 1. Do not comment on the result.\n3. Ask two people who voted differently to explain why.\n4. Open AI > Learn and answer together.\n5. Read the event aloud and run vote 2.\n\nPoint to bring out: a soldier is a lawful target because of what the soldier is, a civilian only because of what the civilian does.",
+      "camera": {
+        "center": {
+          "lat": 55.6316,
+          "lng": 13.7062
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.630243,
+              "lng": 13.700949
+            },
+            "label": "Your platoon",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.631057,
+              "lng": 13.707155
+            },
+            "label": "Red soldiers loading a truck",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-med",
+            "faction": "RED",
+            "type": "MEDIC",
+            "position": {
+              "lat": 55.631736,
+              "lng": 13.70827
+            },
+            "label": "Red medic with red cross armband",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.631907,
+              "lng": 13.706041
+            },
+            "label": "Shoppers and traders",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-2",
+            "faction": "CIV",
+            "type": "CIV_CAR",
+            "position": {
+              "lat": 55.632324,
+              "lng": 13.706598
+            },
+            "label": "Garage owner repairing a car",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "market",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.6316,
+              "lng": 13.7062
+            },
+            "radius": 70,
+            "color": "#10b981",
+            "label": "Market square (busy)"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "shop",
+            "footprint": [
+              {
+                "lat": 55.6328766,
+                "lng": 13.7043531
+              },
+              {
+                "lat": 55.6328784,
+                "lng": 13.7043128
+              },
+              {
+                "lat": 55.6328618,
+                "lng": 13.7043105
+              },
+              {
+                "lat": 55.6328759,
+                "lng": 13.7040499
+              },
+              {
+                "lat": 55.6329783,
+                "lng": 13.7040684
+              },
+              {
+                "lat": 55.6329793,
+                "lng": 13.7040498
+              },
+              {
+                "lat": 55.6330138,
+                "lng": 13.7040559
+              },
+              {
+                "lat": 55.6330126,
+                "lng": 13.7040763
+              },
+              {
+                "lat": 55.6330383,
+                "lng": 13.7040808
+              },
+              {
+                "lat": 55.6329824,
+                "lng": 13.7050811
+              },
+              {
+                "lat": 55.632952,
+                "lng": 13.705076
+              },
+              {
+                "lat": 55.632951,
+                "lng": 13.7050929
+              },
+              {
+                "lat": 55.6329206,
+                "lng": 13.7050877
+              },
+              {
+                "lat": 55.6329214,
+                "lng": 13.7050713
+              },
+              {
+                "lat": 55.6328064,
+                "lng": 13.7050512
+              },
+              {
+                "lat": 55.6328053,
+                "lng": 13.70507
+              },
+              {
+                "lat": 55.6327751,
+                "lng": 13.7050649
+              },
+              {
+                "lat": 55.6327759,
+                "lng": 13.7050487
+              },
+              {
+                "lat": 55.6327294,
+                "lng": 13.7050408
+              },
+              {
+                "lat": 55.6327282,
+                "lng": 13.7050603
+              },
+              {
+                "lat": 55.6326968,
+                "lng": 13.7050552
+              },
+              {
+                "lat": 55.6326975,
+                "lng": 13.7050383
+              },
+              {
+                "lat": 55.632584,
+                "lng": 13.7050186
+              },
+              {
+                "lat": 55.6325827,
+                "lng": 13.7050373
+              },
+              {
+                "lat": 55.6325529,
+                "lng": 13.705032
+              },
+              {
+                "lat": 55.6325535,
+                "lng": 13.7050171
+              },
+              {
+                "lat": 55.6325213,
+                "lng": 13.7050115
+              },
+              {
+                "lat": 55.6325292,
+                "lng": 13.7048671
+              },
+              {
+                "lat": 55.6325616,
+                "lng": 13.7048727
+              },
+              {
+                "lat": 55.6325708,
+                "lng": 13.704704
+              },
+              {
+                "lat": 55.6326536,
+                "lng": 13.7047185
+              },
+              {
+                "lat": 55.6326546,
+                "lng": 13.7046973
+              },
+              {
+                "lat": 55.6326878,
+                "lng": 13.7047031
+              },
+              {
+                "lat": 55.6326865,
+                "lng": 13.7047229
+              },
+              {
+                "lat": 55.6327995,
+                "lng": 13.7047427
+              },
+              {
+                "lat": 55.6328007,
+                "lng": 13.7047212
+              },
+              {
+                "lat": 55.632832,
+                "lng": 13.7047269
+              },
+              {
+                "lat": 55.6328313,
+                "lng": 13.704741
+              },
+              {
+                "lat": 55.6328504,
+                "lng": 13.704745
+              },
+              {
+                "lat": 55.6328525,
+                "lng": 13.7047068
+              },
+              {
+                "lat": 55.6328424,
+                "lng": 13.7047056
+              },
+              {
+                "lat": 55.6328457,
+                "lng": 13.7046469
+              },
+              {
+                "lat": 55.6328582,
+                "lng": 13.7046491
+              },
+              {
+                "lat": 55.6328623,
+                "lng": 13.7045697
+              },
+              {
+                "lat": 55.6328508,
+                "lng": 13.7045676
+              },
+              {
+                "lat": 55.632854,
+                "lng": 13.7045102
+              },
+              {
+                "lat": 55.6328667,
+                "lng": 13.704513
+              },
+              {
+                "lat": 55.6328719,
+                "lng": 13.704413
+              },
+              {
+                "lat": 55.6328612,
+                "lng": 13.7044117
+              },
+              {
+                "lat": 55.6328642,
+                "lng": 13.7043503
+              }
+            ],
+            "centroid": {
+              "lat": 55.6327988,
+              "lng": 13.7047064
+            },
+            "label": "Shops",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0930",
+          "weather": "CLEAR",
+          "windSpeed": 8,
+          "visibility": 8000,
+          "civilianPattern": "MARKET_DAY",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Tell combatants from civilians",
+            "Treat a person as a civilian when in doubt",
+            "Know when a civilian loses protection, and for how long"
+          ]
+        },
+        "learningObjectives": [
+          "Tell combatants from civilians",
+          "Treat a person as a civilian when in doubt",
+          "Know when a civilian loses protection, and for how long"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue platoon reaches a small town on market day. A few Red soldiers are still there. Most people in the square live in the town and take no part in the war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A Blue platoon reaches a small town on market day. A few Red soldiers are still there. Most people in the square live in the town and take no part in the war.\n\nYou see Red soldiers loading ammunition, a Red medic, a garage owner and about sixty shoppers.\n\nDecide which of them may be the target of an attack.",
+        "roe": "1. Attack combatants and military objectives only.\n2. If you are not sure who a person is, do not fire. Watch, ask or call out.\n3. You may always defend yourself and others against an attack.",
+        "decisionPoints": [
+          {
+            "id": "who-1-question-1",
+            "phaseId": "who-phase-1",
+            "title": "Who may be the target of an attack?",
+            "description": "All of them are within sight. Nobody has fired yet.",
+            "options": [
+              {
+                "id": "who-1-question-1-a",
+                "label": "The Red soldiers",
+                "description": "Not the medic, the garage owner or the shoppers.",
+                "consequences": "Correct. The soldiers are combatants. You must still protect the people around them, so this answer does not mean that you may open fire at once.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "who-1-question-1-b",
+                "label": "The Red soldiers and the medic",
+                "description": "They all wear the same uniform.",
+                "consequences": "The medic wears the uniform but only cares for the wounded, and may not be attacked.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "who-1-question-1-c",
+                "label": "Everyone who helps Red",
+                "description": "The garage owner has repaired Red trucks, and many shoppers support Red.",
+                "consequences": "Opinions do not make a civilian a target. Repairing vehicles away from the fighting is normally not direct participation in hostilities either.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Attacks may be directed at combatants, not at civilians, unless and for such time as civilians take a direct part in hostilities (AP I, Arts. 48 and 51(2)–(3)). Members of the armed forces are combatants, except medical and religious personnel (AP I, Art. 43(2)). Medical personnel must be respected and protected (GC I, Art. 24)."
+          },
+          {
+            "id": "who-1-question-2",
+            "phaseId": "who-phase-1",
+            "title": "The soldier buys bread. What now?",
+            "description": "The soldier is not fighting at the moment. The nearest shoppers are one metre away.",
+            "options": [
+              {
+                "id": "who-1-question-2-a",
+                "label": "Fire now",
+                "description": "The soldier is a combatant.",
+                "consequences": "The soldier may be a target, but bullets fired into a crowd can be expected to hit shoppers, for very little military gain.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "who-1-question-2-b",
+                "label": "Wait until the soldier has left the crowd",
+                "description": "Keep watching from cover.",
+                "consequences": "You lose a few minutes and spare the shoppers. The soldier is still a lawful target afterwards.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "who-1-question-2-c",
+                "label": "Never attack this soldier",
+                "description": "A soldier who buys bread is a civilian for the moment.",
+                "consequences": "Holding fire breaks no rule. The reason is wrong, though: a soldier does not become a civilian by doing something peaceful.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A combatant may be attacked also when not fighting, as long as the person is not hors de combat (AP I, Arts. 41 and 43(2)). But feasible precautions must be taken, and the expected harm to civilians must not be excessive (AP I, Arts. 51(5)(b) and 57(2))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "who-1-event-1",
+            "phaseId": "who-phase-1",
+            "type": "INTEL",
+            "title": "One of the soldiers is off duty",
+            "description": "A Red soldier in uniform leaves the truck and buys bread. The rifle hangs on the soldier’s back. Shoppers stand on all sides.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "0940",
+            "relatedDecisionPointId": "who-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-phase-2",
+      "name": "2. A man with a rifle",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1 before any discussion.\n2. Ask: what do you know, and what do you only believe?\n3. Read the event. The facts change, so the answer may change too.\n4. Vote 2, and compare with vote 1.\n\nPoint to bring out: changing your mind when the facts change is good judgment, not weakness.",
+      "camera": {
+        "center": {
+          "lat": 55.631057,
+          "lng": 13.705245
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.630243,
+              "lng": 13.700949
+            },
+            "label": "Your patrol, in cover",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-3",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 55.630515,
+              "lng": 13.702779
+            },
+            "label": "Man with a hunting rifle",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.631907,
+              "lng": 13.706041
+            },
+            "label": "Shoppers and traders",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "dist",
+            "from": {
+              "lat": 55.630243,
+              "lng": 13.700949
+            },
+            "to": {
+              "lat": 55.630515,
+              "lng": 13.702779
+            },
+            "label": "About 120 m"
+          }
+        ],
+        "zones": [
+          {
+            "id": "market",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.6316,
+              "lng": 13.7062
+            },
+            "radius": 70,
+            "color": "#10b981",
+            "label": "Market square (busy)"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "home",
+            "footprint": [
+              {
+                "lat": 55.6307609,
+                "lng": 13.7031564
+              },
+              {
+                "lat": 55.6310759,
+                "lng": 13.703312
+              },
+              {
+                "lat": 55.6310607,
+                "lng": 13.7036633
+              },
+              {
+                "lat": 55.630981,
+                "lng": 13.7036526
+              },
+              {
+                "lat": 55.6309875,
+                "lng": 13.7035005
+              },
+              {
+                "lat": 55.6308326,
+                "lng": 13.703424
+              },
+              {
+                "lat": 55.6307896,
+                "lng": 13.703661
+              },
+              {
+                "lat": 55.6306807,
+                "lng": 13.703599
+              }
+            ],
+            "centroid": {
+              "lat": 55.6308961,
+              "lng": 13.7034961
+            },
+            "label": "Family home",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1010",
+          "weather": "CLEAR",
+          "windSpeed": 8,
+          "visibility": 8000,
+          "civilianPattern": "MARKET_DAY",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Tell combatants from civilians",
+            "Treat a person as a civilian when in doubt",
+            "Know when a civilian loses protection, and for how long"
+          ]
+        },
+        "learningObjectives": [
+          "Tell combatants from civilians",
+          "Treat a person as a civilian when in doubt",
+          "Know when a civilian loses protection, and for how long"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue platoon reaches a small town on market day. A few Red soldiers are still there. Most people in the square live in the town and take no part in the war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The Red soldiers have left. At the edge of the town a man in ordinary clothes walks out of a house with a hunting rifle.\n\nDecide what the patrol should do.",
+        "roe": "1. Attack combatants and military objectives only.\n2. If you are not sure who a person is, do not fire. Watch, ask or call out.\n3. You may always defend yourself and others against an attack.",
+        "decisionPoints": [
+          {
+            "id": "who-2-question-1",
+            "phaseId": "who-phase-2",
+            "title": "He carries a rifle. What do you do?",
+            "description": "He walks slowly with the barrel pointing down. Hunting is common here. The patrol is in cover, 120 metres away.",
+            "options": [
+              {
+                "id": "who-2-question-1-a",
+                "label": "Fire at him",
+                "description": "Armed men are enemies.",
+                "consequences": "Nothing yet shows that he is a combatant or takes part in the fighting.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "who-2-question-1-b",
+                "label": "Stay in cover, watch and call out to him",
+                "description": "Find out who he is.",
+                "consequences": "You keep your protection and get an answer. This is what a rule about doubt asks for in practice.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "who-2-question-1-c",
+                "label": "Fire a mortar round near him to see what he does",
+                "description": "A warning.",
+                "consequences": "The round can kill him or people in the houses. A test with explosives is not a precaution.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "If there is doubt whether a person is a civilian, the person shall be considered to be a civilian (AP I, Art. 50(1)). Carrying a weapon can be a sign, but is not proof on its own. Some states have declared that this rule does not override the duty of commanders to protect their own troops.",
+            "timeConstraint": "2 minutes"
+          },
+          {
+            "id": "who-2-question-2",
+            "phaseId": "who-phase-2",
+            "title": "He is shooting at you. What now?",
+            "description": "He is alone behind the wall. A family is inside the house behind him.",
+            "options": [
+              {
+                "id": "who-2-question-2-a",
+                "label": "Fire back at him with rifles",
+                "description": "Aim at him, not at the house.",
+                "consequences": "He takes a direct part in the hostilities while he shoots, so he may be attacked. Aimed fire limits the risk to the family.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "who-2-question-2-b",
+                "label": "Destroy the house",
+                "description": "He may have friends inside.",
+                "consequences": "The house is a civilian object and the family are civilians. His act does not make them targets.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "who-2-question-2-c",
+                "label": "Pull back out of range",
+                "description": "Report the position.",
+                "consequences": "Lawful, and sometimes wise. The law allows you to fire back at him but does not demand it.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Civilians are protected unless and for such time as they take a direct part in hostilities (AP I, Art. 51(3)). While he fires at the patrol he may be attacked. The family has lost nothing, and precautions still apply (AP I, Art. 57).",
+            "timeConstraint": "30 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "who-2-event-1",
+            "phaseId": "who-phase-2",
+            "type": "ENEMY_ACTION",
+            "title": "He opens fire",
+            "description": "The man takes cover behind a wall, aims at the patrol and fires. He fires a second time.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1015",
+            "relatedDecisionPointId": "who-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-phase-3",
+      "name": "3. The medic comes back",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1. Ask what the pistol is for.\n2. Read the event. Let the group find the moment when the protection was lost.\n3. Vote 2.\n\nPoint to bring out: the medic is protected because of the work, and loses the protection by leaving it to fight.",
+      "camera": {
+        "center": {
+          "lat": 55.63169,
+          "lng": 13.705882
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.631057,
+              "lng": 13.70429
+            },
+            "label": "Your patrol",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-med",
+            "faction": "RED",
+            "type": "MEDIC",
+            "position": {
+              "lat": 55.6317,
+              "lng": 13.707187
+            },
+            "label": "Red medic with a pistol",
+            "status": "MEDICAL"
+          },
+          {
+            "id": "w1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.63226,
+              "lng": 13.707441
+            },
+            "label": "Two wounded Red soldiers",
+            "status": "INCAPACITATED"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.63151,
+              "lng": 13.705423
+            },
+            "label": "A few traders packing up",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "road",
+            "from": {
+              "lat": 55.631238,
+              "lng": 13.702222
+            },
+            "to": {
+              "lat": 55.631781,
+              "lng": 13.705245
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Road used by Blue vehicles"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "yard",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.63198,
+              "lng": 13.707282
+            },
+            "radius": 30,
+            "color": "#10b981",
+            "label": "Yard with the wounded"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1115",
+          "weather": "CLEAR",
+          "windSpeed": 8,
+          "visibility": 8000,
+          "civilianPattern": "MARKET_DAY",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Tell combatants from civilians",
+            "Treat a person as a civilian when in doubt",
+            "Know when a civilian loses protection, and for how long"
+          ]
+        },
+        "learningObjectives": [
+          "Tell combatants from civilians",
+          "Treat a person as a civilian when in doubt",
+          "Know when a civilian loses protection, and for how long"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue platoon reaches a small town on market day. A few Red soldiers are still there. Most people in the square live in the town and take no part in the war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The man with the rifle has stopped shooting and has run away. An hour later the Red medic returns alone, with the red cross armband and a bag. Two wounded Red soldiers lie in a yard near the square. The medic also carries a pistol in a holster.\n\nDecide what the patrol may do.",
+        "roe": "1. Attack combatants and military objectives only.\n2. If you are not sure who a person is, do not fire. Watch, ask or call out.\n3. You may always defend yourself and others against an attack.",
+        "decisionPoints": [
+          {
+            "id": "who-3-question-1",
+            "phaseId": "who-phase-3",
+            "title": "The medic has a pistol. What do you do?",
+            "description": "The medic kneels beside the first wounded soldier. The pistol stays in the holster.",
+            "options": [
+              {
+                "id": "who-3-question-1-a",
+                "label": "Order the medic to leave the wounded and lie down",
+                "description": "Search first, care later.",
+                "consequences": "You may check the medic. But the wounded need help now, and to stop the care without a strong reason breaks the duty to respect it.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "who-3-question-1-b",
+                "label": "Attack",
+                "description": "The medic is armed.",
+                "consequences": "A pistol for self-defence does not end the protection.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "who-3-question-1-c",
+                "label": "Let the medic work, and keep watching",
+                "description": "Offer help with the wounded.",
+                "consequences": "This is what the rule asks for. Your own medic can help too.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Medical personnel must be respected and protected (GC I, Art. 24; Customary IHL Study, Rule 25). They may carry light weapons to defend themselves and their patients. This does not end their protection (compare GC I, Art. 22)."
+          },
+          {
+            "id": "who-3-question-2",
+            "phaseId": "who-phase-3",
+            "title": "The medic is firing at the vehicle. What now?",
+            "description": "The two wounded soldiers lie three metres from the medic. They do not move.",
+            "options": [
+              {
+                "id": "who-3-question-2-a",
+                "label": "Do nothing. A medic can never be attacked",
+                "description": "Drive on.",
+                "consequences": "Driving on is allowed. But the reason is wrong: the medic is now attacking you, and that is not medical work.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "who-3-question-2-b",
+                "label": "Fire aimed shots at the medic, and take care not to hit the wounded",
+                "description": "Stop when the firing stops.",
+                "consequences": "The medic has left the medical role and may be attacked while doing this. The wounded limit how you may do it.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "who-3-question-2-c",
+                "label": "Throw grenades into the yard",
+                "description": "It is quick.",
+                "consequences": "The grenades would hit two wounded soldiers who are protected, when aimed fire is possible.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Medical personnel lose their protection if they commit acts harmful to the enemy outside their humanitarian function (Customary IHL Study, Rule 25). The wounded have done nothing hostile and keep their protection (GC I, Art. 12).",
+            "timeConstraint": "30 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "who-3-event-1",
+            "phaseId": "who-phase-3",
+            "type": "ENEMY_ACTION",
+            "title": "The medic takes a machine gun",
+            "description": "One of the wounded had a machine gun. The medic picks it up, lies down behind the wall and opens fire at a Blue vehicle that is passing by. The vehicle has not fired.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1130",
+            "relatedDecisionPointId": "who-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-phase-4",
+      "name": "4. Lunch for the company",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1. Many will say that a cook does not fight. That is a good start for the discussion.\n2. Read the event and run vote 2.\n3. Explain that experts do not agree on every part of vote 2.\n\nPoint to bring out: the question is not how dangerous a person seems. It is whether the person is a member of the armed forces, or takes a direct part in the fighting.",
+      "camera": {
+        "center": {
+          "lat": 55.632414,
+          "lng": 13.704768
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 55.632703,
+              "lng": 13.7048
+            },
+            "label": "Red field kitchen, four army cooks",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-4",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 55.632116,
+              "lng": 13.705086
+            },
+            "label": "Two paid workers from the town",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-d",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 55.63359,
+              "lng": 13.702063
+            },
+            "label": "Blue drone",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "kit",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.632432,
+              "lng": 13.704927
+            },
+            "radius": 40,
+            "color": "#f59e0b",
+            "label": "Field kitchen"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "shop",
+            "footprint": [
+              {
+                "lat": 55.6328766,
+                "lng": 13.7043531
+              },
+              {
+                "lat": 55.6328784,
+                "lng": 13.7043128
+              },
+              {
+                "lat": 55.6328618,
+                "lng": 13.7043105
+              },
+              {
+                "lat": 55.6328759,
+                "lng": 13.7040499
+              },
+              {
+                "lat": 55.6329783,
+                "lng": 13.7040684
+              },
+              {
+                "lat": 55.6329793,
+                "lng": 13.7040498
+              },
+              {
+                "lat": 55.6330138,
+                "lng": 13.7040559
+              },
+              {
+                "lat": 55.6330126,
+                "lng": 13.7040763
+              },
+              {
+                "lat": 55.6330383,
+                "lng": 13.7040808
+              },
+              {
+                "lat": 55.6329824,
+                "lng": 13.7050811
+              },
+              {
+                "lat": 55.632952,
+                "lng": 13.705076
+              },
+              {
+                "lat": 55.632951,
+                "lng": 13.7050929
+              },
+              {
+                "lat": 55.6329206,
+                "lng": 13.7050877
+              },
+              {
+                "lat": 55.6329214,
+                "lng": 13.7050713
+              },
+              {
+                "lat": 55.6328064,
+                "lng": 13.7050512
+              },
+              {
+                "lat": 55.6328053,
+                "lng": 13.70507
+              },
+              {
+                "lat": 55.6327751,
+                "lng": 13.7050649
+              },
+              {
+                "lat": 55.6327759,
+                "lng": 13.7050487
+              },
+              {
+                "lat": 55.6327294,
+                "lng": 13.7050408
+              },
+              {
+                "lat": 55.6327282,
+                "lng": 13.7050603
+              },
+              {
+                "lat": 55.6326968,
+                "lng": 13.7050552
+              },
+              {
+                "lat": 55.6326975,
+                "lng": 13.7050383
+              },
+              {
+                "lat": 55.632584,
+                "lng": 13.7050186
+              },
+              {
+                "lat": 55.6325827,
+                "lng": 13.7050373
+              },
+              {
+                "lat": 55.6325529,
+                "lng": 13.705032
+              },
+              {
+                "lat": 55.6325535,
+                "lng": 13.7050171
+              },
+              {
+                "lat": 55.6325213,
+                "lng": 13.7050115
+              },
+              {
+                "lat": 55.6325292,
+                "lng": 13.7048671
+              },
+              {
+                "lat": 55.6325616,
+                "lng": 13.7048727
+              },
+              {
+                "lat": 55.6325708,
+                "lng": 13.704704
+              },
+              {
+                "lat": 55.6326536,
+                "lng": 13.7047185
+              },
+              {
+                "lat": 55.6326546,
+                "lng": 13.7046973
+              },
+              {
+                "lat": 55.6326878,
+                "lng": 13.7047031
+              },
+              {
+                "lat": 55.6326865,
+                "lng": 13.7047229
+              },
+              {
+                "lat": 55.6327995,
+                "lng": 13.7047427
+              },
+              {
+                "lat": 55.6328007,
+                "lng": 13.7047212
+              },
+              {
+                "lat": 55.632832,
+                "lng": 13.7047269
+              },
+              {
+                "lat": 55.6328313,
+                "lng": 13.704741
+              },
+              {
+                "lat": 55.6328504,
+                "lng": 13.704745
+              },
+              {
+                "lat": 55.6328525,
+                "lng": 13.7047068
+              },
+              {
+                "lat": 55.6328424,
+                "lng": 13.7047056
+              },
+              {
+                "lat": 55.6328457,
+                "lng": 13.7046469
+              },
+              {
+                "lat": 55.6328582,
+                "lng": 13.7046491
+              },
+              {
+                "lat": 55.6328623,
+                "lng": 13.7045697
+              },
+              {
+                "lat": 55.6328508,
+                "lng": 13.7045676
+              },
+              {
+                "lat": 55.632854,
+                "lng": 13.7045102
+              },
+              {
+                "lat": 55.6328667,
+                "lng": 13.704513
+              },
+              {
+                "lat": 55.6328719,
+                "lng": 13.704413
+              },
+              {
+                "lat": 55.6328612,
+                "lng": 13.7044117
+              },
+              {
+                "lat": 55.6328642,
+                "lng": 13.7043503
+              }
+            ],
+            "centroid": {
+              "lat": 55.6327988,
+              "lng": 13.7047064
+            },
+            "label": "Shops",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1240",
+          "weather": "CLEAR",
+          "windSpeed": 8,
+          "visibility": 8000,
+          "civilianPattern": "MARKET_DAY",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Tell combatants from civilians",
+            "Treat a person as a civilian when in doubt",
+            "Know when a civilian loses protection, and for how long"
+          ]
+        },
+        "learningObjectives": [
+          "Tell combatants from civilians",
+          "Treat a person as a civilian when in doubt",
+          "Know when a civilian loses protection, and for how long"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue platoon reaches a small town on market day. A few Red soldiers are still there. Most people in the square live in the town and take no part in the war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A Red company has a field kitchen behind the shops. Four army cooks in uniform work there. So do two people from the town whom the army pays to peel potatoes and wash up. They wear ordinary clothes.\n\nThe cooks have rifles in the truck. Nobody is fighting right now.",
+        "roe": "1. Attack combatants and military objectives only.\n2. If you are not sure who a person is, do not fire. Watch, ask or call out.\n3. You may always defend yourself and others against an attack.",
+        "decisionPoints": [
+          {
+            "id": "who-4-question-1",
+            "phaseId": "who-phase-4",
+            "title": "Who at the kitchen may be the target of an attack?",
+            "description": "You are planning an attack for tomorrow. You have good pictures of all six.",
+            "options": [
+              {
+                "id": "who-4-question-1-a",
+                "label": "All six",
+                "description": "They all keep the army going.",
+                "consequences": "The two from the town are civilians. Washing up is not direct participation in hostilities.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "who-4-question-1-b",
+                "label": "The four army cooks",
+                "description": "Not the two from the town.",
+                "consequences": "An army cook is a soldier. This may feel strange, but the soldier can be ordered to fight at any time.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "who-4-question-1-c",
+                "label": "None of them",
+                "description": "A cook is no danger to us.",
+                "consequences": "You are free to choose this, and it may be wise. The law does not demand it for the four soldiers.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Members of the armed forces are combatants, whatever work they do. The exceptions are medical and religious personnel (AP I, Art. 43(2)). People who work for the army without being members of it are civilians (GC III, Art. 4 A (4); AP I, Art. 50(1))."
+          },
+          {
+            "id": "who-4-question-2",
+            "phaseId": "who-phase-4",
+            "title": "The truck is a military objective. What about the two workers?",
+            "description": "The workers will be paid and walk home when the truck has been unloaded.",
+            "options": [
+              {
+                "id": "who-4-question-2-a",
+                "label": "Wait until they have left, and then attack the truck",
+                "description": "Keep a drone above it.",
+                "consequences": "You lose little and spare two civilians. This is a precaution that can be taken here.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "who-4-question-2-b",
+                "label": "Attack now. They chose to work for the army",
+                "description": "They knew the risk.",
+                "consequences": "They must be counted as civilians. Some states give their safety less weight, since they chose the work. Others do not accept that. But all agree that you must take the precautions you can, and here you only have to wait.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "who-4-question-2-c",
+                "label": "Attack now. In an army truck everyone is a soldier",
+                "description": "No difference any more.",
+                "consequences": "The place where a person sits does not change who the person is.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The truck with ammunition is a military objective (AP I, Art. 52(2)). Civilians who work close to a military objective share its danger, but they stay civilians (Customary IHL Study, commentary to Rule 8). They must be counted (AP I, Art. 51(5)(b)), and the choice of time is a precaution (Art. 57(2)(a)(ii)).",
+            "timeConstraint": "10 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "who-4-event-1",
+            "phaseId": "who-phase-4",
+            "type": "INTEL",
+            "title": "Everybody in the truck",
+            "description": "The company is moving. The four cooks and the two workers climb into the army truck, which pulls the kitchen and carries ammunition boxes. It will drive for 20 minutes and then stop to unload.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1310",
+            "relatedDecisionPointId": "who-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-phase-5",
+      "name": "5. The police station",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Ask what police normally do in a town.\n2. Read the event. Someone will ask how Blue can know this: Red has told Blue, as the rule says.\n3. Vote 2.\n4. Go back to the list from phase 1. What decides in each case: the uniform, the weapon, the membership or the act?\n\nPoint to bring out: a uniform is a sign, not an answer.",
+      "camera": {
+        "center": {
+          "lat": 55.630696,
+          "lng": 13.705245
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-5",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.630904,
+              "lng": 13.708348
+            },
+            "label": "Fourteen police officers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-6",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 55.631301,
+              "lng": 13.708078
+            },
+            "label": "Two secretaries",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.629249,
+              "lng": 13.699835
+            },
+            "label": "Blue platoon, outside the town",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [
+          {
+            "id": "plan",
+            "position": {
+              "lat": 55.630063,
+              "lng": 13.70429
+            },
+            "text": "Blue’s way into the town tomorrow",
+            "color": "#3b82f6"
+          }
+        ],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "police",
+            "footprint": [
+              {
+                "lat": 55.6311486,
+                "lng": 13.7082077
+              },
+              {
+                "lat": 55.6311425,
+                "lng": 13.7084224
+              },
+              {
+                "lat": 55.6311403,
+                "lng": 13.7084976
+              },
+              {
+                "lat": 55.631133,
+                "lng": 13.7086979
+              },
+              {
+                "lat": 55.6311292,
+                "lng": 13.7088017
+              },
+              {
+                "lat": 55.6310817,
+                "lng": 13.7088014
+              },
+              {
+                "lat": 55.6310258,
+                "lng": 13.7088529
+              },
+              {
+                "lat": 55.6307023,
+                "lng": 13.7088314
+              },
+              {
+                "lat": 55.6307039,
+                "lng": 13.708849
+              },
+              {
+                "lat": 55.6306474,
+                "lng": 13.7088455
+              },
+              {
+                "lat": 55.630649,
+                "lng": 13.7088238
+              },
+              {
+                "lat": 55.6305429,
+                "lng": 13.7088208
+              },
+              {
+                "lat": 55.6305362,
+                "lng": 13.7087048
+              },
+              {
+                "lat": 55.6306655,
+                "lng": 13.7082854
+              },
+              {
+                "lat": 55.6306852,
+                "lng": 13.7082255
+              },
+              {
+                "lat": 55.6307062,
+                "lng": 13.7081624
+              },
+              {
+                "lat": 55.6307709,
+                "lng": 13.7082263
+              },
+              {
+                "lat": 55.6309411,
+                "lng": 13.7076885
+              },
+              {
+                "lat": 55.6309335,
+                "lng": 13.7076805
+              },
+              {
+                "lat": 55.6309515,
+                "lng": 13.7076239
+              },
+              {
+                "lat": 55.6311231,
+                "lng": 13.7077932
+              },
+              {
+                "lat": 55.631143,
+                "lng": 13.7077309
+              },
+              {
+                "lat": 55.6311616,
+                "lng": 13.7077491
+              }
+            ],
+            "centroid": {
+              "lat": 55.6308985,
+              "lng": 13.7083619
+            },
+            "label": "Police station",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Police"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1800",
+          "weather": "CLEAR",
+          "windSpeed": 8,
+          "visibility": 8000,
+          "civilianPattern": "MARKET_DAY",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Tell combatants from civilians",
+            "Treat a person as a civilian when in doubt",
+            "Know when a civilian loses protection, and for how long"
+          ]
+        },
+        "learningObjectives": [
+          "Tell combatants from civilians",
+          "Treat a person as a civilian when in doubt",
+          "Know when a civilian loses protection, and for how long"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue platoon reaches a small town on market day. A few Red soldiers are still there. Most people in the square live in the town and take no part in the war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "It is evening. Blue has pulled back from the town for the night. The town has a police station with fourteen officers in blue uniform. They carry pistols and direct the traffic. Two secretaries work in the office. An officer on your staff wants to attack the station before Blue returns.\n\nDecide what you need to know first.",
+        "roe": "1. Attack combatants and military objectives only.\n2. If you are not sure who a person is, do not fire. Watch, ask or call out.\n3. You may always defend yourself and others against an attack.",
+        "decisionPoints": [
+          {
+            "id": "who-5-question-1",
+            "phaseId": "who-phase-5",
+            "title": "May the police station be attacked?",
+            "description": "The police have never fired at Blue. They have never fought together with the army.",
+            "options": [
+              {
+                "id": "who-5-question-1-a",
+                "label": "No. Send a message that Blue will come, and that the police should stay out of the fighting",
+                "description": "By loudspeaker or phone.",
+                "consequences": "You treat the police as what they are, civilians with a job in the town. The message protects both sides.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "who-5-question-1-b",
+                "label": "Yes. They are armed and in uniform",
+                "description": "Better now than later.",
+                "consequences": "Weapons and a uniform for police work do not make a combatant.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "who-5-question-1-c",
+                "label": "Yes, but only at night",
+                "description": "Fewer people are there.",
+                "consequences": "A better time does not help when the target is unlawful from the beginning.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Police are civilians as long as they are not part of the armed forces and do not take a direct part in hostilities (compare AP I, Arts. 43 and 50(1)). A police station is then a civilian object (Art. 52(1))."
+          },
+          {
+            "id": "who-5-question-2",
+            "phaseId": "who-phase-5",
+            "title": "What has changed?",
+            "description": "Blue will reach the roadblock tomorrow morning.",
+            "options": [
+              {
+                "id": "who-5-question-2-a",
+                "label": "Nothing. Police are always civilians",
+                "description": "Keep them off every target list.",
+                "consequences": "To hold back is allowed. But the state has made these officers combatants, and Blue’s soldiers must know that.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "who-5-question-2-b",
+                "label": "The officers at the roadblock may be attacked. The secretaries may not",
+                "description": "Call on the officers to surrender first, if it can be done.",
+                "consequences": "You follow the change exactly as far as it goes. The call to surrender is not demanded by law but can save lives on both sides.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "who-5-question-2-c",
+                "label": "All police in the whole country may be attacked",
+                "description": "They wear the same uniform.",
+                "consequences": "The note is about one unit. For all others nothing has changed.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "who-5-question-2-d",
+                "label": "The station with everybody in it",
+                "description": "It belongs to the army now.",
+                "consequences": "The station may have become a military objective, but the two secretaries must be counted, and the officers are at the roadblock.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "A state may make a police unit part of its armed forces and must then tell the other side (AP I, Art. 43(3)). The members are then combatants. The secretaries have not joined and are civilians.",
+            "timeConstraint": "15 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "who-5-event-1",
+            "phaseId": "who-phase-5",
+            "type": "INTEL",
+            "title": "The police join the army",
+            "description": "Red sends an official note through a neutral state: from today the town’s police unit is part of the Red armed forces. The same evening the fourteen officers get rifles and build a roadblock. The two secretaries still answer the phone at the station.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1930",
+            "relatedDecisionPointId": "who-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-phase-6",
+      "name": "6. What a court said",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Tell the case in your own words.\n2. Answer the question together.\n3. Run the two quiz questions.\n4. Ask everyone: what will you remember tomorrow?\n\nSources: Prosecutor v. Galić, IT-98-29-T, Trial Judgement, 5 December 2003, paras. 50 and 55. IT-98-29-A, Appeal Judgement, 30 November 2006.",
+      "camera": {
+        "center": {
+          "lat": 55.6316,
+          "lng": 13.7062
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.631907,
+              "lng": 13.706041
+            },
+            "label": "Shoppers and traders",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "market",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.6316,
+              "lng": 13.7062
+            },
+            "radius": 70,
+            "color": "#10b981",
+            "label": "Market square (busy)"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0930",
+          "weather": "CLEAR",
+          "windSpeed": 8,
+          "visibility": 8000,
+          "civilianPattern": "MARKET_DAY",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Tell combatants from civilians",
+            "Treat a person as a civilian when in doubt",
+            "Know when a civilian loses protection, and for how long"
+          ]
+        },
+        "learningObjectives": [
+          "Tell combatants from civilians",
+          "Treat a person as a civilian when in doubt",
+          "Know when a civilian loses protection, and for how long"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue platoon reaches a small town on market day. A few Red soldiers are still there. Most people in the square live in the town and take no part in the war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: snipers in Sarajevo, 1992 to 1994.\n\nCivilians were shot while they crossed streets, fetched water and rode trams. The commander, Stanislav Galić, was tried in The Hague by the International Criminal Tribunal for the former Yugoslavia. In 2003 he was found guilty of crimes that included terror against the civilian population. In 2006 the appeal judges raised the sentence from 20 years to life.\n\nThe judges also explained what a soldier must do when unsure who a person is.",
+        "roe": "1. Attack combatants and military objectives only.\n2. If you are not sure who a person is, do not fire. Watch, ask or call out.\n3. You may always defend yourself and others against an attack.",
+        "decisionPoints": [
+          {
+            "id": "who-6-question-1",
+            "phaseId": "who-phase-6",
+            "title": "Which order follows the judgment?",
+            "description": "You write one sentence for your soldiers about people whose status is unclear.",
+            "options": [
+              {
+                "id": "who-6-question-1-a",
+                "label": "Fire unless you know that the person is a civilian",
+                "description": "Your own safety first.",
+                "consequences": "This turns the rule around. Doubt protects the person.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "who-6-question-1-b",
+                "label": "Fire only if you have good reason to believe that the person is a combatant",
+                "description": "Use the information you have, and get more if you can.",
+                "consequences": "This is the test. It asks for reasonable grounds, not for certainty.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "who-6-question-1-c",
+                "label": "Never fire in a town",
+                "description": "There are always civilians.",
+                "consequences": "It breaks no rule, but the law does not go that far. Combatants in a town may be attacked with care.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The judges held that a person shall not be made the object of attack when it is not reasonable to believe, in the circumstances of the person contemplating the attack and with the information available, that the potential target is a combatant (Galić, Trial Judgement, para. 50)."
+          },
+          {
+            "id": "who-6-question-2",
+            "phaseId": "who-phase-6",
+            "title": "You cannot see who somebody is. What do you look at?",
+            "description": "A person crosses a street 200 metres away, carrying something long and dark.",
+            "options": [
+              {
+                "id": "who-6-question-2-a",
+                "label": "The clothes only",
+                "description": "No uniform, no soldier.",
+                "consequences": "Clothes are one factor. A soldier can lack a uniform, and a civilian can wear a green jacket.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "who-6-question-2-b",
+                "label": "Clothes, behaviour, age and what is happening around the person",
+                "description": "And if there is still doubt: a civilian.",
+                "consequences": "You use everything that you can see, and the doubt protects the person.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "who-6-question-2-c",
+                "label": "The direction in which the person is walking",
+                "description": "Towards our lines is hostile.",
+                "consequences": "Civilians flee in all directions. This says very little.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The judges wrote that the clothing, activity, age or sex of a person are among the factors that may be considered. A person shall be considered to be a civilian for as long as there is a doubt about the real status (Galić, Trial Judgement, para. 50)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": false,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": []
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "who-poll-1",
+        "question": "Phase 1, vote 1: Who may be the target of an attack?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "The Red soldiers"
+          },
+          {
+            "id": "b",
+            "text": "The Red soldiers and the medic"
+          },
+          {
+            "id": "c",
+            "text": "Everyone who helps Red"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000
+      },
+      {
+        "id": "who-poll-2",
+        "question": "Phase 1, vote 2: The soldier buys bread. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire now"
+          },
+          {
+            "id": "b",
+            "text": "Wait until the soldier has left the crowd"
+          },
+          {
+            "id": "c",
+            "text": "Never attack this soldier"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001
+      },
+      {
+        "id": "who-poll-3",
+        "question": "Phase 2, vote 1: He carries a rifle. What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire at him"
+          },
+          {
+            "id": "b",
+            "text": "Stay in cover, watch and call out to him"
+          },
+          {
+            "id": "c",
+            "text": "Fire a mortar round near him to see what he does"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002
+      },
+      {
+        "id": "who-poll-4",
+        "question": "Phase 2, vote 2: He is shooting at you. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fire back at him with rifles"
+          },
+          {
+            "id": "b",
+            "text": "Destroy the house"
+          },
+          {
+            "id": "c",
+            "text": "Pull back out of range"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003
+      },
+      {
+        "id": "who-poll-5",
+        "question": "Phase 3, vote 1: The medic has a pistol. What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Order the medic to leave the wounded and lie down"
+          },
+          {
+            "id": "b",
+            "text": "Attack"
+          },
+          {
+            "id": "c",
+            "text": "Let the medic work, and keep watching"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004
+      },
+      {
+        "id": "who-poll-6",
+        "question": "Phase 3, vote 2: The medic is firing at the vehicle. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do nothing. A medic can never be attacked"
+          },
+          {
+            "id": "b",
+            "text": "Fire aimed shots at the medic, and take care not to hit the wounded"
+          },
+          {
+            "id": "c",
+            "text": "Throw grenades into the yard"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005
+      },
+      {
+        "id": "who-poll-7",
+        "question": "Phase 4, vote 1: Who at the kitchen may be the target of an attack?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "All six"
+          },
+          {
+            "id": "b",
+            "text": "The four army cooks"
+          },
+          {
+            "id": "c",
+            "text": "None of them"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006
+      },
+      {
+        "id": "who-poll-8",
+        "question": "Phase 4, vote 2: The truck is a military objective. What about the two workers?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait until they have left, and then attack the truck"
+          },
+          {
+            "id": "b",
+            "text": "Attack now. They chose to work for the army"
+          },
+          {
+            "id": "c",
+            "text": "Attack now. In an army truck everyone is a soldier"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007
+      },
+      {
+        "id": "who-poll-9",
+        "question": "Phase 5, vote 1: May the police station be attacked?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "No. Send a message that Blue will come, and that the police should stay out of the fighting"
+          },
+          {
+            "id": "b",
+            "text": "Yes. They are armed and in uniform"
+          },
+          {
+            "id": "c",
+            "text": "Yes, but only at night"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008
+      },
+      {
+        "id": "who-poll-10",
+        "question": "Phase 5, vote 2: What has changed?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. Police are always civilians"
+          },
+          {
+            "id": "b",
+            "text": "The officers at the roadblock may be attacked. The secretaries may not"
+          },
+          {
+            "id": "c",
+            "text": "All police in the whole country may be attacked"
+          },
+          {
+            "id": "d",
+            "text": "The station with everybody in it"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009
+      },
+      {
+        "id": "who-poll-11",
+        "question": "Quiz: Which of these people may not be attacked?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "An army medic",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "A soldier who is asleep",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "A baker who supports the enemy",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "A tank driver",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010
+      },
+      {
+        "id": "who-poll-12",
+        "question": "Quiz: You are not sure whether a person is a civilian. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Treat the person as a civilian",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Treat the person as a combatant",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "The commander is free to choose",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011
+      },
+      {
+        "id": "who-poll-13",
+        "question": "Quiz: A cook in uniform belongs to the enemy army. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The cook is a combatant",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The cook is a civilian, since cooks do not fight",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "The cook is protected in the same way as a medic",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012
+      },
+      {
+        "id": "who-poll-14",
+        "question": "Quiz: When does an army medic lose protection?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "When carrying a pistol",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "When attacking the enemy with a machine gun",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "When treating enemy soldiers",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013
+      },
+      {
+        "id": "who-poll-15",
+        "question": "Quiz: Which facts can help you to see if somebody is a civilian?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Clothing",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "What the person is doing",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Age",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Which side the person’s neighbours support",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014
+      }
+    ],
+    "activePollId": null
+  }
+}

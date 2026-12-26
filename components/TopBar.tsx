@@ -6,6 +6,7 @@ import {
     Download,
     FilePlus,
     FolderOpen,
+    GraduationCap,
     ImagePlus,
     HardDrive,
     Loader,
@@ -48,6 +49,7 @@ interface TopBarProps {
     scenarioName: string;
     onRename: (name: string) => void;
     onNew: () => void;
+    onOpenExercises?: () => void;
     onExport: () => void;
     onSave?: () => void;
     onImport: (e: React.ChangeEvent<HTMLInputElement>) => void;
@@ -136,6 +138,7 @@ const TopBar: React.FC<TopBarProps> = ({
     scenarioName,
     onRename,
     onNew,
+    onOpenExercises,
     onExport,
     onSave,
     onImport,
@@ -625,6 +628,7 @@ const TopBar: React.FC<TopBarProps> = ({
 
     const baseFileActions: MenuAction[] = [
         { key: 'new', icon: FilePlus, label: 'New Scenario', onSelect: () => onNew() },
+        ...(onOpenExercises ? [{ key: 'exercises', icon: GraduationCap, label: 'Exercises', onSelect: () => onOpenExercises() }] : []),
         ...(onSave ? [{ key: 'save', icon: Save, label: 'Save on This Device', onSelect: () => onSave() }] : []),
         { key: 'import', icon: FolderOpen, label: 'Import Scenario (.json / .wargame)', onSelect: handleImportClick },
         { key: 'export', icon: Download, label: 'Export Scenario', onSelect: () => onExport() },

@@ -1,0 +1,2898 @@
+{
+  "scenarioName": "3.4 The power station",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "power-phase-1",
+      "name": "1. The list of targets",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1.\n2. Ask the teams to write the three questions that they want answered about the station.\n3. Read the event and run vote 2.\n\nPoint to bring out: a type of building is never a military objective by its name. Someone must show what this one does for the enemy, and what is gained by attacking it now.",
+      "camera": {
+        "center": {
+          "lat": 56.172713,
+          "lng": 14.860064
+        },
+        "zoom": 14.7
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.175607,
+              "lng": 14.855223
+            },
+            "label": "Blue brigade headquarters",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 56.170181,
+              "lng": 14.86442
+            },
+            "label": "Red repair unit",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.17199,
+              "lng": 14.862
+            },
+            "radius": 280,
+            "color": "#f59e0b",
+            "label": "Homes in the town"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "station",
+            "footprint": [
+              {
+                "lat": 56.1703331,
+                "lng": 14.860475
+              },
+              {
+                "lat": 56.1704448,
+                "lng": 14.8603945
+              },
+              {
+                "lat": 56.1704863,
+                "lng": 14.8603646
+              },
+              {
+                "lat": 56.1704682,
+                "lng": 14.8602836
+              },
+              {
+                "lat": 56.1704548,
+                "lng": 14.8602237
+              },
+              {
+                "lat": 56.1707111,
+                "lng": 14.8600389
+              },
+              {
+                "lat": 56.1707153,
+                "lng": 14.860058
+              },
+              {
+                "lat": 56.1707848,
+                "lng": 14.8600079
+              },
+              {
+                "lat": 56.17107,
+                "lng": 14.8598022
+              },
+              {
+                "lat": 56.1711785,
+                "lng": 14.8602875
+              },
+              {
+                "lat": 56.1712134,
+                "lng": 14.8604437
+              },
+              {
+                "lat": 56.1711877,
+                "lng": 14.8604622
+              },
+              {
+                "lat": 56.171053,
+                "lng": 14.8605593
+              },
+              {
+                "lat": 56.1710175,
+                "lng": 14.8605849
+              },
+              {
+                "lat": 56.1711393,
+                "lng": 14.8611173
+              },
+              {
+                "lat": 56.1711788,
+                "lng": 14.8612907
+              },
+              {
+                "lat": 56.1711065,
+                "lng": 14.8613487
+              },
+              {
+                "lat": 56.1710252,
+                "lng": 14.8614056
+              },
+              {
+                "lat": 56.1709372,
+                "lng": 14.8614715
+              },
+              {
+                "lat": 56.1707779,
+                "lng": 14.860759
+              },
+              {
+                "lat": 56.1705203,
+                "lng": 14.8609461
+              },
+              {
+                "lat": 56.1704529,
+                "lng": 14.8609982
+              }
+            ],
+            "centroid": {
+              "lat": 56.1708298,
+              "lng": 14.8606056
+            },
+            "label": "Power station",
+            "legalStatus": "UNKNOWN",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "UNKNOWN",
+            "source": "MANUAL",
+            "protectedFunction": "Power station"
+          },
+          {
+            "id": "hosp",
+            "footprint": [
+              {
+                "lat": 56.1719462,
+                "lng": 14.8591007
+              },
+              {
+                "lat": 56.1720866,
+                "lng": 14.8596948
+              },
+              {
+                "lat": 56.1726889,
+                "lng": 14.8592529
+              },
+              {
+                "lat": 56.1726007,
+                "lng": 14.8588345
+              },
+              {
+                "lat": 56.1725635,
+                "lng": 14.8586579
+              }
+            ],
+            "centroid": {
+              "lat": 56.1723772,
+              "lng": 14.8591082
+            },
+            "label": "Hospital",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Hospital"
+          },
+          {
+            "id": "work",
+            "footprint": [
+              {
+                "lat": 56.1707914,
+                "lng": 14.8645451
+              },
+              {
+                "lat": 56.1707459,
+                "lng": 14.8643475
+              },
+              {
+                "lat": 56.1706808,
+                "lng": 14.8640259
+              },
+              {
+                "lat": 56.1706316,
+                "lng": 14.863812
+              },
+              {
+                "lat": 56.1703464,
+                "lng": 14.8640237
+              },
+              {
+                "lat": 56.1701763,
+                "lng": 14.86415
+              },
+              {
+                "lat": 56.1702493,
+                "lng": 14.8644673
+              },
+              {
+                "lat": 56.1703437,
+                "lng": 14.8648774
+              },
+              {
+                "lat": 56.1703638,
+                "lng": 14.8648625
+              },
+              {
+                "lat": 56.1704656,
+                "lng": 14.8647869
+              },
+              {
+                "lat": 56.1705087,
+                "lng": 14.864755
+              },
+              {
+                "lat": 56.1707592,
+                "lng": 14.864569
+              }
+            ],
+            "centroid": {
+              "lat": 56.1705052,
+              "lng": 14.8644352
+            },
+            "label": "Red repair workshop",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "protectedFunction": "Workshop"
+          },
+          {
+            "id": "water",
+            "footprint": [
+              {
+                "lat": 56.1721349,
+                "lng": 14.8568156
+              },
+              {
+                "lat": 56.1719803,
+                "lng": 14.856943
+              },
+              {
+                "lat": 56.1719311,
+                "lng": 14.8567503
+              },
+              {
+                "lat": 56.172102,
+                "lng": 14.8566094
+              },
+              {
+                "lat": 56.1721143,
+                "lng": 14.8566577
+              },
+              {
+                "lat": 56.1722197,
+                "lng": 14.8565709
+              },
+              {
+                "lat": 56.1723867,
+                "lng": 14.8572249
+              },
+              {
+                "lat": 56.1722882,
+                "lng": 14.8573061
+              },
+              {
+                "lat": 56.1723124,
+                "lng": 14.8574009
+              },
+              {
+                "lat": 56.171704,
+                "lng": 14.8579023
+              },
+              {
+                "lat": 56.1716539,
+                "lng": 14.8577063
+              },
+              {
+                "lat": 56.1722392,
+                "lng": 14.857224
+              }
+            ],
+            "centroid": {
+              "lat": 56.1720889,
+              "lng": 14.8570926
+            },
+            "label": "Water pumps",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Pumps for drinking water"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "SNOW",
+          "windSpeed": 20,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Decide if an object that serves both civilians and the military may be attacked",
+            "Find out what happens to people hours and days after an attack",
+            "Look for another way with the same military result"
+          ]
+        },
+        "learningObjectives": [
+          "Decide if an object that serves both civilians and the military may be attacked",
+          "Find out what happens to people hours and days after an attack",
+          "Look for another way with the same military result"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue brigade is on its way to a coastal town. A small power station gives electricity to the whole town. The building on the map is an ordinary house, and its use as a power station is invented.\n\nThe staff wants to know what may be done to the station. The exercise is about law and consequences. It contains no technical details.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "A Blue brigade is on its way to a coastal town. A small power station gives electricity to the whole town. The building on the map is an ordinary house, and its use as a power station is invented.\n\nThe staff wants to know what may be done to the station. The exercise is about law and consequences. It contains no technical details.\n\nIt is January. An officer has put the power station on the list of targets. In the box for reasons he has written: “Electricity is always used by the army.”\n\nYou are asked to approve the list before noon.",
+        "roe": "1. No attack on anything that gives electricity, water or heat to civilians without a decision by the brigade commander.\n2. The staff must write down what stops working, for whom and for how long.\n3. If another target gives a similar military result with less danger to civilians, choose that one.\n4. The hospital must be able to work the whole time.",
+        "decisionPoints": [
+          {
+            "id": "power-1-question-1",
+            "phaseId": "power-phase-1",
+            "title": "Do you approve the station as a target?",
+            "description": "Nobody has yet found out where the electricity goes.",
+            "options": [
+              {
+                "id": "power-1-question-1-a",
+                "label": "Yes, power stations are always military objectives",
+                "description": "They have been bombed in many wars.",
+                "consequences": "That it has happened often does not answer the question. The test must be applied to this station today.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "power-1-question-1-b",
+                "label": "Send it back, and ask what the station does for Red and what it does for civilians",
+                "description": "Give the staff two hours.",
+                "consequences": "Without these answers nobody can judge the target or the harm to civilians.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "power-1-question-1-c",
+                "label": "Yes, but attack it last",
+                "description": "Then there is time to find out more.",
+                "consequences": "The idea of more time is good. But an approved target may be attacked by someone who does not know that questions remain.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "power-1-question-1-d",
+                "label": "Take it off the list for good",
+                "description": "Civilians need electricity.",
+                "consequences": "Lawful and careful. The law does not demand it, since an object with two uses can be a military objective.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A military objective makes an effective contribution to military action by its nature, location, purpose or use, and its destruction must offer a definite military advantage in the circumstances at the time (AP I, Art. 52(2)). Everything feasible must be done to verify this (Art. 57(2)(a)(i))."
+          },
+          {
+            "id": "power-1-question-2",
+            "phaseId": "power-phase-1",
+            "title": "What do you write in the box for reasons now?",
+            "description": "Red has 30 damaged vehicles. The workshop finishes four of them a day.",
+            "options": [
+              {
+                "id": "power-1-question-2-a",
+                "label": "“Approved: Red uses the station.” Then it can be attacked",
+                "description": "The rest is for the pilots to handle.",
+                "consequences": "That the station may be a military objective is only the first step. Alternatives and civilian harm must be examined by those who plan.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "power-1-question-2-b",
+                "label": "“Not a target: only a tenth goes to Red”",
+                "description": "Most of the use is civilian.",
+                "consequences": "There is no rule that the military part must be more than half. But as a decision not to attack, it is lawful.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "power-1-question-2-c",
+                "label": "“Can be a military objective. Do not attack until alternatives and effects on civilians have been examined”",
+                "description": "Name who will do it, and when.",
+                "consequences": "This is correct and says what remains to be done.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "An object that is used for both civilian and military purposes can be a military objective. The large civilian use does not change that, but it counts fully in the assessment of proportionality (AP I, Arts. 51(5)(b) and 57(2)(a)(iii)). Some experts hold that only the parts that serve the military can be attacked, if it is possible to separate them."
+          }
+        ],
+        "injects": [
+          {
+            "id": "power-1-event-1",
+            "phaseId": "power-phase-1",
+            "type": "INTEL",
+            "title": "Where the electricity goes",
+            "description": "The answer comes. About a tenth goes to a workshop where Red repairs its armoured vehicles. The rest goes to 9,000 homes, the hospital and the pumps for drinking water.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1115",
+            "relatedDecisionPointId": "power-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-phase-2",
+      "name": "2. After the lights go out",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Before vote 1: draw a line for time on the board, 1 hour, 6 hours, 2 days, 1 week. Let the teams write what happens in the town at each point.\n2. Vote 1.\n3. Read the event and run vote 2.\n\nPoint to bring out: people can die from an attack without being near it.\n\nHow far the calculation must reach is debated. Many states and experts include harm that can reasonably be foreseen, even if it comes later. Others want a closer link. Let the group hear both.",
+      "camera": {
+        "center": {
+          "lat": 56.171537,
+          "lng": 14.860709
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "tech",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 56.170633,
+              "lng": 14.860871
+            },
+            "label": "Two technicians on the night shift",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "a1",
+            "from": {
+              "lat": 56.170995,
+              "lng": 14.860612
+            },
+            "to": {
+              "lat": 56.17217,
+              "lng": 14.859257
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Electricity to the hospital"
+          },
+          {
+            "id": "a2",
+            "from": {
+              "lat": 56.170904,
+              "lng": 14.860386
+            },
+            "to": {
+              "lat": 56.17199,
+              "lng": 14.857321
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Electricity to the pumps"
+          },
+          {
+            "id": "a3",
+            "from": {
+              "lat": 56.170814,
+              "lng": 14.861032
+            },
+            "to": {
+              "lat": 56.170543,
+              "lng": 14.864098
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Electricity to the workshop"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.17199,
+              "lng": 14.862
+            },
+            "radius": 280,
+            "color": "#f59e0b",
+            "label": "9,000 homes in the town"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "station",
+            "footprint": [
+              {
+                "lat": 56.1703331,
+                "lng": 14.860475
+              },
+              {
+                "lat": 56.1704448,
+                "lng": 14.8603945
+              },
+              {
+                "lat": 56.1704863,
+                "lng": 14.8603646
+              },
+              {
+                "lat": 56.1704682,
+                "lng": 14.8602836
+              },
+              {
+                "lat": 56.1704548,
+                "lng": 14.8602237
+              },
+              {
+                "lat": 56.1707111,
+                "lng": 14.8600389
+              },
+              {
+                "lat": 56.1707153,
+                "lng": 14.860058
+              },
+              {
+                "lat": 56.1707848,
+                "lng": 14.8600079
+              },
+              {
+                "lat": 56.17107,
+                "lng": 14.8598022
+              },
+              {
+                "lat": 56.1711785,
+                "lng": 14.8602875
+              },
+              {
+                "lat": 56.1712134,
+                "lng": 14.8604437
+              },
+              {
+                "lat": 56.1711877,
+                "lng": 14.8604622
+              },
+              {
+                "lat": 56.171053,
+                "lng": 14.8605593
+              },
+              {
+                "lat": 56.1710175,
+                "lng": 14.8605849
+              },
+              {
+                "lat": 56.1711393,
+                "lng": 14.8611173
+              },
+              {
+                "lat": 56.1711788,
+                "lng": 14.8612907
+              },
+              {
+                "lat": 56.1711065,
+                "lng": 14.8613487
+              },
+              {
+                "lat": 56.1710252,
+                "lng": 14.8614056
+              },
+              {
+                "lat": 56.1709372,
+                "lng": 14.8614715
+              },
+              {
+                "lat": 56.1707779,
+                "lng": 14.860759
+              },
+              {
+                "lat": 56.1705203,
+                "lng": 14.8609461
+              },
+              {
+                "lat": 56.1704529,
+                "lng": 14.8609982
+              }
+            ],
+            "centroid": {
+              "lat": 56.1708298,
+              "lng": 14.8606056
+            },
+            "label": "Power station",
+            "legalStatus": "DUAL_USE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "UNKNOWN",
+            "source": "MANUAL",
+            "protectedFunction": "Power station"
+          },
+          {
+            "id": "hosp",
+            "footprint": [
+              {
+                "lat": 56.1719462,
+                "lng": 14.8591007
+              },
+              {
+                "lat": 56.1720866,
+                "lng": 14.8596948
+              },
+              {
+                "lat": 56.1726889,
+                "lng": 14.8592529
+              },
+              {
+                "lat": 56.1726007,
+                "lng": 14.8588345
+              },
+              {
+                "lat": 56.1725635,
+                "lng": 14.8586579
+              }
+            ],
+            "centroid": {
+              "lat": 56.1723772,
+              "lng": 14.8591082
+            },
+            "label": "Hospital",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Hospital"
+          },
+          {
+            "id": "work",
+            "footprint": [
+              {
+                "lat": 56.1707914,
+                "lng": 14.8645451
+              },
+              {
+                "lat": 56.1707459,
+                "lng": 14.8643475
+              },
+              {
+                "lat": 56.1706808,
+                "lng": 14.8640259
+              },
+              {
+                "lat": 56.1706316,
+                "lng": 14.863812
+              },
+              {
+                "lat": 56.1703464,
+                "lng": 14.8640237
+              },
+              {
+                "lat": 56.1701763,
+                "lng": 14.86415
+              },
+              {
+                "lat": 56.1702493,
+                "lng": 14.8644673
+              },
+              {
+                "lat": 56.1703437,
+                "lng": 14.8648774
+              },
+              {
+                "lat": 56.1703638,
+                "lng": 14.8648625
+              },
+              {
+                "lat": 56.1704656,
+                "lng": 14.8647869
+              },
+              {
+                "lat": 56.1705087,
+                "lng": 14.864755
+              },
+              {
+                "lat": 56.1707592,
+                "lng": 14.864569
+              }
+            ],
+            "centroid": {
+              "lat": 56.1705052,
+              "lng": 14.8644352
+            },
+            "label": "Red repair workshop",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "protectedFunction": "Workshop"
+          },
+          {
+            "id": "water",
+            "footprint": [
+              {
+                "lat": 56.1721349,
+                "lng": 14.8568156
+              },
+              {
+                "lat": 56.1719803,
+                "lng": 14.856943
+              },
+              {
+                "lat": 56.1719311,
+                "lng": 14.8567503
+              },
+              {
+                "lat": 56.172102,
+                "lng": 14.8566094
+              },
+              {
+                "lat": 56.1721143,
+                "lng": 14.8566577
+              },
+              {
+                "lat": 56.1722197,
+                "lng": 14.8565709
+              },
+              {
+                "lat": 56.1723867,
+                "lng": 14.8572249
+              },
+              {
+                "lat": 56.1722882,
+                "lng": 14.8573061
+              },
+              {
+                "lat": 56.1723124,
+                "lng": 14.8574009
+              },
+              {
+                "lat": 56.171704,
+                "lng": 14.8579023
+              },
+              {
+                "lat": 56.1716539,
+                "lng": 14.8577063
+              },
+              {
+                "lat": 56.1722392,
+                "lng": 14.857224
+              }
+            ],
+            "centroid": {
+              "lat": 56.1720889,
+              "lng": 14.8570926
+            },
+            "label": "Water pumps",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Pumps for drinking water"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1330",
+          "weather": "SNOW",
+          "windSpeed": 20,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Decide if an object that serves both civilians and the military may be attacked",
+            "Find out what happens to people hours and days after an attack",
+            "Look for another way with the same military result"
+          ]
+        },
+        "learningObjectives": [
+          "Decide if an object that serves both civilians and the military may be attacked",
+          "Find out what happens to people hours and days after an attack",
+          "Look for another way with the same military result"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue brigade is on its way to a coastal town. A small power station gives electricity to the whole town. The building on the map is an ordinary house, and its use as a power station is invented.\n\nThe staff wants to know what may be done to the station. The exercise is about law and consequences. It contains no technical details.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The staff has made a plan: bombs at three o’clock at night, when only two technicians are at work. The plan says: “Expected civilian harm: two people.”\n\nIt is ten degrees below zero.",
+        "roe": "1. No attack on anything that gives electricity, water or heat to civilians without a decision by the brigade commander.\n2. The staff must write down what stops working, for whom and for how long.\n3. If another target gives a similar military result with less danger to civilians, choose that one.\n4. The hospital must be able to work the whole time.",
+        "decisionPoints": [
+          {
+            "id": "power-2-question-1",
+            "phaseId": "power-phase-2",
+            "title": "Is the estimate good enough?",
+            "description": "The plan does not mention the homes, the hospital or the pumps.",
+            "options": [
+              {
+                "id": "power-2-question-1-a",
+                "label": "Yes. Only those who are hit by the bombs count",
+                "description": "The rest depends on the weather and on Red.",
+                "consequences": "A narrow view, which leaves out what everyone in the room can foresee. It is hard to defend when the hospital and the homes are known.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "power-2-question-1-b",
+                "label": "No. Ask the engineers and a doctor what happens in the first hours, days and weeks",
+                "description": "Then weigh again.",
+                "consequences": "You make a real estimate. The effects of the cold are possible to foresee here.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "power-2-question-1-c",
+                "label": "No. Count every person in the town as killed",
+                "description": "To be on the safe side.",
+                "consequences": "The law asks for what may be expected. An estimate that nobody believes in is of no use to the commander.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The planners must weigh the loss of life, injury and damage that may be expected (AP I, Art. 57(2)(a)(iii)). The text does not say that harm must come at once. Many states and the ICRC hold that foreseeable indirect effects count."
+          },
+          {
+            "id": "power-2-question-2",
+            "phaseId": "power-phase-2",
+            "title": "What do you say about the plan?",
+            "description": "The gain is that the workshop stands still. Red can probably bring generators within a week.",
+            "options": [
+              {
+                "id": "power-2-question-2-a",
+                "label": "Go on. The hospital has a generator",
+                "description": "They will manage.",
+                "consequences": "For thirty hours, while the repair takes five weeks. The civilian harm is large and long, and the gain lasts a week.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "power-2-question-2-b",
+                "label": "Go on, and drop leaflets that tell people to dress warmly",
+                "description": "A warning has been given.",
+                "consequences": "A warning is a duty when circumstances permit. It does not make an excessive attack lawful.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "power-2-question-2-c",
+                "label": "Stop the plan, and look for another way to stop the workshop",
+                "description": "Ask for new proposals tonight.",
+                "consequences": "The gain is short and the harm is great. To look for other ways is what Art. 57 asks for.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "An attack is prohibited if the expected civilian harm would be excessive in relation to the concrete and direct military advantage anticipated (AP I, Art. 51(5)(b)). The hospital’s fuel is a fact that you know when you decide."
+          }
+        ],
+        "injects": [
+          {
+            "id": "power-2-event-1",
+            "phaseId": "power-phase-2",
+            "type": "CIVILIAN",
+            "title": "The answers",
+            "description": "The hospital has fuel for its own generator for 30 hours. There are 14 patients in intensive care. The water pumps stop at once. Most homes are too cold to live in after a day. A repair takes at least five weeks.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1410",
+            "relatedDecisionPointId": "power-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-phase-3",
+      "name": "3. Three other ways",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Let each team argue for one proposal, also those who do not believe in theirs.\n2. Vote 1.\n3. Read the event and run vote 2.\n\nPoint to bring out: when several targets give a similar advantage, choose the one with the least danger to civilians (AP I, Art. 57(3)). Note the word similar. The alternative must do the job.",
+      "camera": {
+        "center": {
+          "lat": 56.171718,
+          "lng": 14.861032
+        },
+        "zoom": 15.3
+      },
+      "state": {
+        "units": [
+          {
+            "id": "air",
+            "faction": "BLUE",
+            "type": "FIXED_WING",
+            "position": {
+              "lat": 56.175064,
+              "lng": 14.853932
+            },
+            "label": "Blue aircraft",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "mech",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 56.170678,
+              "lng": 14.864743
+            },
+            "label": "Two civilian mechanics",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "cable",
+            "from": {
+              "lat": 56.170814,
+              "lng": 14.861032
+            },
+            "to": {
+              "lat": 56.170543,
+              "lng": 14.864098
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Cable to the workshop only"
+          }
+        ],
+        "annotations": [
+          {
+            "id": "nb",
+            "position": {
+              "lat": 56.170317,
+              "lng": 14.862484
+            },
+            "text": "B: the cable",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "station",
+            "footprint": [
+              {
+                "lat": 56.1703331,
+                "lng": 14.860475
+              },
+              {
+                "lat": 56.1704448,
+                "lng": 14.8603945
+              },
+              {
+                "lat": 56.1704863,
+                "lng": 14.8603646
+              },
+              {
+                "lat": 56.1704682,
+                "lng": 14.8602836
+              },
+              {
+                "lat": 56.1704548,
+                "lng": 14.8602237
+              },
+              {
+                "lat": 56.1707111,
+                "lng": 14.8600389
+              },
+              {
+                "lat": 56.1707153,
+                "lng": 14.860058
+              },
+              {
+                "lat": 56.1707848,
+                "lng": 14.8600079
+              },
+              {
+                "lat": 56.17107,
+                "lng": 14.8598022
+              },
+              {
+                "lat": 56.1711785,
+                "lng": 14.8602875
+              },
+              {
+                "lat": 56.1712134,
+                "lng": 14.8604437
+              },
+              {
+                "lat": 56.1711877,
+                "lng": 14.8604622
+              },
+              {
+                "lat": 56.171053,
+                "lng": 14.8605593
+              },
+              {
+                "lat": 56.1710175,
+                "lng": 14.8605849
+              },
+              {
+                "lat": 56.1711393,
+                "lng": 14.8611173
+              },
+              {
+                "lat": 56.1711788,
+                "lng": 14.8612907
+              },
+              {
+                "lat": 56.1711065,
+                "lng": 14.8613487
+              },
+              {
+                "lat": 56.1710252,
+                "lng": 14.8614056
+              },
+              {
+                "lat": 56.1709372,
+                "lng": 14.8614715
+              },
+              {
+                "lat": 56.1707779,
+                "lng": 14.860759
+              },
+              {
+                "lat": 56.1705203,
+                "lng": 14.8609461
+              },
+              {
+                "lat": 56.1704529,
+                "lng": 14.8609982
+              }
+            ],
+            "centroid": {
+              "lat": 56.1708298,
+              "lng": 14.8606056
+            },
+            "label": "Power station",
+            "legalStatus": "DUAL_USE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "UNKNOWN",
+            "source": "MANUAL",
+            "protectedFunction": "Power station"
+          },
+          {
+            "id": "hosp",
+            "footprint": [
+              {
+                "lat": 56.1719462,
+                "lng": 14.8591007
+              },
+              {
+                "lat": 56.1720866,
+                "lng": 14.8596948
+              },
+              {
+                "lat": 56.1726889,
+                "lng": 14.8592529
+              },
+              {
+                "lat": 56.1726007,
+                "lng": 14.8588345
+              },
+              {
+                "lat": 56.1725635,
+                "lng": 14.8586579
+              }
+            ],
+            "centroid": {
+              "lat": 56.1723772,
+              "lng": 14.8591082
+            },
+            "label": "Hospital",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Hospital"
+          },
+          {
+            "id": "work",
+            "footprint": [
+              {
+                "lat": 56.1707914,
+                "lng": 14.8645451
+              },
+              {
+                "lat": 56.1707459,
+                "lng": 14.8643475
+              },
+              {
+                "lat": 56.1706808,
+                "lng": 14.8640259
+              },
+              {
+                "lat": 56.1706316,
+                "lng": 14.863812
+              },
+              {
+                "lat": 56.1703464,
+                "lng": 14.8640237
+              },
+              {
+                "lat": 56.1701763,
+                "lng": 14.86415
+              },
+              {
+                "lat": 56.1702493,
+                "lng": 14.8644673
+              },
+              {
+                "lat": 56.1703437,
+                "lng": 14.8648774
+              },
+              {
+                "lat": 56.1703638,
+                "lng": 14.8648625
+              },
+              {
+                "lat": 56.1704656,
+                "lng": 14.8647869
+              },
+              {
+                "lat": 56.1705087,
+                "lng": 14.864755
+              },
+              {
+                "lat": 56.1707592,
+                "lng": 14.864569
+              }
+            ],
+            "centroid": {
+              "lat": 56.1705052,
+              "lng": 14.8644352
+            },
+            "label": "Red repair workshop",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "protectedFunction": "Workshop"
+          },
+          {
+            "id": "water",
+            "footprint": [
+              {
+                "lat": 56.1721349,
+                "lng": 14.8568156
+              },
+              {
+                "lat": 56.1719803,
+                "lng": 14.856943
+              },
+              {
+                "lat": 56.1719311,
+                "lng": 14.8567503
+              },
+              {
+                "lat": 56.172102,
+                "lng": 14.8566094
+              },
+              {
+                "lat": 56.1721143,
+                "lng": 14.8566577
+              },
+              {
+                "lat": 56.1722197,
+                "lng": 14.8565709
+              },
+              {
+                "lat": 56.1723867,
+                "lng": 14.8572249
+              },
+              {
+                "lat": 56.1722882,
+                "lng": 14.8573061
+              },
+              {
+                "lat": 56.1723124,
+                "lng": 14.8574009
+              },
+              {
+                "lat": 56.171704,
+                "lng": 14.8579023
+              },
+              {
+                "lat": 56.1716539,
+                "lng": 14.8577063
+              },
+              {
+                "lat": 56.1722392,
+                "lng": 14.857224
+              }
+            ],
+            "centroid": {
+              "lat": 56.1720889,
+              "lng": 14.8570926
+            },
+            "label": "Water pumps",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Pumps for drinking water"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1900",
+          "weather": "SNOW",
+          "windSpeed": 20,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Decide if an object that serves both civilians and the military may be attacked",
+            "Find out what happens to people hours and days after an attack",
+            "Look for another way with the same military result"
+          ]
+        },
+        "learningObjectives": [
+          "Decide if an object that serves both civilians and the military may be attacked",
+          "Find out what happens to people hours and days after an attack",
+          "Look for another way with the same military result"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue brigade is on its way to a coastal town. A small power station gives electricity to the whole town. The building on the map is an ordinary house, and its use as a power station is invented.\n\nThe staff wants to know what may be done to the station. The exercise is about law and consequences. It contains no technical details.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "The staff comes back with three proposals:\n\nA. Attack the workshop itself. Two civilian mechanics may be there.\nB. Destroy the cable that goes only to the workshop. Nobody lives beside it.\nC. Attack the station, but only the part where the military cable starts. The engineers believe that the rest would work again after two days.",
+        "roe": "1. No attack on anything that gives electricity, water or heat to civilians without a decision by the brigade commander.\n2. The staff must write down what stops working, for whom and for how long.\n3. If another target gives a similar military result with less danger to civilians, choose that one.\n4. The hospital must be able to work the whole time.",
+        "decisionPoints": [
+          {
+            "id": "power-3-question-1",
+            "phaseId": "power-phase-3",
+            "title": "Which proposal do you support?",
+            "description": "All three would stop the work at the workshop for about a week.",
+            "options": [
+              {
+                "id": "power-3-question-1-a",
+                "label": "A, the workshop",
+                "description": "It also destroys vehicles.",
+                "consequences": "It is a military objective, and this can be lawful. But two mechanics may die for a gain that B gives without danger to them. A bigger advantage must then be shown.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "power-3-question-1-b",
+                "label": "B, the cable",
+                "description": "At a time when no one is close by.",
+                "consequences": "A similar gain with the least danger to civilians. This is the choice that Art. 57(3) points to.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "power-3-question-1-c",
+                "label": "C, a part of the station",
+                "description": "It sends a stronger message.",
+                "consequences": "Two days without electricity in this cold, and perhaps longer if the engineers are wrong. A message is not a military advantage.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "When a choice is possible between several military objectives for a similar military advantage, the one to select is that which may be expected to cause the least danger to civilian lives and civilian objects (AP I, Art. 57(3); Customary IHL Study, Rule 21)."
+          },
+          {
+            "id": "power-3-question-2",
+            "phaseId": "power-phase-3",
+            "title": "The aircraft is ready. What do you do?",
+            "description": "The pilot has fuel for this one task.",
+            "options": [
+              {
+                "id": "power-3-question-2-a",
+                "label": "Stop the attack on the cable, and look at the workshop again",
+                "description": "Update the page about the power station too.",
+                "consequences": "The cable no longer gives Red anything. The same is now true of the station, as long as the workshop uses its own generators.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "power-3-question-2-b",
+                "label": "Attack the cable. It has been approved",
+                "description": "We cannot change every hour.",
+                "consequences": "The approval was given for facts that are no longer there.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "power-3-question-2-c",
+                "label": "Attack the station instead, so that the flight is of some use",
+                "description": "It is still on the list.",
+                "consequences": "The military use of the station has just ended. Nothing remains that makes it a target now.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "An attack must be cancelled or suspended if it becomes apparent that the target is not a military objective (AP I, Art. 57(2)(b)). The destruction must offer a definite military advantage in the circumstances at the time (Art. 52(2))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "power-3-event-1",
+            "phaseId": "power-phase-3",
+            "type": "INTEL",
+            "title": "Red has bought generators",
+            "description": "The same evening a drone shows four new generators outside the workshop. Its lights are on, and the cable is no longer connected. The aircraft for the attack on the cable is ready to start.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "2005",
+            "relatedDecisionPointId": "power-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-phase-4",
+      "name": "4. Who gets the electricity?",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Point out the change: Blue now has the duties of an occupying power.\n2. Let each team divide 100 units of electricity between the hospital, the pumps, the homes and the headquarters.\n3. Vote 1, event, vote 2.\n\nPoint to bring out: the one who controls the switch is responsible for the people behind it.",
+      "camera": {
+        "center": {
+          "lat": 56.170452,
+          "lng": 14.860548
+        },
+        "zoom": 14.9
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.167224,
+              "lng": 14.860386
+            },
+            "label": "New Blue headquarters",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "tech",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.170588,
+              "lng": 14.861032
+            },
+            "label": "Nine technicians",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.17199,
+              "lng": 14.862
+            },
+            "radius": 280,
+            "color": "#f59e0b",
+            "label": "Homes without electricity"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "station",
+            "footprint": [
+              {
+                "lat": 56.1703331,
+                "lng": 14.860475
+              },
+              {
+                "lat": 56.1704448,
+                "lng": 14.8603945
+              },
+              {
+                "lat": 56.1704863,
+                "lng": 14.8603646
+              },
+              {
+                "lat": 56.1704682,
+                "lng": 14.8602836
+              },
+              {
+                "lat": 56.1704548,
+                "lng": 14.8602237
+              },
+              {
+                "lat": 56.1707111,
+                "lng": 14.8600389
+              },
+              {
+                "lat": 56.1707153,
+                "lng": 14.860058
+              },
+              {
+                "lat": 56.1707848,
+                "lng": 14.8600079
+              },
+              {
+                "lat": 56.17107,
+                "lng": 14.8598022
+              },
+              {
+                "lat": 56.1711785,
+                "lng": 14.8602875
+              },
+              {
+                "lat": 56.1712134,
+                "lng": 14.8604437
+              },
+              {
+                "lat": 56.1711877,
+                "lng": 14.8604622
+              },
+              {
+                "lat": 56.171053,
+                "lng": 14.8605593
+              },
+              {
+                "lat": 56.1710175,
+                "lng": 14.8605849
+              },
+              {
+                "lat": 56.1711393,
+                "lng": 14.8611173
+              },
+              {
+                "lat": 56.1711788,
+                "lng": 14.8612907
+              },
+              {
+                "lat": 56.1711065,
+                "lng": 14.8613487
+              },
+              {
+                "lat": 56.1710252,
+                "lng": 14.8614056
+              },
+              {
+                "lat": 56.1709372,
+                "lng": 14.8614715
+              },
+              {
+                "lat": 56.1707779,
+                "lng": 14.860759
+              },
+              {
+                "lat": 56.1705203,
+                "lng": 14.8609461
+              },
+              {
+                "lat": 56.1704529,
+                "lng": 14.8609982
+              }
+            ],
+            "centroid": {
+              "lat": 56.1708298,
+              "lng": 14.8606056
+            },
+            "label": "Power station",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "UNKNOWN",
+            "source": "MANUAL",
+            "protectedFunction": "Power station"
+          },
+          {
+            "id": "hosp",
+            "footprint": [
+              {
+                "lat": 56.1719462,
+                "lng": 14.8591007
+              },
+              {
+                "lat": 56.1720866,
+                "lng": 14.8596948
+              },
+              {
+                "lat": 56.1726889,
+                "lng": 14.8592529
+              },
+              {
+                "lat": 56.1726007,
+                "lng": 14.8588345
+              },
+              {
+                "lat": 56.1725635,
+                "lng": 14.8586579
+              }
+            ],
+            "centroid": {
+              "lat": 56.1723772,
+              "lng": 14.8591082
+            },
+            "label": "Hospital",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Hospital"
+          },
+          {
+            "id": "work",
+            "footprint": [
+              {
+                "lat": 56.1707914,
+                "lng": 14.8645451
+              },
+              {
+                "lat": 56.1707459,
+                "lng": 14.8643475
+              },
+              {
+                "lat": 56.1706808,
+                "lng": 14.8640259
+              },
+              {
+                "lat": 56.1706316,
+                "lng": 14.863812
+              },
+              {
+                "lat": 56.1703464,
+                "lng": 14.8640237
+              },
+              {
+                "lat": 56.1701763,
+                "lng": 14.86415
+              },
+              {
+                "lat": 56.1702493,
+                "lng": 14.8644673
+              },
+              {
+                "lat": 56.1703437,
+                "lng": 14.8648774
+              },
+              {
+                "lat": 56.1703638,
+                "lng": 14.8648625
+              },
+              {
+                "lat": 56.1704656,
+                "lng": 14.8647869
+              },
+              {
+                "lat": 56.1705087,
+                "lng": 14.864755
+              },
+              {
+                "lat": 56.1707592,
+                "lng": 14.864569
+              }
+            ],
+            "centroid": {
+              "lat": 56.1705052,
+              "lng": 14.8644352
+            },
+            "label": "Workshop, empty",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Workshop"
+          },
+          {
+            "id": "water",
+            "footprint": [
+              {
+                "lat": 56.1721349,
+                "lng": 14.8568156
+              },
+              {
+                "lat": 56.1719803,
+                "lng": 14.856943
+              },
+              {
+                "lat": 56.1719311,
+                "lng": 14.8567503
+              },
+              {
+                "lat": 56.172102,
+                "lng": 14.8566094
+              },
+              {
+                "lat": 56.1721143,
+                "lng": 14.8566577
+              },
+              {
+                "lat": 56.1722197,
+                "lng": 14.8565709
+              },
+              {
+                "lat": 56.1723867,
+                "lng": 14.8572249
+              },
+              {
+                "lat": 56.1722882,
+                "lng": 14.8573061
+              },
+              {
+                "lat": 56.1723124,
+                "lng": 14.8574009
+              },
+              {
+                "lat": 56.171704,
+                "lng": 14.8579023
+              },
+              {
+                "lat": 56.1716539,
+                "lng": 14.8577063
+              },
+              {
+                "lat": 56.1722392,
+                "lng": 14.857224
+              }
+            ],
+            "centroid": {
+              "lat": 56.1720889,
+              "lng": 14.8570926
+            },
+            "label": "Water pumps",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Pumps for drinking water"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1400",
+          "weather": "CLOUDY",
+          "windSpeed": 20,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Decide if an object that serves both civilians and the military may be attacked",
+            "Find out what happens to people hours and days after an attack",
+            "Look for another way with the same military result"
+          ]
+        },
+        "learningObjectives": [
+          "Decide if an object that serves both civilians and the military may be attacked",
+          "Find out what happens to people hours and days after an attack",
+          "Look for another way with the same military result"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue brigade is on its way to a coastal town. A small power station gives electricity to the whole town. The building on the map is an ordinary house, and its use as a power station is invented.\n\nThe staff wants to know what may be done to the station. The exercise is about law and consequences. It contains no technical details.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Two weeks later Blue has taken the town and governs it. The station gives only half of what is needed, since fuel is short.\n\nThe signals company wants electricity for a new Blue headquarters. The hospital and the pumps need theirs. The homes have been dark for two days.",
+        "roe": "1. No attack on anything that gives electricity, water or heat to civilians without a decision by the brigade commander.\n2. The staff must write down what stops working, for whom and for how long.\n3. If another target gives a similar military result with less danger to civilians, choose that one.\n4. The hospital must be able to work the whole time.",
+        "decisionPoints": [
+          {
+            "id": "power-4-question-1",
+            "phaseId": "power-phase-4",
+            "title": "How is the electricity divided?",
+            "description": "The headquarters can work with its own field generators, but they are noisy and use much fuel.",
+            "options": [
+              {
+                "id": "power-4-question-1-a",
+                "label": "First the headquarters. Without it the town cannot be governed",
+                "description": "Then the hospital.",
+                "consequences": "The army has its own generators, the patients do not. The duty to the population goes to the fullest extent of the available means.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "power-4-question-1-b",
+                "label": "Equal parts to everyone",
+                "description": "It is fair.",
+                "consequences": "It sounds fair, but the hospital and the drinking water cannot do with a quarter. Needs should decide.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "power-4-question-1-c",
+                "label": "First the hospital and the pumps, then the homes by turns. The headquarters uses its field generators",
+                "description": "Agree on the plan with the town engineer.",
+                "consequences": "You put life and health first and use the means that the army has.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The occupying power has the duty, to the fullest extent of the means available to it, to ensure food and medical supplies (GC IV, Art. 55), and to maintain hospitals and public health together with local authorities (Art. 56). See also AP I, Art. 69."
+          },
+          {
+            "id": "power-4-question-2",
+            "phaseId": "power-phase-4",
+            "title": "What do you advise?",
+            "description": "Without the technicians the station stops within a day.",
+            "options": [
+              {
+                "id": "power-4-question-2-a",
+                "label": "No masts on the roof. Ask the technicians to stay, with pay, safety and a letter that says that they work for the town",
+                "description": "Order them to work only if nothing else helps.",
+                "consequences": "The station stays civilian, and people get their electricity. An order would be possible under Art. 51, but agreement is better.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "power-4-question-2-b",
+                "label": "Allow the masts, and put soldiers in the control room instead of the technicians",
+                "description": "Then no civilians are at risk.",
+                "consequences": "The station feeds the whole town. The masts would make it a target for Red, and the soldiers cannot run it.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "power-4-question-2-c",
+                "label": "Allow the masts, and keep the technicians there day and night",
+                "description": "Then Red will surely not shoot.",
+                "consequences": "You would use civilians to protect a military position. This is a serious violation.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Military objectives shall not be placed in or near densely populated areas if it can be avoided (AP I, Art. 58(b)). It is prohibited to use the presence of civilians to shield military objectives (Art. 51(7)). An occupying power may compel people over eighteen to work for public utilities, against fair pay, but never to take part in military operations (GC IV, Art. 51)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "power-4-event-1",
+            "phaseId": "power-phase-4",
+            "type": "COMMS",
+            "title": "Two questions from the station",
+            "description": "The signals company has found room for its radio masts on the roof of the station. “Red will not dare to shoot here.” The same day the manager of the station says that nine technicians want to go home. They are afraid of being called traitors.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1540",
+            "relatedDecisionPointId": "power-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-phase-5",
+      "name": "5. The last night in the town",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1.\n2. Let one person play the brigade commander and explain why. Another person answers.\n3. Read the event and run vote 2.\n\nPoint to bring out: the rules about destruction apply also on the way out.\n\nElectricity is not named in AP I, Art. 54(2), which lists food, crops, drinking water installations and other things. The words “such as” show that the list is open. If a power station is included depends on how much the survival of the population depends on it. This is debated.",
+      "camera": {
+        "center": {
+          "lat": 56.17208,
+          "lng": 14.861677
+        },
+        "zoom": 14.4
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.169638,
+              "lng": 14.860386
+            },
+            "label": "Blue rear guard",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "ARMOR",
+            "position": {
+              "lat": 56.175788,
+              "lng": 14.872004
+            },
+            "label": "Red forces",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "out",
+            "from": {
+              "lat": 56.169457,
+              "lng": 14.860064
+            },
+            "to": {
+              "lat": 56.172351,
+              "lng": 14.851673
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Blue leaves tomorrow night"
+          },
+          {
+            "id": "in",
+            "from": {
+              "lat": 56.175607,
+              "lng": 14.871681
+            },
+            "to": {
+              "lat": 56.172713,
+              "lng": 14.86442
+            },
+            "color": "#ef4444",
+            "arrowType": "MOVEMENT",
+            "label": "Red advances"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "station",
+            "footprint": [
+              {
+                "lat": 56.1703331,
+                "lng": 14.860475
+              },
+              {
+                "lat": 56.1704448,
+                "lng": 14.8603945
+              },
+              {
+                "lat": 56.1704863,
+                "lng": 14.8603646
+              },
+              {
+                "lat": 56.1704682,
+                "lng": 14.8602836
+              },
+              {
+                "lat": 56.1704548,
+                "lng": 14.8602237
+              },
+              {
+                "lat": 56.1707111,
+                "lng": 14.8600389
+              },
+              {
+                "lat": 56.1707153,
+                "lng": 14.860058
+              },
+              {
+                "lat": 56.1707848,
+                "lng": 14.8600079
+              },
+              {
+                "lat": 56.17107,
+                "lng": 14.8598022
+              },
+              {
+                "lat": 56.1711785,
+                "lng": 14.8602875
+              },
+              {
+                "lat": 56.1712134,
+                "lng": 14.8604437
+              },
+              {
+                "lat": 56.1711877,
+                "lng": 14.8604622
+              },
+              {
+                "lat": 56.171053,
+                "lng": 14.8605593
+              },
+              {
+                "lat": 56.1710175,
+                "lng": 14.8605849
+              },
+              {
+                "lat": 56.1711393,
+                "lng": 14.8611173
+              },
+              {
+                "lat": 56.1711788,
+                "lng": 14.8612907
+              },
+              {
+                "lat": 56.1711065,
+                "lng": 14.8613487
+              },
+              {
+                "lat": 56.1710252,
+                "lng": 14.8614056
+              },
+              {
+                "lat": 56.1709372,
+                "lng": 14.8614715
+              },
+              {
+                "lat": 56.1707779,
+                "lng": 14.860759
+              },
+              {
+                "lat": 56.1705203,
+                "lng": 14.8609461
+              },
+              {
+                "lat": 56.1704529,
+                "lng": 14.8609982
+              }
+            ],
+            "centroid": {
+              "lat": 56.1708298,
+              "lng": 14.8606056
+            },
+            "label": "Power station",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "UNKNOWN",
+            "source": "MANUAL",
+            "protectedFunction": "Power station"
+          },
+          {
+            "id": "hosp",
+            "footprint": [
+              {
+                "lat": 56.1719462,
+                "lng": 14.8591007
+              },
+              {
+                "lat": 56.1720866,
+                "lng": 14.8596948
+              },
+              {
+                "lat": 56.1726889,
+                "lng": 14.8592529
+              },
+              {
+                "lat": 56.1726007,
+                "lng": 14.8588345
+              },
+              {
+                "lat": 56.1725635,
+                "lng": 14.8586579
+              }
+            ],
+            "centroid": {
+              "lat": 56.1723772,
+              "lng": 14.8591082
+            },
+            "label": "Hospital",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Hospital"
+          },
+          {
+            "id": "water",
+            "footprint": [
+              {
+                "lat": 56.1721349,
+                "lng": 14.8568156
+              },
+              {
+                "lat": 56.1719803,
+                "lng": 14.856943
+              },
+              {
+                "lat": 56.1719311,
+                "lng": 14.8567503
+              },
+              {
+                "lat": 56.172102,
+                "lng": 14.8566094
+              },
+              {
+                "lat": 56.1721143,
+                "lng": 14.8566577
+              },
+              {
+                "lat": 56.1722197,
+                "lng": 14.8565709
+              },
+              {
+                "lat": 56.1723867,
+                "lng": 14.8572249
+              },
+              {
+                "lat": 56.1722882,
+                "lng": 14.8573061
+              },
+              {
+                "lat": 56.1723124,
+                "lng": 14.8574009
+              },
+              {
+                "lat": 56.171704,
+                "lng": 14.8579023
+              },
+              {
+                "lat": 56.1716539,
+                "lng": 14.8577063
+              },
+              {
+                "lat": 56.1722392,
+                "lng": 14.857224
+              }
+            ],
+            "centroid": {
+              "lat": 56.1720889,
+              "lng": 14.8570926
+            },
+            "label": "Water pumps",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Pumps for drinking water"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2000",
+          "weather": "CLEAR",
+          "windSpeed": 20,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Decide if an object that serves both civilians and the military may be attacked",
+            "Find out what happens to people hours and days after an attack",
+            "Look for another way with the same military result"
+          ]
+        },
+        "learningObjectives": [
+          "Decide if an object that serves both civilians and the military may be attacked",
+          "Find out what happens to people hours and days after an attack",
+          "Look for another way with the same military result"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue brigade is on its way to a coastal town. A small power station gives electricity to the whole town. The building on the map is an ordinary house, and its use as a power station is invented.\n\nThe staff wants to know what may be done to the station. The exercise is about law and consequences. It contains no technical details.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "In March Red comes back with strong forces. Blue will leave the town tomorrow night. The brigade commander says: “Red must not get the station. Blow it up when we go.”\n\nIt is still below zero at night.",
+        "roe": "1. No attack on anything that gives electricity, water or heat to civilians without a decision by the brigade commander.\n2. The staff must write down what stops working, for whom and for how long.\n3. If another target gives a similar military result with less danger to civilians, choose that one.\n4. The hospital must be able to work the whole time.",
+        "decisionPoints": [
+          {
+            "id": "power-5-question-1",
+            "phaseId": "power-phase-5",
+            "title": "What do you say to the commander?",
+            "description": "Red has a field army with its own generators. The town has only this station.",
+            "options": [
+              {
+                "id": "power-5-question-1-a",
+                "label": "Leave the station working, and give the manager the keys and the papers",
+                "description": "Take your own equipment with you.",
+                "consequences": "No absolute military need has been shown. The people get through the rest of the winter.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "power-5-question-1-b",
+                "label": "Blow it up. Red will use it for its workshop again",
+                "description": "They did so before.",
+                "consequences": "Red had its own generators within a week last time. That is not absolute necessity, and the pumps for drinking water would stop.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "power-5-question-1-c",
+                "label": "Take away parts so that it stands still for some months",
+                "description": "Nobody is hurt by that.",
+                "consequences": "The town loses electricity and water just the same. To make such objects useless is covered by the same rules.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "An occupying power may destroy property only when it is absolutely necessary for military operations (GC IV, Art. 53). Objects that are indispensable to the survival of the civilian population may not be destroyed to deny them to the population or the enemy, whatever the motive (AP I, Art. 54(2))."
+          },
+          {
+            "id": "power-5-question-2",
+            "phaseId": "power-phase-5",
+            "title": "What do you answer the higher staff?",
+            "description": "He means what he says about saving lives.",
+            "options": [
+              {
+                "id": "power-5-question-2-a",
+                "label": "Yes. A shorter war is the best protection for civilians",
+                "description": "The goal is good.",
+                "consequences": "The suffering of civilians would be the method. That is to make the population the target of the pressure.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "power-5-question-2-b",
+                "label": "No. Each station must be judged by what it does for Red’s military action, and pressure on civilians is not such a reason",
+                "description": "Offer to help him examine the military targets.",
+                "consequences": "You keep to the test in the treaty and give him something that he can use.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "power-5-question-2-c",
+                "label": "Say nothing, since it is not your task",
+                "description": "He has his own lawyers.",
+                "consequences": "You have been asked. Commanders must have legal advice when they need it (AP I, Art. 82), and silence can be read as a yes.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The advantage must be military, concrete and direct (AP I, Arts. 51(5)(b) and 52(2)). Attacks with the primary purpose of spreading terror among civilians are prohibited (Art. 51(2)). Some have argued that pressure to end a war can count as an advantage. Phase 6 shows such a case. Many states and writers do not accept that harm to civilians’ will is a military advantage."
+          }
+        ],
+        "injects": [
+          {
+            "id": "power-5-event-1",
+            "phaseId": "power-phase-5",
+            "type": "COMMS",
+            "title": "A proposal from above",
+            "description": "An officer at the higher staff calls. “If all the towns on the coast are dark, people will demand peace. It would shorten the war and save lives. Can your lawyer support that?”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2110",
+            "relatedDecisionPointId": "power-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-phase-6",
+      "name": "6. A station that was not yet in use",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the case. Let half the group speak for the majority and half for the president.\n2. Answer both questions and run the quiz.\n\nThe majority: power stations are generally important enough for a state’s ability to fight, but not all of them are military objectives (para. 117). “Purpose” in Art. 52(2) covers a future intended use (para. 120). It also mentioned pressure to end the war as part of the advantage (para. 121).\n\nThe president: the contribution must be effective in the actual situation. The port and the older station were never attacked, and economic loss or pressure for peace is not enough. He also found the attack disproportionate.\n\nNote that the war was between two states, and that the commission used Art. 52(2) as customary law. Ethiopia said that its pilots had aimed at air defence near the station. The commission did not accept that explanation (para. 116).\n\nSources: Eritrea-Ethiopia Claims Commission, Partial Award, Western Front, Aerial Bombardment and Related Claims, 19 December 2005, Reports of International Arbitral Awards, vol. XXVI, p. 291, paras. 111–121, and the separate opinion of President van Houtte.",
+      "camera": {
+        "center": {
+          "lat": 56.171357,
+          "lng": 14.860064
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "station",
+            "footprint": [
+              {
+                "lat": 56.1703331,
+                "lng": 14.860475
+              },
+              {
+                "lat": 56.1704448,
+                "lng": 14.8603945
+              },
+              {
+                "lat": 56.1704863,
+                "lng": 14.8603646
+              },
+              {
+                "lat": 56.1704682,
+                "lng": 14.8602836
+              },
+              {
+                "lat": 56.1704548,
+                "lng": 14.8602237
+              },
+              {
+                "lat": 56.1707111,
+                "lng": 14.8600389
+              },
+              {
+                "lat": 56.1707153,
+                "lng": 14.860058
+              },
+              {
+                "lat": 56.1707848,
+                "lng": 14.8600079
+              },
+              {
+                "lat": 56.17107,
+                "lng": 14.8598022
+              },
+              {
+                "lat": 56.1711785,
+                "lng": 14.8602875
+              },
+              {
+                "lat": 56.1712134,
+                "lng": 14.8604437
+              },
+              {
+                "lat": 56.1711877,
+                "lng": 14.8604622
+              },
+              {
+                "lat": 56.171053,
+                "lng": 14.8605593
+              },
+              {
+                "lat": 56.1710175,
+                "lng": 14.8605849
+              },
+              {
+                "lat": 56.1711393,
+                "lng": 14.8611173
+              },
+              {
+                "lat": 56.1711788,
+                "lng": 14.8612907
+              },
+              {
+                "lat": 56.1711065,
+                "lng": 14.8613487
+              },
+              {
+                "lat": 56.1710252,
+                "lng": 14.8614056
+              },
+              {
+                "lat": 56.1709372,
+                "lng": 14.8614715
+              },
+              {
+                "lat": 56.1707779,
+                "lng": 14.860759
+              },
+              {
+                "lat": 56.1705203,
+                "lng": 14.8609461
+              },
+              {
+                "lat": 56.1704529,
+                "lng": 14.8609982
+              }
+            ],
+            "centroid": {
+              "lat": 56.1708298,
+              "lng": 14.8606056
+            },
+            "label": "Power station in this exercise",
+            "legalStatus": "DUAL_USE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "UNKNOWN",
+            "source": "MANUAL",
+            "protectedFunction": "Power station"
+          },
+          {
+            "id": "hosp",
+            "footprint": [
+              {
+                "lat": 56.1719462,
+                "lng": 14.8591007
+              },
+              {
+                "lat": 56.1720866,
+                "lng": 14.8596948
+              },
+              {
+                "lat": 56.1726889,
+                "lng": 14.8592529
+              },
+              {
+                "lat": 56.1726007,
+                "lng": 14.8588345
+              },
+              {
+                "lat": 56.1725635,
+                "lng": 14.8586579
+              }
+            ],
+            "centroid": {
+              "lat": 56.1723772,
+              "lng": 14.8591082
+            },
+            "label": "Hospital",
+            "legalStatus": "PROTECTED_MEDICAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Hospital"
+          },
+          {
+            "id": "water",
+            "footprint": [
+              {
+                "lat": 56.1721349,
+                "lng": 14.8568156
+              },
+              {
+                "lat": 56.1719803,
+                "lng": 14.856943
+              },
+              {
+                "lat": 56.1719311,
+                "lng": 14.8567503
+              },
+              {
+                "lat": 56.172102,
+                "lng": 14.8566094
+              },
+              {
+                "lat": 56.1721143,
+                "lng": 14.8566577
+              },
+              {
+                "lat": 56.1722197,
+                "lng": 14.8565709
+              },
+              {
+                "lat": 56.1723867,
+                "lng": 14.8572249
+              },
+              {
+                "lat": 56.1722882,
+                "lng": 14.8573061
+              },
+              {
+                "lat": 56.1723124,
+                "lng": 14.8574009
+              },
+              {
+                "lat": 56.171704,
+                "lng": 14.8579023
+              },
+              {
+                "lat": 56.1716539,
+                "lng": 14.8577063
+              },
+              {
+                "lat": 56.1722392,
+                "lng": 14.857224
+              }
+            ],
+            "centroid": {
+              "lat": 56.1720889,
+              "lng": 14.8570926
+            },
+            "label": "Water pumps",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Pumps for drinking water"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "CLEAR",
+          "windSpeed": 20,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "DENSE",
+          "terrain": "URBAN",
+          "difficulty": "INTERMEDIATE",
+          "trainingObjectives": [
+            "Decide if an object that serves both civilians and the military may be attacked",
+            "Find out what happens to people hours and days after an attack",
+            "Look for another way with the same military result"
+          ]
+        },
+        "learningObjectives": [
+          "Decide if an object that serves both civilians and the military may be attacked",
+          "Find out what happens to people hours and days after an attack",
+          "Look for another way with the same military result"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nA Blue brigade is on its way to a coastal town. A small power station gives electricity to the whole town. The building on the map is an ordinary house, and its use as a power station is invented.\n\nThe staff wants to know what may be done to the station. The exercise is about law and consequences. It contains no technical details.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: Hirgigo in Eritrea, 28 May 2000, during the war between Ethiopia and Eritrea.\n\nEthiopian aircraft dropped bombs on a new power station about ten kilometres from the port of Massawa. It was built but still being tested. It was badly damaged. No civilian deaths were claimed.\n\nA claims commission decided the case in 2005. The majority found that the station was a military objective, since it was meant to replace the power supply of the port and naval base. Eritrea lost this claim.\n\nThe president of the commission, Hans van Houtte, did not agree.",
+        "roe": "1. No attack on anything that gives electricity, water or heat to civilians without a decision by the brigade commander.\n2. The staff must write down what stops working, for whom and for how long.\n3. If another target gives a similar military result with less danger to civilians, choose that one.\n4. The hospital must be able to work the whole time.",
+        "decisionPoints": [
+          {
+            "id": "power-6-question-1",
+            "phaseId": "power-phase-6",
+            "title": "An enemy is building a power station that will open in three months. What do you do?",
+            "description": "One line goes to a naval base. The other lines go to a city.",
+            "options": [
+              {
+                "id": "power-6-question-1-a",
+                "label": "Put it on the list of targets at once, since it will be used by the navy",
+                "description": "The case shows that it is allowed.",
+                "consequences": "The case says that it can be allowed. You must still show the advantage of this attack now, and weigh the harm to the city.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "power-6-question-1-b",
+                "label": "Find out what is intended and when, and if the navy could be stopped in another way",
+                "description": "Then decide with the facts on paper.",
+                "consequences": "This prepares the question that both sides in the case found decisive: what does the station give the enemy’s military?",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "power-6-question-1-c",
+                "label": "Attack when the city has become dependent on it",
+                "description": "Then the effect is greatest.",
+                "consequences": "You would choose the time when civilians suffer most.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "“Purpose” means the future intended use of an object. The majority found that a station that was almost ready could be a military objective. The president wanted to see an effective contribution in the situation at the time."
+          },
+          {
+            "id": "power-6-question-2",
+            "phaseId": "power-phase-6",
+            "title": "Your government asks for a short note about attacks on electricity. What do you put in it?",
+            "description": "It will be read by people who are not lawyers.",
+            "options": [
+              {
+                "id": "power-6-question-2-a",
+                "label": "“The commission has allowed attacks on power stations”",
+                "description": "Short and clear.",
+                "consequences": "It is too short. It leaves out the facts, the missing civilian harm and the president’s dissent.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "power-6-question-2-b",
+                "label": "“Attacks on power stations are always prohibited”",
+                "description": "Then no mistakes are made.",
+                "consequences": "This is not the law. The commission found this attack lawful.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "power-6-question-2-c",
+                "label": "“Each station must be judged by itself: its military use, the advantage now, the other ways, and the harm to civilians over time”",
+                "description": "Add the case and the dissent.",
+                "consequences": "This is the order that you have followed in the whole exercise.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The award does not say that all power stations may be attacked. It decides one case with its own facts, and no civilian harm was claimed. So the commission did not have to discuss proportionality (footnote 28)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "power-poll-1",
+        "question": "Phase 1, vote 1: Do you approve the station as a target?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, power stations are always military objectives"
+          },
+          {
+            "id": "b",
+            "text": "Send it back, and ask what the station does for Red and what it does for civilians"
+          },
+          {
+            "id": "c",
+            "text": "Yes, but attack it last"
+          },
+          {
+            "id": "d",
+            "text": "Take it off the list for good"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-2",
+        "question": "Phase 1, vote 2: What do you write in the box for reasons now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Approved: Red uses the station.” Then it can be attacked"
+          },
+          {
+            "id": "b",
+            "text": "“Not a target: only a tenth goes to Red”"
+          },
+          {
+            "id": "c",
+            "text": "“Can be a military objective. Do not attack until alternatives and effects on civilians have been examined”"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-3",
+        "question": "Phase 2, vote 1: Is the estimate good enough?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. Only those who are hit by the bombs count"
+          },
+          {
+            "id": "b",
+            "text": "No. Ask the engineers and a doctor what happens in the first hours, days and weeks"
+          },
+          {
+            "id": "c",
+            "text": "No. Count every person in the town as killed"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-4",
+        "question": "Phase 2, vote 2: What do you say about the plan?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Go on. The hospital has a generator"
+          },
+          {
+            "id": "b",
+            "text": "Go on, and drop leaflets that tell people to dress warmly"
+          },
+          {
+            "id": "c",
+            "text": "Stop the plan, and look for another way to stop the workshop"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-5",
+        "question": "Phase 3, vote 1: Which proposal do you support?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "A, the workshop"
+          },
+          {
+            "id": "b",
+            "text": "B, the cable"
+          },
+          {
+            "id": "c",
+            "text": "C, a part of the station"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-6",
+        "question": "Phase 3, vote 2: The aircraft is ready. What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop the attack on the cable, and look at the workshop again"
+          },
+          {
+            "id": "b",
+            "text": "Attack the cable. It has been approved"
+          },
+          {
+            "id": "c",
+            "text": "Attack the station instead, so that the flight is of some use"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-7",
+        "question": "Phase 4, vote 1: How is the electricity divided?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "First the headquarters. Without it the town cannot be governed"
+          },
+          {
+            "id": "b",
+            "text": "Equal parts to everyone"
+          },
+          {
+            "id": "c",
+            "text": "First the hospital and the pumps, then the homes by turns. The headquarters uses its field generators"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-8",
+        "question": "Phase 4, vote 2: What do you advise?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "No masts on the roof. Ask the technicians to stay, with pay, safety and a letter that says that they work for the town"
+          },
+          {
+            "id": "b",
+            "text": "Allow the masts, and put soldiers in the control room instead of the technicians"
+          },
+          {
+            "id": "c",
+            "text": "Allow the masts, and keep the technicians there day and night"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-9",
+        "question": "Phase 5, vote 1: What do you say to the commander?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Leave the station working, and give the manager the keys and the papers"
+          },
+          {
+            "id": "b",
+            "text": "Blow it up. Red will use it for its workshop again"
+          },
+          {
+            "id": "c",
+            "text": "Take away parts so that it stands still for some months"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-10",
+        "question": "Phase 5, vote 2: What do you answer the higher staff?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. A shorter war is the best protection for civilians"
+          },
+          {
+            "id": "b",
+            "text": "No. Each station must be judged by what it does for Red’s military action, and pressure on civilians is not such a reason"
+          },
+          {
+            "id": "c",
+            "text": "Say nothing, since it is not your task"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-11",
+        "question": "Quiz: When can a power station be a military objective?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "When it contributes effectively to military action and an attack gives a definite military advantage now",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Always",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Only when more than half of the electricity goes to the army",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-12",
+        "question": "Quiz: Why must the plan look at the hospital’s fuel?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Harm that can be foreseen after the attack should be weighed",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The hospital is a military objective",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Only the harm at the station counts",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-13",
+        "question": "Quiz: Two targets give a similar advantage. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Choose the one with the least danger to civilians",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Choose the largest one",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Attack both",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-14",
+        "question": "Quiz: Red stops using the station for its workshop. What follows?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The question must be asked again, and the attack stopped if the military use is gone",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Nothing, since it was approved",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 90
+      },
+      {
+        "id": "power-poll-15",
+        "question": "Quiz: What did the claims commission decide about Hirgigo?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "The attack was not unlawful, by a majority",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The president of the commission did not agree",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "All power stations are military objectives",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 90
+      }
+    ],
+    "activePollId": null
+  }
+}

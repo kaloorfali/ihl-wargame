@@ -42,7 +42,7 @@ describe('AdvisorPanel', () => {
         const onUpdateState = vi.fn();
         render(<AdvisorPanel {...buildProps({ currentState: exerciseState, onUpdateState })} />);
 
-        expect(await screen.findByText('Phase 1 Guided Exercise')).toBeInTheDocument();
+        expect(await screen.findByText('Phase 1')).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: /Hold fire/i }));
 
         expect(onUpdateState).toHaveBeenCalledWith(expect.objectContaining({
@@ -50,6 +50,18 @@ describe('AdvisorPanel', () => {
         }));
         expect(await screen.findByText(/mostly ones that the scenario author assessed as lawful/)).toBeInTheDocument();
         expect(window.localStorage.setItem).toHaveBeenCalledWith('ihl-learn-session-slide-1', expect.stringContaining('opt-hold'));
+    });
+
+    it('shows the situation, and goes on to the next phase when the questions are answered', async () => {
+        const onNextPhase = vi.fn();
+        const slides = [{ ...buildProps().slides[0], state: { ...exerciseState, operationalNotes: 'A bridge with two users.' } }];
+        render(<AdvisorPanel {...buildProps({ currentState: slides[0].state, slides, onNextPhase })} />);
+
+        expect(await screen.findByText('A bridge with two users.')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Next phase' })).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: /Hold fire/i }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Next phase' }));
+        expect(onNextPhase).toHaveBeenCalledOnce();
     });
 
     it('can restart a finished exercise', async () => {
@@ -70,7 +82,7 @@ describe('AdvisorPanel', () => {
         const onPushPoll = vi.fn();
         const props = buildProps({ currentState: exerciseState });
         const { rerender } = render(<AdvisorPanel {...props} />);
-        await screen.findByText('Phase 1 Guided Exercise');
+        await screen.findByText('Phase 1');
         expect(screen.queryByRole('button', { name: 'Ask class' })).not.toBeInTheDocument();
 
         rerender(<AdvisorPanel {...props} onPushPoll={onPushPoll} />);
@@ -96,7 +108,7 @@ describe('AdvisorPanel', () => {
     it('mirrors the presenter session to viewers without letting them answer', async () => {
         const onMirrorStateChange = vi.fn();
         const { unmount } = render(<AdvisorPanel {...buildProps({ currentState: exerciseState, onMirrorStateChange })} />);
-        await waitFor(() => expect(onMirrorStateChange).toHaveBeenLastCalledWith({ learnSession: expect.objectContaining({ title: 'Phase 1 Guided Exercise' }) }));
+        await waitFor(() => expect(onMirrorStateChange).toHaveBeenLastCalledWith({ learnSession: expect.objectContaining({ title: 'Phase 1' }) }));
         const mirroredState = onMirrorStateChange.mock.lastCall![0];
         unmount();
 

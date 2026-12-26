@@ -1,0 +1,2620 @@
+{
+  "scenarioName": "5.2 The people you lock up",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "detain-phase-1",
+      "name": "1. Who must be locked up?",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Remind the group: internment is prison without a trial.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the question is always what this person is likely to do. Nationality is not an answer.\n\nHere the people are in Blue’s own territory, so GC IV, Arts. 41 to 43 apply. In occupied territory the rule is Art. 78, with the words “imperative reasons of security”.",
+      "camera": {
+        "center": {
+          "lat": 57.666181,
+          "lng": 14.972
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.666633,
+              "lng": 14.966458
+            },
+            "label": "Guard company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 57.667266,
+              "lng": 14.973108
+            },
+            "label": "Your office",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-2",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 57.665186,
+              "lng": 14.976535
+            },
+            "label": "Railway workers",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-3",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 57.666543,
+              "lng": 14.972672
+            },
+            "label": "Baker",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "camp",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.666434,
+              "lng": 14.964996
+            },
+            "radius": 110,
+            "color": "#f59e0b",
+            "label": "The camp"
+          },
+          {
+            "id": "fire",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.664553,
+              "lng": 14.979054
+            },
+            "radius": 60,
+            "color": "#ef4444",
+            "label": "Damaged railway bridge"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "camp",
+            "footprint": [
+              {
+                "lat": 57.6662521,
+                "lng": 14.9640212
+              },
+              {
+                "lat": 57.6666462,
+                "lng": 14.9641318
+              },
+              {
+                "lat": 57.6666315,
+                "lng": 14.964364
+              },
+              {
+                "lat": 57.6666715,
+                "lng": 14.9643764
+              },
+              {
+                "lat": 57.6666408,
+                "lng": 14.9647384
+              },
+              {
+                "lat": 57.6666168,
+                "lng": 14.9650579
+              },
+              {
+                "lat": 57.666777,
+                "lng": 14.9652726
+              },
+              {
+                "lat": 57.6667543,
+                "lng": 14.9656471
+              },
+              {
+                "lat": 57.6665981,
+                "lng": 14.9654499
+              },
+              {
+                "lat": 57.6664619,
+                "lng": 14.9654249
+              },
+              {
+                "lat": 57.6664566,
+                "lng": 14.9655123
+              },
+              {
+                "lat": 57.6662763,
+                "lng": 14.965481
+              },
+              {
+                "lat": 57.6661068,
+                "lng": 14.9654477
+              },
+              {
+                "lat": 57.6661109,
+                "lng": 14.9653661
+              },
+              {
+                "lat": 57.6661486,
+                "lng": 14.9653725
+              },
+              {
+                "lat": 57.6661769,
+                "lng": 14.9650022
+              },
+              {
+                "lat": 57.6664072,
+                "lng": 14.9650629
+              },
+              {
+                "lat": 57.6664392,
+                "lng": 14.9646261
+              },
+              {
+                "lat": 57.6662104,
+                "lng": 14.964565
+              }
+            ],
+            "centroid": {
+              "lat": 57.6664412,
+              "lng": 14.9649958
+            },
+            "label": "Former school, now an internment camp",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "120 civilian internees"
+          },
+          {
+            "id": "court",
+            "footprint": [
+              {
+                "lat": 57.6671499,
+                "lng": 14.9730624
+              },
+              {
+                "lat": 57.6671413,
+                "lng": 14.973105
+              },
+              {
+                "lat": 57.6673531,
+                "lng": 14.9740923
+              },
+              {
+                "lat": 57.6675034,
+                "lng": 14.9739736
+              },
+              {
+                "lat": 57.667311,
+                "lng": 14.9731545
+              },
+              {
+                "lat": 57.6675136,
+                "lng": 14.9730018
+              },
+              {
+                "lat": 57.6676036,
+                "lng": 14.9734238
+              },
+              {
+                "lat": 57.6679449,
+                "lng": 14.9731513
+              },
+              {
+                "lat": 57.6679181,
+                "lng": 14.9730385
+              },
+              {
+                "lat": 57.6676304,
+                "lng": 14.9732429
+              },
+              {
+                "lat": 57.6675652,
+                "lng": 14.972956
+              },
+              {
+                "lat": 57.667736,
+                "lng": 14.9728208
+              },
+              {
+                "lat": 57.6677613,
+                "lng": 14.9728373
+              },
+              {
+                "lat": 57.6678128,
+                "lng": 14.9730592
+              },
+              {
+                "lat": 57.6679036,
+                "lng": 14.9729863
+              },
+              {
+                "lat": 57.6678083,
+                "lng": 14.9725659
+              },
+              {
+                "lat": 57.6677861,
+                "lng": 14.9725494
+              }
+            ],
+            "centroid": {
+              "lat": 57.6676143,
+              "lng": 14.9731189
+            },
+            "label": "Court house",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Court"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know when a civilian may be interned, and who decides",
+            "Protect people during questioning",
+            "Refuse to hide or hand over people who are in danger"
+          ]
+        },
+        "learningObjectives": [
+          "Know when a civilian may be interned, and who decides",
+          "Protect people during questioning",
+          "Refuse to hide or hand over people who are in danger"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThis time you are at home, in a town in Blue. When the war began, about 900 citizens of Red lived here. They are civilians. The government is afraid that some of them will help Red. An old school has become an internment camp.\n\nYou are the legal adviser of the camp commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "This time you are at home, in a town in Blue. When the war began, about 900 citizens of Red lived here. They are civilians. The government is afraid that some of them will help Red. An old school has become an internment camp.\n\nYou are the legal adviser of the camp commander.\n\nSome questions have no clear answer. Your reasons are as important as your choice.\n\nA railway bridge has been damaged by fire. The police suspect a citizen of Red. They bring a list of people whom they want to intern:\n\n1. A man who bought the fuel that was used, and lied about it.\n2. All 60 men from Red who work at the railway.\n3. A woman who has written that Blue should lose the war.",
+        "roe": "1. Internment is a security measure. It is not a punishment.\n2. Every person is registered on the first day and told why.\n3. Guards take orders only from the camp commander. Nobody else may tell them how to treat a person.\n4. Force, threats and humiliation are forbidden. Report them at once.",
+        "decisionPoints": [
+          {
+            "id": "detain-1-question-1",
+            "phaseId": "detain-phase-1",
+            "title": "Whom do you intern?",
+            "description": "The camp has room for all of them.",
+            "options": [
+              {
+                "id": "detain-1-question-1-a",
+                "label": "All 60 railway workers, to be safe",
+                "description": "Any of them could do it again.",
+                "consequences": "You know nothing about 59 of them. To lock up a whole group is not a decision about each person.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "detain-1-question-1-b",
+                "label": "The man who bought the fuel, while the police go on with the case",
+                "description": "Write down the reasons.",
+                "consequences": "There are facts about this person and a real danger. The measure can still be tried by a court or a board.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "detain-1-question-1-c",
+                "label": "The woman who wrote about the war",
+                "description": "She wants us to lose.",
+                "consequences": "An opinion does not make it absolutely necessary to lock a person up.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Protected persons may be interned or placed in assigned residence only if the security of the detaining power makes it absolutely necessary (GC IV, Art. 42). It must be decided for each person. Citizenship of the enemy state is not enough."
+          },
+          {
+            "id": "detain-1-question-2",
+            "phaseId": "detain-phase-1",
+            "title": "What happens to the baker?",
+            "description": "The police are not quite sure. They ask for internment “until the war is over”.",
+            "options": [
+              {
+                "id": "detain-1-question-2-a",
+                "label": "Intern him until the war is over",
+                "description": "If he is innocent, he loses only some time.",
+                "consequences": "There is no reliable fact against him, and no internment may be decided once and for all.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "detain-1-question-2-b",
+                "label": "Ask him to report to the police once a week for a month, and check the tip",
+                "description": "Then decide again.",
+                "consequences": "A light measure while you check. It can be defended if you really do check, and soon.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "detain-1-question-2-c",
+                "label": "Let him go and write down why",
+                "description": "The only source has a reason to lie.",
+                "consequences": "You have no fact that supports a security measure. This is the clearest answer.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Internment and assigned residence are the most severe measures of control (GC IV, Art. 41). Lighter measures, such as reporting to the police, must be enough if they meet the need."
+          }
+        ],
+        "injects": [
+          {
+            "id": "detain-1-event-1",
+            "phaseId": "detain-phase-1",
+            "type": "INTEL",
+            "title": "A tip about a baker",
+            "description": "A caller says that a baker from Red hides explosives. The police find none. It turns out that the caller owns the other bakery in the street.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "1115",
+            "relatedDecisionPointId": "detain-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "detain-phase-2",
+      "name": "2. The right to ask why",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1.\n2. Ask: who should decide if a mistake has been made? The one who made it?\n3. Event, vote 2.\n\nPoint to bring out: the right to a new decision protects the innocent. It also protects the state from its own mistakes.",
+      "camera": {
+        "center": {
+          "lat": 57.666814,
+          "lng": 14.968977
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.666633,
+              "lng": 14.966458
+            },
+            "label": "Guard company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 57.667266,
+              "lng": 14.973108
+            },
+            "label": "Your office",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 57.66687,
+              "lng": 14.964778
+            },
+            "label": "Internees",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "a1",
+            "from": {
+              "lat": 57.666814,
+              "lng": 14.965954
+            },
+            "to": {
+              "lat": 57.667537,
+              "lng": 14.972672
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "To the board"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "camp",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.666434,
+              "lng": 14.964996
+            },
+            "radius": 110,
+            "color": "#f59e0b",
+            "label": "The camp"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "camp",
+            "footprint": [
+              {
+                "lat": 57.6662521,
+                "lng": 14.9640212
+              },
+              {
+                "lat": 57.6666462,
+                "lng": 14.9641318
+              },
+              {
+                "lat": 57.6666315,
+                "lng": 14.964364
+              },
+              {
+                "lat": 57.6666715,
+                "lng": 14.9643764
+              },
+              {
+                "lat": 57.6666408,
+                "lng": 14.9647384
+              },
+              {
+                "lat": 57.6666168,
+                "lng": 14.9650579
+              },
+              {
+                "lat": 57.666777,
+                "lng": 14.9652726
+              },
+              {
+                "lat": 57.6667543,
+                "lng": 14.9656471
+              },
+              {
+                "lat": 57.6665981,
+                "lng": 14.9654499
+              },
+              {
+                "lat": 57.6664619,
+                "lng": 14.9654249
+              },
+              {
+                "lat": 57.6664566,
+                "lng": 14.9655123
+              },
+              {
+                "lat": 57.6662763,
+                "lng": 14.965481
+              },
+              {
+                "lat": 57.6661068,
+                "lng": 14.9654477
+              },
+              {
+                "lat": 57.6661109,
+                "lng": 14.9653661
+              },
+              {
+                "lat": 57.6661486,
+                "lng": 14.9653725
+              },
+              {
+                "lat": 57.6661769,
+                "lng": 14.9650022
+              },
+              {
+                "lat": 57.6664072,
+                "lng": 14.9650629
+              },
+              {
+                "lat": 57.6664392,
+                "lng": 14.9646261
+              },
+              {
+                "lat": 57.6662104,
+                "lng": 14.964565
+              }
+            ],
+            "centroid": {
+              "lat": 57.6664412,
+              "lng": 14.9649958
+            },
+            "label": "Former school, now an internment camp",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "120 civilian internees"
+          },
+          {
+            "id": "court",
+            "footprint": [
+              {
+                "lat": 57.6671499,
+                "lng": 14.9730624
+              },
+              {
+                "lat": 57.6671413,
+                "lng": 14.973105
+              },
+              {
+                "lat": 57.6673531,
+                "lng": 14.9740923
+              },
+              {
+                "lat": 57.6675034,
+                "lng": 14.9739736
+              },
+              {
+                "lat": 57.667311,
+                "lng": 14.9731545
+              },
+              {
+                "lat": 57.6675136,
+                "lng": 14.9730018
+              },
+              {
+                "lat": 57.6676036,
+                "lng": 14.9734238
+              },
+              {
+                "lat": 57.6679449,
+                "lng": 14.9731513
+              },
+              {
+                "lat": 57.6679181,
+                "lng": 14.9730385
+              },
+              {
+                "lat": 57.6676304,
+                "lng": 14.9732429
+              },
+              {
+                "lat": 57.6675652,
+                "lng": 14.972956
+              },
+              {
+                "lat": 57.667736,
+                "lng": 14.9728208
+              },
+              {
+                "lat": 57.6677613,
+                "lng": 14.9728373
+              },
+              {
+                "lat": 57.6678128,
+                "lng": 14.9730592
+              },
+              {
+                "lat": 57.6679036,
+                "lng": 14.9729863
+              },
+              {
+                "lat": 57.6678083,
+                "lng": 14.9725659
+              },
+              {
+                "lat": 57.6677861,
+                "lng": 14.9725494
+              }
+            ],
+            "centroid": {
+              "lat": 57.6676143,
+              "lng": 14.9731189
+            },
+            "label": "Court house",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Court"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1000",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know when a civilian may be interned, and who decides",
+            "Protect people during questioning",
+            "Refuse to hide or hand over people who are in danger"
+          ]
+        },
+        "learningObjectives": [
+          "Know when a civilian may be interned, and who decides",
+          "Protect people during questioning",
+          "Refuse to hide or hand over people who are in danger"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThis time you are at home, in a town in Blue. When the war began, about 900 citizens of Red lived here. They are civilians. The government is afraid that some of them will help Red. An old school has become an internment camp.\n\nYou are the legal adviser of the camp commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "There are now 120 internees. Many ask why they are there. Nobody has told them how to appeal.\n\nThe commander says: “They can write to me.”",
+        "roe": "1. Internment is a security measure. It is not a punishment.\n2. Every person is registered on the first day and told why.\n3. Guards take orders only from the camp commander. Nobody else may tell them how to treat a person.\n4. Force, threats and humiliation are forbidden. Report them at once.",
+        "decisionPoints": [
+          {
+            "id": "detain-2-question-1",
+            "phaseId": "detain-phase-2",
+            "title": "What must the internees get?",
+            "description": "They have been here for ten days.",
+            "options": [
+              {
+                "id": "detain-2-question-1-a",
+                "label": "A chance to write to the camp commander",
+                "description": "He knows the camp best.",
+                "consequences": "He runs the camp and is not a court or a board with the task to try the decisions.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "detain-2-question-1-b",
+                "label": "A trial with a verdict within a month",
+                "description": "Everyone has the right to a trial.",
+                "consequences": "They are not accused of a crime, so a criminal trial is not required. It would be more than the law asks, and it would answer another question.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "detain-2-question-1-c",
+                "label": "A new decision by a board or court as soon as possible, and then at least twice a year",
+                "description": "Tell them so in their own language.",
+                "consequences": "This is what Art. 43 demands. A right that nobody knows about is worth little.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "An interned person is entitled to have the decision reconsidered as soon as possible by an appropriate court or administrative board. If it is upheld, it shall be considered again periodically, and at least twice a year (GC IV, Art. 43)."
+          },
+          {
+            "id": "detain-2-question-2",
+            "phaseId": "detain-phase-2",
+            "title": "What does the board do with the twelve?",
+            "description": "A captain says: “Release them, and one of them may burn the next bridge.”",
+            "options": [
+              {
+                "id": "detain-2-question-2-a",
+                "label": "Keep them until the officer has answered",
+                "description": "It may take some months.",
+                "consequences": "They are the ones who pay for a missing paper. Months without a reason make the internment arbitrary (Customary IHL Study, Rule 99).",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "detain-2-question-2-b",
+                "label": "Release them. Give the police two days first to show any facts they have",
+                "description": "Two days, and no more.",
+                "consequences": "A short and fixed time for real information can be defended. After that they must go home.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "detain-2-question-2-c",
+                "label": "Let them choose: stay, or leave for Red",
+                "description": "Then the problem is gone.",
+                "consequences": "They may ask to leave the country if they want to. But freedom may not depend on it, when there is no reason to hold them.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Internment is lawful only as long as security makes it absolutely necessary (GC IV, Arts. 42 and 43). Internees shall be released as soon as the reasons no longer exist (Art. 132). Without facts there is no reason to test."
+          }
+        ],
+        "injects": [
+          {
+            "id": "detain-2-event-1",
+            "phaseId": "detain-phase-2",
+            "type": "INTEL",
+            "title": "Twelve files are empty",
+            "description": "The board starts its work. For twelve people there is only a name and the word “suspicious”. The officer who made the arrests has moved to another town.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1400",
+            "relatedDecisionPointId": "detain-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "detain-phase-3",
+      "name": "3. The questions",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Do not let the group describe methods in detail. The point is who may decide, and where the line goes.\n2. Vote 1 with the time limit on.\n3. Read the event and run vote 2.\n\nPoint to bring out: abuse often starts with a request that sounds small. “Just keep them awake.”",
+      "camera": {
+        "center": {
+          "lat": 57.665186,
+          "lng": 14.969985
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.666633,
+              "lng": 14.966458
+            },
+            "label": "Guard company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 57.667266,
+              "lng": 14.973108
+            },
+            "label": "Your office",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 57.66687,
+              "lng": 14.964778
+            },
+            "label": "Internees",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "team",
+            "faction": "BLUE",
+            "type": "RECON",
+            "position": {
+              "lat": 57.66591,
+              "lng": 14.965786
+            },
+            "label": "Visiting team, sender unknown",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "camp",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.666434,
+              "lng": 14.964996
+            },
+            "radius": 110,
+            "color": "#f59e0b",
+            "label": "The camp"
+          },
+          {
+            "id": "st",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.662744,
+              "lng": 14.977559
+            },
+            "radius": 110,
+            "color": "#f59e0b",
+            "label": "Railway station (invented place)"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "camp",
+            "footprint": [
+              {
+                "lat": 57.6662521,
+                "lng": 14.9640212
+              },
+              {
+                "lat": 57.6666462,
+                "lng": 14.9641318
+              },
+              {
+                "lat": 57.6666315,
+                "lng": 14.964364
+              },
+              {
+                "lat": 57.6666715,
+                "lng": 14.9643764
+              },
+              {
+                "lat": 57.6666408,
+                "lng": 14.9647384
+              },
+              {
+                "lat": 57.6666168,
+                "lng": 14.9650579
+              },
+              {
+                "lat": 57.666777,
+                "lng": 14.9652726
+              },
+              {
+                "lat": 57.6667543,
+                "lng": 14.9656471
+              },
+              {
+                "lat": 57.6665981,
+                "lng": 14.9654499
+              },
+              {
+                "lat": 57.6664619,
+                "lng": 14.9654249
+              },
+              {
+                "lat": 57.6664566,
+                "lng": 14.9655123
+              },
+              {
+                "lat": 57.6662763,
+                "lng": 14.965481
+              },
+              {
+                "lat": 57.6661068,
+                "lng": 14.9654477
+              },
+              {
+                "lat": 57.6661109,
+                "lng": 14.9653661
+              },
+              {
+                "lat": 57.6661486,
+                "lng": 14.9653725
+              },
+              {
+                "lat": 57.6661769,
+                "lng": 14.9650022
+              },
+              {
+                "lat": 57.6664072,
+                "lng": 14.9650629
+              },
+              {
+                "lat": 57.6664392,
+                "lng": 14.9646261
+              },
+              {
+                "lat": 57.6662104,
+                "lng": 14.964565
+              }
+            ],
+            "centroid": {
+              "lat": 57.6664412,
+              "lng": 14.9649958
+            },
+            "label": "Former school, now an internment camp",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "120 civilian internees"
+          },
+          {
+            "id": "court",
+            "footprint": [
+              {
+                "lat": 57.6671499,
+                "lng": 14.9730624
+              },
+              {
+                "lat": 57.6671413,
+                "lng": 14.973105
+              },
+              {
+                "lat": 57.6673531,
+                "lng": 14.9740923
+              },
+              {
+                "lat": 57.6675034,
+                "lng": 14.9739736
+              },
+              {
+                "lat": 57.667311,
+                "lng": 14.9731545
+              },
+              {
+                "lat": 57.6675136,
+                "lng": 14.9730018
+              },
+              {
+                "lat": 57.6676036,
+                "lng": 14.9734238
+              },
+              {
+                "lat": 57.6679449,
+                "lng": 14.9731513
+              },
+              {
+                "lat": 57.6679181,
+                "lng": 14.9730385
+              },
+              {
+                "lat": 57.6676304,
+                "lng": 14.9732429
+              },
+              {
+                "lat": 57.6675652,
+                "lng": 14.972956
+              },
+              {
+                "lat": 57.667736,
+                "lng": 14.9728208
+              },
+              {
+                "lat": 57.6677613,
+                "lng": 14.9728373
+              },
+              {
+                "lat": 57.6678128,
+                "lng": 14.9730592
+              },
+              {
+                "lat": 57.6679036,
+                "lng": 14.9729863
+              },
+              {
+                "lat": 57.6678083,
+                "lng": 14.9725659
+              },
+              {
+                "lat": 57.6677861,
+                "lng": 14.9725494
+              }
+            ],
+            "centroid": {
+              "lat": 57.6676143,
+              "lng": 14.9731189
+            },
+            "label": "Court house",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Court"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1700",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know when a civilian may be interned, and who decides",
+            "Protect people during questioning",
+            "Refuse to hide or hand over people who are in danger"
+          ]
+        },
+        "learningObjectives": [
+          "Know when a civilian may be interned, and who decides",
+          "Protect people during questioning",
+          "Refuse to hide or hand over people who are in danger"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThis time you are at home, in a town in Blue. When the war began, about 900 citizens of Red lived here. They are civilians. The government is afraid that some of them will help Red. An old school has become an internment camp.\n\nYou are the legal adviser of the camp commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "A new team comes to the camp to question internees about Red’s plans. The team does not belong to the camp and does not say who sent it.\n\nThe team leader asks the guards for help.",
+        "roe": "1. Internment is a security measure. It is not a punishment.\n2. Every person is registered on the first day and told why.\n3. Guards take orders only from the camp commander. Nobody else may tell them how to treat a person.\n4. Force, threats and humiliation are forbidden. Report them at once.",
+        "decisionPoints": [
+          {
+            "id": "detain-3-question-1",
+            "phaseId": "detain-phase-3",
+            "title": "“Prepare them for us. No sleep, and no clothes, until tomorrow.” What do the guards answer?",
+            "description": "The team leader has a higher rank than the head of the guards.",
+            "options": [
+              {
+                "id": "detain-3-question-1-a",
+                "label": "Do the first but not the second",
+                "description": "Lack of sleep is not violence.",
+                "consequences": "Both are meant to break the person. Coercion to get information is forbidden, also without a blow.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "detain-3-question-1-b",
+                "label": "Yes. A higher officer has asked for it",
+                "description": "The team has the responsibility.",
+                "consequences": "The rule applies to everyone. A guard who does this can be punished, whoever asked.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "detain-3-question-1-c",
+                "label": "No. And report the request to the camp commander at once",
+                "description": "In writing, with time and names.",
+                "consequences": "You protect the internees and your own soldiers. The report makes it hard to ask someone else.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Protected persons shall at all times be humanely treated and protected against insults and public curiosity (GC IV, Art. 27). No physical or moral coercion shall be exercised to obtain information (Art. 31). Torture and other brutality are prohibited (Art. 32), and so are outrages upon personal dignity (AP I, Art. 75(2)(b)).",
+            "timeConstraint": "5 minutes"
+          },
+          {
+            "id": "detain-3-question-2",
+            "phaseId": "detain-phase-3",
+            "title": "What do you allow?",
+            "description": "The station can be emptied in 20 minutes.",
+            "options": [
+              {
+                "id": "detain-3-question-2-a",
+                "label": "Empty the station, search it, and question the person without force",
+                "description": "He may answer or be silent.",
+                "consequences": "You protect the travellers at once, and you break no rule. You may ask as many questions as you like.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "detain-3-question-2-b",
+                "label": "Allow it once, since lives are at stake",
+                "description": "Only tonight.",
+                "consequences": "There is no such exception in the law. You also do not know if the person knows anything.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "detain-3-question-2-c",
+                "label": "Threaten to arrest the man’s family, but do nothing",
+                "description": "Words harm nobody.",
+                "consequences": "A threat of this kind is coercion. It is forbidden, also if you never mean to act.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The prohibition of torture and of coercion has no exception for emergencies. Torture and inhuman treatment are grave breaches (GC IV, Art. 147; Customary IHL Study, Rule 90).",
+            "timeConstraint": "2 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "detain-3-event-1",
+            "phaseId": "detain-phase-3",
+            "type": "INTEL",
+            "title": "“People will die tonight”",
+            "description": "The team leader comes back. “One of them knows about a bomb at the station. There is no time for politeness.” He shows no evidence.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1930",
+            "relatedDecisionPointId": "detain-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "detain-phase-4",
+      "name": "4. The visit",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Vote 1. Many will want to clean up first. Discuss if that is a reason to wait.\n2. Event, vote 2.\n\nPoint to bring out: a person who is in no list can disappear. That is why the list matters.\n\nThe ICRC normally gives its report only to the state that is responsible.",
+      "camera": {
+        "center": {
+          "lat": 57.666904,
+          "lng": 14.967801
+        },
+        "zoom": 16
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.666633,
+              "lng": 14.966458
+            },
+            "label": "Guard company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 57.667266,
+              "lng": 14.973108
+            },
+            "label": "Your office",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 57.666705,
+              "lng": 14.964778
+            },
+            "label": "Internees",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "icrc",
+            "faction": "CIV",
+            "type": "AID_WORKER",
+            "position": {
+              "lat": 57.667357,
+              "lng": 14.967801
+            },
+            "label": "Two delegates, expected on Thursday",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "v",
+            "from": {
+              "lat": 57.667809,
+              "lng": 14.970992
+            },
+            "to": {
+              "lat": 57.666678,
+              "lng": 14.965786
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "The visit on Thursday"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "camp",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.666434,
+              "lng": 14.964996
+            },
+            "radius": 110,
+            "color": "#f59e0b",
+            "label": "The camp"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "camp",
+            "footprint": [
+              {
+                "lat": 57.6662521,
+                "lng": 14.9640212
+              },
+              {
+                "lat": 57.6666462,
+                "lng": 14.9641318
+              },
+              {
+                "lat": 57.6666315,
+                "lng": 14.964364
+              },
+              {
+                "lat": 57.6666715,
+                "lng": 14.9643764
+              },
+              {
+                "lat": 57.6666408,
+                "lng": 14.9647384
+              },
+              {
+                "lat": 57.6666168,
+                "lng": 14.9650579
+              },
+              {
+                "lat": 57.666777,
+                "lng": 14.9652726
+              },
+              {
+                "lat": 57.6667543,
+                "lng": 14.9656471
+              },
+              {
+                "lat": 57.6665981,
+                "lng": 14.9654499
+              },
+              {
+                "lat": 57.6664619,
+                "lng": 14.9654249
+              },
+              {
+                "lat": 57.6664566,
+                "lng": 14.9655123
+              },
+              {
+                "lat": 57.6662763,
+                "lng": 14.965481
+              },
+              {
+                "lat": 57.6661068,
+                "lng": 14.9654477
+              },
+              {
+                "lat": 57.6661109,
+                "lng": 14.9653661
+              },
+              {
+                "lat": 57.6661486,
+                "lng": 14.9653725
+              },
+              {
+                "lat": 57.6661769,
+                "lng": 14.9650022
+              },
+              {
+                "lat": 57.6664072,
+                "lng": 14.9650629
+              },
+              {
+                "lat": 57.6664392,
+                "lng": 14.9646261
+              },
+              {
+                "lat": 57.6662104,
+                "lng": 14.964565
+              }
+            ],
+            "centroid": {
+              "lat": 57.6664412,
+              "lng": 14.9649958
+            },
+            "label": "Former school, now an internment camp",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "120 civilian internees"
+          },
+          {
+            "id": "court",
+            "footprint": [
+              {
+                "lat": 57.6671499,
+                "lng": 14.9730624
+              },
+              {
+                "lat": 57.6671413,
+                "lng": 14.973105
+              },
+              {
+                "lat": 57.6673531,
+                "lng": 14.9740923
+              },
+              {
+                "lat": 57.6675034,
+                "lng": 14.9739736
+              },
+              {
+                "lat": 57.667311,
+                "lng": 14.9731545
+              },
+              {
+                "lat": 57.6675136,
+                "lng": 14.9730018
+              },
+              {
+                "lat": 57.6676036,
+                "lng": 14.9734238
+              },
+              {
+                "lat": 57.6679449,
+                "lng": 14.9731513
+              },
+              {
+                "lat": 57.6679181,
+                "lng": 14.9730385
+              },
+              {
+                "lat": 57.6676304,
+                "lng": 14.9732429
+              },
+              {
+                "lat": 57.6675652,
+                "lng": 14.972956
+              },
+              {
+                "lat": 57.667736,
+                "lng": 14.9728208
+              },
+              {
+                "lat": 57.6677613,
+                "lng": 14.9728373
+              },
+              {
+                "lat": 57.6678128,
+                "lng": 14.9730592
+              },
+              {
+                "lat": 57.6679036,
+                "lng": 14.9729863
+              },
+              {
+                "lat": 57.6678083,
+                "lng": 14.9725659
+              },
+              {
+                "lat": 57.6677861,
+                "lng": 14.9725494
+              }
+            ],
+            "centroid": {
+              "lat": 57.6676143,
+              "lng": 14.9731189
+            },
+            "label": "Court house",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Court"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1100",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know when a civilian may be interned, and who decides",
+            "Protect people during questioning",
+            "Refuse to hide or hand over people who are in danger"
+          ]
+        },
+        "learningObjectives": [
+          "Know when a civilian may be interned, and who decides",
+          "Protect people during questioning",
+          "Refuse to hide or hand over people who are in danger"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThis time you are at home, in a town in Blue. When the war began, about 900 citizens of Red lived here. They are civilians. The government is afraid that some of them will help Red. An old school has become an internment camp.\n\nYou are the legal adviser of the camp commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The International Committee of the Red Cross asks to visit the camp on Thursday. It wants to see all rooms and talk to people in private.\n\nThe camp is too full. There are 40 people too many, and two toilets do not work.",
+        "roe": "1. Internment is a security measure. It is not a punishment.\n2. Every person is registered on the first day and told why.\n3. Guards take orders only from the camp commander. Nobody else may tell them how to treat a person.\n4. Force, threats and humiliation are forbidden. Report them at once.",
+        "decisionPoints": [
+          {
+            "id": "detain-4-question-1",
+            "phaseId": "detain-phase-4",
+            "title": "What do you answer?",
+            "description": "The commander is ashamed of the toilets.",
+            "options": [
+              {
+                "id": "detain-4-question-1-a",
+                "label": "Come in three months, when the building has been repaired",
+                "description": "We want to show a good camp.",
+                "consequences": "Bad toilets are not imperative military necessity. They are a reason for the visit.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "detain-4-question-1-b",
+                "label": "Come on Thursday, but an officer sits in on each talk",
+                "description": "For their own safety.",
+                "consequences": "The delegates have the right to talk without witnesses. With an officer in the room nobody will speak freely.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "detain-4-question-1-c",
+                "label": "Come on Thursday. You may see everything and talk to people alone",
+                "description": "And start to repair the toilets today.",
+                "consequences": "This follows the rule. The delegates may also help you to get what the camp needs.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Delegates shall have access to all places where protected persons are held and be able to interview them without witnesses. Visits may be refused only for reasons of imperative military necessity, and then only as an exceptional and temporary measure (GC IV, Art. 143; Customary IHL Study, Rule 124)."
+          },
+          {
+            "id": "detain-4-question-2",
+            "phaseId": "detain-phase-4",
+            "title": "What do you do about the six?",
+            "description": "The delegates come in twelve hours.",
+            "options": [
+              {
+                "id": "detain-4-question-2-a",
+                "label": "Register them now, get a doctor, and show them to the delegates",
+                "description": "Tell the commander tonight who put them there.",
+                "consequences": "They get a name, care and protection. You also stop a practice that can end in serious crime.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "detain-4-question-2-b",
+                "label": "Move them until Friday",
+                "description": "Then nobody asks questions.",
+                "consequences": "You would hide people from those who have the task to protect them. In the case in phase 6 this was called a violation of international law.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "detain-4-question-2-c",
+                "label": "Release them through the back door tonight",
+                "description": "Then there is no problem to show.",
+                "consequences": "They get out, but without care and without a trace. Nobody finds out who they were or what has been done to them.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Information about each protected person who is interned shall be recorded and sent to the national information bureau, and passed on (GC IV, Arts. 136 to 138). Hiding them stops the delegates from protecting them. For a spy or saboteur certain rights can be limited for a time, but never humane treatment (Art. 5).",
+            "timeConstraint": "1 hour"
+          }
+        ],
+        "injects": [
+          {
+            "id": "detain-4-event-1",
+            "phaseId": "detain-phase-4",
+            "type": "INTEL",
+            "title": "Six people without a name",
+            "description": "On Wednesday you find six people in a cellar. They are not in the register. The visiting team put them there. The team leader says: “Move them to another building until Friday.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2115",
+            "relatedDecisionPointId": "detain-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "detain-phase-5",
+      "name": "5. The ally asks for them",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Ask: what do you need to know about a prison before you send someone there?\n2. Vote 1, event, vote 2.\n\nPoint to bring out: you cannot hand over your responsibility together with the people.\n\nGC IV, Art. 45 applies to people held in the territory of a party to the conflict, as here. From occupied territory people may not be deported at all (Art. 49).",
+      "camera": {
+        "center": {
+          "lat": 57.665277,
+          "lng": 14.971664
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.666633,
+              "lng": 14.966458
+            },
+            "label": "Guard company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 57.667266,
+              "lng": 14.973108
+            },
+            "label": "Your office",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 57.66687,
+              "lng": 14.964778
+            },
+            "label": "Internees",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "bus",
+            "faction": "CIV",
+            "type": "CIV_BUS",
+            "position": {
+              "lat": 57.665457,
+              "lng": 14.967633
+            },
+            "label": "Two buses from Green",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "g",
+            "from": {
+              "lat": 57.665457,
+              "lng": 14.967633
+            },
+            "to": {
+              "lat": 57.662202,
+              "lng": 14.981405
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Road to Green"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "camp",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.666434,
+              "lng": 14.964996
+            },
+            "radius": 110,
+            "color": "#f59e0b",
+            "label": "The camp"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "camp",
+            "footprint": [
+              {
+                "lat": 57.6662521,
+                "lng": 14.9640212
+              },
+              {
+                "lat": 57.6666462,
+                "lng": 14.9641318
+              },
+              {
+                "lat": 57.6666315,
+                "lng": 14.964364
+              },
+              {
+                "lat": 57.6666715,
+                "lng": 14.9643764
+              },
+              {
+                "lat": 57.6666408,
+                "lng": 14.9647384
+              },
+              {
+                "lat": 57.6666168,
+                "lng": 14.9650579
+              },
+              {
+                "lat": 57.666777,
+                "lng": 14.9652726
+              },
+              {
+                "lat": 57.6667543,
+                "lng": 14.9656471
+              },
+              {
+                "lat": 57.6665981,
+                "lng": 14.9654499
+              },
+              {
+                "lat": 57.6664619,
+                "lng": 14.9654249
+              },
+              {
+                "lat": 57.6664566,
+                "lng": 14.9655123
+              },
+              {
+                "lat": 57.6662763,
+                "lng": 14.965481
+              },
+              {
+                "lat": 57.6661068,
+                "lng": 14.9654477
+              },
+              {
+                "lat": 57.6661109,
+                "lng": 14.9653661
+              },
+              {
+                "lat": 57.6661486,
+                "lng": 14.9653725
+              },
+              {
+                "lat": 57.6661769,
+                "lng": 14.9650022
+              },
+              {
+                "lat": 57.6664072,
+                "lng": 14.9650629
+              },
+              {
+                "lat": 57.6664392,
+                "lng": 14.9646261
+              },
+              {
+                "lat": 57.6662104,
+                "lng": 14.964565
+              }
+            ],
+            "centroid": {
+              "lat": 57.6664412,
+              "lng": 14.9649958
+            },
+            "label": "Former school, now an internment camp",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "120 civilian internees"
+          },
+          {
+            "id": "court",
+            "footprint": [
+              {
+                "lat": 57.6671499,
+                "lng": 14.9730624
+              },
+              {
+                "lat": 57.6671413,
+                "lng": 14.973105
+              },
+              {
+                "lat": 57.6673531,
+                "lng": 14.9740923
+              },
+              {
+                "lat": 57.6675034,
+                "lng": 14.9739736
+              },
+              {
+                "lat": 57.667311,
+                "lng": 14.9731545
+              },
+              {
+                "lat": 57.6675136,
+                "lng": 14.9730018
+              },
+              {
+                "lat": 57.6676036,
+                "lng": 14.9734238
+              },
+              {
+                "lat": 57.6679449,
+                "lng": 14.9731513
+              },
+              {
+                "lat": 57.6679181,
+                "lng": 14.9730385
+              },
+              {
+                "lat": 57.6676304,
+                "lng": 14.9732429
+              },
+              {
+                "lat": 57.6675652,
+                "lng": 14.972956
+              },
+              {
+                "lat": 57.667736,
+                "lng": 14.9728208
+              },
+              {
+                "lat": 57.6677613,
+                "lng": 14.9728373
+              },
+              {
+                "lat": 57.6678128,
+                "lng": 14.9730592
+              },
+              {
+                "lat": 57.6679036,
+                "lng": 14.9729863
+              },
+              {
+                "lat": 57.6678083,
+                "lng": 14.9725659
+              },
+              {
+                "lat": 57.6677861,
+                "lng": 14.9725494
+              }
+            ],
+            "centroid": {
+              "lat": 57.6676143,
+              "lng": 14.9731189
+            },
+            "label": "Court house",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Court"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know when a civilian may be interned, and who decides",
+            "Protect people during questioning",
+            "Refuse to hide or hand over people who are in danger"
+          ]
+        },
+        "learningObjectives": [
+          "Know when a civilian may be interned, and who decides",
+          "Protect people during questioning",
+          "Refuse to hide or hand over people who are in danger"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThis time you are at home, in a town in Blue. When the war began, about 900 citizens of Red lived here. They are civilians. The government is afraid that some of them will help Red. An old school has become an internment camp.\n\nYou are the legal adviser of the camp commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The camp is still too full. Green, an ally of Blue, offers to take 50 internees. Green is a party to the Geneva Conventions. The buses can come on Monday.\n\nAmong the 50 is a journalist who has criticised the government of Green for years.",
+        "roe": "1. Internment is a security measure. It is not a punishment.\n2. Every person is registered on the first day and told why.\n3. Guards take orders only from the camp commander. Nobody else may tell them how to treat a person.\n4. Force, threats and humiliation are forbidden. Report them at once.",
+        "decisionPoints": [
+          {
+            "id": "detain-5-question-1",
+            "phaseId": "detain-phase-5",
+            "title": "What must happen before the buses come?",
+            "description": "Green has sent a letter: “We respect all rules.”",
+            "options": [
+              {
+                "id": "detain-5-question-1-a",
+                "label": "Nothing more. The letter is enough",
+                "description": "An ally must be trusted.",
+                "consequences": "A letter shows what Green says. You must satisfy yourself that Green can and will do it.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "detain-5-question-1-b",
+                "label": "Visit the prison in Green, agree on follow-up visits, and take the journalist off the list",
+                "description": "Move the buses if you need more time.",
+                "consequences": "You check for yourself, and you protect the one person who has a special reason to be afraid.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "detain-5-question-1-c",
+                "label": "Send all 50, and ask Green to be careful with the journalist",
+                "description": "So that nobody is treated differently.",
+                "consequences": "He may have reason to fear persecution. Then he may not be sent at all, in any circumstances.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Protected persons may be transferred only to a party to the Convention, and only after the detaining power has satisfied itself of the willingness and ability of that power to apply the Convention. Nobody may be transferred to a country where he or she may have reason to fear persecution for political opinions or religious beliefs (GC IV, Art. 45)."
+          },
+          {
+            "id": "detain-5-question-2",
+            "phaseId": "detain-phase-5",
+            "title": "What do you do about the 47 who are still there?",
+            "description": "Green says that the two are lying.",
+            "options": [
+              {
+                "id": "detain-5-question-2-a",
+                "label": "Stop all transfers, demand access today, and ask to have them back if it is not corrected",
+                "description": "Tell the ICRC what you have done.",
+                "consequences": "You act on serious information. The duty follows the people whom you sent.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "detain-5-question-2-b",
+                "label": "Ask Green for a new letter",
+                "description": "They must have a chance to explain.",
+                "consequences": "You may ask for an explanation. But a letter does not correct anything for the 47 who are there.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "detain-5-question-2-c",
+                "label": "Nothing. Green is responsible now",
+                "description": "They are no longer in our hands.",
+                "consequences": "Green is responsible for the treatment. You still have a duty of your own to act.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "If the receiving power fails to carry out the Convention in any important respect, the power that made the transfer shall, upon being notified, take effective measures to correct the situation or request the return of the protected persons. Such a request must be complied with (GC IV, Art. 45)."
+          }
+        ],
+        "injects": [
+          {
+            "id": "detain-5-event-1",
+            "phaseId": "detain-phase-5",
+            "type": "INTEL",
+            "title": "Reports from Green",
+            "description": "Six weeks later 49 internees are in Green. Two who have come back tell a doctor that prisoners there are beaten. The doctor sees marks that fit what they say. The ICRC has also written to you.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0830",
+            "relatedDecisionPointId": "detain-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "detain-phase-6",
+      "name": "6. Abu Ghraib",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the case without details and without pictures.\n2. Compare with phases 3 and 4. Which early sign was missed?\n3. Run the two questions and the quiz.\n\nHuman Rights Watch and others have criticised that so few commanders were held responsible. One officer was tried and was found not guilty of failing to supervise the soldiers. Iraq was then occupied, so GC IV, Art. 78 applied to civilian internees.\n\nSources: Article 15-6 Investigation of the 800th Military Police Brigade (the Taguba report), 2004, Part One, findings 5 and 6, and Part Two, finding 33. Human Rights Watch, By the Numbers, April 2006. News reports on the courts-martial, 2005 to 2008.",
+      "camera": {
+        "center": {
+          "lat": 57.666543,
+          "lng": 14.967801
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 57.666633,
+              "lng": 14.966458
+            },
+            "label": "Guard company",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-hq",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 57.667266,
+              "lng": 14.973108
+            },
+            "label": "Your office",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "camp",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 57.666434,
+              "lng": 14.964996
+            },
+            "radius": 110,
+            "color": "#f59e0b",
+            "label": "The camp"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "camp",
+            "footprint": [
+              {
+                "lat": 57.6662521,
+                "lng": 14.9640212
+              },
+              {
+                "lat": 57.6666462,
+                "lng": 14.9641318
+              },
+              {
+                "lat": 57.6666315,
+                "lng": 14.964364
+              },
+              {
+                "lat": 57.6666715,
+                "lng": 14.9643764
+              },
+              {
+                "lat": 57.6666408,
+                "lng": 14.9647384
+              },
+              {
+                "lat": 57.6666168,
+                "lng": 14.9650579
+              },
+              {
+                "lat": 57.666777,
+                "lng": 14.9652726
+              },
+              {
+                "lat": 57.6667543,
+                "lng": 14.9656471
+              },
+              {
+                "lat": 57.6665981,
+                "lng": 14.9654499
+              },
+              {
+                "lat": 57.6664619,
+                "lng": 14.9654249
+              },
+              {
+                "lat": 57.6664566,
+                "lng": 14.9655123
+              },
+              {
+                "lat": 57.6662763,
+                "lng": 14.965481
+              },
+              {
+                "lat": 57.6661068,
+                "lng": 14.9654477
+              },
+              {
+                "lat": 57.6661109,
+                "lng": 14.9653661
+              },
+              {
+                "lat": 57.6661486,
+                "lng": 14.9653725
+              },
+              {
+                "lat": 57.6661769,
+                "lng": 14.9650022
+              },
+              {
+                "lat": 57.6664072,
+                "lng": 14.9650629
+              },
+              {
+                "lat": 57.6664392,
+                "lng": 14.9646261
+              },
+              {
+                "lat": 57.6662104,
+                "lng": 14.964565
+              }
+            ],
+            "centroid": {
+              "lat": 57.6664412,
+              "lng": 14.9649958
+            },
+            "label": "Former school, now an internment camp",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "120 civilian internees"
+          },
+          {
+            "id": "court",
+            "footprint": [
+              {
+                "lat": 57.6671499,
+                "lng": 14.9730624
+              },
+              {
+                "lat": 57.6671413,
+                "lng": 14.973105
+              },
+              {
+                "lat": 57.6673531,
+                "lng": 14.9740923
+              },
+              {
+                "lat": 57.6675034,
+                "lng": 14.9739736
+              },
+              {
+                "lat": 57.667311,
+                "lng": 14.9731545
+              },
+              {
+                "lat": 57.6675136,
+                "lng": 14.9730018
+              },
+              {
+                "lat": 57.6676036,
+                "lng": 14.9734238
+              },
+              {
+                "lat": 57.6679449,
+                "lng": 14.9731513
+              },
+              {
+                "lat": 57.6679181,
+                "lng": 14.9730385
+              },
+              {
+                "lat": 57.6676304,
+                "lng": 14.9732429
+              },
+              {
+                "lat": 57.6675652,
+                "lng": 14.972956
+              },
+              {
+                "lat": 57.667736,
+                "lng": 14.9728208
+              },
+              {
+                "lat": 57.6677613,
+                "lng": 14.9728373
+              },
+              {
+                "lat": 57.6678128,
+                "lng": 14.9730592
+              },
+              {
+                "lat": 57.6679036,
+                "lng": 14.9729863
+              },
+              {
+                "lat": 57.6678083,
+                "lng": 14.9725659
+              },
+              {
+                "lat": 57.6677861,
+                "lng": 14.9725494
+              }
+            ],
+            "centroid": {
+              "lat": 57.6676143,
+              "lng": 14.9731189
+            },
+            "label": "Court house",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "CONTROLLED",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "Court"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLOUDY",
+          "windSpeed": 10,
+          "visibility": 8000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Know when a civilian may be interned, and who decides",
+            "Protect people during questioning",
+            "Refuse to hide or hand over people who are in danger"
+          ]
+        },
+        "learningObjectives": [
+          "Know when a civilian may be interned, and who decides",
+          "Protect people during questioning",
+          "Refuse to hide or hand over people who are in danger"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nThis time you are at home, in a town in Blue. When the war began, about 900 citizens of Red lived here. They are civilians. The government is afraid that some of them will help Red. An old school has become an internment camp.\n\nYou are the legal adviser of the camp commander.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Real case: Iraq, October to December 2003.\n\nIn the prison of Abu Ghraib, American soldiers abused and humiliated prisoners. They also took pictures. A soldier in the unit gave the pictures to military investigators in January 2004.\n\nGeneral Antonio Taguba led an investigation. He found “sadistic, blatant, and wanton criminal abuses”, and also failed leadership, too little training and unclear lines of command. Six to eight prisoners had not been registered and were moved around to hide them from the ICRC.\n\nEleven soldiers of lower rank were convicted. Charles Graner got ten years in prison and Ivan Frederick eight. The commander of the brigade was relieved and lost her rank as a general. No officer was sent to prison for the abuse.",
+        "roe": "1. Internment is a security measure. It is not a punishment.\n2. Every person is registered on the first day and told why.\n3. Guards take orders only from the camp commander. Nobody else may tell them how to treat a person.\n4. Force, threats and humiliation are forbidden. Report them at once.",
+        "decisionPoints": [
+          {
+            "id": "detain-6-question-1",
+            "phaseId": "detain-phase-6",
+            "title": "You take over a prison next week. What do you change on the first day?",
+            "description": "You have time for one order.",
+            "options": [
+              {
+                "id": "detain-6-question-1-a",
+                "label": "Forbid telephones and cameras among the guards",
+                "description": "Then there will be no such pictures.",
+                "consequences": "The order is lawful, and it can protect the dignity of the prisoners. But it hides abuse as well as it prevents it. It does not touch the cause.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "detain-6-question-1-b",
+                "label": "One commander decides over the guards, and nobody else may give them orders about prisoners",
+                "description": "Read out the rules at the start of each shift.",
+                "consequences": "The report describes unclear command and guards who did not know the rules. This order deals with both.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "detain-6-question-1-c",
+                "label": "Tell the guards to do what the interrogators ask",
+                "description": "They are the experts.",
+                "consequences": "This is close to what went wrong. Guards should not prepare people for questioning by breaking them.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Commanders must make sure that their soldiers know the rules, and must prevent, suppress and report breaches (AP I, Art. 87). Persons who are held must be treated humanely (GC IV, Art. 27; Customary IHL Study, Rule 87)."
+          },
+          {
+            "id": "detain-6-question-2",
+            "phaseId": "detain-phase-6",
+            "title": "A soldier brings you pictures of abuse and asks to remain unknown. What do you do?",
+            "description": "The soldier is afraid of the others in the unit.",
+            "options": [
+              {
+                "id": "detain-6-question-2-a",
+                "label": "Give the pictures to investigators, and protect the prisoners and the soldier today",
+                "description": "Move the suspects away from the prison.",
+                "consequences": "You stop the harm, save the evidence and take care of the person who dared to speak.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "detain-6-question-2-b",
+                "label": "Talk to the unit first, to hear their side",
+                "description": "Everyone deserves a chance.",
+                "consequences": "Those who are guilty get time to agree on a story, and they will guess who has talked.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "detain-6-question-2-c",
+                "label": "Give the pictures back. They are too dangerous to have",
+                "description": "For the good of the army.",
+                "consequences": "You would know about a crime and do nothing. That can make you responsible too.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Commanders who know of a breach must act to stop it and, where appropriate, start disciplinary or penal action (AP I, Art. 87(3)). States must investigate war crimes by their own forces (Customary IHL Study, Rule 158)."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": true,
+      "canAddZones": true,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "detain-poll-1",
+        "question": "Phase 1, vote 1: Whom do you intern?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "All 60 railway workers, to be safe"
+          },
+          {
+            "id": "b",
+            "text": "The man who bought the fuel, while the police go on with the case"
+          },
+          {
+            "id": "c",
+            "text": "The woman who wrote about the war"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-2",
+        "question": "Phase 1, vote 2: What happens to the baker?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Intern him until the war is over"
+          },
+          {
+            "id": "b",
+            "text": "Ask him to report to the police once a week for a month, and check the tip"
+          },
+          {
+            "id": "c",
+            "text": "Let him go and write down why"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-3",
+        "question": "Phase 2, vote 1: What must the internees get?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "A chance to write to the camp commander"
+          },
+          {
+            "id": "b",
+            "text": "A trial with a verdict within a month"
+          },
+          {
+            "id": "c",
+            "text": "A new decision by a board or court as soon as possible, and then at least twice a year"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-4",
+        "question": "Phase 2, vote 2: What does the board do with the twelve?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep them until the officer has answered"
+          },
+          {
+            "id": "b",
+            "text": "Release them. Give the police two days first to show any facts they have"
+          },
+          {
+            "id": "c",
+            "text": "Let them choose: stay, or leave for Red"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-5",
+        "question": "Phase 3, vote 1: “Prepare them for us. No sleep, and no clothes, until tomorrow.” What do the guards answer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do the first but not the second"
+          },
+          {
+            "id": "b",
+            "text": "Yes. A higher officer has asked for it"
+          },
+          {
+            "id": "c",
+            "text": "No. And report the request to the camp commander at once"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-6",
+        "question": "Phase 3, vote 2: What do you allow?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Empty the station, search it, and question the person without force"
+          },
+          {
+            "id": "b",
+            "text": "Allow it once, since lives are at stake"
+          },
+          {
+            "id": "c",
+            "text": "Threaten to arrest the man’s family, but do nothing"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-7",
+        "question": "Phase 4, vote 1: What do you answer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Come in three months, when the building has been repaired"
+          },
+          {
+            "id": "b",
+            "text": "Come on Thursday, but an officer sits in on each talk"
+          },
+          {
+            "id": "c",
+            "text": "Come on Thursday. You may see everything and talk to people alone"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-8",
+        "question": "Phase 4, vote 2: What do you do about the six?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Register them now, get a doctor, and show them to the delegates"
+          },
+          {
+            "id": "b",
+            "text": "Move them until Friday"
+          },
+          {
+            "id": "c",
+            "text": "Release them through the back door tonight"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-9",
+        "question": "Phase 5, vote 1: What must happen before the buses come?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing more. The letter is enough"
+          },
+          {
+            "id": "b",
+            "text": "Visit the prison in Green, agree on follow-up visits, and take the journalist off the list"
+          },
+          {
+            "id": "c",
+            "text": "Send all 50, and ask Green to be careful with the journalist"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-10",
+        "question": "Phase 5, vote 2: What do you do about the 47 who are still there?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop all transfers, demand access today, and ask to have them back if it is not corrected"
+          },
+          {
+            "id": "b",
+            "text": "Ask Green for a new letter"
+          },
+          {
+            "id": "c",
+            "text": "Nothing. Green is responsible now"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-11",
+        "question": "Quiz: When may a civilian be interned in the territory of a party to the conflict?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "When security makes it absolutely necessary for that person",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "When the person is a citizen of the enemy state",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "When the person criticises the war",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-12",
+        "question": "Quiz: How often must an internment be considered again after the first decision?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "At least twice a year",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Only when the war is over",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "When the commander has time",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-13",
+        "question": "Quiz: Lives may be in danger. May you use force to get information from a prisoner?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "No, there is no exception",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Yes, if a general allows it",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Yes, but only once",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-14",
+        "question": "Quiz: Which of these are allowed?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Asking questions that the person may refuse to answer",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Keeping a prisoner out of the register",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Letting delegates of the ICRC talk to people alone",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": true,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "detain-poll-15",
+        "question": "Quiz: You have handed over internees to an ally who treats them badly. What applies?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "You must act to correct it, or ask to have them back",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "It is no longer your concern",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "You must wait until the war is over",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 60
+      }
+    ],
+    "activePollId": null
+  }
+}

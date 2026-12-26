@@ -18,9 +18,10 @@ const AdvisorPanel = lazy(() => import('./components/AdvisorPanel'));
 const StartupModal = lazy(() => import('./components/StartupModal'));
 const ExportScenarioModal = lazy(() => import('./components/ExportScenarioModal'));
 
-import { ToolMode, Slide, PresenterSettings, Poll, PollVote, PointerState, ChatMessage, UnitDefinition, FactionDefinition, ViewerAnnotation, AnnotationAnswer, Position, BoundingBox, MapUnit, ViewerEdit, AIAdvisorMirrorState, MapTheme, ScenarioTimeline, AddMapImageOptions, McpEditLogEntry, CameraState } from './types';
+import { ToolMode, Slide, ScenarioState, PresenterSettings, Poll, PollVote, PointerState, ChatMessage, UnitDefinition, FactionDefinition, ViewerAnnotation, AnnotationAnswer, Position, BoundingBox, MapUnit, ViewerEdit, AIAdvisorMirrorState, MapTheme, ScenarioTimeline, AddMapImageOptions, McpEditLogEntry, CameraState } from './types';
 import { TouchDragData } from './hooks/useTouchDrag';
 import { AlertTriangle } from 'lucide-react';
+import type { Exercise } from './services/scenario/exercises';
 import { useIHLSearcher } from './hooks/useIHLSearcher';
 import { useProtectedSites } from './hooks/useProtectedSites';
 import { usePresenterChannel } from './hooks/usePresenterChannel';
@@ -82,6 +83,8 @@ const App: React.FC = () => {
     });
 
     const [showStartupModal, setShowStartupModal] = useState(true);
+    /** The start dialog was opened again from the menu, to choose an exercise. */
+    const [choosingExercise, setChoosingExercise] = useState(false);
     const [isExportModalOpen, setIsExportModalOpen] = useState(false);
     const [advisorEnabled, setAdvisorEnabled] = useState(false);
     const [advisorOpenRequestId, setAdvisorOpenRequestId] = useState(0);
@@ -1729,6 +1732,27 @@ const App: React.FC = () => {
         confirmReplacingScenario('Discard & Import', () => { void handleImportScenarioCore(file); });
     }, [confirmReplacingScenario, handleImportScenarioCore]);
 
+    /** Answers are kept with the exercise in this browser, so they are no reason to warn. */
+    const handleLearnAnswer = useCallback((state: ScenarioState) => {
+        const hadUnsavedWork = hasUnsavedWork();
+        handleStateUpdate(state);
+        if (!hadUnsavedWork) markAsInFile();
+    }, [hasUnsavedWork, handleStateUpdate, markAsInFile]);
+
+    const handleOpenExercise = useCallback((exercise: Exercise) => {
+        confirmReplacingScenario('Discard & Open', () => {
+            void exercise.load().then((file) => {
+                applyScenarioData(openScenario(JSON.stringify(file.default)).data, 'imported');
+                markAsInFile();
+                setShowStartupModal(false);
+                setAdvisorEnabled(true);
+                setAdvisorOpenRequestId((id) => id + 1);
+            }).catch(() => {
+                addToast({ message: 'The exercise could not be opened. Check your connection and try again.', type: 'error' });
+            });
+        });
+    }, [confirmReplacingScenario, applyScenarioData, markAsInFile, addToast]);
+
     const handleNewScenarioCore = useCallback(() => {
         resetScenario();
         setSelection(null);
@@ -2110,6 +2134,10 @@ const App: React.FC = () => {
                 scenarioName={scenarioName}
                 onRename={setScenarioName}
                 onNew={handleNewScenario}
+                onOpenExercises={() => {
+                    setChoosingExercise(true);
+                    setShowStartupModal(true);
+                }}
                 onExport={() => setIsExportModalOpen(true)}
                 onImport={handleImportScenario}
                 onOpenSettings={openSettings}
@@ -2235,9 +2263,11 @@ const App: React.FC = () => {
                     <StartupModal
                         isOpen={showStartupModal}
                         uiTheme={uiTheme}
-                        savedScenarioName={restoredScenarioName}
+                        savedScenarioName={choosingExercise ? scenarioName : restoredScenarioName}
+                        startWithExercises={choosingExercise}
                         onContinue={() => setShowStartupModal(false)}
                         onNewScenario={handleNewScenario}
+                        onOpenExercise={handleOpenExercise}
                         onImportScenario={handleImportScenario}
                     />
                 )}
@@ -2389,13 +2419,14 @@ const App: React.FC = () => {
                                 scaledRightWidth={clampedRightWidth}
                                 scaledBottomHeight={clampedBottomHeight}
                                 uiTheme={uiTheme}
-                                onUpdateState={handleStateUpdate}
+                                onUpdateState={handleLearnAnswer}
                                 onMirrorStateChange={handleAdvisorMirrorStateChange}
                                 defaultOpen={advisorOpenRequestId > 0}
                                 openRequestId={advisorOpenRequestId}
                                 mcpEditLog={mcpEditLog}
                                 onClearActivityLog={() => setMcpEditLog([])}
                                 onPushPoll={isPresenting && presenterConnected ? handlePushLearnPoll : undefined}
+                                onNextPhase={currentSlideIndex < slides.length - 1 ? () => setCurrentSlideIndex(currentSlideIndex + 1) : undefined}
                             />
                         </Suspense>
                     </AIErrorBoundary>

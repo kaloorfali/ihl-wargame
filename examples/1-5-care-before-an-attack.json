@@ -1,0 +1,2094 @@
+{
+  "scenarioName": "1.5 Care before an attack",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "care-phase-1",
+      "name": "1. An address on a list",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Ask: who wrote the list? When? From which source?\n2. Vote 1.\n3. Read the event. Let the group find both buildings on the map.\n4. Vote 2 and open AI > Learn.\n\nPoint to bring out: a list is a claim from the past. The duty to check is a duty of the people who plan and decide today.",
+      "camera": {
+        "center": {
+          "lat": 55.839543,
+          "lng": 13.30528
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-1",
+            "faction": "CIV",
+            "type": "HOUSE",
+            "position": {
+              "lat": 55.839563,
+              "lng": 13.302391
+            },
+            "label": "Homes",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 55.842165,
+              "lng": 13.300001
+            },
+            "label": "Blue drone, ready",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "adr",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.840209,
+              "lng": 13.303191
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "Address on the list"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "shop",
+            "footprint": [
+              {
+                "lat": 55.8403206,
+                "lng": 13.3036011
+              },
+              {
+                "lat": 55.8399532,
+                "lng": 13.3035113
+              },
+              {
+                "lat": 55.8401376,
+                "lng": 13.3027767
+              },
+              {
+                "lat": 55.8404256,
+                "lng": 13.302874
+              }
+            ],
+            "centroid": {
+              "lat": 55.8402093,
+              "lng": 13.3031908
+            },
+            "label": "Former furniture shop",
+            "legalStatus": "UNKNOWN",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          },
+          {
+            "id": "ware",
+            "footprint": [
+              {
+                "lat": 55.8396786,
+                "lng": 13.3083435
+              },
+              {
+                "lat": 55.8398978,
+                "lng": 13.3099755
+              },
+              {
+                "lat": 55.839572,
+                "lng": 13.3101202
+              },
+              {
+                "lat": 55.8393764,
+                "lng": 13.3087222
+              },
+              {
+                "lat": 55.8394237,
+                "lng": 13.3087011
+              },
+              {
+                "lat": 55.8393553,
+                "lng": 13.308212
+              },
+              {
+                "lat": 55.8393178,
+                "lng": 13.3081968
+              },
+              {
+                "lat": 55.8393698,
+                "lng": 13.3077917
+              },
+              {
+                "lat": 55.8398107,
+                "lng": 13.3079711
+              },
+              {
+                "lat": 55.8397588,
+                "lng": 13.3083761
+              }
+            ],
+            "centroid": {
+              "lat": 55.8395561,
+              "lng": 13.308641
+            },
+            "label": "Large warehouse",
+            "legalStatus": "UNKNOWN",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0800",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Check a target before the attack, and check it again",
+            "Choose the weapon and the hour that protect civilians",
+            "Give a warning that people can use",
+            "Stop an attack when the facts change"
+          ]
+        },
+        "learningObjectives": [
+          "Check a target before the attack, and check it again",
+          "Choose the weapon and the hour that protect civilians",
+          "Give a warning that people can use",
+          "Stop an attack when the facts change"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed uses a town behind the front to store ammunition. A small Blue planning group, with aircraft to help it, must find the store and prepare an attack. You sit in that group. The work takes about a week. Most people in the town have nothing to do with the war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Red uses a town behind the front to store ammunition. A small Blue planning group, with aircraft to help it, must find the store and prepare an attack. You sit in that group. The work takes about a week. Most people in the town have nothing to do with the war.\n\nDay 1. The target list has one address in this town: a former furniture shop. The list says: “Red ammunition store.” The information is three weeks old. An aircraft is ready this morning.\n\nDecide what must happen before the address may be used.",
+        "roe": "1. No attack without a check that is new enough to trust.\n2. Choose the weapon, the direction and the hour with the least danger to civilians.\n3. Warn civilians if the situation allows it.\n4. Anyone who sees that the facts have changed can stop the attack.",
+        "decisionPoints": [
+          {
+            "id": "care-1-question-1",
+            "phaseId": "care-phase-1",
+            "title": "What do you do with the address?",
+            "description": "The list was approved by a higher staff.",
+            "options": [
+              {
+                "id": "care-1-question-1-a",
+                "label": "Attack this morning",
+                "description": "The higher staff has already checked it.",
+                "consequences": "The higher staff checked three weeks ago. You can check again with little effort, so you must.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "care-1-question-1-b",
+                "label": "Ask the unit that proposed the address if it is still sure",
+                "description": "A quick telephone call.",
+                "consequences": "A useful first step. But the unit has nothing new, and you have a drone that can look today. One call is not everything that is feasible.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "care-1-question-1-c",
+                "label": "Send a drone and ask for new information about the building",
+                "description": "The aircraft waits.",
+                "consequences": "A day’s delay costs little here. New information tells you what the building is used for now.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Those who plan or decide upon an attack shall do everything feasible to verify that the objectives are neither civilians nor civilian objects (AP I, Art. 57(2)(a)(i); customary Rule 16)."
+          },
+          {
+            "id": "care-1-question-2",
+            "phaseId": "care-phase-1",
+            "title": "What happens to the target list now?",
+            "description": "The aircraft is still ready.",
+            "options": [
+              {
+                "id": "care-1-question-2-a",
+                "label": "Take the shop off the list, and start a new check of the warehouse",
+                "description": "Two trucks are a sign. They are not yet an answer.",
+                "consequences": "The shop is a civilian object today. The warehouse may be the store, and now you have a reason to look closely.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "care-1-question-2-b",
+                "label": "Move the address: attack the warehouse today",
+                "description": "The trucks explain the mistake on the list.",
+                "consequences": "You have seen two trucks for one minute. You do not know what is inside or who works there.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "care-1-question-2-c",
+                "label": "Attack both",
+                "description": "One of them must be right.",
+                "consequences": "You know that forty civilians stand at one of them. Attacking to be on the safe side is a direct attack on a civilian object.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "In case of doubt whether an object normally used for civilian purposes is used for military action, it shall be presumed not to be so used (AP I, Art. 52(3))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "care-1-event-1",
+            "phaseId": "care-phase-1",
+            "type": "INTEL",
+            "title": "What the drone sees",
+            "description": "About forty people stand in line outside the former furniture shop with bowls and bags. A sign at the door says “Kitchen for everyone”. Three hundred metres to the east, two Red army trucks leave a large warehouse.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1120",
+            "relatedDecisionPointId": "care-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "care-phase-2",
+      "name": "2. How sure is sure enough?",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Ask the group to list the sources and give each a mark from 1 to 5 for trust.\n2. Vote 1.\n3. Read the event. Two facts point one way and one fact points the other way.\n4. Vote 2. Ask what the commander must be told.\n\nPoint to bring out: the law does not ask for total certainty. It asks for what is practically possible, and for honesty about what you do not know.",
+      "camera": {
+        "center": {
+          "lat": 55.839543,
+          "lng": 13.308639
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 55.841713,
+              "lng": 13.30592
+            },
+            "label": "Blue drone",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-2",
+            "faction": "CIV",
+            "type": "CIVILIAN",
+            "position": {
+              "lat": 55.840583,
+              "lng": 13.3064
+            },
+            "label": "Man who sends messages",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "SUPPLY",
+            "position": {
+              "lat": 55.840085,
+              "lng": 13.310399
+            },
+            "label": "Red army trucks, seen four times",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "ware",
+            "footprint": [
+              {
+                "lat": 55.8396786,
+                "lng": 13.3083435
+              },
+              {
+                "lat": 55.8398978,
+                "lng": 13.3099755
+              },
+              {
+                "lat": 55.839572,
+                "lng": 13.3101202
+              },
+              {
+                "lat": 55.8393764,
+                "lng": 13.3087222
+              },
+              {
+                "lat": 55.8394237,
+                "lng": 13.3087011
+              },
+              {
+                "lat": 55.8393553,
+                "lng": 13.308212
+              },
+              {
+                "lat": 55.8393178,
+                "lng": 13.3081968
+              },
+              {
+                "lat": 55.8393698,
+                "lng": 13.3077917
+              },
+              {
+                "lat": 55.8398107,
+                "lng": 13.3079711
+              },
+              {
+                "lat": 55.8397588,
+                "lng": 13.3083761
+              }
+            ],
+            "centroid": {
+              "lat": 55.8395561,
+              "lng": 13.308641
+            },
+            "label": "Large warehouse",
+            "legalStatus": "UNKNOWN",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "OBSERVED",
+            "source": "MANUAL",
+            "observedUse": "Army trucks"
+          },
+          {
+            "id": "flat",
+            "footprint": [
+              {
+                "lat": 55.8409014,
+                "lng": 13.3083914
+              },
+              {
+                "lat": 55.8408493,
+                "lng": 13.3088156
+              },
+              {
+                "lat": 55.8407172,
+                "lng": 13.3087641
+              },
+              {
+                "lat": 55.8407332,
+                "lng": 13.3086341
+              },
+              {
+                "lat": 55.8405115,
+                "lng": 13.3085478
+              },
+              {
+                "lat": 55.8405476,
+                "lng": 13.3082536
+              }
+            ],
+            "centroid": {
+              "lat": 55.84071,
+              "lng": 13.3085678
+            },
+            "label": "Flats, about 90 residents",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0900",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Check a target before the attack, and check it again",
+            "Choose the weapon and the hour that protect civilians",
+            "Give a warning that people can use",
+            "Stop an attack when the facts change"
+          ]
+        },
+        "learningObjectives": [
+          "Check a target before the attack, and check it again",
+          "Choose the weapon and the hour that protect civilians",
+          "Give a warning that people can use",
+          "Stop an attack when the facts change"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed uses a town behind the front to store ammunition. A small Blue planning group, with aircraft to help it, must find the store and prepare an attack. You sit in that group. The work takes about a week. Most people in the town have nothing to do with the war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Day 2. You study the warehouse. A man in the town sends messages to Blue: “It is full of shells.” He is paid for each message. The drone has seen army trucks four times. Nobody has seen the inside.\n\nDecide how much more you need.",
+        "roe": "1. No attack without a check that is new enough to trust.\n2. Choose the weapon, the direction and the hour with the least danger to civilians.\n3. Warn civilians if the situation allows it.\n4. Anyone who sees that the facts have changed can stop the attack.",
+        "decisionPoints": [
+          {
+            "id": "care-2-question-1",
+            "phaseId": "care-phase-2",
+            "title": "Which check do you ask for?",
+            "description": "There is no attack on Blue at the moment. You have time.",
+            "options": [
+              {
+                "id": "care-2-question-1-a",
+                "label": "None until we are one hundred per cent sure",
+                "description": "No attack with any doubt left.",
+                "consequences": "You may choose this standard. The law does not require it, and in practice you may wait for ever.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "care-2-question-1-b",
+                "label": "Compare the messages with other sources that do not depend on the man",
+                "description": "Use the drone at night, radio signals and photographs.",
+                "consequences": "The sources can now confirm or correct each other. This is possible in the time you have.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "care-2-question-1-c",
+                "label": "None. The man lives there and has seen it",
+                "description": "Local knowledge is the best.",
+                "consequences": "He may be right. He may also be mistaken, or want the money. When other checks are possible, one paid source is too little.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "“Feasible” is generally understood as what is practicable or practically possible in the circumstances. Several states wrote this in declarations to AP I. The duty is to do everything feasible (AP I, Art. 57(2)(a)(i))."
+          },
+          {
+            "id": "care-2-question-2",
+            "phaseId": "care-phase-2",
+            "title": "You write to your commander. What does the note say?",
+            "description": "The commander will decide tomorrow.",
+            "options": [
+              {
+                "id": "care-2-question-2-a",
+                "label": "“The store is confirmed. No more checks are needed before the attack.”",
+                "description": "Close the file.",
+                "consequences": "The first sentence may be right. The second is wrong: the duty to check continues until the attack is over (AP I, Art. 57(2)(b)).",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "care-2-question-2-b",
+                "label": "“The store is confirmed.” Leave out the analyst’s doubt",
+                "description": "The commander wants a clear answer.",
+                "consequences": "The commander is the one who decides and must know what speaks against. A hidden doubt makes the check worthless.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "care-2-question-2-c",
+                "label": "“Shells are stored here. One doubt remains. We go on watching.”",
+                "description": "Name the sources, and describe the doubt about the farm goods.",
+                "consequences": "A reasonable person would now say that the warehouse is a military objective. The open question is important for the plan.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              }
+            ],
+            "legalImplications": "Several states have declared that decisions must rest on the information reasonably available to the commander at the time. An object is a military objective if its use makes an effective contribution to military action and its destruction offers a definite military advantage (AP I, Art. 52(2))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "care-2-event-1",
+            "phaseId": "care-phase-2",
+            "type": "INTEL",
+            "title": "Three new pieces",
+            "description": "1. At night, soldiers guard the doors and carry long wooden boxes. 2. On the radio, a Red officer says: “Send two hundred shells from the hall tonight.” The trucks leave ten minutes later. 3. A Blue photo analyst writes: “Some of the bags in the yard look like farm fertiliser.”",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "2340",
+            "relatedDecisionPointId": "care-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "care-phase-3",
+      "name": "3. Which weapon, which hour?",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Let teams mark on the map who is where at 04.00, 10.00 and 18.00.\n2. Vote 1.\n3. Read the event. Ask: is the plan still the same plan?\n4. Vote 2.\n\nPoint to bring out: when one part of the plan changes, the whole assessment must be made again.",
+      "camera": {
+        "center": {
+          "lat": 55.839543,
+          "lng": 13.308959
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "FIXED_WING",
+            "position": {
+              "lat": 55.836287,
+              "lng": 13.299201
+            },
+            "label": "Blue aircraft",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-3",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.838611,
+              "lng": 13.310243
+            },
+            "label": "300 pupils on school days",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "civ-4",
+            "faction": "CIV",
+            "type": "HOUSE",
+            "position": {
+              "lat": 55.840891,
+              "lng": 13.308568
+            },
+            "label": "About 90 residents",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "r1",
+            "from": {
+              "lat": 55.839556,
+              "lng": 13.308641
+            },
+            "to": {
+              "lat": 55.84071,
+              "lng": 13.308568
+            },
+            "label": "Warehouse to flats"
+          },
+          {
+            "id": "r2",
+            "from": {
+              "lat": 55.839556,
+              "lng": 13.308641
+            },
+            "to": {
+              "lat": 55.838792,
+              "lng": 13.309923
+            },
+            "label": "Warehouse to school"
+          }
+        ],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "ware",
+            "footprint": [
+              {
+                "lat": 55.8396786,
+                "lng": 13.3083435
+              },
+              {
+                "lat": 55.8398978,
+                "lng": 13.3099755
+              },
+              {
+                "lat": 55.839572,
+                "lng": 13.3101202
+              },
+              {
+                "lat": 55.8393764,
+                "lng": 13.3087222
+              },
+              {
+                "lat": 55.8394237,
+                "lng": 13.3087011
+              },
+              {
+                "lat": 55.8393553,
+                "lng": 13.308212
+              },
+              {
+                "lat": 55.8393178,
+                "lng": 13.3081968
+              },
+              {
+                "lat": 55.8393698,
+                "lng": 13.3077917
+              },
+              {
+                "lat": 55.8398107,
+                "lng": 13.3079711
+              },
+              {
+                "lat": 55.8397588,
+                "lng": 13.3083761
+              }
+            ],
+            "centroid": {
+              "lat": 55.8395561,
+              "lng": 13.308641
+            },
+            "label": "Large warehouse",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Shells stored inside"
+          },
+          {
+            "id": "flat",
+            "footprint": [
+              {
+                "lat": 55.8409014,
+                "lng": 13.3083914
+              },
+              {
+                "lat": 55.8408493,
+                "lng": 13.3088156
+              },
+              {
+                "lat": 55.8407172,
+                "lng": 13.3087641
+              },
+              {
+                "lat": 55.8407332,
+                "lng": 13.3086341
+              },
+              {
+                "lat": 55.8405115,
+                "lng": 13.3085478
+              },
+              {
+                "lat": 55.8405476,
+                "lng": 13.3082536
+              }
+            ],
+            "centroid": {
+              "lat": 55.84071,
+              "lng": 13.3085678
+            },
+            "label": "Flats, about 90 residents",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          },
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 55.838857,
+                "lng": 13.3103229
+              },
+              {
+                "lat": 55.83867,
+                "lng": 13.3104084
+              },
+              {
+                "lat": 55.8385841,
+                "lng": 13.3098129
+              },
+              {
+                "lat": 55.8385663,
+                "lng": 13.3096894
+              },
+              {
+                "lat": 55.8387533,
+                "lng": 13.3096039
+              },
+              {
+                "lat": 55.8388329,
+                "lng": 13.3096992
+              },
+              {
+                "lat": 55.8389943,
+                "lng": 13.3096254
+              },
+              {
+                "lat": 55.8390801,
+                "lng": 13.3102208
+              }
+            ],
+            "centroid": {
+              "lat": 55.8387922,
+              "lng": 13.3099229
+            },
+            "label": "School",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "School by day"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0745",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Check a target before the attack, and check it again",
+            "Choose the weapon and the hour that protect civilians",
+            "Give a warning that people can use",
+            "Stop an attack when the facts change"
+          ]
+        },
+        "learningObjectives": [
+          "Check a target before the attack, and check it again",
+          "Choose the weapon and the hour that protect civilians",
+          "Give a warning that people can use",
+          "Stop an attack when the facts change"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed uses a town behind the front to store ammunition. A small Blue planning group, with aircraft to help it, must find the store and prepare an attack. You sit in that group. The work takes about a week. Most people in the town have nothing to do with the war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Day 3, Friday morning. Your commander accepts that the warehouse is a military objective. Now you make the plan. South-east of it is a school. North of it are flats with about 90 people. You can use a small guided weapon that needs clear air, or large bombs that work in any weather but are less exact.\n\nDecide how and when.",
+        "roe": "1. No attack without a check that is new enough to trust.\n2. Choose the weapon, the direction and the hour with the least danger to civilians.\n3. Warn civilians if the situation allows it.\n4. Anyone who sees that the facts have changed can stop the attack.",
+        "decisionPoints": [
+          {
+            "id": "care-3-question-1",
+            "phaseId": "care-phase-3",
+            "title": "Choose the hour and the weapon.",
+            "description": "Shells will be in the warehouse for at least five more days.",
+            "options": [
+              {
+                "id": "care-3-question-1-a",
+                "label": "Sunday 04.00 with the small guided weapon",
+                "description": "The school is empty and the streets are quiet.",
+                "consequences": "The school is empty and the weapon keeps the effects close to the warehouse. People in the flats are at home, so they must be part of the next step.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "care-3-question-1-b",
+                "label": "Today at 10.00 with the small guided weapon",
+                "description": "The best light for the aircraft.",
+                "consequences": "Good for the aircraft and dangerous for 300 pupils. On Sunday they are at home, and the shells will still be there.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "care-3-question-1-c",
+                "label": "Sunday 04.00 with the large bombs",
+                "description": "To be sure that nothing is left.",
+                "consequences": "The hour is good. But the smaller weapon can do the job, and large bombs put the flats in much greater danger.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "All feasible precautions in the choice of means and methods must be taken, to avoid and in any event minimise harm to civilians (AP I, Art. 57(2)(a)(ii); customary Rule 17)."
+          },
+          {
+            "id": "care-3-question-2",
+            "phaseId": "care-phase-3",
+            "title": "The fog changes the plan. What now?",
+            "description": "The aircraft crew is ready on Sunday and would like to fly.",
+            "options": [
+              {
+                "id": "care-3-question-2-a",
+                "label": "Fly on Sunday with the large bombs",
+                "description": "They work in fog.",
+                "consequences": "The delay is one day and the target stays. You would give up the most important precaution for no military reason.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "care-3-question-2-b",
+                "label": "Fly on Sunday with the guided weapon and hope for a gap in the fog",
+                "description": "The crew is experienced.",
+                "consequences": "If the weapon cannot see the target, you do not know where it will land. Flats stand very close.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "care-3-question-2-c",
+                "label": "Move the attack to Monday night",
+                "description": "Then check again who is there.",
+                "consequences": "You keep the weapon and the quiet hour, and lose one day.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "care-3-question-2-d",
+                "label": "Ask if soldiers on the ground can take the warehouse instead",
+                "description": "No bombs at all.",
+                "consequences": "Lawful to consider, and sometimes better for civilians. The law does not say that you must send your own soldiers into great danger if an attack from the air is lawful.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The choice of means depends on the circumstances at the time. A weapon that cannot be directed at a specific military objective in these conditions may not be used (AP I, Art. 51(4)(b))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "care-3-event-1",
+            "phaseId": "care-phase-3",
+            "type": "ENVIRONMENTAL",
+            "title": "Fog",
+            "description": "The weather report for Sunday 04.00 says thick fog. The small guided weapon cannot see its target in fog. Monday night will be clear. The shells will still be there on Monday.",
+            "impact": "MEDIUM",
+            "requiresAction": true,
+            "timestamp": "0820",
+            "relatedDecisionPointId": "care-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "care-phase-4",
+      "name": "4. A warning people can use",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Ask everyone to write the warning they would like to receive themselves: what must it say?\n2. Vote 1. Discuss when surprise is a good reason and when it is only convenient.\n3. Read the event and run vote 2.\n4. Compare: who stayed, and why?\n\nPoint to bring out: a warning helps people. It never turns those who stay into targets.",
+      "camera": {
+        "center": {
+          "lat": 55.839995,
+          "lng": 13.308799
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-4",
+            "faction": "CIV",
+            "type": "HOUSE",
+            "position": {
+              "lat": 55.840891,
+              "lng": 13.308568
+            },
+            "label": "About 90 residents",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.838961,
+              "lng": 13.307521
+            },
+            "label": "Red guards",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 55.841713,
+              "lng": 13.30592
+            },
+            "label": "Blue drone",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "out",
+            "from": {
+              "lat": 55.840981,
+              "lng": 13.308568
+            },
+            "to": {
+              "lat": 55.842617,
+              "lng": 13.30528
+            },
+            "color": "#10b981",
+            "arrowType": "MOVEMENT",
+            "label": "Safe way out"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "risk",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.839556,
+              "lng": 13.308641
+            },
+            "radius": 150,
+            "color": "#f59e0b",
+            "label": "Possible effects if shells explode"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "ware",
+            "footprint": [
+              {
+                "lat": 55.8396786,
+                "lng": 13.3083435
+              },
+              {
+                "lat": 55.8398978,
+                "lng": 13.3099755
+              },
+              {
+                "lat": 55.839572,
+                "lng": 13.3101202
+              },
+              {
+                "lat": 55.8393764,
+                "lng": 13.3087222
+              },
+              {
+                "lat": 55.8394237,
+                "lng": 13.3087011
+              },
+              {
+                "lat": 55.8393553,
+                "lng": 13.308212
+              },
+              {
+                "lat": 55.8393178,
+                "lng": 13.3081968
+              },
+              {
+                "lat": 55.8393698,
+                "lng": 13.3077917
+              },
+              {
+                "lat": 55.8398107,
+                "lng": 13.3079711
+              },
+              {
+                "lat": 55.8397588,
+                "lng": 13.3083761
+              }
+            ],
+            "centroid": {
+              "lat": 55.8395561,
+              "lng": 13.308641
+            },
+            "label": "Large warehouse",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Shells stored inside"
+          },
+          {
+            "id": "flat",
+            "footprint": [
+              {
+                "lat": 55.8409014,
+                "lng": 13.3083914
+              },
+              {
+                "lat": 55.8408493,
+                "lng": 13.3088156
+              },
+              {
+                "lat": 55.8407172,
+                "lng": 13.3087641
+              },
+              {
+                "lat": 55.8407332,
+                "lng": 13.3086341
+              },
+              {
+                "lat": 55.8405115,
+                "lng": 13.3085478
+              },
+              {
+                "lat": 55.8405476,
+                "lng": 13.3082536
+              }
+            ],
+            "centroid": {
+              "lat": 55.84071,
+              "lng": 13.3085678
+            },
+            "label": "Flats, about 90 residents",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          },
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 55.838857,
+                "lng": 13.3103229
+              },
+              {
+                "lat": 55.83867,
+                "lng": 13.3104084
+              },
+              {
+                "lat": 55.8385841,
+                "lng": 13.3098129
+              },
+              {
+                "lat": 55.8385663,
+                "lng": 13.3096894
+              },
+              {
+                "lat": 55.8387533,
+                "lng": 13.3096039
+              },
+              {
+                "lat": 55.8388329,
+                "lng": 13.3096992
+              },
+              {
+                "lat": 55.8389943,
+                "lng": 13.3096254
+              },
+              {
+                "lat": 55.8390801,
+                "lng": 13.3102208
+              }
+            ],
+            "centroid": {
+              "lat": 55.8387922,
+              "lng": 13.3099229
+            },
+            "label": "School",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "School by day"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "2130",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 3000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Check a target before the attack, and check it again",
+            "Choose the weapon and the hour that protect civilians",
+            "Give a warning that people can use",
+            "Stop an attack when the facts change"
+          ]
+        },
+        "learningObjectives": [
+          "Check a target before the attack, and check it again",
+          "Choose the weapon and the hour that protect civilians",
+          "Give a warning that people can use",
+          "Stop an attack when the facts change"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed uses a town behind the front to store ammunition. A small Blue planning group, with aircraft to help it, must find the store and prepare an attack. You sit in that group. The work takes about a week. Most people in the town have nothing to do with the war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Day 6, Monday evening. The attack is planned for tonight at 03.00. The sky will be clear. About 90 people live in the flats north of the warehouse. If the shells explode, windows and walls there may break.\n\nDecide if and how to warn them.",
+        "roe": "1. No attack without a check that is new enough to trust.\n2. Choose the weapon, the direction and the hour with the least danger to civilians.\n3. Warn civilians if the situation allows it.\n4. Anyone who sees that the facts have changed can stop the attack.",
+        "decisionPoints": [
+          {
+            "id": "care-4-question-1",
+            "phaseId": "care-phase-4",
+            "title": "How do you warn the people in the flats?",
+            "description": "Red could move part of the shells if it hears about the attack. Moving everything would take two days.",
+            "options": [
+              {
+                "id": "care-4-question-1-a",
+                "label": "Drop leaflets over the whole region: “Stay away from military places”",
+                "description": "This has been done before.",
+                "consequences": "People in the flats cannot know when, where or how far to go. A warning that nobody can use is not effective.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "care-4-question-1-b",
+                "label": "Call and send messages at 22.00: which houses, which time, where to go",
+                "description": "Red will hear it too.",
+                "consequences": "Clear and specific, with time to act. Red can save only a few shells in five hours.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "care-4-question-1-c",
+                "label": "No warning at all",
+                "description": "Surprise is important in war.",
+                "consequences": "Many states accept surprise as a reason not to warn, for example when the target could escape or the crew would be in danger. Here most of the shells cannot move, so the reason is weak. A commander who chooses this must be able to explain it.",
+                "legalAssessment": "UNCERTAIN"
+              }
+            ],
+            "legalImplications": "Effective advance warning shall be given of attacks which may affect the civilian population, unless circumstances do not permit (AP I, Art. 57(2)(c); customary Rule 20). The need for surprise can be such a circumstance."
+          },
+          {
+            "id": "care-4-question-2",
+            "phaseId": "care-phase-4",
+            "title": "Twenty people are still in the cellar. What do you do?",
+            "description": "The attack is planned for 03.00. The aircraft can wait until 05.00.",
+            "options": [
+              {
+                "id": "care-4-question-2-a",
+                "label": "Attack at 03.00. They were warned",
+                "description": "Whoever stays accepts the risk.",
+                "consequences": "They cannot leave, and even a person who chose to stay would be a civilian. The harm to them must be assessed again.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "care-4-question-2-b",
+                "label": "Count the twenty as helpers of Red",
+                "description": "They do what the soldiers say.",
+                "consequences": "Old people in a cellar take no part in the fighting. Nothing makes them a target.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "care-4-question-2-c",
+                "label": "Move the attack to 05.00 and warn again",
+                "description": "Tell them of a safe way out, and ask the town’s ambulance service to help.",
+                "consequences": "You have two hours and use them. Then you assess the harm again, with the people who are really there.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Civilians who do not leave after a warning are still civilians. Precautions and the assessment of harm still apply. The enemy may not use civilians to shield military objectives, but if it does, your own duties remain (AP I, Art. 51(7) and (8))."
+          }
+        ],
+        "injects": [
+          {
+            "id": "care-4-event-1",
+            "phaseId": "care-phase-4",
+            "type": "CIVILIAN",
+            "title": "Who left and who stayed",
+            "description": "By midnight about 70 people have left. The drone sees that Red soldiers carry some boxes away. A woman on the telephone says: “There are twenty of us in the cellar. Most of us are old. The bus did not come. The soldiers said that we should stay.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "2355",
+            "relatedDecisionPointId": "care-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "care-phase-5",
+      "name": "5. The last minute",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 18
+      },
+      "notes": "About 18 minutes.\n1. Read the situation slowly. Give only 60 seconds for vote 1.\n2. Read the event. Give 60 seconds for vote 2.\n3. Ask: who in this chain could stop the attack? Answer: every one of them.\n4. Ask what makes it hard to stop: time, money, pride, orders.\n\nPoint to bring out: the duty to cancel is part of the attack itself.",
+      "camera": {
+        "center": {
+          "lat": 55.839633,
+          "lng": 13.308639
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "blue-2",
+            "faction": "BLUE",
+            "type": "FIXED_WING",
+            "position": {
+              "lat": 55.836739,
+              "lng": 13.298401
+            },
+            "label": "Blue aircraft, ten minutes away",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-1",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 55.841713,
+              "lng": 13.30592
+            },
+            "label": "Blue drone",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "red-1",
+            "faction": "RED",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 55.840222,
+              "lng": 13.307521
+            },
+            "label": "Red guards",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "air",
+            "from": {
+              "lat": 55.836739,
+              "lng": 13.298401
+            },
+            "to": {
+              "lat": 55.839556,
+              "lng": 13.308641
+            },
+            "color": "#3b82f6",
+            "arrowType": "MOVEMENT",
+            "label": "Planned attack"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "risk",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 55.839556,
+              "lng": 13.308641
+            },
+            "radius": 150,
+            "color": "#f59e0b",
+            "label": "Possible effects if shells explode"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "ware",
+            "footprint": [
+              {
+                "lat": 55.8396786,
+                "lng": 13.3083435
+              },
+              {
+                "lat": 55.8398978,
+                "lng": 13.3099755
+              },
+              {
+                "lat": 55.839572,
+                "lng": 13.3101202
+              },
+              {
+                "lat": 55.8393764,
+                "lng": 13.3087222
+              },
+              {
+                "lat": 55.8394237,
+                "lng": 13.3087011
+              },
+              {
+                "lat": 55.8393553,
+                "lng": 13.308212
+              },
+              {
+                "lat": 55.8393178,
+                "lng": 13.3081968
+              },
+              {
+                "lat": 55.8393698,
+                "lng": 13.3077917
+              },
+              {
+                "lat": 55.8398107,
+                "lng": 13.3079711
+              },
+              {
+                "lat": 55.8397588,
+                "lng": 13.3083761
+              }
+            ],
+            "centroid": {
+              "lat": 55.8395561,
+              "lng": 13.308641
+            },
+            "label": "Large warehouse",
+            "legalStatus": "MILITARY_OBJECTIVE",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "CONFIRMED",
+            "source": "MANUAL",
+            "observedUse": "Shells stored inside"
+          },
+          {
+            "id": "flat",
+            "footprint": [
+              {
+                "lat": 55.8409014,
+                "lng": 13.3083914
+              },
+              {
+                "lat": 55.8408493,
+                "lng": 13.3088156
+              },
+              {
+                "lat": 55.8407172,
+                "lng": 13.3087641
+              },
+              {
+                "lat": 55.8407332,
+                "lng": 13.3086341
+              },
+              {
+                "lat": 55.8405115,
+                "lng": 13.3085478
+              },
+              {
+                "lat": 55.8405476,
+                "lng": 13.3082536
+              }
+            ],
+            "centroid": {
+              "lat": 55.84071,
+              "lng": 13.3085678
+            },
+            "label": "Flats, about 90 residents",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          },
+          {
+            "id": "school",
+            "footprint": [
+              {
+                "lat": 55.838857,
+                "lng": 13.3103229
+              },
+              {
+                "lat": 55.83867,
+                "lng": 13.3104084
+              },
+              {
+                "lat": 55.8385841,
+                "lng": 13.3098129
+              },
+              {
+                "lat": 55.8385663,
+                "lng": 13.3096894
+              },
+              {
+                "lat": 55.8387533,
+                "lng": 13.3096039
+              },
+              {
+                "lat": 55.8388329,
+                "lng": 13.3096992
+              },
+              {
+                "lat": 55.8389943,
+                "lng": 13.3096254
+              },
+              {
+                "lat": 55.8390801,
+                "lng": 13.3102208
+              }
+            ],
+            "centroid": {
+              "lat": 55.8387922,
+              "lng": 13.3099229
+            },
+            "label": "School",
+            "legalStatus": "PROTECTED_EDUCATIONAL",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL",
+            "protectedFunction": "School by day"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0450",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 4000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "SPARSE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Check a target before the attack, and check it again",
+            "Choose the weapon and the hour that protect civilians",
+            "Give a warning that people can use",
+            "Stop an attack when the facts change"
+          ]
+        },
+        "learningObjectives": [
+          "Check a target before the attack, and check it again",
+          "Choose the weapon and the hour that protect civilians",
+          "Give a warning that people can use",
+          "Stop an attack when the facts change"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed uses a town behind the front to store ammunition. A small Blue planning group, with aircraft to help it, must find the store and prepare an attack. You sit in that group. The work takes about a week. Most people in the town have nothing to do with the war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "It is 04.50. The flats are empty now. The aircraft is on its way and will release its weapon in ten minutes. The drone watches the warehouse. You have an open line to the pilot.\n\nDecide what happens when the picture changes.",
+        "roe": "1. No attack without a check that is new enough to trust.\n2. Choose the weapon, the direction and the hour with the least danger to civilians.\n3. Warn civilians if the situation allows it.\n4. Anyone who sees that the facts have changed can stop the attack.",
+        "decisionPoints": [
+          {
+            "id": "care-5-question-1",
+            "phaseId": "care-phase-5",
+            "title": "A bus with its lights on stops at the warehouse gate. You have two minutes. What do you say to the pilot?",
+            "description": "You can see about thirty people. You cannot see who they are.",
+            "options": [
+              {
+                "id": "care-5-question-1-a",
+                "label": "“Turn away and wait.”",
+                "description": "The plan did not include thirty people.",
+                "consequences": "The harm you must expect has changed. A few minutes in the air give you time to see who they are.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "care-5-question-1-b",
+                "label": "“Continue. The plan is approved.”",
+                "description": "The bus may carry soldiers.",
+                "consequences": "It may. You do not know, and you can find out. An approval given before the bus came does not cover the bus.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "care-5-question-1-c",
+                "label": "“Continue, and stop only if headquarters calls back in time.”",
+                "description": "Let someone higher decide.",
+                "consequences": "Asking is good. Letting the weapon fall if nobody answers is not. Without an answer the attack must be suspended.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "An attack shall be cancelled or suspended if it becomes apparent that the objective is not a military one, or that the expected harm to civilians would be excessive (AP I, Art. 57(2)(b); customary Rule 19). In doubt, a person is considered a civilian (AP I, Art. 50(1)).",
+            "timeConstraint": "60 seconds"
+          },
+          {
+            "id": "care-5-question-2",
+            "phaseId": "care-phase-5",
+            "title": "About sixty people are now in the east end. The shells are in the west end. What do you decide?",
+            "description": "The aircraft has fuel for twenty minutes.",
+            "options": [
+              {
+                "id": "care-5-question-2-a",
+                "label": "Strike only the west end",
+                "description": "The weapon is very exact.",
+                "consequences": "The weapon is exact, but the shells will explode. You know this from your own plan. The people in the same building must be expected to die.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "care-5-question-2-b",
+                "label": "Strike the whole building",
+                "description": "Red has put them there, so Red carries the blame.",
+                "consequences": "Red’s act may be a serious breach. Sixty civilians are still sixty civilians, and you know that they are there.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "care-5-question-2-c",
+                "label": "Send the aircraft home",
+                "description": "Go back to watching and checking. Look for another way, such as stopping the trucks on the road.",
+                "consequences": "The store is still a military objective. Today it cannot be attacked without excessive harm. Trucks on an empty road may give a similar gain.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Civilians may not be used to shield military objectives (AP I, Art. 51(7)). A breach by one side does not release the other side from its duties (AP I, Art. 51(8)).",
+            "timeConstraint": "60 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "care-5-event-1",
+            "phaseId": "care-phase-5",
+            "type": "CIVILIAN",
+            "title": "They are going inside",
+            "description": "The people are families with blankets. They go in at the east end. More families arrive on foot. Someone from the town explains on the telephone: “We left our homes as you told us, and had nowhere to go. The soldiers opened the east end of the warehouse for us.” The shells are in the west end.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0456",
+            "relatedDecisionPointId": "care-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "care-phase-6",
+      "name": "6. The shelter in Amiriyah",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Tell the case. Give both views the same time.\n2. Explain the law of that war. It was a war between states. The United States was not a party to AP I and said that it accepted the duties of precaution and warning as custom.\n3. Answer the two questions.\n4. Say what is still not known: which checks were made before the attack was not made public at the time.\n5. Run the quiz.\n\nPoint to bring out: both sides may have told the truth about what they had seen. The missing question was who uses the building at the hour of the attack.\n\nSources: Middle East Watch (Human Rights Watch), Needless Deaths in the Gulf War, 1991, chapter 3, which quotes the American briefings by Lt. Gen. Thomas Kelly and Brig. Gen. Richard Neal. AP I, Arts. 57 and 65(1). The Pentagon’s own final report from 1992 was not used here. Instructors who can open it should read its section on the shelter.",
+      "camera": {
+        "center": {
+          "lat": 55.839543,
+          "lng": 13.3016
+        },
+        "zoom": 15
+      },
+      "state": {
+        "units": [
+          {
+            "id": "civ-6",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 55.841565,
+              "lng": 13.300121
+            },
+            "label": "Imagine: families who sleep in a shelter",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "blue-6",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 55.835563,
+              "lng": 13.297281
+            },
+            "label": "Blue staff",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [],
+        "buildingClassifications": [
+          {
+            "id": "shel",
+            "footprint": [
+              {
+                "lat": 55.8417995,
+                "lng": 13.3000017
+              },
+              {
+                "lat": 55.8417121,
+                "lng": 13.3004809
+              },
+              {
+                "lat": 55.8414049,
+                "lng": 13.3003032
+              },
+              {
+                "lat": 55.8414448,
+                "lng": 13.300084
+              },
+              {
+                "lat": 55.8415986,
+                "lng": 13.300173
+              },
+              {
+                "lat": 55.8416127,
+                "lng": 13.3000957
+              },
+              {
+                "lat": 55.8414552,
+                "lng": 13.3000045
+              },
+              {
+                "lat": 55.8414885,
+                "lng": 13.2998218
+              }
+            ],
+            "centroid": {
+              "lat": 55.8415645,
+              "lng": 13.3001206
+            },
+            "label": "Old public shelter",
+            "legalStatus": "UNKNOWN",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "NONE",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0430",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "URBAN",
+          "difficulty": "BASIC",
+          "trainingObjectives": [
+            "Check a target before the attack, and check it again",
+            "Choose the weapon and the hour that protect civilians",
+            "Give a warning that people can use",
+            "Stop an attack when the facts change"
+          ]
+        },
+        "learningObjectives": [
+          "Check a target before the attack, and check it again",
+          "Choose the weapon and the hour that protect civilians",
+          "Give a warning that people can use",
+          "Stop an attack when the facts change"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nRed uses a town behind the front to store ammunition. A small Blue planning group, with aircraft to help it, must find the store and prepare an attack. You sit in that group. The work takes about a week. Most people in the town have nothing to do with the war.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.",
+        "operationalNotes": "Real case: Baghdad, 13 February 1991.\n\nAt about 4.30 in the morning two American aircraft bombs hit a building in the Amiriyah district. It had been built in 1984 as a shelter for civilians. That night hundreds of people slept there. Human Rights Watch wrote that 200 to 300 civilians died. A forensic doctor in Baghdad counted 310 dead, about 130 of them children.\n\nThe United States said that the building had been changed into a military command centre, with communications, barbed wire and a painted roof. A general said that military activity had been seen in the last weeks and that there was no explanation for why civilians were there. Human Rights Watch answered that families had come to the shelter every evening, that a sign in the street showed the way to it, and that no warning had been given.",
+        "roe": "1. No attack without a check that is new enough to trust.\n2. Choose the weapon, the direction and the hour with the least danger to civilians.\n3. Warn civilians if the situation allows it.\n4. Anyone who sees that the facts have changed can stop the attack.",
+        "decisionPoints": [
+          {
+            "id": "care-6-question-1",
+            "phaseId": "care-phase-6",
+            "title": "You write one new rule for your staff after reading this case. Which one?",
+            "description": "Your target lists contain several old shelters and halls.",
+            "options": [
+              {
+                "id": "care-6-question-1-a",
+                "label": "“A building that has been confirmed once as military stays on the list.”",
+                "description": "It saves time.",
+                "consequences": "A building can have two uses, or change its use from one day to the next. This rule closes your eyes to that.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "care-6-question-1-b",
+                "label": "“No shelter may ever be attacked, whatever it is used for.”",
+                "description": "Simple and safe.",
+                "consequences": "You may order this. The law is less strict: a former shelter used as a command post can be a military objective, with precautions.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "care-6-question-1-c",
+                "label": "“Shortly before the attack, check who is there at that hour, and look for signs of civilians.”",
+                "description": "Ask what we have not seen.",
+                "consequences": "This is the question that the case teaches. People sleep at night, and daytime pictures do not show them.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The duty is to do everything feasible to verify the objective, and to cancel if it becomes apparent that the facts are different (AP I, Art. 57(2)(a)(i) and (b))."
+          },
+          {
+            "id": "care-6-question-2",
+            "phaseId": "care-phase-6",
+            "title": "Your enemy uses an old public shelter as a command post. You know that people may still go there. What do you order?",
+            "description": "The command post is important. It has been there for several weeks and cannot move quickly.",
+            "options": [
+              {
+                "id": "care-6-question-2-a",
+                "label": "Attack at 04.00, when the streets are empty",
+                "description": "Fewer people outside.",
+                "consequences": "The streets are empty because people sleep. In a shelter this is the hour with the most people inside.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "care-6-question-2-b",
+                "label": "Warn first: “This place is known as a military post. Civilians must leave by this day.” Then watch",
+                "description": "You lose surprise.",
+                "consequences": "For a state that is party to AP I, this is the rule for a shelter. It also protects people who do not know that the place is dangerous.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "care-6-question-2-c",
+                "label": "Attack without warning, because the enemy has changed the use of the building",
+                "description": "The sign on the door means nothing now.",
+                "consequences": "For Blue, which is party to AP I, this breaks Article 65(1) if the place is still a civil defence shelter. If it is no longer one, the ordinary duty to warn still applies when the situation allows.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Shelters for civilians belong to civil defence. Under AP I their protection may cease only after a warning with a reasonable time limit has been given and has not been followed (AP I, Arts. 61, 62(3) and 65(1)). Human Rights Watch used this rule. In 1991 the United States had not said if it regarded the rule as custom."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": false,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": []
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": false,
+      "canAddZones": false,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "care-poll-1",
+        "question": "Phase 1, vote 1: What do you do with the address?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack this morning"
+          },
+          {
+            "id": "b",
+            "text": "Ask the unit that proposed the address if it is still sure"
+          },
+          {
+            "id": "c",
+            "text": "Send a drone and ask for new information about the building"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000
+      },
+      {
+        "id": "care-poll-2",
+        "question": "Phase 1, vote 2: What happens to the target list now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take the shop off the list, and start a new check of the warehouse"
+          },
+          {
+            "id": "b",
+            "text": "Move the address: attack the warehouse today"
+          },
+          {
+            "id": "c",
+            "text": "Attack both"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001
+      },
+      {
+        "id": "care-poll-3",
+        "question": "Phase 2, vote 1: Which check do you ask for?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "None until we are one hundred per cent sure"
+          },
+          {
+            "id": "b",
+            "text": "Compare the messages with other sources that do not depend on the man"
+          },
+          {
+            "id": "c",
+            "text": "None. The man lives there and has seen it"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002
+      },
+      {
+        "id": "care-poll-4",
+        "question": "Phase 2, vote 2: You write to your commander. What does the note say?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "“The store is confirmed. No more checks are needed before the attack.”"
+          },
+          {
+            "id": "b",
+            "text": "“The store is confirmed.” Leave out the analyst’s doubt"
+          },
+          {
+            "id": "c",
+            "text": "“Shells are stored here. One doubt remains. We go on watching.”"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003
+      },
+      {
+        "id": "care-poll-5",
+        "question": "Phase 3, vote 1: Choose the hour and the weapon.",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sunday 04.00 with the small guided weapon"
+          },
+          {
+            "id": "b",
+            "text": "Today at 10.00 with the small guided weapon"
+          },
+          {
+            "id": "c",
+            "text": "Sunday 04.00 with the large bombs"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004
+      },
+      {
+        "id": "care-poll-6",
+        "question": "Phase 3, vote 2: The fog changes the plan. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fly on Sunday with the large bombs"
+          },
+          {
+            "id": "b",
+            "text": "Fly on Sunday with the guided weapon and hope for a gap in the fog"
+          },
+          {
+            "id": "c",
+            "text": "Move the attack to Monday night"
+          },
+          {
+            "id": "d",
+            "text": "Ask if soldiers on the ground can take the warehouse instead"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005
+      },
+      {
+        "id": "care-poll-7",
+        "question": "Phase 4, vote 1: How do you warn the people in the flats?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Drop leaflets over the whole region: “Stay away from military places”"
+          },
+          {
+            "id": "b",
+            "text": "Call and send messages at 22.00: which houses, which time, where to go"
+          },
+          {
+            "id": "c",
+            "text": "No warning at all"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006
+      },
+      {
+        "id": "care-poll-8",
+        "question": "Phase 4, vote 2: Twenty people are still in the cellar. What do you do?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack at 03.00. They were warned"
+          },
+          {
+            "id": "b",
+            "text": "Count the twenty as helpers of Red"
+          },
+          {
+            "id": "c",
+            "text": "Move the attack to 05.00 and warn again"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007
+      },
+      {
+        "id": "care-poll-9",
+        "question": "Phase 5, vote 1: A bus with its lights on stops at the warehouse gate. You have two minutes. What do you say to the pilot?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Turn away and wait.”"
+          },
+          {
+            "id": "b",
+            "text": "“Continue. The plan is approved.”"
+          },
+          {
+            "id": "c",
+            "text": "“Continue, and stop only if headquarters calls back in time.”"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008
+      },
+      {
+        "id": "care-poll-10",
+        "question": "Phase 5, vote 2: About sixty people are now in the east end. The shells are in the west end. What do you decide?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Strike only the west end"
+          },
+          {
+            "id": "b",
+            "text": "Strike the whole building"
+          },
+          {
+            "id": "c",
+            "text": "Send the aircraft home"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009
+      },
+      {
+        "id": "care-poll-11",
+        "question": "Quiz: A target list is three weeks old. What does the law ask of you?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trust it, because it is approved",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Do everything feasible to check it again",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Throw it away without reading it",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010
+      },
+      {
+        "id": "care-poll-12",
+        "question": "Quiz: What does “everything feasible” mean?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "What is practically possible in the circumstances",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "One hundred per cent certainty",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "What is quickest",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011
+      },
+      {
+        "id": "care-poll-13",
+        "question": "Quiz: Which warning is effective?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Stay away from military places”",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "“Leave the two houses north of the warehouse before 03.00 and go to the park”",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012
+      },
+      {
+        "id": "care-poll-14",
+        "question": "Quiz: People stay after a warning. What are they?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Still civilians",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Fighters",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "People without protection",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013
+      },
+      {
+        "id": "care-poll-15",
+        "question": "Quiz: Who has a duty to stop an attack when the facts change?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only the highest commander",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Those who plan, decide and carry out the attack, as far as they can",
+            "isCorrect": true
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014
+      }
+    ],
+    "activePollId": null
+  }
+}

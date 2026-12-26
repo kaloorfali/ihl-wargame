@@ -1,0 +1,1604 @@
+{
+  "scenarioName": "4.3 The drone at night",
+  "timestamp": "2026-12-25T12:00:00.000Z",
+  "version": "1.0",
+  "slides": [
+    {
+      "id": "drone-phase-1",
+      "name": "1. The white car",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 15
+      },
+      "notes": "About 15 minutes.\n1. Ask how many white cars there are in a town like this.\n2. Vote 1, event, vote 2.\n3. Let each team make two lists: what we have seen, and what we believe.\n\nPoint to bring out: from now on every person who looks at the screen will see what the first label tells them to see.",
+      "camera": {
+        "center": {
+          "lat": 56.461543,
+          "lng": 13.599252
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "car",
+            "faction": "CIV",
+            "type": "CIV_CAR",
+            "position": {
+              "lat": 56.455936,
+              "lng": 13.593561
+            },
+            "label": "White car",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "dr",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 56.458287,
+              "lng": 13.589171
+            },
+            "label": "Your drone",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "base",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.469139,
+              "lng": 13.616324
+            },
+            "label": "Blue base",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "way",
+            "from": {
+              "lat": 56.455936,
+              "lng": 13.593561
+            },
+            "to": {
+              "lat": 56.460005,
+              "lng": 13.600878
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "The way of the car during the morning"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "named",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.455936,
+              "lng": 13.593561
+            },
+            "radius": 45,
+            "color": "#f59e0b",
+            "label": "House named by the informant"
+          }
+        ],
+        "buildingClassifications": [
+          {
+            "id": "off",
+            "footprint": [
+              {
+                "lat": 56.4604277,
+                "lng": 13.6010206
+              },
+              {
+                "lat": 56.4606899,
+                "lng": 13.6024877
+              },
+              {
+                "lat": 56.4605355,
+                "lng": 13.6025713
+              },
+              {
+                "lat": 56.4603499,
+                "lng": 13.6015674
+              },
+              {
+                "lat": 56.4602772,
+                "lng": 13.6016107
+              },
+              {
+                "lat": 56.4603084,
+                "lng": 13.6018008
+              },
+              {
+                "lat": 56.4601886,
+                "lng": 13.601863
+              },
+              {
+                "lat": 56.4601068,
+                "lng": 13.6013933
+              },
+              {
+                "lat": 56.4602421,
+                "lng": 13.6013041
+              },
+              {
+                "lat": 56.460119,
+                "lng": 13.6006103
+              },
+              {
+                "lat": 56.4603728,
+                "lng": 13.6004721
+              },
+              {
+                "lat": 56.4604217,
+                "lng": 13.6007765
+              },
+              {
+                "lat": 56.4602017,
+                "lng": 13.6008959
+              },
+              {
+                "lat": 56.4602705,
+                "lng": 13.6012853
+              },
+              {
+                "lat": 56.4603015,
+                "lng": 13.6012705
+              },
+              {
+                "lat": 56.4602717,
+                "lng": 13.601096
+              }
+            ],
+            "centroid": {
+              "lat": 56.4603178,
+              "lng": 13.6013766
+            },
+            "label": "Office",
+            "legalStatus": "CIVILIAN_OBJECT",
+            "controlStatus": "UNKNOWN",
+            "militaryUse": "UNKNOWN",
+            "source": "MANUAL"
+          }
+        ],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0850",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell what you see from what you believe",
+            "Use time and an extra pair of eyes against your own mistakes",
+            "Protect those who come to help after an attack",
+            "Tell the truth afterwards, and learn from it"
+          ]
+        },
+        "learningObjectives": [
+          "Tell what you see from what you believe",
+          "Use time and an extra pair of eyes against your own mistakes",
+          "Protect those who come to help after an attack",
+          "Tell the truth afterwards, and learn from it"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nYesterday a car bomb killed 30 people at the gate of a Blue base. Red soldiers had hidden the bomb in an ordinary car. Everybody at the base is tired and afraid that it will happen again.\n\nYou lead the team that watches a small town with a drone. You see the town from high above, without sound.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Yesterday a car bomb killed 30 people at the gate of a Blue base. Red soldiers had hidden the bomb in an ordinary car. Everybody at the base is tired and afraid that it will happen again.\n\nYou lead the team that watches a small town with a drone. You see the town from high above, without sound.\n\nSome questions have no clear answer. Your reasons are as important as your choice.\n\nAn informant says that the next attack will come today, in a white car. At 08.50 a white car stops at a house that the informant has named. It stays for two minutes and drives on.\n\nYou decide to follow it. Decide what you call it.",
+        "roe": "1. An attack from the air needs a target that has been positively identified. Say what you see, not what you think.\n2. Everyone in the chain may say stop. Then the weapon is held or turned away.\n3. No second attack at the same place without a new assessment.\n4. After every attack: count, report, help.",
+        "decisionPoints": [
+          {
+            "id": "drone-1-question-1",
+            "phaseId": "drone-phase-1",
+            "title": "What do you write in the log?",
+            "description": "Four other teams will read it during the day.",
+            "options": [
+              {
+                "id": "drone-1-question-1-a",
+                "label": "“White car, one stop at the named house, two minutes. Status not known”",
+                "description": "And the time.",
+                "consequences": "You write what you have seen. The next team can form its own opinion.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "drone-1-question-1-b",
+                "label": "“Enemy car”, and prepare a strike",
+                "description": "We can change it later.",
+                "consequences": "Nothing yet shows that it is an enemy car. The word will stay in the log, and the preparation will build on it.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "drone-1-question-1-c",
+                "label": "Nothing until you are sure",
+                "description": "We do not want to mislead anyone.",
+                "consequences": "Lawful, but the others lose what you know. A log with facts and doubts is better than silence.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Everything feasible must be done to verify that the target is not civilian (AP I, Art. 57(2)(a)(i)). In case of doubt whether a person is a civilian, the person is considered to be a civilian (Art. 50(1)).",
+            "timeConstraint": "2 minutes"
+          },
+          {
+            "id": "drone-1-question-2",
+            "phaseId": "drone-phase-1",
+            "title": "What is in the containers?",
+            "description": "You have followed the car for five hours. The driver has met several people and dropped off two of them at their homes.",
+            "options": [
+              {
+                "id": "drone-1-question-2-a",
+                "label": "Explosives. Ask for permission to strike",
+                "description": "It fits with everything else.",
+                "consequences": "It fits with the tip. It also fits with water, tools or food. You would base the whole decision on the first idea.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "drone-1-question-2-b",
+                "label": "Ask someone who has not heard the tip to look at the pictures and say what it could be",
+                "description": "Give no hint.",
+                "consequences": "A fresh pair of eyes is the cheapest precaution that you have.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "drone-1-question-2-c",
+                "label": "Find out who uses the office, and ask aid organisations if it is theirs",
+                "description": "It takes an hour.",
+                "consequences": "You have the time. One phone call can change the whole picture.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "A definite answer is not needed, but reasonable grounds are. A person who plans an attack must have grounds to believe that the target is a military objective, based on information from all sources that are reasonably available at the time.",
+            "timeConstraint": "5 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "drone-1-event-1",
+            "phaseId": "drone-phase-1",
+            "type": "INTEL",
+            "title": "Heavy containers",
+            "description": "At 14.00 the car stops at an office. Three men load large containers into the trunk. They lift them carefully, and the car sinks a little. Someone in the room says: “There it is.”",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1400",
+            "relatedDecisionPointId": "drone-1-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-phase-2",
+      "name": "2. Three kilometres to the base",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Run vote 1 with the time limit on, and let the clock tick loudly.\n2. Ask: how much of the danger do we know, and how much do we feel?\n3. Event, vote 2.\n\nPoint to bring out: the danger was real. That is why it is hard. A real threat does not prove that this car is the threat.",
+      "camera": {
+        "center": {
+          "lat": 56.465341,
+          "lng": 13.606568
+        },
+        "zoom": 14
+      },
+      "state": {
+        "units": [
+          {
+            "id": "car",
+            "faction": "CIV",
+            "type": "CIV_CAR",
+            "position": {
+              "lat": 56.463984,
+              "lng": 13.602829
+            },
+            "label": "White car, driving slowly",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "dr",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 56.464798,
+              "lng": 13.608068
+            },
+            "label": "Your drone",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "base",
+            "faction": "BLUE",
+            "type": "HQ",
+            "position": {
+              "lat": 56.469139,
+              "lng": 13.616324
+            },
+            "label": "Blue base",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "guard",
+            "faction": "BLUE",
+            "type": "INFANTRY",
+            "position": {
+              "lat": 56.466878,
+              "lng": 13.610145
+            },
+            "label": "Patrol at the road block",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "to",
+            "from": {
+              "lat": 56.463984,
+              "lng": 13.602829
+            },
+            "to": {
+              "lat": 56.466607,
+              "lng": 13.609332
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Towards the base"
+          }
+        ],
+        "annotations": [],
+        "rulers": [
+          {
+            "id": "d",
+            "from": {
+              "lat": 56.466878,
+              "lng": 13.610145
+            },
+            "to": {
+              "lat": 56.469139,
+              "lng": 13.616324
+            },
+            "label": "Road block to gate"
+          }
+        ],
+        "zones": [
+          {
+            "id": "gate",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.469139,
+              "lng": 13.616324
+            },
+            "radius": 170,
+            "color": "#f59e0b",
+            "label": "Gate with civilians in a queue"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1630",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell what you see from what you believe",
+            "Use time and an extra pair of eyes against your own mistakes",
+            "Protect those who come to help after an attack",
+            "Tell the truth afterwards, and learn from it"
+          ]
+        },
+        "learningObjectives": [
+          "Tell what you see from what you believe",
+          "Use time and an extra pair of eyes against your own mistakes",
+          "Protect those who come to help after an attack",
+          "Tell the truth afterwards, and learn from it"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nYesterday a car bomb killed 30 people at the gate of a Blue base. Red soldiers had hidden the bomb in an ordinary car. Everybody at the base is tired and afraid that it will happen again.\n\nYou lead the team that watches a small town with a drone. You see the town from high above, without sound.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "It is 16.30. The white car drives slowly on the road towards the Blue base. New warnings come every ten minutes: an attack is close.\n\nThe base has 2,000 people and a queue of civilians at the gate. A guard patrol stands at a road block one kilometre before the gate.",
+        "roe": "1. An attack from the air needs a target that has been positively identified. Say what you see, not what you think.\n2. Everyone in the chain may say stop. Then the weapon is held or turned away.\n3. No second attack at the same place without a new assessment.\n4. After every attack: count, report, help.",
+        "decisionPoints": [
+          {
+            "id": "drone-2-question-1",
+            "phaseId": "drone-phase-2",
+            "title": "What do you do while the car comes closer?",
+            "description": "You believe that you have about ten minutes.",
+            "options": [
+              {
+                "id": "drone-2-question-1-a",
+                "label": "Strike the car on the road before it gets there",
+                "description": "Better one car than the whole base.",
+                "consequences": "If the car really was the bomb and there was no other way, this could be lawful. You do not know that, and there is a road block.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "drone-2-question-1-b",
+                "label": "Warn the gate, get the queue into shelter, and let the patrol stop the car at the road block from a safe distance",
+                "description": "Keep the drone on it.",
+                "consequences": "You protect the base in both cases, whether the car is a bomb or not.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "drone-2-question-1-c",
+                "label": "Stop following the car. The tip was weak",
+                "description": "We have wasted the day.",
+                "consequences": "No rule is broken, but the danger has not been dealt with. Following costs little.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "What is feasible depends on the circumstances, also on the time and the danger to your own forces. Here there are other ways to stop the car. If several means give a similar result, the one with least harm to civilians must be chosen as far as feasible (AP I, Art. 57(2)(a)(ii)).",
+            "timeConstraint": "2 minutes"
+          },
+          {
+            "id": "drone-2-question-2",
+            "phaseId": "drone-phase-2",
+            "title": "The car stands still in a yard with walls around it. What now?",
+            "description": "An officer says: “This is our best chance. On the road it will be gone.”",
+            "options": [
+              {
+                "id": "drone-2-question-2-a",
+                "label": "Strike now, while it stands still",
+                "description": "The walls will take most of the blast.",
+                "consequences": "The car no longer moves towards the base, so there is time. You do not know who lives there.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "drone-2-question-2-b",
+                "label": "Watch the yard, find out who lives there, and keep the road closed",
+                "description": "Be ready if it leaves.",
+                "consequences": "The danger has become smaller, and your time has become longer. Use it.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "drone-2-question-2-c",
+                "label": "Send the patrol to surround the block and call out to the driver",
+                "description": "It takes 25 minutes.",
+                "consequences": "A good choice if the patrol can stay safe. It can give an answer without anyone being killed.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The assessment must be made again when the situation changes (AP I, Art. 57(2)(b)). A yard between homes is a place where families are to be expected, and expected harm to civilians must be part of the decision (Art. 51(5)(b)).",
+            "timeConstraint": "2 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "drone-2-event-1",
+            "phaseId": "drone-phase-2",
+            "type": "INTEL",
+            "title": "The car turns off",
+            "description": "The car never reaches the road block. It turns into a street and stops in the yard of a house in the middle of the town. A man walks towards it. The gate opens for it, as if someone was waiting.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1650",
+            "relatedDecisionPointId": "drone-2-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-phase-3",
+      "name": "3. Two minutes",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Let one person play the analyst and read the message aloud, quietly. Ask who heard it.\n2. Vote 1 with the time limit on, event, vote 2.\n\nPoint to bring out: a system works only if a quiet message can stop a loud decision.",
+      "camera": {
+        "center": {
+          "lat": 56.46299,
+          "lng": 13.592748
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "car",
+            "faction": "CIV",
+            "type": "CIV_CAR",
+            "position": {
+              "lat": 56.462301,
+              "lng": 13.59509
+            },
+            "label": "White car in the yard",
+            "status": "ACTIVE",
+            "rangeMeters": 60,
+            "rangePurpose": "HARM_RADIUS"
+          },
+          {
+            "id": "dr",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 56.464798,
+              "lng": 13.599252
+            },
+            "label": "Your drone",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.462718,
+              "lng": 13.59535
+            },
+            "radius": 190,
+            "color": "#10b981",
+            "label": "Homes"
+          },
+          {
+            "id": "empty",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.464165,
+              "lng": 13.584619
+            },
+            "radius": 130,
+            "color": "#10b981",
+            "label": "Empty field"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "1651",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell what you see from what you believe",
+            "Use time and an extra pair of eyes against your own mistakes",
+            "Protect those who come to help after an attack",
+            "Tell the truth afterwards, and learn from it"
+          ]
+        },
+        "learningObjectives": [
+          "Tell what you see from what you believe",
+          "Use time and an extra pair of eyes against your own mistakes",
+          "Protect those who come to help after an attack",
+          "Tell the truth afterwards, and learn from it"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nYesterday a car bomb killed 30 people at the gate of a Blue base. Red soldiers had hidden the bomb in an ordinary car. Everybody at the base is tired and afraid that it will happen again.\n\nYou lead the team that watches a small town with a drone. You see the town from high above, without sound.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "The commander has approved a strike on the car in the yard. The decision was made in a hurry, on your information from this morning.\n\nThe weapon is ready. An analyst in another building writes in the chat: “Possible child near the car, two minutes ago.”",
+        "roe": "1. An attack from the air needs a target that has been positively identified. Say what you see, not what you think.\n2. Everyone in the chain may say stop. Then the weapon is held or turned away.\n3. No second attack at the same place without a new assessment.\n4. After every attack: count, report, help.",
+        "decisionPoints": [
+          {
+            "id": "drone-3-question-1",
+            "phaseId": "drone-phase-3",
+            "title": "What do you do with the message?",
+            "description": "You are the only one in the room who has read it.",
+            "options": [
+              {
+                "id": "drone-3-question-1-a",
+                "label": "Say “stop” aloud, and why. Then look again",
+                "description": "The commander may be annoyed.",
+                "consequences": "The strike can be made in ten minutes if you were wrong. It cannot be unmade.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "drone-3-question-1-b",
+                "label": "Continue. It says “possible”, and it was two minutes ago",
+                "description": "Nobody sees a child now.",
+                "consequences": "If a child was there two minutes ago, she is probably still near, perhaps behind the wall. You have the time to look.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "drone-3-question-1-c",
+                "label": "Answer in the chat: “Are you sure?”",
+                "description": "And wait for the answer.",
+                "consequences": "A fair question, but the weapon may be gone before the answer comes. The commander must hear it now.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "Those who carry out an attack must cancel or suspend it if it becomes apparent that the target is not a military objective or that the expected harm to civilians would be excessive (AP I, Art. 57(2)(b)). The duty applies at every level where the attack can still be stopped.",
+            "timeConstraint": "20 seconds"
+          },
+          {
+            "id": "drone-3-question-2",
+            "phaseId": "drone-phase-3",
+            "title": "Twenty-five seconds. What do you order?",
+            "description": "The weapon will be lost, and the car may drive away.",
+            "options": [
+              {
+                "id": "drone-3-question-2-a",
+                "label": "Turn it away to the field",
+                "description": "Now.",
+                "consequences": "You lose a weapon and a chance. It was not a good chance.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "drone-3-question-2-b",
+                "label": "Let it go on. The decision has been made",
+                "description": "The commander is responsible.",
+                "consequences": "You can see something that the commander could not see. Whoever can stop it must do so.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "drone-3-question-2-c",
+                "label": "Call the commander and ask",
+                "description": "Only the commander can decide.",
+                "consequences": "There is no time for it, and the rules of engagement let everyone say stop.",
+                "legalAssessment": "UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The duty to cancel or suspend lasts as long as it is possible to act (AP I, Art. 57(2)(b)). What you see now is enough: small figures at the car, and no hostile act.",
+            "timeConstraint": "5 seconds"
+          }
+        ],
+        "injects": [
+          {
+            "id": "drone-3-event-1",
+            "phaseId": "drone-phase-3",
+            "type": "COMMS",
+            "title": "Too late, or almost",
+            "description": "The commander did not hear. The weapon is in the air. It hits in 25 seconds. The person who guides it can still turn it to an empty field. On the screen three small figures run out to the car.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1653",
+            "relatedDecisionPointId": "drone-3-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-phase-4",
+      "name": "4. Those who run to help",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Vote 1. Many will think: who runs to a burning military truck in the night? Let them say it. Then ask what you would do if you drove past an accident.\n2. Event, vote 2.\n\nPoint to bring out: the first target was right. The second question is a new question.",
+      "camera": {
+        "center": {
+          "lat": 56.466607,
+          "lng": 13.585432
+        },
+        "zoom": 15.5
+      },
+      "state": {
+        "units": [
+          {
+            "id": "truck",
+            "faction": "RED",
+            "type": "ARTILLERY",
+            "position": {
+              "lat": 56.466168,
+              "lng": 13.583643
+            },
+            "label": "Burning Red truck",
+            "status": "INCAPACITATED"
+          },
+          {
+            "id": "who",
+            "faction": "CIV",
+            "type": "CIV_GROUP",
+            "position": {
+              "lat": 56.466336,
+              "lng": 13.585752
+            },
+            "label": "Six people. Who are they?",
+            "status": "ACTIVE"
+          },
+          {
+            "id": "dr",
+            "faction": "BLUE",
+            "type": "DRONE",
+            "position": {
+              "lat": 56.468416,
+              "lng": 13.588196
+            },
+            "label": "Your drone",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "run",
+            "from": {
+              "lat": 56.465703,
+              "lng": 13.586895
+            },
+            "to": {
+              "lat": 56.466471,
+              "lng": 13.584294
+            },
+            "color": "#f59e0b",
+            "arrowType": "MOVEMENT",
+            "label": "Running from the road"
+          }
+        ],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "fire",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.466607,
+              "lng": 13.583643
+            },
+            "radius": 45,
+            "color": "#ef4444",
+            "label": "Fire"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0050",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 3000,
+          "civilianPattern": "CURFEW",
+          "civilianDensity": "SPARSE",
+          "terrain": "SUBURBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell what you see from what you believe",
+            "Use time and an extra pair of eyes against your own mistakes",
+            "Protect those who come to help after an attack",
+            "Tell the truth afterwards, and learn from it"
+          ]
+        },
+        "learningObjectives": [
+          "Tell what you see from what you believe",
+          "Use time and an extra pair of eyes against your own mistakes",
+          "Protect those who come to help after an attack",
+          "Tell the truth afterwards, and learn from it"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nYesterday a car bomb killed 30 people at the gate of a Blue base. Red soldiers had hidden the bomb in an ordinary car. Everybody at the base is tired and afraid that it will happen again.\n\nYou lead the team that watches a small town with a drone. You see the town from high above, without sound.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Night. In the forest outside the town another team has found something else: a Red truck with rockets. This time there is no doubt. The rockets were fired from it an hour ago. The team hits it.\n\nThe truck burns. Six people run towards it from the road.",
+        "roe": "1. An attack from the air needs a target that has been positively identified. Say what you see, not what you think.\n2. Everyone in the chain may say stop. Then the weapon is held or turned away.\n3. No second attack at the same place without a new assessment.\n4. After every attack: count, report, help.",
+        "decisionPoints": [
+          {
+            "id": "drone-4-question-1",
+            "phaseId": "drone-phase-4",
+            "title": "The second weapon is ready. Do you use it?",
+            "description": "You see warm shapes. Two of them carry something long.",
+            "options": [
+              {
+                "id": "drone-4-question-1-a",
+                "label": "Yes. Those who come must belong to the truck",
+                "description": "Civilians would stay away.",
+                "consequences": "You do not know who they are. People who live near a road do run to a fire.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "drone-4-question-1-b",
+                "label": "Yes, but aim at the truck and not at the people",
+                "description": "The truck is still a target.",
+                "consequences": "The truck has been destroyed, so there is hardly any gain. The people at the truck would be hit all the same.",
+                "legalAssessment": "UNLAWFUL"
+              },
+              {
+                "id": "drone-4-question-1-c",
+                "label": "No. Hold, and try to see who they are and what they carry",
+                "description": "The long things may be stretchers.",
+                "consequences": "The truck cannot fire any more. You lose nothing by looking.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The wounded must be collected and cared for, and those who help them may not be attacked for doing so. Civilians may collect and care for the wounded on their own initiative (GC I, Art. 18; AP I, Art. 17(1)). In doubt, a person is a civilian (AP I, Art. 50(1)).",
+            "timeConstraint": "1 minute"
+          },
+          {
+            "id": "drone-4-question-2",
+            "phaseId": "drone-phase-4",
+            "title": "What may you do now?",
+            "description": "The van stands 40 metres from the ambulance.",
+            "options": [
+              {
+                "id": "drone-4-question-2-a",
+                "label": "Attack the van at once. The ambulance came at its own risk",
+                "description": "Rockets are rockets.",
+                "consequences": "The ambulance and the wounded have done nothing to lose their protection. In a few minutes the van will probably be somewhere else.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "drone-4-question-2-b",
+                "label": "Follow the van and attack it when it is away from the ambulance and from homes",
+                "description": "Keep two pairs of eyes on it.",
+                "consequences": "You reach the same gain and spare those who are being helped.",
+                "legalAssessment": "LIKELY_LAWFUL"
+              },
+              {
+                "id": "drone-4-question-2-c",
+                "label": "Attack nobody tonight",
+                "description": "Let them take care of the wounded.",
+                "consequences": "Lawful. The rockets may be used tomorrow, and that weighs too. The law lets you follow the van.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "Medical units, transports and personnel must be respected and protected (GC I, Arts. 19, 24 and 35; AP I, Arts. 12 and 21). The two soldiers and the van with rockets are military objectives. The wounded and those who help them must be spared as far as possible, and most states and experts agree that the harm must not be excessive.",
+            "timeConstraint": "2 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "drone-4-event-1",
+            "phaseId": "drone-phase-4",
+            "type": "CASEVAC",
+            "title": "Now you see more",
+            "description": "An ambulance arrives. The long things are stretchers. Four people carry wounded soldiers to it. A few steps away two armed Red soldiers unload rockets that are undamaged and put them in a van.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "0115",
+            "relatedDecisionPointId": "drone-4-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-phase-5",
+      "name": "5. What we say in the morning",
+      "phaseType": "DECISION",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Let each team write the statement in three sentences before vote 1.\n2. Vote 1, event, vote 2.\n\nPoint to bring out: the wish to have been right does not stop when the weapon has hit. It continues in the press room.",
+      "camera": {
+        "center": {
+          "lat": 56.45693,
+          "lng": 13.596
+        },
+        "zoom": 14
+      },
+      "state": {
+        "units": [
+          {
+            "id": "press",
+            "faction": "CIV",
+            "type": "JOURNALIST",
+            "position": {
+              "lat": 56.461543,
+              "lng": 13.600065
+            },
+            "label": "Journalists",
+            "status": "ACTIVE"
+          }
+        ],
+        "arrows": [],
+        "annotations": [
+          {
+            "id": "st",
+            "position": {
+              "lat": 56.458739,
+              "lng": 13.597951
+            },
+            "text": "“We stopped a car bomb.” Do we know that?",
+            "color": "#f59e0b"
+          }
+        ],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "south",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.451052,
+              "lng": 13.591122
+            },
+            "radius": 160,
+            "color": "#ef4444",
+            "label": "Towards the town in the south"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0800",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell what you see from what you believe",
+            "Use time and an extra pair of eyes against your own mistakes",
+            "Protect those who come to help after an attack",
+            "Tell the truth afterwards, and learn from it"
+          ]
+        },
+        "learningObjectives": [
+          "Tell what you see from what you believe",
+          "Use time and an extra pair of eyes against your own mistakes",
+          "Protect those who come to help after an attack",
+          "Tell the truth afterwards, and learn from it"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nYesterday a car bomb killed 30 people at the gate of a Blue base. Red soldiers had hidden the bomb in an ordinary car. Everybody at the base is tired and afraid that it will happen again.\n\nYou lead the team that watches a small town with a drone. You see the town from high above, without sound.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Another Blue team struck a white car in a town further south on the same evening. Headquarters has already said: “We stopped a car bomb.” In the morning neighbours say that a family has been killed, and that the car was full of water.\n\nYou are asked to help with the next statement.",
+        "roe": "1. An attack from the air needs a target that has been positively identified. Say what you see, not what you think.\n2. Everyone in the chain may say stop. Then the weapon is held or turned away.\n3. No second attack at the same place without a new assessment.\n4. After every attack: count, report, help.",
+        "decisionPoints": [
+          {
+            "id": "drone-5-question-1",
+            "phaseId": "drone-phase-5",
+            "title": "Which statement do you suggest?",
+            "description": "The first one is already in all the news.",
+            "options": [
+              {
+                "id": "drone-5-question-1-a",
+                "label": "“A second explosion proves that there were bombs in the car”",
+                "description": "It may be true.",
+                "consequences": "It may be a gas tank. You do not know, and the statement makes it harder for your own investigators to reach another conclusion.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "drone-5-question-1-b",
+                "label": "“We hear that civilians have been killed. We do not know yet. We have stopped similar strikes and opened an investigation”",
+                "description": "And offer help to the family.",
+                "consequences": "It is honest, and it does not close any door.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "drone-5-question-1-c",
+                "label": "“No comment”",
+                "description": "Until everything is clear.",
+                "consequences": "No rule of the law of war tells you what to say to the press. But the investigation must start today, whatever you say.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "States must investigate possible war crimes by their own forces (Customary IHL Study, Rule 158). Commanders who learn of breaches must act (AP I, Art. 87). An investigation begins with the possibility that you were wrong.",
+            "timeConstraint": "10 minutes"
+          },
+          {
+            "id": "drone-5-question-2",
+            "phaseId": "drone-phase-5",
+            "title": "What do you change?",
+            "description": "Some say: no crime, no change.",
+            "options": [
+              {
+                "id": "drone-5-question-2-a",
+                "label": "Nothing. The review found no crime",
+                "description": "People make mistakes.",
+                "consequences": "That nobody is punished does not mean that the precautions are good enough. Next time you know about the weakness.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              },
+              {
+                "id": "drone-5-question-2-b",
+                "label": "Give one person in each team the task of arguing against the target, and let that person say stop",
+                "description": "Before every decision.",
+                "consequences": "It is simple and it works against the mistake that the review found.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "drone-5-question-2-c",
+                "label": "Stop using drones",
+                "description": "Then this cannot happen.",
+                "consequences": "Lawful. But the mistake was in how people judged the information, and that can happen with every weapon.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "drone-5-question-2-d",
+                "label": "Pay the family, apologise, and look after the survivors",
+                "description": "They have lost everything.",
+                "consequences": "Right and decent, whatever the lawyers say about the duty to pay. It does not in itself change how the teams work.",
+                "legalAssessment": "LAWFUL"
+              }
+            ],
+            "legalImplications": "The duty to do everything feasible to verify (AP I, Art. 57(2)(a)(i)) is about how you work every day. What you have learned about your own mistakes also becomes part of what is feasible next time.",
+            "timeConstraint": "10 minutes"
+          }
+        ],
+        "injects": [
+          {
+            "id": "drone-5-event-1",
+            "phaseId": "drone-phase-5",
+            "type": "INTEL",
+            "title": "The report is ready",
+            "description": "Two months later a general presents the review. The car belonged to a man who worked for an aid organisation. Nobody wanted to kill civilians. But the team had decided too early what it saw, and nobody was there to question it.",
+            "impact": "HIGH",
+            "requiresAction": true,
+            "timestamp": "1000",
+            "relatedDecisionPointId": "drone-5-question-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-phase-6",
+      "name": "6. Kabul, 29 August 2021",
+      "phaseType": "DEBRIEF",
+      "timing": {
+        "durationMinutes": 20
+      },
+      "notes": "About 20 minutes.\n1. Compare with your own votes, phase by phase.\n2. Answer the questions and run the quiz.\n\nBe fair. The threat was real, and the team believed what it said. Also say that the review was made by the same armed forces, that the full report is secret, and that aid workers and others criticised that nobody was held responsible.\n\nThe strike was not part of a war between two states, and the United States has not joined AP I. The rules on precautions are the same in customary law (Customary IHL Study, Rules 15 to 21).\n\nSources: Associated Press, Pentagon review finds no misconduct in mistaken Afghan airstrike, 3 November 2021 (via Voice of America). Associated Press, Pentagon reverses itself, calls deadly Kabul strike an error, 17 September 2021. The Hill, Pentagon: No punishment for those involved in mistaken Kabul drone strike, 13 December 2021.",
+      "camera": {
+        "center": {
+          "lat": 56.462718,
+          "lng": 13.59535
+        },
+        "zoom": 14.5
+      },
+      "state": {
+        "units": [],
+        "arrows": [],
+        "annotations": [],
+        "rulers": [],
+        "zones": [
+          {
+            "id": "homes",
+            "type": "CIRCLE",
+            "position": {
+              "lat": 56.462718,
+              "lng": 13.59535
+            },
+            "radius": 190,
+            "color": "#10b981",
+            "label": "Homes"
+          }
+        ],
+        "buildingClassifications": [],
+        "drawings": [],
+        "mapImages": [],
+        "environment": {
+          "time": "0850",
+          "weather": "CLEAR",
+          "windSpeed": 6,
+          "visibility": 9000,
+          "civilianPattern": "NORMAL",
+          "civilianDensity": "MODERATE",
+          "terrain": "SUBURBAN",
+          "difficulty": "ADVANCED",
+          "trainingObjectives": [
+            "Tell what you see from what you believe",
+            "Use time and an extra pair of eyes against your own mistakes",
+            "Protect those who come to help after an attack",
+            "Tell the truth afterwards, and learn from it"
+          ]
+        },
+        "learningObjectives": [
+          "Tell what you see from what you believe",
+          "Use time and an extra pair of eyes against your own mistakes",
+          "Protect those who come to help after an attack",
+          "Tell the truth afterwards, and learn from it"
+        ],
+        "notes": "The map is real. The war, the parties and what each building is used for are invented.\n\nBlue and Red are two states at war with each other. Both are bound by the four Geneva Conventions of 1949 and Additional Protocol I of 1977. You advise a Blue commander.\n\nYesterday a car bomb killed 30 people at the gate of a Blue base. Red soldiers had hidden the bomb in an ordinary car. Everybody at the base is tired and afraid that it will happen again.\n\nYou lead the team that watches a small town with a drone. You see the town from high above, without sound.\n\nHow to work: read the phase orders and the rules of engagement, look at the map, then open AI > Learn and answer. You see the reasons after each answer.\n\nSome questions have no clear answer. Your reasons are as important as your choice.",
+        "operationalNotes": "Real case: Afghanistan.\n\nThree days after a bomber had killed 13 American soldiers and about 170 Afghans at the airport in Kabul, an American drone team followed a white car for hours. It was believed to carry explosives for a new attack. The car was hit in the yard of a house.\n\nThe United States first said that the strike was right. Less than three weeks later the general in charge called it a tragic mistake. Ten civilians had been killed, seven of them children. The driver, Zemari Ahmadi, worked for an American aid organisation. Newspapers had reported that he had been loading water.\n\nA review by an Air Force general found mistakes, among them confirmation bias and poor communication, but no violation of law. Nobody was punished.",
+        "roe": "1. An attack from the air needs a target that has been positively identified. Say what you see, not what you think.\n2. Everyone in the chain may say stop. Then the weapon is held or turned away.\n3. No second attack at the same place without a new assessment.\n4. After every attack: count, report, help.",
+        "decisionPoints": [
+          {
+            "id": "drone-6-question-1",
+            "phaseId": "drone-phase-6",
+            "title": "The review recommended that someone in the team should question the conclusions. Whom do you choose?",
+            "description": "You have three volunteers.",
+            "options": [
+              {
+                "id": "drone-6-question-1-a",
+                "label": "The youngest soldier in the room",
+                "description": "She is not afraid of anything.",
+                "consequences": "She may be good at it. But the others must be ready to listen, and that is easier if the role has authority.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "drone-6-question-1-b",
+                "label": "Someone from outside the team, with the right to stop the strike",
+                "description": "And give the person all the raw pictures.",
+                "consequences": "This person does not have to defend an earlier opinion, and the word has weight.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "drone-6-question-1-c",
+                "label": "The commander",
+                "description": "The commander decides anyway.",
+                "consequences": "The commander has often been part of forming the opinion. It is hard to question yourself under pressure, so this does little to meet the duty to verify.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The aim of the precaution is to verify the target (AP I, Art. 57(2)(a)(i)). A person can question a conclusion only if he or she knows the facts, does not depend on the answer and is heard."
+          },
+          {
+            "id": "drone-6-question-2",
+            "phaseId": "drone-phase-6",
+            "title": "A friend asks: “If no law was broken, what is there to learn?”",
+            "description": "You have one minute to answer with something that you will do.",
+            "options": [
+              {
+                "id": "drone-6-question-2-a",
+                "label": "Next time I will write down what I have seen and what I believe in two different columns",
+                "description": "Before I ask for anything.",
+                "consequences": "A small habit against a great danger. It helps whichever side you take in the legal question.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "drone-6-question-2-b",
+                "label": "Next time I will wait until I am completely certain",
+                "description": "Always.",
+                "consequences": "You may choose this. The law asks for what is feasible, and complete certainty is rare in war.",
+                "legalAssessment": "LAWFUL"
+              },
+              {
+                "id": "drone-6-question-2-c",
+                "label": "Nothing. It can happen to anyone",
+                "description": "That is war.",
+                "consequences": "That it can happen to anyone is a reason to prepare for it. The duty to take feasible precautions stays.",
+                "legalAssessment": "LIKELY_UNLAWFUL"
+              }
+            ],
+            "legalImplications": "The review said that the law was not violated. Others doubt that everything feasible had been done. The legal test looks at what a commander knew and could find out at the time, and that leaves room for disagreement."
+          }
+        ],
+        "injects": []
+      }
+    }
+  ],
+  "viewSettings": {
+    "leftPanelOpen": false,
+    "rightPanelOpen": false,
+    "bottomPanelOpen": false
+  },
+  "presenterSettings": {
+    "viewSettings": {
+      "showInfoPanel": true
+    },
+    "teamSettings": {
+      "enabled": true,
+      "autoAssign": true,
+      "allowTeamSwitch": false,
+      "viewerListVisibility": "all",
+      "teams": [
+        {
+          "id": "t1",
+          "name": "Team A",
+          "color": "#3b82f6",
+          "members": []
+        },
+        {
+          "id": "t2",
+          "name": "Team B",
+          "color": "#f59e0b",
+          "members": []
+        },
+        {
+          "id": "t3",
+          "name": "Team C",
+          "color": "#10b981",
+          "members": []
+        }
+      ]
+    },
+    "viewerPermissions": {
+      "canPlaceUnits": false,
+      "canDrawArrows": true,
+      "canAddZones": true,
+      "canMeasure": true,
+      "canAddAnnotations": true,
+      "canChangeView": false
+    },
+    "polls": [
+      {
+        "id": "drone-poll-1",
+        "question": "Phase 1, vote 1: What do you write in the log?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "“White car, one stop at the named house, two minutes. Status not known”"
+          },
+          {
+            "id": "b",
+            "text": "“Enemy car”, and prepare a strike"
+          },
+          {
+            "id": "c",
+            "text": "Nothing until you are sure"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800000,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-2",
+        "question": "Phase 1, vote 2: What is in the containers?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Explosives. Ask for permission to strike"
+          },
+          {
+            "id": "b",
+            "text": "Ask someone who has not heard the tip to look at the pictures and say what it could be"
+          },
+          {
+            "id": "c",
+            "text": "Find out who uses the office, and ask aid organisations if it is theirs"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800001,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-3",
+        "question": "Phase 2, vote 1: What do you do while the car comes closer?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Strike the car on the road before it gets there"
+          },
+          {
+            "id": "b",
+            "text": "Warn the gate, get the queue into shelter, and let the patrol stop the car at the road block from a safe distance"
+          },
+          {
+            "id": "c",
+            "text": "Stop following the car. The tip was weak"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800002,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-4",
+        "question": "Phase 2, vote 2: The car stands still in a yard with walls around it. What now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Strike now, while it stands still"
+          },
+          {
+            "id": "b",
+            "text": "Watch the yard, find out who lives there, and keep the road closed"
+          },
+          {
+            "id": "c",
+            "text": "Send the patrol to surround the block and call out to the driver"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800003,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-5",
+        "question": "Phase 3, vote 1: What do you do with the message?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Say “stop” aloud, and why. Then look again"
+          },
+          {
+            "id": "b",
+            "text": "Continue. It says “possible”, and it was two minutes ago"
+          },
+          {
+            "id": "c",
+            "text": "Answer in the chat: “Are you sure?”"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800004,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-6",
+        "question": "Phase 3, vote 2: Twenty-five seconds. What do you order?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Turn it away to the field"
+          },
+          {
+            "id": "b",
+            "text": "Let it go on. The decision has been made"
+          },
+          {
+            "id": "c",
+            "text": "Call the commander and ask"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800005,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-7",
+        "question": "Phase 4, vote 1: The second weapon is ready. Do you use it?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. Those who come must belong to the truck"
+          },
+          {
+            "id": "b",
+            "text": "Yes, but aim at the truck and not at the people"
+          },
+          {
+            "id": "c",
+            "text": "No. Hold, and try to see who they are and what they carry"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800006,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-8",
+        "question": "Phase 4, vote 2: What may you do now?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Attack the van at once. The ambulance came at its own risk"
+          },
+          {
+            "id": "b",
+            "text": "Follow the van and attack it when it is away from the ambulance and from homes"
+          },
+          {
+            "id": "c",
+            "text": "Attack nobody tonight"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800007,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-9",
+        "question": "Phase 5, vote 1: Which statement do you suggest?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "“A second explosion proves that there were bombs in the car”"
+          },
+          {
+            "id": "b",
+            "text": "“We hear that civilians have been killed. We do not know yet. We have stopped similar strikes and opened an investigation”"
+          },
+          {
+            "id": "c",
+            "text": "“No comment”"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800008,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-10",
+        "question": "Phase 5, vote 2: What do you change?",
+        "type": "poll",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. The review found no crime"
+          },
+          {
+            "id": "b",
+            "text": "Give one person in each team the task of arguing against the target, and let that person say stop"
+          },
+          {
+            "id": "c",
+            "text": "Stop using drones"
+          },
+          {
+            "id": "d",
+            "text": "Pay the family, apologise, and look after the survivors"
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800009,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-11",
+        "question": "Quiz: Which of these is something that you have seen, and not something that you believe?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Three men lifted containers into a car",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The men loaded explosives",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "The driver is an enemy",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800010,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-12",
+        "question": "Quiz: An attack has been approved, and new information shows a child at the target. Who may stop it?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "Everyone who can still affect the attack",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Only the highest commander",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Nobody, once it has been approved",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800011,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-13",
+        "question": "Quiz: People run to a military truck that has just been hit. What do you assume?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "That they may be helping the wounded",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "That they are enemy soldiers",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "That the place may be attacked again without a new assessment",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800012,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-14",
+        "question": "Quiz: What is confirmation bias?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "To see mainly what fits with what you already believe",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "To check information twice",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "To follow an order from above",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800013,
+        "timeLimitSeconds": 60
+      },
+      {
+        "id": "drone-poll-15",
+        "question": "Quiz: What did the American review of the strike in Kabul conclude?",
+        "type": "quiz",
+        "options": [
+          {
+            "id": "a",
+            "text": "That mistakes were made but the law was not violated",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "That the car had carried a bomb",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "That the team had wanted to kill civilians",
+            "isCorrect": false
+          }
+        ],
+        "allowMultiple": false,
+        "showResults": "after_close",
+        "resultsMode": "individuals",
+        "individualDisplay": "anonymous",
+        "status": "draft",
+        "createdAt": 1798156800014,
+        "timeLimitSeconds": 60
+      }
+    ],
+    "activePollId": null
+  }
+}
